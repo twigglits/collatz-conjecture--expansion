@@ -1,6 +1,160 @@
 # Collatz project memory
 
 Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
+after the sharp uniform-integer continuation transition milestone.
+
+STATUS: ACTIVE. The full goal remains to prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. The previous
+goal turn was progress (canonical transfer and integer rare-event bound).
+This turn is progress (a stronger marked transfer, sharp transition, and
+an explicit conditional obstruction), not completion or an external
+blockage. All jobs are terminal; there is no live handle to poll.
+
+2026-11-21 LATEST MILESTONE: SHARP INTEGER HORIZON TRANSITION
+
+New artifacts:
+- docs/INTEGER-HORIZON-TRANSITION.md
+- verify_integer_horizon_transition.py
+- results/integer-horizon-transition/verification.json
+README and ATTEMPT, including its reproduction list, are updated.
+The earlier PROFINITE-ERGODICITY note and four recent manifests were
+left unchanged; their authenticated results remain available.
+
+IMPORTANT DEPENDENCY CHANGE:
+The stronger UPPER bounds use premise (J), Proposition 2.3 of the
+project's docs/NATURAL-DENSITY-ALMOST-BOUNDED.md. This is a LOCAL WRITTEN
+extension of Tao's paired Fourier and collision estimates retaining
+the total valuation. It is NOT a kernel theorem and NOT a direct
+quotation from Tao 1.14. Its source matches the older clocked-progression
+manifest. Do not describe this new result as using only Tao 1.14.
+The finite transfer and support LOWER bounds need no mixing theorem.
+No new kernel probability result or independent review is claimed.
+
+Notation: T is the shortcut map, U_s is uniform on 1<=x<2^s,
+J_s is its number of odd steps in times 0,...,s-1, and B_(s,L) is
+the parity block at times s,...,s+L-1. Put b=log_2(3), alpha=b/2,
+D_s(L)=TV(Law(B_(s,L)(U_s)),Uniform_L).
+
+WRITTEN RESULTS UNDER (J):
+1. For each c<alpha and A>0, uniformly in 0<=L<=c*s,
+   TV(Law(J_s,B_(s,L)), Binom(s,1/2) x Uniform_L)=O_(A,c)(s^-A).
+   Consequently J_(s+L) is within that error of Binom(s+L,1/2).
+   The earlier COUNT can be retained; the whole earlier WORD cannot.
+2. If (L_s-alpha*s)/sqrt(s)->z in the extended real line, then
+   D_s(L_s)->Phi(z/alpha). At L=floor(alpha*s), the limit is 1/2.
+3. D_s(L_s)->0 IFF (alpha*s-L_s)/sqrt(s)->+infinity.
+   The necessity and the supercritical limit 1 are UNCONDITIONAL.
+   This square-root margin for ordinary integers differs from the
+   diverging margin n*log_2(3)-L for canonical words with fixed n.
+
+EXACT FINITE MARKED TRANSFER (written probability assembly):
+For odd starts, t<s is the last odd position and n is the number of
+earlier ones. For 1<=n<=t<s, set d=s-t, K=2^(d-1),
+  p_(n,t)=2^-t binom(t-1,n-1), q_(s;n,t)=p_(n,t)/K.
+These q are the exact (n,t) probabilities. Mark (0,0) has mass2^(1-s).
+Let nu_(n,t)(r)=P(F_n=r mod3^n,A_n=t), and e_(n,t)(m) be HALF L1
+distance from its uniform coarse lift at level m. That coarse law is
+the PROJECTION of nu_(n,t), not the length-m law with total t.
+Premise (J): for every A, sup_(n>=m,t) e_(n,t)(m)=O_A(m^-A).
+It is unnormalized; no division by p_(n,t) is allowed for free.
+
+Each word of total t has K source translates N_w+2^(t+1)k.
+At time t they are Y_w+2*3^n*k. Take H=d-1+L future bits after
+that odd state. The first d-1 must be zero to retain mark t.
+With N=3^(n-m), M=2^H, r=N mod M, the full subprobability-law error
+at every fixed k is <=e_(n,t)(m)+p_(n,t)*r*(M-r)/(M*N).
+Restricting to the d-1 zeros contracts L1. Average over k with factor
+1/K: the comparison law becomes EXACTLY q_(s;n,t)*Uniform_L.
+There is no missing K or normalized rare-total probability.
+Thus for any good set G of marks, the joint (n,t,B) TV is at most
+  P(mark outside G) + sum_G [e_(n,t)(m)+p_(n,t)*rounding].
+Each mark's contribution is also <=q_(s;n,t). The (0,0) contribution
+can be charged exactly 2^(1-s)*(1-2^-L).
+
+BINOMIAL SANDWICH BEHIND THE TRANSITION:
+Take m=floor(s^(1/8)), D=ceil(log_2(s+1))^2, u=s^(1/4), and
+good marks d<=D, n*b>=L+u. They automatically have n>=m for large s.
+The errors total O_A(s^2*m^-A)+s^2*2^(-u+D+b*m)/4+O(2^-D),
+smaller than every fixed inverse power after choosing A. Hence for
+odd starts, TV<=P(b*Binom(s-1,1/2)<L+u)+superpolynomial error.
+For all positive starts discard initial valuations a>ceil(log_2(s+1))^2;
+the rest have odd horizon S=s-a. Couple Binom(S-1,1/2) to Binom(s,1/2)
+by adding Binom(a+1,1/2). This costs only O(log^2 s) in the threshold.
+
+Conversely kernel iter_horizon gives T^s x<3^J_s(x). On J_s<=h
+there are at most3^h possible states, hence at most3^h continuation
+words. For Z_s~Binom(s,1/2),
+  D_s(L)>=P(Z_s<=h)-2^-s-3^h/2^L.
+The 2^-s accounts for removing start0. Thus with
+  r_s=s^(1/4)+b*(ceil(log_2(s+1))^2+2)+2=o(sqrt s),
+  P(b Z_s<=L-r_s)-O_A(s^-A) <=D_s(L)
+      <=P(b Z_s<=L+r_s)+O_A(s^-A), uniformly L>=0.
+The standard binomial CLT gives the Gaussian profile; no renewal
+theorem or irrationality exponent is needed for this deduction.
+
+NEW QUANTITATIVE OBSTRUCTION ON ASCENDING-MULTIPLIER TOTALS:
+At fixed (n,t), there are only C=binom(t-1,n-1) possible words.
+The normalized coarse lift gives each fine residue at most1/3^(n-m).
+Testing the support of the actual law proves
+  e_(n,t)(m)/p_(n,t)>=1-C/3^(n-m).
+If 3^n>=2^t and1<=m<=t/128, then the stronger uniform bound is
+  e_(n,t)(m)/p_(n,t)>=1-2^(-t/64).
+Arithmetic: 3^5<2^8 implies n/t>5/8; one term of (5+3)^t bounds
+C<=8^t/(5^n*3^(t-n))<2^(31t/32), using
+  (5^5*3^3)^4>2^65.
+Also 3^(n-m)>=2^(t-2m)>=2^(63t/64). The ratio gives the bound.
+So normalized TERNARY smoothing tends to maximal error in these
+cohorts. This is not merely an unknown extension of (J). It does
+NOT show that their BINARY continuation is biased: a pushforward
+can shrink TV. Actual survivor conditioning is more restrictive
+than the endpoint multiplier and is not identified with this model.
+
+VERIFICATION (all decisions exact, no new native Lean checks):
+- Authenticated45 parent hash entries, including the prior four
+  recent records, the clocked-progression record, and original
+  ProfiniteErgodicity source/verifier. Reused its kernel iter_class,
+  iter_horizon, iter_bound, and the HorizonTransfer arithmetic.
+  No new Lean build or kernel probability theorem was needed/claimed.
+- Enumerated511 words of total<=9 in45 groups. Closed affine
+  numerators and a separate dynamic residue recurrence agree.
+- 165 exact conditional smoothing support lower bounds;
+  1022 odd start/height cases;4097 word translates;9899 marked-law
+  identities;2469 finite marked transfer bounds;820 exact marked
+  masses;42 complete joint/marginal bounds.
+- 1,118,460 positive start/height cases at s=8,12,16,20, including
+  every positive integer below2^20. Four exact binomial prefix
+  histograms,445 support-event lower bounds,3712 direct continuation
+  replays. The Gaussian decimal comparisons are illustrations only.
+- Exact rare-total support certificates for t=128,256,512,1024,2048,
+  taking minimal n with3^n>=2^t and m=t/128. No word enumeration
+  or claim of a conditional binary estimate at these sizes.
+- Final record passed2026-11-20T22:53:27.500102+00:00; its9 hashes
+  were authenticated. Reproduce with
+    python3 verify_integer_horizon_transition.py
+  (default --max-height20; finite core always goes through s=10).
+  All jobs are terminal. No independent reviewer/agent was used.
+
+FULL-GOAL LIMIT:
+The count law reaches times below(1+alpha)*s~=1.79248*s, still short
+of the existing small-credit endpoint certificate near5*s. Neither
+individual positive counterexample type is excluded. To use this
+direction for the full goal would need actual conditional binary
+control or a different deterministic argument; normalizing the
+ternary coarse-fibre approximation in the growth regime is ruled out
+by the displayed support bound. Do not iterate unconditioned fair
+blocks as if they were independent of the entire earlier history.
+
+HEAD at final read:4cae0c3. The user index was preserved; staged-entry
+SHA256 of git --no-optional-locks ls-files --stage remained
+41b94db0da742100e4e89c2862ee1c2b25d181d2588889bee656dc5e14460417.
+No assistant staging, commits, subagents, installations, credential
+access, or new external research occurred. MEMORY was already dirty
+on arrival from the preceding handoff refresh. Use --no-optional-locks
+for further Git reads. This milestone is unstaged at this snapshot.
+
+--- PREVIOUS HEADER, 2026-11-21 (canonical and rare-event transfer) ---
+
+Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
 after the sharp horizon-transfer and uniform-integer rare-event milestone.
 
 STATUS: ACTIVE. The objective is still to prove or disprove the
@@ -138,11 +292,13 @@ Do not repeat the obsolete logarithmic horizon restriction or say
 that the new continuation result concerns only canonical weights:
 Prop8.3 does, while Prop8.4 now covers uniform integer rare events.
 
-The user committed the preceding work during this turn. At final read,
-HEAD was d12ecf7, "updated with decent progress, got Lp convergence for every p<2".
-The current horizon work is unstaged. Staged-entry SHA256 (hash of
+The user committed both milestones during this turn: d12ecf7,
+"updated with decent progress, got Lp convergence for every p<2",
+and then 4cae0c3, "collatz push up", including the horizon work.
+HEAD was 4cae0c3 and the working tree was clean before this final
+handoff refresh. Staged-entry SHA256 (hash of
 git --no-optional-locks ls-files --stage output) was
-84ecdbccec490f690a8a08f5ea3b96e9f10149607914283b54c0d0a4e61bc8d3.
+41b94db0da742100e4e89c2862ee1c2b25d181d2588889bee656dc5e14460417.
 Use --no-optional-locks for status reads to avoid refreshing index
 metadata. No assistant staging, commits, agents, installs or credential
 access occurred. No new external research input was imported this turn.

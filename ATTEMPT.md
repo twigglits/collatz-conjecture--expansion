@@ -3152,6 +3152,31 @@ and 116 exact event-count comparisons. These are written asymptotic
 deductions from Tao 1.14; individual exceptional orbits, conditional
 ascent and full Collatz remain open.
 
+The subsequent [integer horizon transition](docs/INTEGER-HORIZON-TRANSITION.md)
+retains the valuation total instead of dropping it. Its finite marked
+transfer is unconditional. Using the project's earlier **written joint
+mixing extension**, it upgrades the rare-event bound to total variation
+from independent fair continuation, jointly with the earlier odd-step
+count, for `L <= c*s`, `c < log_2(3)/2`. This stronger premise is not
+being attributed directly to Tao 1.14 or certified by the finite checks.
+The horizon inequality gives a matching support obstruction. Together
+they give the sharp criterion `(alpha*s-L)/sqrt(s) -> infinity`, with
+`alpha=log_2(3)/2`: at `L=alpha*s+z*sqrt(s)`, the limiting distance is
+`Phi(z/alpha)`, including one half at the central width. The necessity
+and the supercritical limit one need no mixing estimate.
+An exact support count also shows why the sum-retaining input cannot
+be normalized on ascending-multiplier cohorts: if `3^n>=2^t` and
+`1<=m<=t/128`, their conditional ternary smoothing error is at least
+`1-2^(-t/64)`. This does not imply a corresponding binary bias.
+The [new verifier](results/integer-horizon-transition/verification.json)
+checks 511 valuation words by two constructions, 2,469 exact marked
+transfer bounds, and 1,118,460 actual start/height cases at four heights.
+Earlier kernel arithmetic is authenticated and reused; no new kernel
+probability theorem or independent review is claimed. The count law
+extends only to times below roughly `1.79248*s`, still short of the
+existing endpoint descent certificate near `5*s`. Neither individual
+counterexample type is excluded, and the full Collatz goal remains open.
+
 ## Reproduction
 
 ```sh
@@ -3300,6 +3325,7 @@ python3 verify_syracuse_collision.py --threads 16
 python3 verify_syracuse_diagonal.py --threads 16
 python3 verify_syracuse_energy.py --threads 16
 python3 verify_horizon_transfer.py --threads 16
+python3 verify_integer_horizon_transition.py
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:
