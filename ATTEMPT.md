@@ -3063,6 +3063,63 @@ are each uniformly distributed in the tested range, so no result of
 this type can exclude an exceptional component. The conjecture remains
 unresolved.
 
+The follow-up [affine-pair analysis](docs/PROFINITE-ERGODICITY.md)
+addresses the open collision bound in Proposition 2.5. Nineteen new
+kernel roots in [SyracuseCollision.lean](lean/SyracuseCollision.lean)
+prove a preserved parity condition that prevents exact arrival at the
+identity relation. They also construct, from the fixed target rotation,
+reachable relations `v = 2u + 2^(3^n)` that agree modulo `3^(n+1)` with
+the resonant relation `v = 2u - 1`. The written pair recurrence gives
+their level-n overlap exactly as `(5 E_n - 3 E_(n-1))/4`, where
+`E_n = |rho_n|_2^2`, and hence makes these overlaps unbounded. Thus neither
+a constant bound over reachable pairs nor a majorant retaining only a
+fixed ternary precision can prove the proposed collision estimate.
+The entry weights are `3 / 2^(2*3^n+1)`, so this does not disprove the
+weighted collision bound itself. A positive function satisfying the
+weighted inequalities (2.9) remains to be found; even it would not
+settle Collatz. The [separate verification record](results/syracuse-collision/verification.json)
+contains exact rational checks and a kernel audit, with no independent
+review of the new written propositions.
+
+The next [diagonal-resolvent calculation](docs/PROFINITE-ERGODICITY.md)
+sums runs in which both histories choose equal exponents. Its written
+bound is at most `v3(2^q-2^p)+5` for unequal slopes, uniformly in the
+offset, with a geometric tail for truncation; for equal slopes it is
+exactly `v3(c)`. This controls arbitrary run lengths using the tilted
+gap law `P(a)=3/4^a`, without an external mixing theorem. For the
+specific resonance family reached by two successive unequal pairs
+`(b+1,b)` and `(t+1,t)`, the cumulative weight of every equal-exponent
+suffix is an explicit convergent series, rigorously below `3/250`.
+Fifteen new [kernel arithmetic roots](lean/SyracuseDiagonal.lean)
+support the calculation, with [exact independent checks](results/syracuse-diagonal/verification.json).
+The full majorant is still missing: the diagonal Green function itself
+fails it by the exact finite lower bound `67173/58240 > 1` at the
+initial rotation. Arbitrarily interleaved unequal pairs, the uniform
+collision estimate, and both types of Collatz counterexample remain
+unresolved.
+
+The subsequent unrestricted estimate, Propositions 2.10 and 2.11 in
+the same [note](docs/PROFINITE-ERGODICITY.md), reconstructs the
+fixed-total word counting method in Naoufal El Jaouhari's
+[October 2026 manuscript](https://doi.org/10.5281/zenodo.23377671).
+Keeping the linear terms gives the written full-Haar bound
+`E_n <= (152*n^2+240*n+88)/81 < 6*n^2` for every `n>=1`, covering
+all exponent histories. It uses no mixing input. With Tao's existing
+all-orders L1 estimate retained, interpolation proves convergence
+of the Syracuse densities in every `Lp`, `1<=p<2`, faster than each
+inverse power of the depth. The earlier non-L2 theorem makes this
+integrability range exact. This removes Lp membership from the list
+of open targets under Tao's input; it does not prove the uniform
+increment bound that would replace that input.
+Twelve [kernel roots](lean/SyracuseEnergy.lean) check word injectivity,
+the finite rank bound and moment algebra. The
+[verification record](results/syracuse-energy/verification.json)
+also checks 31,179 words and independent rational generating-function
+moments. Infinite sums and interpolation are written proofs; the
+external manuscript's Lean development was inspected but not rebuilt.
+Linear energy growth, uniformly bounded increments, individual
+exceptional orbits and full Collatz remain open.
+
 ## Reproduction
 
 ```sh
@@ -3207,6 +3264,9 @@ python3 verify_minimum_five_inverse_cone.py --threads 16
 python3 verify_minimum_five_even_exit.py --threads 16
 python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
   --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
+python3 verify_syracuse_collision.py --threads 16
+python3 verify_syracuse_diagonal.py --threads 16
+python3 verify_syracuse_energy.py --threads 16
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

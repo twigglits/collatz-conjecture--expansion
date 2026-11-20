@@ -1,5 +1,387 @@
 # Collatz project memory
 
+Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
+after the unrestricted quadratic-energy and exact Lp-range milestone.
+
+STATUS: ACTIVE. The objective remains to prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. Neither
+nontrivial positive cycles nor divergent positive orbits are excluded.
+This turn made progress, not a completion or an external blockage.
+All jobs are terminal. The new user environment advanced the local
+date to November 21; the verification timestamps below are November 20 UTC.
+
+2026-11-21 LATEST MILESTONE: ALL EXPONENT HISTORIES HAVE QUADRATIC ENERGY
+
+Important update to the preceding handoffs: Lp membership for every
+1<=p<2 is NO LONGER an open target when Tao 1.14 is retained. The
+uniform increment estimate that would remove Tao is still open.
+The unrestricted pair recurrence now has a quadratic bound in depth;
+the earlier claim that arbitrary mixed histories were uncontrolled
+should be read as referring to a depth-independent bound.
+
+Artifacts: Propositions 2.10 and 2.11, equations (2.18)-(2.21), in
+docs/PROFINITE-ERGODICITY.md; lean/SyracuseEnergy.lean;
+verify_syracuse_energy.py; results/syracuse-energy/{verification.json,
+axioms.txt,external-source.json}. README and ATTEMPT include the
+result and reproduction command. Earlier pair/diagonal sources are
+unchanged; their records were refreshed against the expanded note.
+
+SOURCE DISCOVERY AND SCOPE:
+Searching primary sources found a comment dated October 14, 2026 on
+Tao's 2020 Syracuse post linking Naoufal El Jaouhari's manuscript,
+"Uniform Syracuse atoms and exact density regularity with quantitative
+Collatz predecessor counts", https://doi.org/10.5281/zenodo.23377671.
+Its Section 5 gives an elementary quadratic-energy proof and Lp
+interpolation. The TeX is 118553 bytes, SHA256
+93b001f062794cbec6efe142bb382c983f64a7a1d0db10e72b44003dc9966521,
+matching the README at repository tag paper-draft-2026-10-14h,
+commit17e43a340f22ccc0cbd7063a0862a93f72373979 of
+https://github.com/neljaouh/uniform-syracuse-atoms-lean.
+The Zenodo description links an older f tag; use the h tag linked
+by the actual matching manuscript. The source record pins these facts.
+The companion uses Lean4.30.0-rc2. Selected formal statements and
+definitions were read through the GitHub plugin, NOT rebuilt or
+transitively audited. No blanket endorsement or new external premise
+from that release is asserted. Its uniform atom-floor and predecessor
+claims were not needed or adopted. The energy proof is reconstructed
+in the note, with local arithmetic proofs and an improved constant.
+Only Tao1.14 remains external for the Lp deduction.
+
+WRITTEN UNRESTRICTED ENERGY BOUND, NO MIXING INPUT:
+For E_n=||rho_n||_2^2 with FULL Haar probability on Z3,
+  E_n <= (152*n^2+240*n+88)/81 <= (160/27)*n^2 <6*n^2 (n>=1).
+The external paper uses unit Haar, so its energy is (2/3)*E_n.
+Every normalized pair state satisfies J_n(s)<=E_n by Cauchy--Schwarz
+and the affine Haar-preserving representation (incompatible states0).
+Thus the bound covers ALL histories and all integer coefficients,
+but grows with depth; it is not the unbounded-in-state, fixed-in-depth
+majorant sought in (2.9).
+
+The counting mechanism:
+- Outer-first word w=(a1,...,an), A=sum a,
+  B=sum_(j=1..n) 3^(j-1)*2^(a_(j+1)+...+an), y=B/3^n.
+  The residue 2^-A*B with weight2^-A has the Syracuse law, by reversal.
+- Fixed n,A: B identifies the word. For n>=2,
+  B-3^(n-1)=2^an*B(shorter), with the shorter numerator odd.
+  Recover an by its exact two-valuation, then induct.
+- In a fixed residue/total fibre of size m, the numerators are
+  distinct mod3^n lifts; sorted nonnegative quotients have rank>=j.
+  Hence m^2<=m+2 sum floor(y)<=sum(1+2y).
+- Cauchy--Schwarz over totals with g_A=1/[A(A+1)], sum<=1/n,
+  and the tilted word law Ptilde(w)=3^n*4^-A, give
+  E_n <= (1/n) Etilde[A(A+1)(1+2y)].
+- Appending an OUTER letter gives B(av)=2^A(v)+3B(v).
+  Ptilde(v)*2^A(v)/3^n=2^-A(v) changes to the original gap law.
+  With tilted letter moments4/3,20/9 and original2,6:
+    Etilde A=4n/3, Q_n=Etilde A^2=(16n^2+4n)/9,
+    Etilde y=n/3, M_n=Etilde Ay=(5n^2-n)/9,
+    S_n=Etilde A^2y=(76n^3+3n^2-19n)/81.
+  M_(n+1)-M_n=(10n+4)/9;
+  S_(n+1)-S_n=(8/3)M_n+(4/3)n^2+(86/27)n+20/27.
+  Tonelli and these recurrences establish finiteness. Substitution
+  yields the displayed bound. Keeping A(A+1) and the linear fibre
+  term improves the manuscript's constant, without a novelty claim.
+
+WRITTEN Lp CONVERGENCE, EXTERNAL TAO1.14 RETAINED:
+V_n=rho_(n+1)-rho_n satisfies ||V_n||1=O_A(n^-A) for every A
+by Tao, and ||V_n||2^2=E_(n+1)-E_n<24n^2 by the new bound.
+Holder gives
+  ||V_n||p <= ||V_n||1^((2-p)/p)*||V_n||2^(2(p-1)/p).
+For each1<p<2, choose A so the n exponent is below -B-1.
+Sum the norms: rho_n converges to the SAME rho in Lp and
+  ||rho_n-rho||p=O_(p,B)(n^-B) for every B>0.
+p1 follows directly from Tao. The earlier non-L2 theorem makes the
+finite integrability exponents exactly[1,2). This is still a result
+about the random Syracuse law, not every positive integer orbit.
+
+VERIFICATION:
+- KERNEL:12 new roots, fresh core Lean4.33.1 build and axiom audit,
+  commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Fixed-total word
+  injectivity, odd-power cancellation, outer append, quotient and
+  rank bounds, scaled moment recurrences, polynomial and coefficient
+  inequalities. No native evaluation or added axiom. Standard logical
+  axioms only; Classical.choice occurs in6 roots. Infinite expectations,
+  Cauchy--Schwarz and interpolation are not kernel formalized.
+- EXACT PYTHON:31179 words, length<=6,total<=18;93 fixed-total groups;
+  5977 nonempty fibres/rank inequalities;93 truncated energy bounds.
+  Independent generating-function Taylor jets through depth32 check
+  mixed moments; full exact Syracuse laws through5 and1014 normalized
+  affine-pair comparisons, including the earlier resonance aliases.
+- WRITTEN ONLY:the universal energy estimate and Lp interpolation;
+  authoring-assistant self-review, no independent reviewer or agent.
+- Final record:2026-11-20T22:05:03.525772+00:00, passed.
+  Pair record refreshed22:03:43.216107 and diagonal22:04:23.075132 UTC.
+  All21 manifest entries on16 distinct files were authenticated.
+  The expensive original profinite run was reused by its source hashes.
+  Reproduction, sequential:
+    python3 verify_syracuse_collision.py --threads 16
+    python3 verify_syracuse_diagonal.py --threads 16
+    python3 verify_syracuse_energy.py --threads 16
+
+REMAINING TARGETS AND CONTINUITY:
+Linear growth E_n=O(n), bounded Delta_n, a full depth-independent
+weighted majorant, and eliminating Tao's mixing dependency remain open.
+Even proving them would not alone prove Collatz. An individual-orbit
+arithmetic or integer-trace input is still missing; the profinite
+statistical statements also hold under the3x-1 sign conjugacy.
+Do not spend a new turn rediscovering Lp membership or presenting a
+smaller quadratic constant as solving that global pointwise gap.
+
+No agents, installs, credential access, assistant staging or assistant
+commits occurred. The user staged the accumulated changes during the
+final checks; the index then had SHA256
+898684ba9968ee0a5cd788cabb24d792493575b8842e62803a09ad14ec13d816
+instead of the earlier6a764019d524dec3e634b23d3a34694f137c3d3801cf7058658e66e9fe56e592.
+HEAD was still b75580b. Preserve that index; this final memory correction
+is a working-tree edit only.
+The full goal remains active with no external blocker.
+
+--- PREVIOUS HEADER, 2026-11-20 (diagonal-resolvent milestone) ---
+
+Last updated: 2026-11-20 local time (Africa/Johannesburg), by Codex,
+after the diagonal-resolvent and weighted resonance-family milestone.
+
+STATUS: ACTIVE. The full objective is unchanged: prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. The new
+estimate controls a specified part of the pair recurrence; it proves
+neither the full collision bound nor convergence of every integer.
+Both nontrivial cycles and divergent orbits remain open.
+
+Previous goal turn: progress (19 roots and reachable unbounded overlaps).
+This turn: progress. Its seven hashes were authenticated on arrival.
+All work is now terminal; there is no live job requiring observation.
+
+2026-11-20 LATEST MILESTONE: SUMMING EQUAL EXPONENTS AND ONE RESONANCE FAMILY
+
+Artifacts: Propositions 2.8 and 2.9, equations (2.11)-(2.17), in
+docs/PROFINITE-ERGODICITY.md; lean/SyracuseDiagonal.lean;
+verify_syracuse_diagonal.py; results/syracuse-diagonal/verification.json
+and axioms.txt. README and ATTEMPT include the result and command.
+
+WRITTEN UNIVERSAL DIAGONAL BOUND, NO NEW EXTERNAL INPUT:
+Retain the normalized pair state s=(p,q,c), min(p,q)=0, c even,
+s not the identity, and the full positive operator K of (2.6).
+Let D_op retain only equal exponents a=b:
+  (D_op f)(s)=sum_(a>=1) 3*4^-a f(s_(a,a)),
+with incompatible states killed. These weights sum to ONE, unlike
+the full operator's pre-killing weight three. Define
+  S_j(s)=D_op^j J_0(s), G(s)=sum_(j>=0) S_j(s).
+G is cumulative weight for equal-exponent runs only.
+
+Set delta=2^q-2^p and D=delta+c. For separated states, all valuations
+below are of nonzero integers. The exact formulas are:
+- delta=0: S_j=1[j<v3(c)], G=v3(c).
+- delta!=0: r=v3(delta), v=v3(D). If v<=r, S_j=1[j<v], G=v.
+- v>=r+1: z=-D/(3delta) is three-adically integral, and
+  S_j=1 for j<r; S_j=pi_(j-r)(z) for j>=r;
+  G=r+sum_(m>=0) pi_m(z) <=r+5.
+  Here pi_m is the POINT MASS, not density, of the Syracuse variable
+  modulo3^m with gap probabilities P(a)=3*4^-a (theta=3/4).
+  Its support is the units for m>=1 and max pi_m <=(4/5)^m, since
+  one parity of the final exponent is admissible, with total mass
+  4/5 or1/5. The law is singular; no absolute continuity is needed.
+- v>=r+2: z is divisible3, so the exact sharper value is G=r+1.
+- For delta!=0 and N>=r, the remainder after N terms is at most
+  5*(4/5)^(N-r), uniformly in the offset. Equal slopes have exact
+  remainder max(v3(c)-N,0).
+- At the initial rotation s_e=(0,2e,0), G=v3(4^e-1) exactly.
+
+Independent derivation: a common j-gap word gives
+  S_j=P(D+3*delta*Ftilde_j=0 mod3^(j+1)),
+under the theta=3/4 law. Marginal consistency gives the formula.
+There is also an explicit valuation potential V: v3(c) for delta0,
+v when v<=r, r+5 when v=r+1, r+1 when v>=r+2, satisfying
+  J_0 + D_op V <= V.
+The critical valuation calculation uses continuation probability
+at most4/5. This is an infinite written expectation inequality,
+not a kernel probability theorem.
+
+WRITTEN POSITIVE WEIGHTED RESULT FOR THE PREVIOUS RESONANCES:
+Start at s_1=(0,2,0), take TWO CONSECUTIVE unequal exponent pairs
+(b+1,b), (t+1,t), and then only equal pairs for any finite suffix.
+The first child (0,1,2^b) is compatible exactly for b odd. The second
+is (0,0,2^t*(2^b+1)/3), with diagonal cost exactly v3(b), since
+  v3(2^b+1)=1+v3(b) for b odd.
+Sum over ALL b,t>=1 and all finite equal-exponent suffix lengths:
+  W=(3/4) sum_(b odd>=1) 4^-b*v3(b)
+   =(3/4) sum_(k>=1) 4^(-3^k)/(1-4^(-2*3^k)) <3/250=0.012.
+This includes the old b=3^n aliases and every odd multiple, not just
+one alias at each level. It is a cumulative WEIGHT, not a probability
+of a Collatz event. The interval is approximately0.011724472744561.
+Its exact lower endpoint is268566544/22906492245. The upper endpoint
+adds (3/4)*4^-27/(1-4^-54)^2, less than4.17e-17. The tail proof uses
+3^j>=2j+1. Infinite sums and this enclosure argument are written.
+
+IMPORTANT LIMIT AND NEXT TARGET:
+G does NOT satisfy the full majorant condition (2.9). At s_1, G=1,
+but the finite exact lower bound using 1<=a,b<=4 and three terms of
+each child Green sum is
+  sum 3*2^(-a-b)*G_3(s_(a,b))=67173/58240>1.
+Do not present the diagonal drift inequality as a drift inequality
+for K, or the0.012 bound as covering all histories. With R_op=K-D_op,
+  J_n=D_op^n J_0 + sum_(j<n) D_op^j R_op J_(n-1-j).
+The new estimate controls common runs; arbitrary interleavings of
+unequal pairs remain unbounded by this argument. That weighted
+mixed-exponent estimate is still the target. A full bound would
+imply Proposition2.5, not the full Collatz conjecture. No individual
+exceptional orbit or new beyond-horizon estimate is established.
+
+VERIFICATION:
+- KERNEL:15 new roots, two fresh sequential builds of the pair module
+  and SyracuseDiagonal.lean, pinned Lean4.33.1 commit
+  819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Diagonal normalization,
+  parity and finite geometric weights, cleared critical budget,
+  exact valuations of2^(3^n*m)+1 for odd m prime to3, and the tail
+  exponent inequality. No native evaluation or added axiom. All use
+  standard logical axioms; Classical.choice occurs in five roots.
+- EXACT PYTHON:560 signed states;3360 independent forward/backward
+  survival identities;3360 finite Green bounds;186 Bellman checks
+  summing all gaps by periodicity; tilted laws through level5;
+  768 rotation survivals;6 identity controls; aliases through n8;
+  256 odd-power valuations; double counting through b511; exact
+  rational tail enclosure and the67173/58240 countercheck.
+- WRITTEN, SELF-REVIEWED ONLY:Propositions2.8 and2.9, their infinite
+  sums and bounds. No independent referee or agent reviewed them.
+- Final new record:2026-11-20T21:40:44.603553+00:00, passed.
+  Parent pair record refreshed at21:40:42.535021+00:00 after the note
+  changed; its tested source files were unchanged. Main profinite
+  source/script and its earlier full run were reused by authenticated
+  hashes. New and parent manifests contain14 entries on11 distinct
+  files. Reproduction:
+    python3 verify_syracuse_collision.py --threads 16
+    python3 verify_syracuse_diagonal.py --threads 16
+
+No agents, installations, credentials, staging or commits were used.
+Targeted web searches did not provide a usable external bound; none
+was imported. The user's index remains unchanged at SHA256
+6a764019d524dec3e634b23d3a34694f137c3d3801cf7058658e66e9fe56e592.
+The goal stays active, with no external blocker.
+
+--- PREVIOUS HEADER, 2026-11-20 (reachable-pair milestone) ---
+
+Last updated: 2026-11-20 local time (Africa/Johannesburg), by Codex,
+after the reachable affine-pair collision milestone.
+
+STATUS: ACTIVE. The objective is still to prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. Neither
+nontrivial cycles nor divergent orbits have been excluded. No goal
+completion or blocked status was requested or recorded.
+
+Continuation classification: progress. The preceding profinite
+milestone was progress; this turn authenticated the actual source,
+replayed its stale verification record, and proved a new obstruction
+inside its proposed collision-bound approach. All jobs are terminal.
+
+2026-11-20 LATEST MILESTONE: REACHABLE PAIRS WITH UNBOUNDED OVERLAP
+
+Artifacts: Propositions 2.6 and 2.7 in docs/PROFINITE-ERGODICITY.md,
+lean/SyracuseCollision.lean, verify_syracuse_collision.py,
+results/syracuse-collision/verification.json and axioms.txt.
+README and ATTEMPT include the result and reproduction command.
+
+The starting worktree had newer results than the previous header:
+- ProfiniteErgodicity.lean has 22 roots, including the quotient identity
+  for binary digits and the Syracuse preimage shift, not just 20.
+- Written Proposition 2.4 proves unbounded E_n = ||rho_n||_2^2 without
+  Tao, via E_(n+1)-E_n = 2 sum_(e>=1) 4^-e I_e(n), where
+  I_e(n) = integral rho_n(x) rho_n(theta^e(x)), theta(x)=4x+1.
+  With Tao's L1 convergence, E_n grows at least linearly.
+- Written Proposition 2.5 says a uniform bound on Delta_n=E_n-E_(n-1)
+  would imply bounded L^p norms for every 1<p<2, removing the external
+  mixing input for Theorems 1-7. This uniform bound is OPEN.
+- Written Proposition 8.1, using Tao 1.17 and Erdos-Turan externally,
+  establishes fair continuation for logarithmically many steps for
+  Haar-weighted least odd representatives. It is not integer density
+  and does not control ascending words or individual orbits.
+The earlier scratch /tmp/cz/memory_add.txt described these additions;
+the source and freshly replayed record now take precedence.
+
+NEW WRITTEN RESULT (no new external analytic input):
+Use U_n=1+3*Syr_n, an independent V_n, and normalized integer states
+  s=(p,q,c), 2^p v = 2^q u+c, min(p,q)=0.
+Define J_n(s)=3^n P(2^p V_n = 2^q U_n+c mod 3^(n+1)). It is zero
+unless 3 divides 2^q+c-2^p. For a compatible state set
+  d=(2^q+c-2^p)/3, h=min(p+a,q+b),
+  s_(a,b)=(p+a-h, q+b-h, 2^(a+b-h)*d), a,b>=1.
+Then J_n(s)=3 sum_(a,b>=1) 2^(-a-b) J_(n-1)(s_(a,b)).
+This is a positive transfer operator, NOT a probability kernel.
+J_n(0,0,0)=E_n and J_n(0,2e,0)=I_e(n).
+
+Call a normalized state separated when c is even and it is not the
+identity. Every child of a compatible separated state is separated.
+Thus the target rotations never reach the exact identity. However,
+this arithmetic separation does NOT imply bounded overlaps:
+  b_n=3^n, t_n=(0,1,2^b_n)
+is reached from the FIXED target s_1=(0,2,0) by the SINGLE transition
+(a,b)=(b_n+1,b_n). Since 2^(3^n)=-1 mod 3^(n+1),
+  J_n(t_n) = J_n(0,1,-1) = integral rho_n(x) rho_n(2x)
+           = (5 E_n-3 E_(n-1))/4 >= E_(n-1)/2.
+It is unbounded by the unconditional part of Proposition 2.4. These
+are auxiliary pair states; no claim about an exceptional integer
+orbit or a Collatz counterexample is being made.
+
+CONSEQUENCE AND LIMIT:
+There is no constant bounding all level overlaps on states reachable
+from s_1, even its one-transition children. No finite-valued majorant
+depending only on p,q and c mod 3^K at a fixed K can work on those
+states either: t_n all have c=-1 mod 3^K for n+1>=K.
+This is a precise obstruction to that kind of majorant, NOT a general
+finite-state impossibility theorem. Entry into t_n has weight
+  3 / 2^(2*3^n+1),
+which is doubly exponentially small. The example does NOT disprove
+the uniform bound on Delta_n, or even on I_1(n). The desired argument
+must account for weights while allowing unbounded intermediate costs.
+
+The concrete next target is equation (2.9): a nonnegative, unbounded
+H on separated states with H>=J_0, K H<=H for the displayed weighted
+operator, and sum_e 4^-e H(0,2e,0)<infinity. None has been constructed.
+Do not retry a constant or fixed-ternary-precision majorant on the
+whole reachable set. Height-sensitive estimates or bounds on the
+weighted sum may still work. Even proving this analytic estimate
+would leave the full Collatz conjecture unresolved.
+
+Another written exact identity, (2.10): the average of I_e(n) over
+e mod 3^n with v3(e)=k<n equals (3 E_k-E_(k+1))/2. In particular the
+average over shifts prime to three is 2/3. This does not bound an
+individual small shift.
+
+VERIFICATION LEVELS:
+- KERNEL: 19 fresh roots in SyracuseCollision.lean under pinned Lean
+  4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Normalization,
+  coefficient identities, parity preservation, all-depth exclusion of
+  the identity, the cubic lifting congruence, and reachable congruent
+  relations. Only propext and Quot.sound, with Classical.choice in
+  three roots; no native evaluation or new mathematical axiom.
+- INDEPENDENT EXACT PYTHON: forward rational Syracuse laws through
+  level five; 27 pair recurrences; 11,660 substitutions of both
+  rational branches; overlap identities and reachable aliases through
+  level five; 129 modular power checks n=0..128; ten shell averages;
+  37,968 exhaustive tree edges (gaps<=4, depth<=5, rotations 1,2,3).
+  Truncated tree masses are LOWER bounds, not upper certificates.
+- WRITTEN: integral identities, transfer recurrence, and the
+  unbounded-overlap/majorant consequences. Not kernel theorems; no
+  independent referee or agent reviewed these new propositions.
+- FINAL NEW RUN: 2026-11-20T21:17:58.886611+00:00, passed. Seven hashes
+  cover source, script, note, axiom log, and preceding source/script/
+  record. If any covered file changes, rerun before relying on them.
+
+The old profinite verifier's source hash was stale on arrival, while
+its Lean source hash matched. Reran the full recorded command:
+  python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216
+    --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
+It passed at 2026-11-20T20:59:01.033714+00:00 and now matches its source.
+No existing tested source was edited. Reproduce the new checks with
+  python3 verify_syracuse_collision.py --threads 16
+
+A targeted Tavily primary-source search found Tao's 2020 discussion
+of Syracuse distributions and predecessor densities; it did not
+supply the required bound. No external theorem was added to the new
+results. No agents, installations, credential access, staging or
+commits occurred. The index SHA256 remained
+6a764019d524dec3e634b23d3a34694f137c3d3801cf7058658e66e9fe56e592.
+
+--- PREVIOUS HEADER, 2026-11-20 (read newer source and entry above first) ---
+
 Last updated: 2026-11-20 local time (Africa/Johannesburg), during an
 active goal turn with Claude Code (Fable 5.2, max effort).
 

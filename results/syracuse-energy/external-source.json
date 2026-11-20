@@ -1,0 +1,34 @@
+{
+  "status": "written_argument_and_selected_formal_statements_inspected",
+  "retrieved_on_utc": "2026-11-20",
+  "author": "Naoufal El Jaouhari",
+  "title": "Uniform Syracuse atoms and exact density regularity with quantitative Collatz predecessor counts",
+  "manuscript_date": "2026-10-14",
+  "record_url": "https://doi.org/10.5281/zenodo.23377671",
+  "tex_url": "https://zenodo.org/records/23377671/files/uniform-syracuse-atoms-density-regularity.tex?download=1",
+  "tex_bytes": 118553,
+  "tex_sha256": "93b001f062794cbec6efe142bb382c983f64a7a1d0db10e72b44003dc9966521",
+  "tex_md5": "2a949d24ff567c064241535ccf5f7828",
+  "md5_matches_zenodo_record": true,
+  "sha256_matches_pinned_repository_readme": true,
+  "repository": "https://github.com/neljaouh/uniform-syracuse-atoms-lean",
+  "manuscript_repository_tag": "paper-draft-2026-10-14h",
+  "repository_commit": "17e43a340f22ccc0cbd7063a0862a93f72373979",
+  "repository_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "inspected_files_git_blob_sha1": {
+    "README.md": "1e72c5bf8e4695799edaadbf63bdd3f651b0a40d",
+    "ResearchExplicitMoments.lean": "3177057e95cc8d752a311ac49447de78760892b3",
+    "DensityEnergy.lean": "498a58a693b1d8da63cd29013cc1b2f17ee60fb6",
+    "IntegrabilityStatements.lean": "b146f73515feac6ce03a54c4f92ae524020bf5cd",
+    "lean-toolchain": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26"
+  },
+  "manuscript_sections_used": [
+    "Words and exact density transport",
+    "Injectivity at fixed total valuation",
+    "Quadratic energy and exact integrability"
+  ],
+  "external_formal_development_replayed": false,
+  "new_external_analytic_premise": false,
+  "retained_external_analytic_premise": "Tao, arXiv:1909.03562, Proposition 1.14, for Lp convergence only",
+  "scope": "The local note reconstructs the elementary energy proof, improves its displayed constant, and writes out the Lp interpolation. The companion Lean release is identified and selected statement meanings were inspected, but no transitive proof replay or blanket endorsement of its other claims is asserted. The local kernel audit covers only SyracuseEnergy.lean."
+}

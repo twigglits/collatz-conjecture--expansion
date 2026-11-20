@@ -1,0 +1,161 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Kernel arithmetic and exact finite checks only. Infinite diagonal bounds and the weighted family bound are written proofs; the full weighted collision estimate is open.",
+  "parent_hashes_authenticated": 7,
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "sequential_builds": 2,
+    "new_roots": 15,
+    "axioms": {
+      "diagonal_advance": [
+        "Quot.sound",
+        "propext"
+      ],
+      "geom16_identity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "odd_weight_identity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "even_weight_identity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "parity_mass_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "two_even_mod_three": [
+        "Quot.sound",
+        "propext"
+      ],
+      "two_odd_mod_three": [
+        "Quot.sound",
+        "propext"
+      ],
+      "critical_parity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "critical_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exact_power_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "alternating_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "alternating_mod_three": [
+        "Quot.sound",
+        "propext"
+      ],
+      "odd_power_factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact_odd_power": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "three_power_linear": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 1.41
+  },
+  "exact": {
+    "levels": 5,
+    "states": 560,
+    "checks": {
+      "survival_formula": 3360,
+      "finite_green_bound": 3360,
+      "bellman_bound": 186
+    },
+    "rotation_survival_checks": 768,
+    "identity_controls": 6,
+    "reachable_aliases": [
+      {
+        "n": 1,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 1
+      },
+      {
+        "n": 2,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 2
+      },
+      {
+        "n": 3,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 3
+      },
+      {
+        "n": 4,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 4
+      },
+      {
+        "n": 5,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 5
+      },
+      {
+        "n": 6,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 6
+      },
+      {
+        "n": 7,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 7
+      },
+      {
+        "n": 8,
+        "diagonal_cost_at_alias": 1,
+        "diagonal_cost_after_next_unequal_pair": 8
+      }
+    ],
+    "odd_power_valuation_checks": 256,
+    "lambert_series": {
+      "lower": "268566544/22906492245",
+      "upper": "411577031111753233745725223699058234322665276400676258210250736/35104097222852395565972675894556594427262592849031848314089941675",
+      "tail_bound": "1461501637330902918203684832716283019655932542976/35104097222852395565972675894556594427262592849031848314089941675",
+      "lower_decimal_illustration": 0.011724472744560982,
+      "upper_bound_3_over_250": true,
+      "finite_double_count_cutoff": 511
+    },
+    "full_operator_obstruction": "67173/58240",
+    "tilted_max_masses": [
+      "1",
+      "4/5",
+      "164/273",
+      "10321491556/22906492245",
+      "5222473512524926643699066560396/15453264459925082227769334313155",
+      "478772835750719804320998389181538706384941596221277438937887199449001935390022176432142425148/1888895847827035943089611855342554238304497449715715708790839867636959907836746189154225025755"
+    ]
+  },
+  "sha256": {
+    "lean/SyracuseDiagonal.lean": "576ca1b468e7fb21a3113c95b7ae3c3f4e12e56dfeb1b3ff60c7c69605f6aff7",
+    "verify_syracuse_diagonal.py": "12a10b83011a52e4cbb835cff8c0ea8f02a50815c3fb2799ee553a0f1e9d4f39",
+    "lean/SyracuseCollision.lean": "1434eaeb49e4bf750bf247a9296e02a5764733c1c98e07f6b53390d0ba926d18",
+    "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
+    "docs/PROFINITE-ERGODICITY.md": "dd42de575262f02c29a2af8bd194655da0fe3dbfbb29bd03e00ba0a773417d78",
+    "results/syracuse-collision/verification.json": "f9079974df622f5d9bebe47632f8532fa6037aef30faabcda39bc432797f0142",
+    "results/syracuse-diagonal/axioms.txt": "738b6dfb69346d7afbf190fdad73b9961ee48a0a2e25e0d734d6306ccd57ea18"
+  },
+  "verified_at_utc": "2026-11-20T22:04:23.075132+00:00"
+}

@@ -1,0 +1,309 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Kernel finite arithmetic and exact Python checks. The all-depth energy bound and Lp interpolation are written; Lp uses Tao 1.14. No external Lean replay is claimed.",
+  "parent_hashes_authenticated": 7,
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 12,
+    "axioms": {
+      "power_three_odd": [
+        "propext"
+      ],
+      "numerator_odd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "odd_power_cancellation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fixed_total_injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "append_outer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quotient_injective": [
+        "Quot.sound",
+        "propext"
+      ],
+      "ranked_square_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "moment_q_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moment_m_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moment_s_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "energy_polynomial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quadratic_coefficient_bound": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 0.682
+  },
+  "words": {
+    "counts": {
+      "words": 31179,
+      "fixed_total_groups": 93,
+      "nonempty_fibres": 5977,
+      "quotient_rank_bounds": 5977,
+      "truncated_energy_bounds": 93
+    },
+    "rows": [
+      {
+        "depth": 1,
+        "max_total": 18,
+        "retained_mass": "262143/262144",
+        "truncated_energy": "114531587415/68719476736",
+        "truncated_moment": "203613264075/34359738368"
+      },
+      {
+        "depth": 2,
+        "max_total": 18,
+        "retained_mass": "262125/262144",
+        "truncated_energy": "147240742869/68719476736",
+        "truncated_moment": "997594352985/34359738368"
+      },
+      {
+        "depth": 3,
+        "max_total": 18,
+        "retained_mass": "65493/65536",
+        "truncated_energy": "22354123473/8589934592",
+        "truncated_moment": "345863046795/4294967296"
+      },
+      {
+        "depth": 4,
+        "max_total": 18,
+        "retained_mass": "65289/65536",
+        "truncated_energy": "13126860405/4294967296",
+        "truncated_moment": "735381350205/4294967296"
+      },
+      {
+        "depth": 5,
+        "max_total": 18,
+        "retained_mass": "16131/16384",
+        "truncated_energy": "119638618299/34359738368",
+        "truncated_moment": "2663980622865/8589934592"
+      },
+      {
+        "depth": 6,
+        "max_total": 18,
+        "retained_mass": "31191/32768",
+        "truncated_energy": "131621192757/34359738368",
+        "truncated_moment": "4301120018115/8589934592"
+      }
+    ]
+  },
+  "moments": {
+    "generating_function_depths": 33,
+    "rows": [
+      {
+        "depth": 0,
+        "A_Aplus1_1plus2y": "0"
+      },
+      {
+        "depth": 1,
+        "A_Aplus1_1plus2y": "160/27"
+      },
+      {
+        "depth": 2,
+        "A_Aplus1_1plus2y": "784/27"
+      },
+      {
+        "depth": 3,
+        "A_Aplus1_1plus2y": "2176/27"
+      },
+      {
+        "depth": 4,
+        "A_Aplus1_1plus2y": "4640/27"
+      },
+      {
+        "depth": 5,
+        "A_Aplus1_1plus2y": "8480/27"
+      },
+      {
+        "depth": 6,
+        "A_Aplus1_1plus2y": "14000/27"
+      },
+      {
+        "depth": 7,
+        "A_Aplus1_1plus2y": "7168/9"
+      },
+      {
+        "depth": 8,
+        "A_Aplus1_1plus2y": "10432/9"
+      },
+      {
+        "depth": 9,
+        "A_Aplus1_1plus2y": "14560/9"
+      },
+      {
+        "depth": 10,
+        "A_Aplus1_1plus2y": "58960/27"
+      },
+      {
+        "depth": 11,
+        "A_Aplus1_1plus2y": "77440/27"
+      },
+      {
+        "depth": 12,
+        "A_Aplus1_1plus2y": "99424/27"
+      },
+      {
+        "depth": 13,
+        "A_Aplus1_1plus2y": "125216/27"
+      },
+      {
+        "depth": 14,
+        "A_Aplus1_1plus2y": "155120/27"
+      },
+      {
+        "depth": 15,
+        "A_Aplus1_1plus2y": "189440/27"
+      },
+      {
+        "depth": 16,
+        "A_Aplus1_1plus2y": "76160/9"
+      },
+      {
+        "depth": 17,
+        "A_Aplus1_1plus2y": "90848/9"
+      },
+      {
+        "depth": 18,
+        "A_Aplus1_1plus2y": "107312/9"
+      },
+      {
+        "depth": 19,
+        "A_Aplus1_1plus2y": "376960/27"
+      },
+      {
+        "depth": 20,
+        "A_Aplus1_1plus2y": "437920/27"
+      },
+      {
+        "depth": 21,
+        "A_Aplus1_1plus2y": "505120/27"
+      },
+      {
+        "depth": 22,
+        "A_Aplus1_1plus2y": "578864/27"
+      },
+      {
+        "depth": 23,
+        "A_Aplus1_1plus2y": "659456/27"
+      },
+      {
+        "depth": 24,
+        "A_Aplus1_1plus2y": "747200/27"
+      },
+      {
+        "depth": 25,
+        "A_Aplus1_1plus2y": "31200"
+      },
+      {
+        "depth": 26,
+        "A_Aplus1_1plus2y": "105040/3"
+      },
+      {
+        "depth": 27,
+        "A_Aplus1_1plus2y": "117376/3"
+      },
+      {
+        "depth": 28,
+        "A_Aplus1_1plus2y": "1175776/27"
+      },
+      {
+        "depth": 29,
+        "A_Aplus1_1plus2y": "1303840/27"
+      },
+      {
+        "depth": 30,
+        "A_Aplus1_1plus2y": "1440880/27"
+      },
+      {
+        "depth": 31,
+        "A_Aplus1_1plus2y": "1587200/27"
+      },
+      {
+        "depth": 32,
+        "A_Aplus1_1plus2y": "1743104/27"
+      }
+    ]
+  },
+  "full_laws": {
+    "exact_levels": 5,
+    "affine_pair_comparisons": 1014,
+    "rows": [
+      {
+        "depth": 0,
+        "energy": "1",
+        "quadratic_bound": "1",
+        "energy_decimal_illustration": 1.0
+      },
+      {
+        "depth": 1,
+        "energy": "5/3",
+        "quadratic_bound": "160/27",
+        "energy_decimal_illustration": 1.6666666666666667
+      },
+      {
+        "depth": 2,
+        "energy": "15/7",
+        "quadratic_bound": "392/27",
+        "energy_decimal_illustration": 2.142857142857143
+      },
+      {
+        "depth": 3,
+        "energy": "177005/67963",
+        "quadratic_bound": "2176/81",
+        "energy_decimal_illustration": 2.6044318231979164
+      },
+      {
+        "depth": 4,
+        "energy": "6626070796594781675/2159281421340253987",
+        "quadratic_bound": "1160/27",
+        "energy_decimal_illustration": 3.0686462316162646
+      },
+      {
+        "depth": 5,
+        "energy": "18909241984277276232029395897907968616740391544584932826219645/5350418720142111510029542161258891403960563152740894082816203",
+        "quadratic_bound": "1696/27",
+        "energy_decimal_illustration": 3.5341611513678
+      }
+    ]
+  },
+  "sha256": {
+    "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
+    "verify_syracuse_energy.py": "d0f993d12d4bc2249145bf9e8f93e5977bf3caf2d9973ce8f79bb92348df8c3a",
+    "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
+    "docs/PROFINITE-ERGODICITY.md": "dd42de575262f02c29a2af8bd194655da0fe3dbfbb29bd03e00ba0a773417d78",
+    "results/syracuse-diagonal/verification.json": "4f63dd9588e4385bc3e9451db915cd4bb220fc994bbe632b114365b0953391d2",
+    "results/syracuse-energy/external-source.json": "f6d170c0709b8e14e330a31f482e86803200a8b22f6de030521f3cd536d37dee",
+    "results/syracuse-energy/axioms.txt": "61074f4b217d8358ea0660c632df221fd76819e57a413a80ba6546cb7b52e2cc"
+  },
+  "verified_at_utc": "2026-11-20T22:05:03.525772+00:00"
+}

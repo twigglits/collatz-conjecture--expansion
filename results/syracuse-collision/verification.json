@@ -1,0 +1,592 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Kernel: normalized pair arithmetic only. Python: exact finite rational identities. The written pair recurrence and unbounded-family consequence are not kernel proofs. No uniform collision bound is established.",
+  "parent_verified_at_utc": "2026-11-20T20:59:01.033714+00:00",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 19,
+    "axioms": {
+      "power_two_even": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exponent_margin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advance_normalized": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advance_even": [
+        "Quot.sound",
+        "propext"
+      ],
+      "power_split": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advance_coefficients": [
+        "Quot.sound",
+        "propext"
+      ],
+      "normalized_cancellation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advance_identity_predecessor": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advance_separated": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reach_separated": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rotation_separated": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rotation_never_identity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "alias_separated": [
+        "Quot.sound",
+        "propext"
+      ],
+      "alias_congruence": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cube_lift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "power_three_minus_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rotation_alias_step": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rotation_reaches_alias": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_alias_congruence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 0.775
+  },
+  "finite": {
+    "law_levels": 5,
+    "exact_recurrences": [
+      {
+        "level": 1,
+        "state": [
+          0,
+          0,
+          0
+        ],
+        "overlap": "5/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          2,
+          0
+        ],
+        "overlap": "2/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          1,
+          -1
+        ],
+        "overlap": "4/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          4,
+          0
+        ],
+        "overlap": "2/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          6,
+          0
+        ],
+        "overlap": "5/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          8,
+          0
+        ],
+        "overlap": "2/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          1,
+          8
+        ],
+        "overlap": "4/3"
+      },
+      {
+        "level": 1,
+        "state": [
+          0,
+          0,
+          6
+        ],
+        "overlap": "2/3"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          0,
+          0
+        ],
+        "overlap": "15/7"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          2,
+          0
+        ],
+        "overlap": "34/49"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          1,
+          -1
+        ],
+        "overlap": "10/7"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          4,
+          0
+        ],
+        "overlap": "24/49"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          6,
+          0
+        ],
+        "overlap": "10/7"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          8,
+          0
+        ],
+        "overlap": "40/49"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          1,
+          26
+        ],
+        "overlap": "10/7"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          0,
+          6
+        ],
+        "overlap": "40/49"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          0,
+          0
+        ],
+        "overlap": "177005/67963"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          2,
+          0
+        ],
+        "overlap": "66270870/94264681"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          1,
+          -1
+        ],
+        "overlap": "112030/67963"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          4,
+          0
+        ],
+        "overlap": "46672336/94264681"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          6,
+          0
+        ],
+        "overlap": "90704/67963"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          8,
+          0
+        ],
+        "overlap": "82832336/94264681"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          1,
+          80
+        ],
+        "overlap": "112030/67963"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          0,
+          6
+        ],
+        "overlap": "70027016/94264681"
+      },
+      {
+        "level": 4,
+        "state": [
+          0,
+          0,
+          0
+        ],
+        "overlap": "6626070796594781675/2159281421340253987"
+      },
+      {
+        "level": 4,
+        "state": [
+          0,
+          2,
+          0
+        ],
+        "overlap": "34971538583661933607583116914/49461751815032265013619722849"
+      },
+      {
+        "level": 4,
+        "state": [
+          0,
+          1,
+          -1
+        ],
+        "overlap": "4064812559009537410/2159281421340253987"
+      }
+    ],
+    "branch_substitution_checks": 11660,
+    "alias_checks": [
+      {
+        "level": 1,
+        "state": [
+          0,
+          1,
+          8
+        ],
+        "overlap": "4/3",
+        "lower_bound": "1/2"
+      },
+      {
+        "level": 2,
+        "state": [
+          0,
+          1,
+          26
+        ],
+        "overlap": "10/7",
+        "lower_bound": "5/6"
+      },
+      {
+        "level": 3,
+        "state": [
+          0,
+          1,
+          80
+        ],
+        "overlap": "112030/67963",
+        "lower_bound": "15/14"
+      },
+      {
+        "level": 4,
+        "state": [
+          0,
+          1,
+          242
+        ],
+        "overlap": "4064812559009537410/2159281421340253987",
+        "lower_bound": "177005/135926"
+      },
+      {
+        "level": 5,
+        "state": [
+          0,
+          1,
+          728
+        ],
+        "overlap": "231074404040748777089307345041897041860447085838044169722750/109192218778410438980194737984875334774705370464099879241147",
+        "lower_bound": "6626070796594781675/4318562842680507974"
+      }
+    ],
+    "reachable_aliases": [
+      {
+        "level": 1,
+        "branch_a": 4,
+        "branch_b": 3,
+        "offset_bit_length": 4,
+        "overlap": "4/3",
+        "entry_weight": "3/128"
+      },
+      {
+        "level": 2,
+        "branch_a": 10,
+        "branch_b": 9,
+        "offset_bit_length": 10,
+        "overlap": "10/7",
+        "entry_weight": "3/524288"
+      },
+      {
+        "level": 3,
+        "branch_a": 28,
+        "branch_b": 27,
+        "offset_bit_length": 28,
+        "overlap": "112030/67963",
+        "entry_weight": "3/36028797018963968"
+      },
+      {
+        "level": 4,
+        "branch_a": 82,
+        "branch_b": 81,
+        "offset_bit_length": 82,
+        "overlap": "4064812559009537410/2159281421340253987",
+        "entry_weight": "3/11692013098647223345629478661730264157247460343808"
+      },
+      {
+        "level": 5,
+        "branch_a": 244,
+        "branch_b": 243,
+        "offset_bit_length": 244,
+        "overlap": "231074404040748777089307345041897041860447085838044169722750/109192218778410438980194737984875334774705370464099879241147",
+        "entry_weight": "3/399583814440447005616844445413525287135820562261116307309972090832047582568929999375399181192126972308457847183540047730617340886948900519205142528"
+      }
+    ],
+    "power_lift_modular_checks": 129,
+    "truncated_tree_edges": 37968,
+    "truncated_trees": [
+      {
+        "rotation": 1,
+        "depth": 1,
+        "states": 4,
+        "truncated_lower_bound": "75/128"
+      },
+      {
+        "rotation": 1,
+        "depth": 2,
+        "states": 18,
+        "truncated_lower_bound": "4275/8192"
+      },
+      {
+        "rotation": 1,
+        "depth": 3,
+        "states": 70,
+        "truncated_lower_bound": "963225/2097152"
+      },
+      {
+        "rotation": 1,
+        "depth": 4,
+        "states": 279,
+        "truncated_lower_bound": "106593975/268435456"
+      },
+      {
+        "rotation": 1,
+        "depth": 5,
+        "states": 999,
+        "truncated_lower_bound": "11779674075/34359738368"
+      },
+      {
+        "rotation": 2,
+        "depth": 1,
+        "states": 4,
+        "truncated_lower_bound": "75/128"
+      },
+      {
+        "rotation": 2,
+        "depth": 2,
+        "states": 24,
+        "truncated_lower_bound": "2925/8192"
+      },
+      {
+        "rotation": 2,
+        "depth": 3,
+        "states": 126,
+        "truncated_lower_bound": "342225/1048576"
+      },
+      {
+        "rotation": 2,
+        "depth": 4,
+        "states": 582,
+        "truncated_lower_bound": "38477025/134217728"
+      },
+      {
+        "rotation": 2,
+        "depth": 5,
+        "states": 2366,
+        "truncated_lower_bound": "8699855625/34359738368"
+      },
+      {
+        "rotation": 3,
+        "depth": 1,
+        "states": 8,
+        "truncated_lower_bound": "375/256"
+      },
+      {
+        "rotation": 3,
+        "depth": 2,
+        "states": 40,
+        "truncated_lower_bound": "34875/32768"
+      },
+      {
+        "rotation": 3,
+        "depth": 3,
+        "states": 212,
+        "truncated_lower_bound": "7104375/8388608"
+      },
+      {
+        "rotation": 3,
+        "depth": 4,
+        "states": 1003,
+        "truncated_lower_bound": "49974975/67108864"
+      },
+      {
+        "rotation": 3,
+        "depth": 5,
+        "states": 4266,
+        "truncated_lower_bound": "42393129975/68719476736"
+      }
+    ],
+    "rotation_shell_means": [
+      {
+        "level": 1,
+        "valuation": 0,
+        "mean": "2/3"
+      },
+      {
+        "level": 2,
+        "valuation": 0,
+        "mean": "2/3"
+      },
+      {
+        "level": 2,
+        "valuation": 1,
+        "mean": "10/7"
+      },
+      {
+        "level": 3,
+        "valuation": 0,
+        "mean": "2/3"
+      },
+      {
+        "level": 3,
+        "valuation": 1,
+        "mean": "10/7"
+      },
+      {
+        "level": 3,
+        "valuation": 2,
+        "mean": "129950/67963"
+      },
+      {
+        "level": 4,
+        "valuation": 0,
+        "mean": "2/3"
+      },
+      {
+        "level": 4,
+        "valuation": 1,
+        "mean": "10/7"
+      },
+      {
+        "level": 4,
+        "valuation": 2,
+        "mean": "129950/67963"
+      },
+      {
+        "level": 4,
+        "valuation": 3,
+        "mean": "5122516475170488530/2159281421340253987"
+      }
+    ]
+  },
+  "sha256": {
+    "lean/SyracuseCollision.lean": "1434eaeb49e4bf750bf247a9296e02a5764733c1c98e07f6b53390d0ba926d18",
+    "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
+    "docs/PROFINITE-ERGODICITY.md": "dd42de575262f02c29a2af8bd194655da0fe3dbfbb29bd03e00ba0a773417d78",
+    "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
+    "verify_profinite_ergodicity.py": "7bb2182dbe32743eb2456a2a98f8a1913b52693539f2aba2fddc556691c3f2c4",
+    "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
+    "results/syracuse-collision/axioms.txt": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719"
+  },
+  "verified_at_utc": "2026-11-20T22:03:43.216107+00:00"
+}

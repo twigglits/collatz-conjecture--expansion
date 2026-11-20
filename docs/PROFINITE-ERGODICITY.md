@@ -1,9 +1,20 @@
 # Ergodicity on the profinite integers and uniform distribution of invariant sets
 
-**Status, 2026-11-20: written theorems resting on external inputs.**
+**Status, 2026-11-21: written theorems resting on external inputs.**
 The finite arithmetic is kernel checked
 ([`lean/ProfiniteErgodicity.lean`](../lean/ProfiniteErgodicity.lean),
-22 roots). Exact rational and integer checks and statistical
+22 roots). The affine-pair arithmetic in Propositions 2.6 and 2.7 has
+19 additional kernel roots in
+[`lean/SyracuseCollision.lean`](../lean/SyracuseCollision.lean), with a
+[separate verification record](../results/syracuse-collision/verification.json).
+The equal-exponent calculation in Propositions 2.8 and 2.9 has 15
+further arithmetic roots in
+[`lean/SyracuseDiagonal.lean`](../lean/SyracuseDiagonal.lean), with
+[its own record](../results/syracuse-diagonal/verification.json).
+The unrestricted energy bound in Proposition 2.10 has 12 supporting
+roots in [`lean/SyracuseEnergy.lean`](../lean/SyracuseEnergy.lean), with
+[a further record](../results/syracuse-energy/verification.json).
+Exact rational and integer checks and statistical
 illustrations are in
 [`verify_profinite_ergodicity.py`](../verify_profinite_ergodicity.py) with
 [this record](../results/profinite-ergodicity/verification.json).
@@ -14,14 +25,16 @@ paper as an external theorem that was not replayed here; Proposition
 and the remark after Theorem 5 also use the external positive
 predecessor density theorem. Two remarks, after Corollary 6.2 and in
 Section 8, use this project's written and unchecked minimum law.
-Three independent adversarial readings were made on 2026-11-20, each
-of the parts written since the previous one, and their corrections
-are incorporated. Every proof in the note has been read once by a
-reviewer; the last small corrections have not been re-read. A review
-is not a certification. **The Collatz conjecture remains unresolved**, and
+Three independent adversarial readings of earlier parts were recorded
+on 2026-11-20, as detailed in Section 9, and their corrections are
+incorporated. The new Propositions 2.6 to 2.11 have been checked by
+the authoring assistant and the finite verifier; they have not had an
+independent review. A review is not a certification.
+**The Collatz conjecture remains unresolved**, and
 Section 8 explains why results of this type cannot settle it alone.
-No priority is claimed; the statements were not found in the sources
-consulted during this project.
+No priority is claimed. Propositions 2.10 and 2.11 reconstruct a method
+and result from Naoufal El Jaouhari's October 2026 manuscript, cited
+below; its companion Lean development was inspected but not replayed.
 
 ## 0. Results
 
@@ -35,7 +48,11 @@ Let \(T(n)=n/2\) for even \(n\) and \(T(n)=(3n+1)/2\) for odd \(n\).
    (Proposition 2.4, by an exact recursion and with no external
    input), so the density is not square integrable: the second moment
    sits exactly at the critical point. With the absolute continuity
-   above, the squared norms grow at least linearly.
+   above, the squared norms grow at least linearly. They grow at most
+   quadratically by Proposition 2.10, which covers all exponent words
+   without a mixing input. Combining that upper bound with Tao's
+   mixing proves convergence in every \(L^p\), \(1\le p<2\), faster
+   than every inverse power of the depth (Proposition 2.11).
    By contrast, if the gap law is tilted so that odd steps have
    frequency above \(\theta_c\approx0.6091\), the corresponding
    three-adic law is singular. Divergent orbits, and cycles with
@@ -163,9 +180,9 @@ and all \(1\le m\le n\),
         -3^{m-n}\mathbf P(\mathrm{Syr}_m=Y\bmod3^m)\Bigr|
  \ll_A m^{-A}.
 \]
-The left side is his quantity \(\mathrm{Osc}_{m,n}\). Only the fact
-that it tends to zero as \(m\to\infty\), uniformly in \(n\ge m\), is
-used below. [Tao, *Almost all orbits of the Collatz map attain almost
+The left side is his quantity \(\mathrm{Osc}_{m,n}\). Theorem 1 and
+the ergodic arguments need only its uniform decay as \(m\to\infty\);
+Proposition 2.11 uses the all-orders rate. [Tao, *Almost all orbits of the Collatz map attain almost
 bounded values*](https://arxiv.org/abs/1909.03562).
 
 **Theorem 1.** The measure \(\nu\) is absolutely continuous with
@@ -399,6 +416,9 @@ Consequently, if \(\sup_n\Delta_n<\infty\), then
 \(\sup_n\|\rho_n\|_p<\infty\) for every \(p<2\), and Theorem 1 holds
 without the external proposition, with \(\rho\in L^p\) for every
 \(p<2\). The hypothesis \(\sup_n\Delta_n<\infty\) is not proved here.
+With Tao's input retained, Proposition 2.11 below proves the same
+\(L^p\) membership by a different argument; it does not establish
+this hypothesis or remove the external dependency.
 
 *Proof.* The function \(2^{1+s}-1-3^s\) vanishes at \(s=0\) and
 \(s=1\) and is concave, because
@@ -449,6 +469,580 @@ of odd steps. In floating point the overlaps
 change by less than \(0.002\) from level \(12\), and they grow with
 the power of three dividing \(e\), as a logarithmic singularity at
 \(e=0\) would give. These are observations, not bounds.
+
+**Proposition 2.6 (the affine-pair recurrence and its arithmetic
+invariant).** Write \(E_n=\|\rho_n\|_2^2\), with \(E_0=1\). A normalized
+state \(s=(p,q,c)\) represents
+\[
+ 2^p v=2^q u+c,\qquad p,q\ge0,\quad \min(p,q)=0,\quad c\in\mathbb Z.
+\]
+Here \(u=1+3x\) and \(v=1+3y\); these are coordinates for two
+independent Syracuse variables, not two successive iterates of one
+integer. Let \(X_n,Y_n\) be independent copies of \(\mathrm{Syr}_n\),
+and set
+\[
+ J_n(s)=3^n\mathbf P\bigl(2^p(1+3Y_n)
+       \equiv2^q(1+3X_n)+c\pmod{3^{n+1}}\bigr).
+\]
+The state is **compatible** when \(3\mid2^q+c-2^p\). Otherwise
+\(J_n(s)=0\) for every \(n\). For a compatible state put
+\(d=(2^q+c-2^p)/3\). Given \(a,b\ge1\), define
+\[
+ h=\min(p+a,q+b),\qquad
+ s_{a,b}=(p+a-h,\ q+b-h,\ 2^{a+b-h}d).
+\]
+Then for \(n\ge1\),
+\[
+ J_n(s)=3\sum_{a,b\ge1}2^{-a-b}J_{n-1}(s_{a,b}),
+ \qquad J_0(s)=\mathbf1_{3\mid2^q+c-2^p}.                 \tag{2.6}
+\]
+Incompatible children contribute zero. For the identity state
+\(\mathrm{id}=(0,0,0)\), \(J_n(\mathrm{id})=E_n\); for the rotation
+state \(s_e=(0,2e,0)\),
+\[
+ J_n(s_e)=I_e(n):=\int\rho_n(x)\rho_n(\vartheta^e x)\,d\lambda_3(x).
+\]
+The coefficients in (2.6) form a positive transfer operator, with
+total weight three before killing incompatible children. It is not
+a probability transition kernel.
+
+Call a state **separated** if it is normalized, its offset \(c\) is
+even, and it is not \(\mathrm{id}\). Every child of a compatible
+separated state is separated. In particular, starting at any
+\(s_e\), \(e\ge1\), no finite sequence of legal transitions reaches
+the identity state. This last assertion is kernel checked at all
+depths by `rotation_never_identity`.
+
+*Proof.* If the state is compatible, division by \(2^p\) gives
+\(y=\Phi_s(x)\), where
+\[
+ \Phi_s(x)=2^{q-p}x+\frac{2^q+c-2^p}{3\cdot2^p}.
+\]
+This is an affine Haar-preserving bijection of \(\mathbb Z_3\).
+Consequently \(J_n(s)=\int\rho_n(\rho_n\circ\Phi_s)\). For \(s_e\)
+the map is \(4^e x+(4^e-1)/3=\vartheta^e x\).
+
+In the \(u\) coordinate a Syracuse branch is
+\(u=1+3\cdot2^{-a}u'\), and similarly
+\(v=1+3\cdot2^{-b}v'\). Substituting these in the relation, dividing
+by three, and then multiplying by \(2^{a+b-h}\) gives
+\[
+ 2^{p+a-h}v'=2^{q+b-h}u'+2^{a+b-h}d.
+\]
+The modulus decreases from \(3^{n+1}\) to \(3^n\). Independence of
+the two geometric exponents therefore gives (2.6), including the
+factor three. The coefficient identities after clearing denominators
+are kernel checked by `advance_coefficients`.
+
+Since \(\min(p,q)=0\) and \(a,b\ge1\), \(h<a+b\), so the new
+offset is even. If a child is the identity, its offset is zero,
+hence \(d=0\) and \(2^q+c=2^p\). If exactly one of \(p,q\) is zero,
+this equality contradicts the evenness of \(c\). Thus \(p=q=0\) and
+\(c=0\), so the parent was already the identity. Induction proves
+the assertion. The kernel checks normalization, evenness, this
+cancellation argument and the induction. No measure theory is part
+of that kernel proof. ∎
+
+**Proposition 2.7 (unbounded overlaps are reachable from the target
+rotation).** There is no constant bounding \(J_m(s)\) simultaneously
+over all \(m\) and all separated states reachable from \(s_1=(0,2,0)\).
+In fact this already fails on its children after one transition.
+
+More precisely, for \(n\ge1\) put
+\[
+ b_n=3^n,\qquad t_n=(0,1,2^{b_n}),\qquad r=(0,1,-1).
+\]
+The pair of exponents \((a,b)=(b_n+1,b_n)\) sends \(s_1\) to \(t_n\).
+All \(t_n\) are separated, but
+\[
+ \begin{split}
+ J_n(t_n)=J_n(r)
+ &=\int\rho_n(x)\rho_n(2x)\,d\lambda_3(x)\\
+ &=\tfrac12 E_{n-1}+\tfrac54(E_n-E_{n-1})
+ =\frac{5E_n-3E_{n-1}}4
+ \ \ge\ \tfrac12E_{n-1}.                              \tag{2.7}
+ \end{split}
+\]
+By Proposition 2.4 this is unbounded, without using Tao's mixing
+theorem. With that external theorem the lower bound is at least
+linear for all sufficiently large \(n\).
+
+*Proof.* At \(s_1\) one has \(d=1\), and the formula in Proposition
+2.6 gives \((s_1)_{b+1,b}=(0,1,2^b)\). Also
+\[
+ 2^{3^n}\equiv-1\pmod{3^{n+1}}.                         \tag{2.8}
+\]
+For completeness, if \(x+1=3mz\), then
+\[
+ x^3+1=9m\,z(3m^2z^2-3mz+1).
+\]
+Starting at \(2+1=3\), this proves (2.8) by induction. These
+identities, the single transition from \(s_1\), and the resulting
+congruence of affine relations are kernel checked by
+`power_three_minus_one`, `rotation_reaches_alias` and
+`reachable_alias_congruence`.
+
+Equation (2.8) makes \(t_n\) and \(r\) identical modulo the modulus
+\(3^{n+1}\) used to define \(J_n\). For \(r\), \(\Phi_r(x)=2x\).
+Its children have zero offset and slope \(2^{1+b-a}\) in the
+\(u\) coordinate. Only even exponents \(1+b-a\) are compatible.
+The total coefficient of the identity children \(a=b+1\) is
+\(3\sum_{b\ge1}2^{-(b+1)-b}=1/2\). For \(e\ge1\), the children
+with slope \(4^e\) have total coefficient \(2\cdot4^{-e}\), and
+those with slope \(4^{-e}\) have coefficient \(\tfrac12\cdot4^{-e}\).
+Since \(I_{-e}(n-1)=I_e(n-1)\) by a Haar-preserving substitution,
+\[
+ J_n(r)=\tfrac12 E_{n-1}+\tfrac52\sum_{e\ge1}4^{-e}I_e(n-1).
+\]
+The second-moment identity in Proposition 2.4 gives (2.7). ∎
+
+**What this rules out, and what remains.** Exact nonidentity of a
+reachable pair is insufficient for a uniform bound on its overlap.
+Even a proposed majorant depending on \(p,q\) and only \(c\bmod3^K\),
+for any fixed \(K\), cannot dominate every \(J_m\) on the reachable
+states: for all \(n+1\ge K\), the states \(t_n\) have the same such
+data, while \(J_n(t_n)\) is unbounded. This is an obstruction to this
+specific kind of majorant, not a theorem excluding all finite-state
+methods or all proofs of Collatz.
+
+The coefficient for entering \(t_n\) from \(s_1\) is
+\[
+ w_n=3\cdot2^{-(2\cdot3^n+1)}.
+\]
+It is doubly exponentially small in \(n\). Thus the construction
+does **not** show that \(I_1(n)\), or the weighted collision increment
+\(\Delta_n\) of Proposition 2.5, is unbounded. It shows why a proof
+must retain the weights when allowing large intermediate overlaps.
+For example, the elementary bound \(E_n\le(5/3)^n\) from Proposition
+2.4 makes the contribution \(w_nJ_n(t_n)\le w_nE_n\) tend to zero.
+No estimate for the sum over all children is supplied by that fact.
+
+A concrete sufficient target is now an unbounded, nonnegative
+function \(H\) on separated states, with
+\[
+ H(s)\ge J_0(s),\qquad
+ 3\sum_{a,b\ge1}2^{-a-b}H(s_{a,b})\le H(s)
+ \quad\text{for compatible }s,
+ \qquad \sum_{e\ge1}4^{-e}H(s_e)<\infty.                 \tag{2.9}
+\]
+Then induction in (2.6) gives \(J_n(s)\le H(s)\), and Proposition
+2.4 gives \(\Delta_{n+1}\le2\sum_e4^{-e}H(s_e)\). Such a function
+has **not** been constructed. Even that collision bound would prove
+the analytic conclusions of Proposition 2.5, not the full Collatz
+conjecture.
+
+There is also an exact averaging identity that any candidate bound
+must respect. The map \(\vartheta\) is a single cycle modulo
+\(3^n\). Averaging \(I_e(n)\) over shifts divisible by \(3^k\) gives
+\(E_k\), because \(\rho_k\) is the conditional mean of \(\rho_n\)
+on classes modulo \(3^k\). Subtract the shifts divisible by
+\(3^{k+1}\) to obtain, for \(0\le k<n\),
+\[
+ \frac{1}{2\cdot3^{n-k-1}}
+ \sum_{\substack{0\le e<3^n\\v_3(e)=k}} I_e(n)
+ =\frac{3E_k-E_{k+1}}2.                                 \tag{2.10}
+\]
+In particular, the mean over shifts prime to three is exactly
+\(2/3\) at every level. This average does not bound a prescribed
+shift. The single-cycle assertion follows, for example, from
+\(v_3(4^e-1)=1+v_3(e)\) for \(e>0\), proved by cubing and then
+treating exponents prime to three.
+
+The [new verifier](../verify_syracuse_collision.py) uses an independent
+forward construction of the exact rational laws through level five.
+It checks 27 instances of (2.6), 11,660 rational substitutions of both
+branches, (2.7) and the reachable aliases through level five, (2.8)
+modulo the indicated modulus through \(n=128\), and ten exact shell
+averages in (2.10). An exhaustive tree with exponents at most four
+and depths at most five checks 37,968 edges. Its mass sums are only
+**lower** bounds for the full recurrence, since exponents were
+omitted. The 19 Lean roots cover arithmetic at arbitrary depth;
+the integral identities and the unbounded-overlap consequence are
+written proofs, not kernel proofs. None of these checks supplies
+(2.9).
+
+**Proposition 2.8 (an exact resolvent for equal exponents).** Let
+\(\mathcal K\) be the transfer operator in (2.6). Retain only the
+terms in which the two exponents agree:
+\[
+ (\mathcal Df)(s)=3\sum_{a\ge1}4^{-a}f(s_{a,a})
+\]
+for compatible \(s\), and set it to zero otherwise. These weights
+sum to one. Put \(S_j(s)=\mathcal D^jJ_0(s)\) and
+\(G(s)=\sum_{j\ge0}S_j(s)\). Thus \(G\) is the cumulative weight
+of all finite runs of equal exponents, with incompatible states
+killed. It is not the corresponding sum for the full operator
+\(\mathcal K\).
+
+For a separated state \(s=(p,q,c)\) write
+\(\delta=2^q-2^p\) and \(D=\delta+c\). Then:
+
+1. If \(\delta=0\), necessarily \(c\ne0\), and
+   \(S_j(s)=\mathbf1_{j<v_3(c)}\), so \(G(s)=v_3(c)\).
+2. If \(\delta\ne0\), put \(r=v_3(\delta)\) and \(v=v_3(D)\).
+   Both are finite: \(\delta\) and \(D\) are odd. If \(v\le r\),
+   then \(S_j(s)=\mathbf1_{j<v}\) and \(G(s)=v\).
+3. If \(v\ge r+1\), let \(z=-D/(3\delta)\in\mathbb Z_3\). Let
+   \(\pi_m\) be the law modulo \(3^m\) of the Syracuse variable with
+   independent gaps of law \(\mathbf P(a=k)=3\cdot4^{-k}\), and
+   write \(\pi_m(z)\) for the mass of the residue of \(z\), with
+   \(\pi_0(z)=1\). Then
+\[
+ S_j(s)=\begin{cases}1,&j<r,\\ \pi_{j-r}(z),&j\ge r,\end{cases}
+ \qquad
+ G(s)=r+\sum_{m\ge0}\pi_m(z)\le r+5.                    \tag{2.11}
+\]
+   If \(v\ge r+2\), then \(3\mid z\), giving the sharper exact
+   value \(G(s)=r+1\).
+
+In particular, for every unequal-slope state the bound \(r+5\) is
+uniform in the integer offset. If \(G_N=\sum_{j=0}^{N-1}S_j\), then
+for \(\delta\ne0\) and \(N\ge r\),
+\[
+ 0\le G(s)-G_N(s)\le5(4/5)^{N-r}.                        \tag{2.12}
+\]
+For equal slopes the tail is exactly \(\max(v_3(c)-N,0)\). For the
+initial rotations \(s_e=(0,2e,0)\) the exact total cost is
+\(G(s_e)=v_3(4^e-1)\); hence a collision cannot have its first
+\(v_3(4^e-1)\) branch pairs all equal.
+
+*Proof.* In a diagonal transition normalization gives
+\[
+ s_{a,a}=(p,q,2^aD/3),
+\]
+as checked by the kernel root `diagonal_advance`. If the first \(j\)
+exponent pairs agree, their combined weight, including the factors
+three in (2.6), is \(\prod_{i=1}^j(3\cdot4^{-a_i})\). Their common
+affine branch sends both starting \(u\) coordinates, which are one
+modulo three, to the same class
+\(1+3\widetilde F_j\) modulo \(3^{j+1}\). Here
+\(\widetilde F_j\) has the tilted law just defined. The original
+relation therefore reduces to
+\[
+ S_j(s)=\mathbf P\bigl(D+3\delta\widetilde F_j
+                         \equiv0\pmod{3^{j+1}}\bigr).  \tag{2.13}
+\]
+This also follows by induction in the diagonal recurrence.
+
+If \(\delta=0\), (2.13) gives part 1. If \(v\le r\), the first
+term has valuation \(v\), while the second is divisible by
+\(3^{r+1}\), giving part 2. Otherwise (2.13) is automatic for
+\(j<r\), and for \(j=r+m\) it says
+\(\widetilde F_{r+m}\equiv z\pmod{3^m}\). Marginal consistency of
+the tilted variables gives the law \(\pi_m\): reducing their
+defining series discards terms divisible by \(3^m\), leaving \(m\)
+independent gaps with the same law. No external mixing theorem is
+used.
+
+Every \(\pi_m\), \(m\ge1\), is supported on units. Its one-step
+probability recursion is
+\[
+ \pi_{m+1}(y)=\sum_{\substack{a\ge1\\2^ay\equiv1\ (3)}}
+        3\cdot4^{-a}\,
+        \pi_m\!\left(\frac{2^ay-1}{3}\right).
+\]
+Exactly one parity of \(a\) is admissible. The odd and even gap
+masses are \(4/5\) and \(1/5\), respectively. Consequently
+\(\max_y\pi_m(y)\le(4/5)^m\), and summing the geometric series
+proves (2.11) and (2.12). Support on units gives the exact value when
+\(3\mid z\). This tilted law is the singular law with parameter
+\(\theta=3/4\) from Proposition 2.2; absolute continuity is neither
+needed nor asserted. ∎
+
+There is also a direct bound by a function of the valuations. Set
+\[
+ V(s)=\begin{cases}
+ v_3(c),&\delta=0,\\
+ v,&\delta\ne0,\ v\le r,\\
+ r+5,&v=r+1,\\
+ r+1,&v\ge r+2.
+ \end{cases}
+\]
+Then \(J_0+\mathcal D V\le V\). For \(v\le r\), each diagonal
+transition decreases \(v\) by one. For \(v\ge r+2\), the next
+valuation of \(D\) is exactly \(r\). In the critical case
+\(D=3^{r+1}u\), \(\delta=3^rt\) with \(u,t\) units, the next
+normalized expression is \(2^au+t\). Only one parity of \(a\), of
+mass at most \(4/5\), can give valuation greater than \(r\). Write
+\(P_c,P_h\) for the probabilities of the next critical and higher
+valuation states. Then
+\(\mathcal D V=r+5P_c+P_h\le r+4\), since
+\(P_c+P_h\le4/5\). The parity identities, finite geometric sums,
+and the cleared-denominator inequality are kernel checked. The
+resulting infinite expectation inequality is a written argument.
+
+**Proposition 2.9 (a bounded cumulative weight for the resonance
+family).** Start at \(s_1=(0,2,0)\), take two consecutive unequal
+branch pairs
+\((a,b)=(b+1,b)\) and \((a',b')=(t+1,t)\), and thereafter allow
+only equal branch pairs. Sum their weights over all \(b,t\ge1\)
+and over every finite length of the equal-exponent suffix, counting
+only compatible endpoints. The resulting cumulative weight \(W\)
+satisfies
+\[
+ W=\frac34\sum_{\substack{b\ge1\\b\text{ odd}}}4^{-b}v_3(b)
+  =\frac34\sum_{k\ge1}\frac{4^{-3^k}}{1-4^{-2\cdot3^k}}
+  <\frac{3}{250}=0.012.                                  \tag{2.14}
+\]
+This includes the arbitrarily deep resonances of Proposition 2.7
+and all odd multiples of the corresponding powers of three. It is
+a bound for this specified infinite subfamily, not for all paths of
+\(\mathcal K\).
+
+*Proof.* The first pair has weight \((3/2)4^{-b}\) and reaches
+\(s=(0,1,2^b)\). It is compatible exactly when \(b\) is odd. The
+second pair reaches
+\[
+ (0,0,2^t(2^b+1)/3)
+\]
+and its weights sum over \(t\ge1\) to \(1/2\). For odd \(b\),
+\[
+ v_3(2^b+1)=1+v_3(b).                                    \tag{2.15}
+\]
+Thus Proposition 2.8 gives diagonal cost exactly \(v_3(b)\) after
+the two unequal pairs. Multiplying their entry weights gives the
+first equality in (2.14).
+
+For (2.15), write \(b=3^km\) with \(m\) odd and prime to three.
+The cubic identity used for (2.8) gives the stronger assertion
+\(2^{3^k}+1=3^{k+1}z\) with \(z\equiv1\pmod3\): the new quotient
+is the old quotient times a factor congruent to one modulo three.
+For \(x=2^{3^k}\), the factor
+\((x^m+1)/(x+1)=\sum_{j=0}^{m-1}(-x)^j\) is congruent to
+\(m\pmod3\), so it is a unit. These quotient statements are kernel
+checked by `exact_power_three`, `odd_power_factor` and
+`exact_odd_power`.
+
+Now expand \(v_3(b)=\sum_{k\ge1}\mathbf1_{3^k\mid b}\), interchange
+nonnegative sums, and sum over odd multiples of \(3^k\). This gives
+the second equality in (2.14). For a rigorous numerical bound, keep
+the terms \(k=1,2\). Their sum is
+\[
+ L=\frac{268566544}{22906492245}.
+\]
+For \(K\ge1\), put \(x=4^{-3^K}\). Since
+\(3^j\ge2j+1\), the remaining tail satisfies
+\[
+ \frac34\sum_{k\ge K}\frac{4^{-3^k}}{1-4^{-2\cdot3^k}}
+ \le\frac34\frac{x}{(1-x^2)^2}.                          \tag{2.16}
+\]
+The exponent inequality is kernel checked by `three_power_linear`.
+Taking \(K=3\), exact rational arithmetic gives
+\(L<W\le L+\tfrac34\,4^{-27}/(1-4^{-54})^2<3/250\).
+The interval width is below \(4.17\times10^{-17}\); its location is
+approximately \(0.011724472744561\). The decimal is an illustration
+of the exact rational enclosure. ∎
+
+**The remaining mixed-exponent problem.** The diagonal bound does
+not furnish the full majorant (2.9). In fact \(G(s_1)=1\), but the
+finite lower bound
+\[
+ (\mathcal K G)(s_1)\ge
+ \sum_{1\le a,b\le4}3\cdot2^{-a-b}G_3((s_1)_{a,b})
+ =\frac{67173}{58240}>1                                  \tag{2.17}
+\]
+rules out using \(G\) itself. This countercheck uses only three
+terms of each diagonal Green sum and 16 branch pairs.
+
+Writing \(\mathcal R=\mathcal K-\mathcal D\), the exact decomposition
+at the first unequal pair is
+\[
+ J_n=\mathcal D^nJ_0+
+       \sum_{j=0}^{n-1}\mathcal D^j\mathcal R J_{n-1-j}.
+\]
+Proposition 2.8 controls runs before an unequal pair, and (2.14)
+controls one infinite family of two unequal pairs followed by such
+runs. This decomposition supplies no uniform bound for arbitrarily
+interleaved unequal pairs. Proposition 2.10 below gives a quadratic
+bound in the depth for all such histories together.
+No bound on \(\sup_n\Delta_n\), no new beyond-horizon theorem,
+and no conclusion about an individual exceptional Collatz orbit
+follows here.
+
+The [diagonal verifier](../verify_syracuse_diagonal.py) compares an
+independent exact backward survival recursion with the tilted forward
+law through level five, on 560 signed states: 3,360 survival
+identities, 3,360 finite Green bounds, and 186 Bellman inequalities
+with all gaps summed by periodicity. It also checks 768 rotation
+survivals, six identity controls, the reachable aliases through
+\(n=8\), 256 odd-power valuations, the finite double count through
+\(b=511\), the exact enclosure in (2.16), and (2.17). The 15 new
+kernel roots cover supporting arithmetic only. Propositions 2.8 and
+2.9 and their infinite sums are written proofs, with no new external
+input and no independent review. The full conjecture remains open.
+
+**Proposition 2.10 (unrestricted quadratic collision energy).** For
+every \(n\ge1\), in the full-Haar normalization of this note,
+\[
+ E_n=\|\rho_n\|_2^2
+ \le\frac{152n^2+240n+88}{81}
+ \le\frac{160}{27}n^2<6n^2.                              \tag{2.18}
+\]
+Consequently \(J_n(s)\le E_n<6n^2\) for **every** normalized affine
+pair state, independently of its coefficients and of how many unequal
+exponent pairs occur. This is a bound growing with the depth, not the
+depth-independent majorant sought in (2.9). The proof uses no external
+mixing estimate.
+
+**Source and normalization.** The fixed-total counting method and
+quadratic bound are from Section 5, “Quadratic energy and exact
+integrability,” of Naoufal El Jaouhari's
+[*Uniform Syracuse atoms and exact density regularity with quantitative
+Collatz predecessor counts*](https://doi.org/10.5281/zenodo.23377671),
+dated 14 October 2026. That paper uses Haar probability on the units,
+so its energy is \((2/3)E_n\). The argument below keeps two terms
+discarded in its estimate and obtains the smaller constant in (2.18).
+It reproduces the needed argument rather than assuming the paper's
+other claims about a uniform atom floor or predecessor counts.
+The downloaded TeX matches the manuscript hash in the versioned
+[proof repository](https://github.com/neljaouh/uniform-syracuse-atoms-lean/tree/17e43a340f22ccc0cbd7063a0862a93f72373979).
+The [source record](../results/syracuse-energy/external-source.json)
+identifies that revision. Inspection of its integrability contracts
+is not a replay of its proof closure.
+
+*Proof.* Use an outermost-first word \(w=(a_1,\ldots,a_n)\), with
+positive exponents, and define
+\[
+ A(w)=\sum_i a_i,\qquad
+ B(w)=\sum_{j=1}^n3^{j-1}2^{a_{j+1}+\cdots+a_n},\qquad
+ y(w)=B(w)/3^n.
+\]
+The law of \(2^{-A(w)}B(w)\bmod3^n\), with word weight
+\(2^{-A(w)}\), is the Syracuse law: this order reverses the word in
+the definition of \(F_n\), and independent identical gap laws are
+unchanged by reversal. At fixed \(n,A\), the integer \(B(w)\)
+identifies the word. Indeed, for \(n\ge2\),
+\[
+ B(w)-3^{n-1}=2^{a_n}B(a_1,\ldots,a_{n-1}),
+\]
+and the shorter numerator is odd. Its exact two-adic valuation
+recovers \(a_n\); induction and the total recover the rest. The
+length-one case follows from the total. The kernel theorem
+`fixed_total_injective` proves this for all positive words, stored
+in reverse order.
+
+Fix an output residue \(r\) and a total \(A\ge n\). Let
+\(\mathcal F_A(r)\) be the corresponding word fibre, of size
+\(m_A(r)\). The distinct numerators in this fibre are congruent to
+\(2^Ar\pmod{3^n}\). Their integer quotients by \(3^n\) are therefore
+distinct and nonnegative. In increasing order the \(j\)-th quotient
+is at least \(j\), starting at zero. Thus
+\[
+ m_A(r)^2\le m_A(r)+2\sum_{w\in\mathcal F_A(r)}
+                       \lfloor y(w)\rfloor
+ \le\sum_{w\in\mathcal F_A(r)}(1+2y(w)).                 \tag{2.19}
+\]
+The finite rank inequality is `ranked_square_bound`. There is no
+equidistribution assumption in this counting step.
+
+Truncate the atom mass to totals \(n\le A\le M\), calling it
+\(p_{n,M}(r)\). Cauchy--Schwarz with
+\(g_A=1/[A(A+1)]\), whose sum over these totals is
+\(1/n-1/(M+1)\le1/n\), and (2.19) give
+\[
+ p_{n,M}(r)^2
+ \le\frac1n\sum_{A=n}^M A(A+1)4^{-A}
+          \sum_{w\in\mathcal F_A(r)}(1+2y(w)).
+\]
+Sum over residues and multiply by \(3^n\). The weights
+\(3^n4^{-A(w)}\) are the product probability law
+\(\widetilde{\mathbf P}(a=k)=3\cdot4^{-k}\). Monotone convergence
+as \(M\to\infty\) yields
+\[
+ E_n\le\frac1n\widetilde{\mathbf E}_n
+                   [A(A+1)(1+2y)].                      \tag{2.20}
+\]
+The following evaluation also proves that this expectation is finite.
+
+The tilted letter has mean \(4/3\) and second moment \(20/9\);
+the original letter has mean \(2\) and second moment \(6\), by
+their geometric generating functions. Consequently
+\[
+ \widetilde{\mathbf E}A=4n/3,\qquad
+ Q_n:=\widetilde{\mathbf E}A^2=(16n^2+4n)/9.
+\]
+Adjoining an outer letter \(a\) to a word \(v\) of length \(n\)
+gives
+\[
+ A(av)=a+A(v),\quad B(av)=2^{A(v)}+3B(v),\quad
+ y(av)=y(v)+2^{A(v)}/3^{n+1}.
+\]
+These identities are `append_outer`. Multiplying the tilted word
+weight by \(2^{A(v)}/3^n\) changes it exactly to \(2^{-A(v)}\),
+the original word weight. In particular
+\(\widetilde{\mathbf E}y=n/3\). Set
+\(M_n=\widetilde{\mathbf E}(Ay)\) and
+\(S_n=\widetilde{\mathbf E}(A^2y)\). Independence of the new letter
+and the change of weight give
+\[
+ M_{n+1}=M_n+(10n+4)/9,
+\qquad
+ S_{n+1}=S_n+\tfrac83 M_n+\tfrac43n^2+\tfrac{86}{27}n+\tfrac{20}{27}.
+\]
+All summands before expansion are nonnegative, so Tonelli and these
+recurrences establish finiteness inductively. Starting with zero,
+\[
+ M_n=(5n^2-n)/9,\qquad
+ S_n=(76n^3+3n^2-19n)/81.
+\]
+Substitution in (2.20) gives
+\[
+ \frac{Q_n+4n/3+2S_n+2M_n}{n}
+   =\frac{152n^2+240n+88}{81}.
+\]
+The moment recurrences, this polynomial identity and the last
+inequality in (2.18) are kernel arithmetic. Finally an incompatible
+pair has \(J_n=0\); for a compatible pair, (2.7) expresses it as
+\(\int\rho_n(\rho_n\circ\Phi_s)\), where \(\Phi_s\) preserves Haar
+measure. Cauchy--Schwarz gives \(J_n(s)\le E_n\). ∎
+
+**Proposition 2.11 (all subcritical powers, retaining Tao's input).**
+For every \(1\le p<2\) and \(B>0\),
+\[
+ \rho\in L^p(\lambda_3),\qquad
+ \|\rho_n-\rho\|_p\ll_{p,B} n^{-B}.                     \tag{2.21}
+\]
+Together with Proposition 2.4, the finite exponents of integrability
+of \(\rho\) are exactly \([1,2)\). This conclusion reconstructs the
+interpolation argument in the cited manuscript, with its all-orders
+rate made explicit. The external input remains Tao's Proposition 1.14.
+
+*Proof.* Put \(V_n=\rho_{n+1}-\rho_n\), \(n\ge1\). Tao gives
+\(\|V_n\|_1\ll_A n^{-A}\) for every \(A>0\). The martingale
+orthogonality of Proposition 2.4 and (2.18) give
+\[
+ \|V_n\|_2^2=E_{n+1}-E_n\le E_{n+1}<6(n+1)^2\le24n^2.
+\]
+For \(1<p<2\), Hölder applied to
+\(|V_n|^p=|V_n|^{2-p}(|V_n|^2)^{p-1}\) gives
+\[
+ \|V_n\|_p\le
+   \|V_n\|_1^{(2-p)/p}\|V_n\|_2^{2(p-1)/p}
+ \ll_{p,A}n^{[-A(2-p)+2(p-1)]/p}.
+\]
+Choose \(A\) so the exponent is less than \(-B-1\). The sum of
+these norms converges, and its tail from \(n\) is \(O_{p,B}(n^{-B})\).
+Completeness of \(L^p\) and the already identified \(L^1\) limit
+give (2.21) for the same density \(\rho\). For \(p=1\) it is the
+external estimate followed by the \(L^1\) limit. No \(p\ge2\) is
+possible on a probability space, by Proposition 2.4 and Hölder. ∎
+
+**Verification and limit of this advance.** The
+[energy verifier](../verify_syracuse_energy.py) checks 31,179 positive
+words of length at most six and total at most 18, with 93 fixed-total
+groups, 5,977 nonempty fibres and 93 truncated energy inequalities.
+Independent rational generating-function jets verify the mixed
+moments through depth 32. Exact full Syracuse laws through depth five
+check (2.18) and 1,014 affine-pair comparisons. Twelve new kernel
+roots cover word injectivity, the rank bound and moment algebra;
+the expectations, infinite sums and interpolation above remain
+written mathematics. The external manuscript's Lean closure has not
+been rebuilt, and no independent review of these two propositions is
+claimed. We now have \(E_n=O(n^2)\) for unrestricted histories and
+\(E_n\gg n\) with the earlier external input. Neither
+\(E_n=O(n)\) nor \(\sup_n\Delta_n<\infty\) follows. The results
+still concern the random Syracuse law and do not exclude a divergent
+positive integer orbit or another positive cycle.
 
 ## 3. The chain stopped at odd steps
 
@@ -1386,6 +1980,9 @@ Command:
 ```sh
 python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
   --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
+python3 verify_syracuse_collision.py --threads 16
+python3 verify_syracuse_diagonal.py --threads 16
+python3 verify_syracuse_energy.py --threads 16
 ```
 
 - **Kernel.** One fresh Lean 4.33.1 build (commit
@@ -1441,8 +2038,36 @@ python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
   \(T^{22}(a)\) modulo \(2^L\) on the ascending starts below
   \(2^{22}\). These finite
   samples carry no asymptotic claim.
+- **Affine-pair follow-up, separate record.** Nineteen kernel roots in
+  `SyracuseCollision.lean` cover normalized coefficients, even offsets,
+  the all-depth exclusion of the identity relation, the power congruence
+  (2.8) and the reachable congruent relations. Only `propext`, `Quot.sound`
+  and, in three roots, `Classical.choice` occur; no native evaluation.
+  The independent forward rational law and the exact finite checks are
+  described after (2.10). This record authenticates the new source,
+  verifier and note, plus the preceding verifier and its refreshed
+  record. It does not prove a uniform collision bound.
+- **Diagonal follow-up, separate record.** Two fresh sequential Lean
+  builds (the pair module followed by `SyracuseDiagonal.lean`) and 15
+  new audited roots: diagonal normalization, geometric weights and
+  parity, a cleared-denominator drift inequality, exact power
+  valuations and the tail exponent inequality. Only standard logical
+  axioms occur; no native evaluation. Exact finite checks compare the
+  backward diagonal recurrence with the independent forward tilted
+  law, as detailed after (2.17). The infinite bounds in Propositions
+  2.8 and 2.9 are written proofs, with no new external analytic input.
+- **Unrestricted energy follow-up, separate record.** Twelve kernel
+  roots in `SyracuseEnergy.lean` prove fixed-total word injectivity,
+  the finite rank bound and the moment polynomial identities. Exact
+  rational checks use 31,179 words, independent generating-function
+  jets through depth 32 and full laws through depth five. The source
+  record identifies the external manuscript supplying the counting
+  method; its companion Lean development was not rebuilt. Proposition
+  2.10 needs no mixing theorem. Proposition 2.11 retains Tao 1.14.
 - **Written, not machine checked.** Theorems 1 to 7, Propositions 2.2,
-  2.4, 5.3 and 8.1, Lemma 7.1 and the corollaries. The first independent
+  2.4 to 2.11, 5.3 and 8.1, Lemma 7.1 and the corollaries. Propositions
+  2.6 to 2.11 have no independent review; their finite arithmetic is
+  checked separately as above. The first independent
   adversarial reading found no error in Theorems 1 to 4 and
   Corollaries 6.1 to 6.4, asked for fuller proofs of Theorems 5 to 7,
   which Lemma 7.1 now supplies, and corrected one wrong inference in
