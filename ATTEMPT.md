@@ -3046,16 +3046,16 @@ transport and the supporting identities, including the horizon bound:
 for `n < 2^s` the iterate `T^s(n)` is below `3^j` and is therefore the
 least residue of its three-adic class. What an integer orbit does
 after that time depends on the position of three-adic residues on the
-real line. With Tao's Proposition 1.17 as a second external input, the
-parities of the least integer with given Syracuse valuations stay fair
-for logarithmically many steps past the horizon, with error `n^-A`;
-nothing is proved beyond that range, and nothing for ascending words.
+real line. The later canonical-residue transfer uses Tao's existing
+Proposition 1.14 to keep the marginal continuation parities fair for
+linearly many steps past this horizon, with error `n^-A`. It does
+not make them independent of the whole preceding word or establish
+an estimate conditioned on ascending words.
 The stopped-chain law, the stationary law and the second-moment
 recursion are confirmed in exact rational arithmetic at small levels;
 18,560 finite counting identities, 1,572,840 horizon cases and 131,071
 valuation tuples hold on actual integers. The measure theory is
-written and depends on Tao's Propositions 1.14 and 1.17, which were
-not replayed.
+written and depends on Tao's Proposition 1.14, which was not replayed.
 Three independent adversarial readings, each of the parts written
 since the previous one, found no theorem-level error once their
 corrections were incorporated. A review is not a certification. The same theorems hold for `3x-1`, whose three known basins
@@ -3119,6 +3119,38 @@ moments. Infinite sums and interpolation are written proofs; the
 external manuscript's Lean development was inspected but not rebuilt.
 Linear energy growth, uniformly bounded increments, individual
 exceptional orbits and full Collatz remain open.
+
+The [canonical-residue transfer](docs/PROFINITE-ERGODICITY.md),
+revised Proposition 8.1 and new Proposition 8.3, removes the former
+additional Fourier input and strengthens the continuation window.
+With `M=2^L`, `N=3^(n-m)` and `r=N mod M`, the joint distance of the
+next `L` parities and the coarse ternary address from the product law
+is at most `||rho_n-rho_m||_1/2 + r*(M-r)/(M*N)`.
+Uniform coarse fibres are arithmetic progressions, and their binary
+classes have exactly this rounding error. Tao 1.14 then gives
+superpolynomial accuracy throughout `L <= (1-epsilon)*n*log_2(3)`.
+More sharply, the marginal distance tends to zero exactly when
+`2^L/3^n -> 0`. The converse follows from the all-one word's
+concentration cylinder and uses no mixing input.
+Fourteen [kernel roots](lean/HorizonTransfer.lean) support the arithmetic,
+with [exact checks](results/horizon-transfer/verification.json) of
+1,760 progressions and 266 transfer cases. The asymptotic theorem is
+written. These are geometric weights on least representatives, not
+natural density of integer starts. Given the entire earlier word,
+the continuation is deterministic: its joint distance from independent
+fair continuation is exactly `1-2^-L`.
+Proposition 8.4 adds a counting transfer to ordinary uniform positive
+integer starts below `2^s`: for every set B of L-bit continuations,
+`P(B) <= s^2*|B|/2^L + O_A(s^-A)` when `L <= c*s`,
+`c < log_2(3)/2`. Hence the odd-step frequency in any such linear
+block after time s is near one half outside a set of size
+`O_A(2^s*s^-A)`. The same conclusion holds at each integer's own
+binary horizon. The counting proof groups the first n valuations
+by their total t<s; the number of translates exactly cancels their
+geometric weight. The verifier checks 16,382 actual integer starts
+and 116 exact event-count comparisons. These are written asymptotic
+deductions from Tao 1.14; individual exceptional orbits, conditional
+ascent and full Collatz remain open.
 
 ## Reproduction
 
@@ -3267,6 +3299,7 @@ python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
 python3 verify_syracuse_collision.py --threads 16
 python3 verify_syracuse_diagonal.py --threads 16
 python3 verify_syracuse_energy.py --threads 16
+python3 verify_horizon_transfer.py --threads 16
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

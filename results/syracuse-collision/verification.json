@@ -88,7 +88,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.775
+    "elapsed_seconds": 0.931
   },
   "finite": {
     "law_levels": 5,
@@ -582,11 +582,11 @@
   "sha256": {
     "lean/SyracuseCollision.lean": "1434eaeb49e4bf750bf247a9296e02a5764733c1c98e07f6b53390d0ba926d18",
     "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
-    "docs/PROFINITE-ERGODICITY.md": "dd42de575262f02c29a2af8bd194655da0fe3dbfbb29bd03e00ba0a773417d78",
+    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "verify_profinite_ergodicity.py": "7bb2182dbe32743eb2456a2a98f8a1913b52693539f2aba2fddc556691c3f2c4",
     "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
     "results/syracuse-collision/axioms.txt": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719"
   },
-  "verified_at_utc": "2026-11-20T22:03:43.216107+00:00"
+  "verified_at_utc": "2026-11-20T22:31:31.540364+00:00"
 }

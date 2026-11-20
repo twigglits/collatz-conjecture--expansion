@@ -1,6 +1,156 @@
 # Collatz project memory
 
 Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
+after the sharp horizon-transfer and uniform-integer rare-event milestone.
+
+STATUS: ACTIVE. The objective is still to prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. The new
+result bounds exceptional COUNTS; it does not exclude every exceptional
+orbit, an extra positive cycle, or escape. Previous turn: progress.
+This turn: progress. The previous three manifests matched on arrival.
+All verification jobs are terminal; no live handle needs observation.
+
+2026-11-21 LATEST MILESTONE: LINEAR CONTINUATION AND INTEGER EVENT COUNTS
+
+Artifacts: rewritten Proposition8.1 and Remark8.2, new Propositions8.3
+and8.4, equations(8.1)-(8.8), in docs/PROFINITE-ERGODICITY.md;
+lean/HorizonTransfer.lean; verify_horizon_transfer.py;
+results/horizon-transfer/{verification.json,axioms.txt}.
+README and ATTEMPT now describe the stronger results. The earlier
+logarithmic-only horizon limitation and need for Tao1.17 are obsolete.
+The new argument uses only the already external Tao1.14; it does
+NOT need the new Lp estimate or a new external Fourier theorem.
+
+EXACT CANONICAL-RESIDUE TRANSFER (written probability assembly):
+W_n=(a1,...,an) has geometric weights2^-sum(a); N_n is its least odd
+positive representative; Y_n=Syr^n(N_n) is the unique odd lift below
+2*3^n of Syrac_n. Let G_(n,L) be the L parities at T(Y_n),...,T^L(Y_n).
+For1<=m<=n, put M=2^L,N=3^(n-m),r=N modM. Then
+  TV(Law(Y_n mod3^m,G_(n,L)), mu_m x Uniform_L)
+    <= (1/2)||rho_n-rho_m||1 + r*(M-r)/(M*N)
+    <= (1/2)||rho_n-rho_m||1 + M/(4*N).
+The same bound holds after forgetting the coarse ternary address.
+It is a general finite projection bound, not specific to Syracuse:
+replacing the fine law by its uniformly lifted coarse marginal costs
+the L1 term. Each coarse odd lift y has exactly the fine lifts
+  y+2*3^m*k, 0<=k<N.
+Their binary indices (Y-1)/2 form an arithmetic progression of unit
+step3^m modM. Its counts are d or d+1 for N=d*M+r, giving EXACT
+TV r*(M-r)/(M*N). The joint smoothed law has the same exact error.
+Each single class separately has error<=1/N, uniformly in L.
+Taking m~n/2 recovers the old uniform-in-L single-atom estimate using
+Tao1.14 alone, so the former1.17/Erdos-Turan proof was replaced.
+
+SHARP MARGINAL WINDOW (written, Tao1.14 for sufficiency):
+For every epsilon>0 and A>0, uniformly for
+  L <= (1-epsilon)*n*log_2(3), TV(G_(n,L),Uniform_L)=O_(A,epsilon)(n^-A).
+Take m=floor(epsilon*n/2). More exactly, for any integer sequenceL_n,
+  TV(G_(n,L_n),Uniform_(L_n))->0 IFF 2^L_n/3^n->0,
+equivalently n*log_2(3)-L_n->+infinity.
+Sufficiency: R=3^n/2^L->infinity, m=floor(log_3(R)/2), so the
+rounding error<=R^(-1/2)/4 and the mixing error tends to zero.
+Necessity needs NO mixing: the all-one m-gap word has probability
+2^-m and residue-1 mod3^m, since B_m+2^m=3^m. Its whole coarse
+cylinder has at most3^(n-m) binary images, so
+  TV >=2^-m -3^n/(2^L*3^m).
+On any subsequence3^n/2^L<=K, choose fixedm with3^m>=K*2^(m+1);
+then TV>=2^(-m-1)>0. Exact certificates forK1..64 are in the record.
+
+IMPORTANT CONDITIONAL LIMIT:
+G_(n,L) is a deterministic function of the full earlier W_n. Thus
+  TV(Law(W_n,G_(n,L)), Law(W_n) x Uniform_L)=1-2^-L EXACTLY.
+The new marginal fairness cannot be appended as a fresh independent
+block conditional on all the earlier gaps. The tilted laws relevant
+to ascending words remain singular; this proof gives no ascent-
+conditioned estimate or pointwise Collatz convergence.
+
+NEW TRANSFER TO ORDINARY UNIFORM INTEGER STARTS (written Prop8.4):
+Let alpha=log_2(3)/2 ~=0.79248 and B_(s,L)(x) be the parity block at
+times s,...,s+L-1. For every0<c<alpha,A>0, everyL<=c*s and every
+setB of L-bit words,
+  P_(uniform 1<=x<2^s)(B_(s,L)(x) in B)
+       <=s^2*|B|/2^L + C_(A,c)*s^-A.
+This is a RARE-EVENT upper bound, not TV convergence of the whole
+uniform-integer block law. It is stronger in scope than the preceding
+canonical-weight statement, and ordinary integers are now covered.
+
+Counting proof:
+- For uniform oddx<2^s, firsts parities are fair with firstbit1.
+  Let t<s be the last odd position and n the number of earlier ones.
+  Then n~Binom(s-1,1/2), and the firstn complete gaps sum to t.
+- Except exponentially small binomial tails and a selectable O(s^-D)
+  trailing-zero event, n>=(1/2-zeta)s and s-t<=O_D(log s).
+  For c<alpha choose epsilon,zeta so H=s-t+L-1 fits the linear
+  canonical window H<=(1-epsilon)n*log_2(3).
+- For each(n,t), words of total t have probability2^-t. Their least
+  representatives N_w have exactly K=2^(s-t-1) translates below2^s:
+  N_w+2^(t+1)k,0<=k<K. By the earlier kernel iter_class, their
+  time-t images are Y_w+2*3^n*k. Translation permutes odd binary
+  classes, so the full word-law rare-event bound is uniform in k.
+- Dropping A=t and the last-odd restriction bounds bad words at
+  fixed(n,t,k) by2^t*(|B|/2^L+O_Q(s^-Q)). Summing over k and
+  dividing by2^(s-1) cancels exactly:K*2^t=2^(s-1).
+  Summing at mosts^2 pairs gives the event bound, with Q>A+2.
+- For all positive starts, remove initial2-adic valuation a. Groups
+  a<=O(log s) have odd part uniform below2^(s-a), with the same
+  time-s block corresponding to height s-a. Use c<c'<alpha;
+  remaining groups have arbitrarily high inverse-power small mass.
+- Binomial exponential moments for the uniform comparison bits give
+  odd-frequency concentration: for c1*s<=L<=c2*s,0<c1<c2<alpha,
+  the number of starts with |odd_count/L-1/2|>eta is
+  O_(A,c1,c2,eta)(2^s*s^-A), for every A>0.
+  Dyadic summation gives the same O_A(X*(logX)^-A) exceptional
+  count at each x's OWN horizon s(x)=ceil(log_2(x+1)), with
+  L(x)=floor(c*s(x)); finite zero-length cases are omitted.
+
+VERIFICATION AND DEPENDENCIES:
+- KERNEL:14 new roots, fresh standalone Lean4.33.1 build/audit,
+  compiler819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Odd lifts and
+  uniqueness, progression decomposition, coprime binary/ternary powers,
+  residue cancellation, count/TV numerators, concentration cylinder,
+  binary class counts and cutoff equivalence. Standard logical axioms
+  only, choice in4 roots, no native evaluation or added axiom.
+  The existing iter_class source/hash was reused from the profinite run.
+- EXACT PYTHON:1760 progression rows; full rational laws through6;
+  266 joint/marginal transfer and smoothing checks,31120 atom bounds,
+  266 spike lower bounds, binary widths including32 and64;64 explicit
+  threshold certificates. Actual integers:16382 odd starts across
+  heights2..14 and116 exact rare-event count comparisons,36 nonzero.
+- WRITTEN:finite TV assembly, conditioning identity, all asymptotic
+  statements and integer-count proof; no independent reviewer/agent.
+  Only Tao1.14 remains an external analytic premise, not replayed.
+- New record passed2026-11-20T22:31:38.799672+00:00.
+  Parent pair/diagonal/energy records refreshed sequentially at
+  22:31:31.540364,22:31:33.608933,22:31:35.306164 UTC.
+  All28 hash entries on20 distinct files were authenticated.
+  Reproduction, sequential:
+    python3 verify_syracuse_collision.py --threads 16
+    python3 verify_syracuse_diagonal.py --threads 16
+    python3 verify_syracuse_energy.py --threads 16
+    python3 verify_horizon_transfer.py --threads 16
+
+The original Collatz gap remains: the inverse-power-of-log exceptional
+count allows sparse ascending orbits, and the conditional continuation
+needed to rule them out is not controlled. Extending/iterating the
+uniform-integer block result would need to control the actual image
+weights; no such iteration or all-orbit conclusion was proved here.
+Do not repeat the obsolete logarithmic horizon restriction or say
+that the new continuation result concerns only canonical weights:
+Prop8.3 does, while Prop8.4 now covers uniform integer rare events.
+
+The user committed the preceding work during this turn. At final read,
+HEAD was d12ecf7, "updated with decent progress, got Lp convergence for every p<2".
+The current horizon work is unstaged. Staged-entry SHA256 (hash of
+git --no-optional-locks ls-files --stage output) was
+84ecdbccec490f690a8a08f5ea3b96e9f10149607914283b54c0d0a4e61bc8d3.
+Use --no-optional-locks for status reads to avoid refreshing index
+metadata. No assistant staging, commits, agents, installs or credential
+access occurred. No new external research input was imported this turn.
+The full goal remains active; there is no external blocker.
+
+--- PREVIOUS HEADER, 2026-11-21 (quadratic-energy milestone) ---
+
+Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
 after the unrestricted quadratic-energy and exact Lp-range milestone.
 
 STATUS: ACTIVE. The objective remains to prove or disprove the

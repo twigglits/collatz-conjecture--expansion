@@ -14,20 +14,24 @@ further arithmetic roots in
 The unrestricted energy bound in Proposition 2.10 has 12 supporting
 roots in [`lean/SyracuseEnergy.lean`](../lean/SyracuseEnergy.lean), with
 [a further record](../results/syracuse-energy/verification.json).
+The canonical-residue transfer in Section 8 has 14 additional roots in
+[`lean/HorizonTransfer.lean`](../lean/HorizonTransfer.lean) and
+[a separate record](../results/horizon-transfer/verification.json).
 Exact rational and integer checks and statistical
 illustrations are in
 [`verify_profinite_ergodicity.py`](../verify_profinite_ergodicity.py) with
 [this record](../results/profinite-ergodicity/verification.json).
 The measure-theoretic arguments below are written mathematics and are
-not machine checked. Theorems 1 to 7 use Proposition 1.14 of Tao's
-paper as an external theorem that was not replayed here; Proposition
-8.1 uses his Proposition 1.17 in the same way. Corollary 6.4
+not machine checked. Theorems 1 to 7 and Propositions 8.1, 8.3 and 8.4 use
+Proposition 1.14 of Tao's paper as an external theorem that was not
+replayed here. Corollary 6.4
 and the remark after Theorem 5 also use the external positive
 predecessor density theorem. Two remarks, after Corollary 6.2 and in
 Section 8, use this project's written and unchecked minimum law.
 Three independent adversarial readings of earlier parts were recorded
 on 2026-11-20, as detailed in Section 9, and their corrections are
-incorporated. The new Propositions 2.6 to 2.11 have been checked by
+incorporated. The new Propositions 2.6 to 2.11, the revised Proposition
+8.1 and Propositions 8.3 and 8.4 have been checked by
 the authoring assistant and the finite verifier; they have not had an
 independent review. A review is not a certification.
 **The Collatz conjecture remains unresolved**, and
@@ -96,9 +100,16 @@ Let \(T(n)=n/2\) for even \(n\) and \(T(n)=(3n+1)/2\) for odd \(n\).
    about the position of three-adic residues on the real line, which
    none of the results above addresses. For the least integer with
    given Syracuse valuations, weighted by the Haar measure of its
-   class, the next \(L\le B\log_2n\) parities are within
-   \(O(n^{-A})\) of fair coins in total variation (Proposition 8.1,
-   from Tao's Proposition 1.17); nothing is proved beyond that range.
+   class, the next \(L\le(1-\varepsilon)n\log_2 3\) parities are
+   within \(O_{A,\varepsilon}(n^{-A})\) of fair coins in total
+   variation. More precisely this distance tends to zero exactly
+   when \(2^L/3^n\to0\) (Proposition 8.3, using Tao's Proposition
+   1.14). This is a marginal continuation law; conditioning on the
+   entire earlier valuation word makes the continuation deterministic.
+   A further counting argument gives an upper bound for rare events
+   in a linear block beyond the binary horizon for uniform integer
+   starts, and hence concentration of its odd-step frequency
+   (Proposition 8.4). It still leaves individual exceptions possible.
 
 ## 1. The map on the profinite integers
 
@@ -1828,19 +1839,17 @@ The low binary digits of \(r\) are read off from the leading binary
 digits of the real number \(z/q\). With \(r=T^s(n)\) and \(q=3^j\),
 \(z\) is the least residue attached to the word \(w0^L\). So the
 continuation of an integer orbit is governed by the position on the
-real line, at dyadic scale, of a three-adic residue. Sections 2 to 7
-concern the three-adic distribution of such residues. Their
-archimedean distribution is a different question. For the Syracuse
-variable the law of \(\mathrm{Syr}_n/3^n\) on \([0,1)\), taken with
-least residues, has Fourier coefficients
-\(\mathbf E\,e(k\,\mathrm{Syr}_n/3^n)\) at integer frequencies \(k\):
-the characteristic function at small frequencies. For fair coins
-Tao's Proposition 1.17 bounds them when \(3\nmid k\); when \(3^a\)
-exactly divides \(k\), apply it at level \(n-a\) using (1.23).
-Proposition 8.1 below uses the same bound at the frequencies
-\(k2^{-L-1}\). For the parity statistics of
-non-descending orbits no such bound is known to this project, and by
-Proposition 2.2 the three-adic law is singular there. The standard counting bound for
+real line, at dyadic scale, of a three-adic residue. Finite-level
+\(L^1\) mixing also controls these canonical lifts.
+Replacing a fine law by its coarse projection makes each fibre a
+uniform arithmetic progression, which can be counted modulo a
+power of two. Propositions 8.1 and 8.3 below use this observation
+with Tao's Proposition 1.14; no separate characteristic-function
+estimate is needed. For the tilted parity models associated with
+ascent, Proposition 2.2 says that the three-adic law is singular,
+so the required uniform \(L^1\) approximation fails. No analogous
+estimate for ascending words or an individual exceptional orbit
+is proved here. The standard counting bound for
 starts below \(X\) that never descend below themselves, with exponent
 \(H_2(\log_32)\approx0.95\), counts ascending parity words and stops
 at the horizon. An improvement along these lines would follow from
@@ -1854,8 +1863,8 @@ members for \(L=8,12,16\), against mean occupancies \(364.1\),
 \(22.8\) and \(1.4\), and \(87{,}491\) of the iterates are distinct.
 That is an illustration, not a theorem.
 
-**Proposition 8.1 (the horizon is soft for logarithmically many
-steps).** For odd \(N\) write \(\mathrm{Syr}(N)=(3N+1)/2^{v}\) with
+**Proposition 8.1 (canonical representatives and continuation
+classes).** For odd \(N\) write \(\mathrm{Syr}(N)=(3N+1)/2^{v}\) with
 \(v\) the exact power of two in \(3N+1\), and call the exponents met
 along the orbit the Syracuse valuations of \(N\). Let
 \(a_1,a_2,\ldots\) be independent with \(\mathbf P(a_i=k)=2^{-k}\), as
@@ -1879,7 +1888,8 @@ In particular, for positive integers \(b_1,\ldots,b_h\) with sum
 \(Y_n\) are \(b_1,\ldots,b_h\) with probability
 \(2^{-L}+O_A(n^{-A})\). For \(L\le B\log_2n\) the \(L\) parities that
 follow the odd step at \(Y_n\) are within total variation
-\(O_{A,B}(n^{-A})\) of fair coins. This uses Tao's Proposition 1.17 as
+\(O_{A,B}(n^{-A})\) of fair coins. Proposition 8.3 strengthens this
+to a linear window. Both statements use Tao's Proposition 1.14 as
 an external theorem.
 
 *Proof.* (1) An odd integer has first valuations \(a_1,\ldots,a_n\)
@@ -1892,86 +1902,287 @@ by `iter_bound` with \(B=2\), \(Y_n<2\cdot3^n\). Composing the maps \(x\mapsto(3
 \(Y_n\equiv F_n\) modulo \(3^n\). An odd integer below \(2\cdot3^n\) is
 determined by its residue modulo \(3^n\).
 
-(2) Put \(q=3^n\) and \(Y_n=1+2U\). Then \(0\le U<q\) and \(U\) is the
-least residue of \((\mathrm{Syr}_n-1)/2\) modulo \(q\). Let \(z\) be
-the least residue of \(U2^{-L}\), that is of
-\((\mathrm{Syr}_n-1)2^{-L-1}\). By the identity displayed above
-(`low_digits_from_quotient`),
-\(U\equiv-q\lfloor2^Lz/q\rfloor\) modulo \(2^L\), and \(c\mapsto-qc\)
-is a bijection of \(\mathbb Z/2^L\). Hence for each odd \(r\) there is
-\(c\in[0,2^L)\) with
+(2) Fix \(1\le m\le n\), put \(u=3^m\) and \(N=3^{n-m}\), and
+replace the fine law by the uniform lift of its projection modulo
+\(u\). The change in total variation is
+\(\epsilon_{m,n}=\tfrac12\|\rho_n-\rho_m\|_1\).
+For a coarse residue \(a\), let \(y_a\) be its odd lift below \(2u\).
+Its \(N\) fine odd lifts are
 \[
- \{Y_n\equiv r\bmod2^{L+1}\}=\{z/q\in[c2^{-L},(c+1)2^{-L})\}.
+                 y_a+2uk,\qquad 0\le k<N.
 \]
-Let \(\mu\) be the law of \(z/q\) on \(\mathbb R/\mathbb Z\) and
-\(\hat\mu(k)=\int e(-kx)\,d\mu(x)\). For an integer \(k\ge1\) the map
-\(x\mapsto e(-kx/q)\) is a character of \(\mathbb Z/q\), so
+Modulo \(2^{L+1}\), these are indexed by
+\((y_a-1)/2+uk\pmod{2^L}\). Since \(u\) is odd, each odd class is
+visited either \(\lfloor N/2^L\rfloor\) or
+\(\lceil N/2^L\rceil\) times. Its probability under a uniform fibre
+therefore differs from \(2^{-L}\) by at most \(1/N\). Mixing the
+coarse fibres and restoring the original law gives
 \[
- |\hat\mu(k)|=\bigl|\mathbf E\,e(-\xi\,\mathrm{Syr}_n/3^n)\bigr|,
- \qquad \xi=k2^{-L-1}\bmod3^n .
+ \left|\mathbf P(Y_n\equiv r\ (2^{L+1}))-2^{-L}\right|
+ \le\tfrac12\|\rho_n-\rho_m\|_1+3^{m-n},                 \tag{8.1}
 \]
-If \(3\nmid k\) then \(3\nmid\xi\), and Proposition 1.17 gives
-\(|\hat\mu(k)|\le C'_An^{-A}\). If \(3^b\) exactly divides \(k\) with
-\(b<n\), the character factors through \(\mathbb Z/3^{n-b}\), where
-\(\mathrm{Syr}_n\bmod3^{n-b}\) has the law of \(\mathrm{Syr}_{n-b}\) by
-(1.23), so
-\(|\hat\mu(k)|\le C'_A(n-b)^{-A}\). The Erdős–Turán inequality holds
-for every Borel probability measure on the circle: there is an
-absolute constant \(C_0\) with
-\[
- \bigl|\mu(I)-|I|\bigr|\le C_0\Bigl(\frac1K
-   +\sum_{k=1}^K\frac{|\hat\mu(k)|}{k}\Bigr)
-\]
-for every arc \(I\) and every \(K\ge1\) (integrate Selberg's
-majorant and minorant of \(I\), which are trigonometric polynomials of
-degree \(K\), against \(\mu\); see Montgomery, *Ten Lectures on the
-Interface between Analytic Number Theory and Harmonic Analysis*,
-Chapter 1, where \(C_0=3\) is admissible). Take \(K=\lceil n^A\rceil\). Once
-\(3^{n/2}>K\), every \(k\le K\) has \(b<n/2\), so
-\(|\hat\mu(k)|\le2^AC'_An^{-A}\) and the right side is
-\(O_A(n^{-A}\log(n+1))\). The finitely many smaller \(n\) are absorbed
-in the constant, and \(A\) is arbitrary. The event on the next
-valuations is one odd class modulo \(2^{L+1}\). There are \(2^L\) such
-classes, and by Lemma 1.1 they correspond bijectively to the \(L\)
-parities after the odd step; so the total variation distance from
-fair coins is at most \(\tfrac122^LC_{A+B}n^{-A-B}\le
-\tfrac12C_{A+B}n^{-A}\) when \(2^L\le n^B\). ∎
+uniformly in \(L\) and the odd class \(r\).
+Choose \(m=\max(1,\lfloor n/2\rfloor)\) and apply Tao's Proposition
+1.14; its all-orders rate absorbs the exponential term and the
+finitely many small \(n\). A prescribed next valuation word of total
+\(L\) is one odd class modulo \(2^{L+1}\). The correspondence between
+these classes and the next \(L\) parities is a bijection by Lemma 1.1.
+Summing the individual-class errors gives the logarithmic-window
+conclusion stated here; Proposition 8.3 keeps the full fibre count
+and gives the stronger joint bound. ∎
 
-**Remark 8.2 (what the proposition does not reach).** The measure in
-Proposition 8.1 weights the integer \(N_n\) by \(2^{-t}\); it is not a
-density on the integers. The rate is far from what computation shows.
-The exact laws for \(n\le6\) and floating laws for \(n\le13\) give
-total variation distances from fair coins, at \(L=4\), of
-\(0.875,\ 0.656,\ 0.396,\ 0.207,\ 0.128,\ 0.061\) for \(n=1,\ldots,6\)
-and \(0.0011\) at \(n=13\). For \(L\in\{4,6,8\}\) and
-\(4\le n\le13\) the ratio to \(2^{L/2}3^{-n/2}\) stays between
-\(0.18\) and \(0.62\); this is an observation on small levels. The
-argument above extends to \(L\) proportional to \(n\) only if the
-coefficients \(\mathbf E\,e(k2^{-L-1}\mathrm{Syr}_n/3^n)\),
-\(|k|\le2^L\), are exponentially small, at least on average over
-\(k\); Proposition 1.17 gives a power of \(n\) for each frequency.
-Tao remarks that his bound could perhaps be improved as far as
-\(O(\exp(-cn))\), and that alone would extend the proof to
-\(L\le c'n\). In his proof the quantities that enter are, for these
-frequencies, the distances of \(k2^{-e}/3^m\) from the integers (his
-\(\theta(j,l)\) in (7.8)). Let \(3\nmid k\) and \(0<|k|<2^e\), and
-let \(x\) be the least residue of \(k2^{-e}\) modulo \(3^m\). Then
-\(2^ex=k+3^mt\) with \(t\) the least residue of \(-k3^{-m}\) modulo
-\(2^e\), so \(x/3^m=t/2^e+k/(2^e3^m)\): up to the error
-\(|k|/(2^e3^m)\), the distance is small exactly when the binary digits
-of the two-adic integer \(-k/3^m\) just below position \(e\) form a
-long run of equal digits. This project knows no bound on such runs
-beyond the trivial ones, \(x\ge1\) and \(x\ge(3^m-|k|)/2^e\), which
-allow runs of length up to about \(\min(e,m\log_23)\). Finally the
-proposition concerns fair coins. For the tilted-coin model of
-ascending words, with \(\theta\ge\log_32>\theta_c\), the three-adic
-law is singular (Proposition 2.2) and no analogue of Proposition 1.17
-is known to this project; as in Remark 2.3, an actual exceptional
-orbit is one parity sequence and not a sample from such a model.
+**Remark 8.2 (the conditioning limitation).** Proposition 8.1 uses the
+pushforward of the geometric word weights \(2^{-t}\). It is not a
+density on the positive integers. The strengthened window below also
+does not make the continuation independent of the full earlier word.
 
-**No pointwise content.** The integers form a null set in
-\(\widehat{\mathbb Z}\). The transfer in Section 6 only uses
-densities. Nothing here bounds any individual orbit.
+In fact, let \(W_n=(a_1,\ldots,a_n)\), and let \(G_{n,L}\) denote
+the \(L\) parities at \(T(Y_n),\ldots,T^L(Y_n)\). Since \(N_n\), hence
+\(G_{n,L}\), is determined by \(W_n\), one has the exact identity
+\[
+ d_{\rm TV}\bigl(\mathcal L(W_n,G_{n,L}),
+       \mathcal L(W_n)\otimes{\rm Unif}(\{0,1\}^L)\bigr)
+                  =1-2^{-L}.                          \tag{8.2}
+\]
+Condition on a word: its continuation is a point mass, whose distance
+from uniform is \(1-2^{-L}\), and then sum over the countable word
+law. A fair marginal therefore cannot be appended as a fresh
+independent block to the entire previous history.
+
+For the tilted-coin model of ascending words,
+\(\theta\ge\log_3 2>\theta_c\), the law is singular (Proposition 2.2).
+Its fine densities cannot have the uniform \(L^1\) approximation used
+below. An actual exceptional orbit is one parity sequence, not a
+sample from that tilted model. No conditional ascent estimate is
+asserted.
+
+**Proposition 8.3 (sharp marginal window, jointly with a coarse
+ternary address).** Retain \(Y_n\) and \(G_{n,L}\) from above, and let
+\(\mu_m\) be the law of \(\mathrm{Syr}_m\). For \(1\le m\le n\),
+\(L\ge0\), set
+\[
+             M=2^L,\qquad N=3^{n-m},\qquad r=N\bmod M.
+\]
+Then
+\[
+\begin{split}
+ &d_{\rm TV}\bigl(\mathcal L(Y_n\bmod3^m,G_{n,L}),
+             \mu_m\otimes{\rm Unif}(\{0,1\}^L)\bigr)\\
+ &\hspace{1em}\le\tfrac12\|\rho_n-\rho_m\|_1
+                      +\frac{r(M-r)}{MN}
+ \le\tfrac12\|\rho_n-\rho_m\|_1+\frac{2^L}{4\cdot3^{n-m}}.
+                                                               \tag{8.3}
+\end{split}
+\]
+Dropping the coarse address gives the same bound for the marginal
+continuation law. The finite inequality itself holds for any fine
+probability law and its coarse projection. For the Syracuse laws,
+Tao's Proposition 1.14 gives the following consequences:
+
+1. For each \(0<\varepsilon<1\) and \(A>0\), uniformly for
+   \(L\le(1-\varepsilon)n\log_2 3\),
+   \[
+   d_{\rm TV}\bigl(\mathcal L(G_{n,L}),
+                    {\rm Unif}(\{0,1\}^L)\bigr)
+                      \ll_{A,\varepsilon}n^{-A}.        \tag{8.4}
+   \]
+   Thus the number of continuation bits can grow linearly with the
+   number of prescribed odd steps.
+2. For any sequence of nonnegative integers \(L_n\),
+   \[
+   d_{\rm TV}\bigl(\mathcal L(G_{n,L_n}),
+                    {\rm Unif}(\{0,1\}^{L_n})\bigr)\longrightarrow0
+       \quad\Longleftrightarrow\quad
+                     \frac{2^{L_n}}{3^n}\longrightarrow0.
+                                                               \tag{8.5}
+   \]
+   Equivalently, \(n\log_2 3-L_n\to+\infty\). The necessity
+   uses an elementary concentration cylinder, without Tao's theorem.
+
+*Proof of the finite transfer.* Write
+\(\epsilon=\tfrac12\|\rho_n-\rho_m\|_1\). Replacing the fine
+residue law by the uniform lift of its coarse projection changes
+every pushed-forward law by at most \(\epsilon\) in total variation.
+For a coarse residue \(a\), its odd lifts form exactly
+\(y_a+2\cdot3^m k\), \(0\le k<N\), as in the proof of Proposition
+8.1. Their binary class indices are
+\((y_a-1)/2+3^m k\pmod M\). Multiplication by \(3^m\) permutes
+classes modulo \(M\). Writing \(N=dM+r\), exactly \(r\) classes
+occur \(d+1\) times and the other \(M-r\) classes occur \(d\) times.
+The distance of this uniform-fibre image from uniform is therefore
+\[
+ \frac12\left(
+   r\left|\frac{d+1}{N}-\frac1M\right|
+  +(M-r)\left|\frac dN-\frac1M\right|\right)
+          =\frac{r(M-r)}{MN}\le\frac M{4N}.
+\]
+This value is the same for every coarse address, so the distance
+between the *joint* smoothed law and the product law is exactly that
+value. Triangle inequality gives (8.3). The finite progression,
+residue cancellation and numerator inequalities have supporting
+kernel proofs in `HorizonTransfer.lean`.
+
+*Rates and sufficiency.* For (8.4), take
+\(m=\max(1,\lfloor\varepsilon n/2\rfloor)\). For large \(n\),
+the second error in (8.3) is at most
+\(\tfrac14 3^{-\varepsilon n/2}\), and the first is
+\(O_{A,\varepsilon}(n^{-A})\) by Tao. Small \(n\) are absorbed in
+the constant. More generally, if \(R_n=3^n/2^{L_n}\to\infty\), take
+\(m_n=\lfloor\tfrac12\log_3 R_n\rfloor\). Eventually
+\(1\le m_n\le n\), \(m_n\to\infty\), and
+\(2^{L_n}/3^{n-m_n}\le R_n^{-1/2}\). Both terms in (8.3) tend to
+zero. Only uniform \(L^1\) convergence across levels is needed for
+this qualitative implication; the all-orders rate gives (8.4).
+
+*Necessity.* The word of \(m\) exponents all equal to one has
+weight \(2^{-m}\) and Syracuse residue \(-1\pmod{3^m}\), since its
+integer numerator is \(3^m-2^m\). Thus
+\(\mu_m(-1)\ge2^{-m}\). For \(n\ge m\), the whole coarse cylinder
+\(Y_n\equiv-1\pmod{3^m}\) contains \(3^{n-m}\) possible odd lifts.
+Its image in \(M=2^{L_n}\) binary classes has at most that many
+elements. The actual law gives this image probability at least
+\(2^{-m}\); the uniform law gives it probability at most
+\(3^{n-m}/M\). Hence, at every finite depth,
+\[
+ d_{\rm TV}\bigl(\mathcal L(G_{n,L_n}),{\rm Unif}\bigr)
+              \ge 2^{-m}-\frac{3^n}{2^{L_n}3^m}.         \tag{8.6}
+\]
+If \(2^{L_n}/3^n\) fails to tend to zero, there is a subsequence
+and an integer \(K\ge1\) on which \(3^n/2^{L_n}\le K\). Choose
+one fixed \(m\) with \(3^m\ge K2^{m+1}\), possible because
+\((3/2)^m\to\infty\). Along that subsequence and once \(n\ge m\),
+(8.6) is at least \(2^{-m-1}>0\). This proves necessity. The
+all-one numerator identity and the cleared last inequality are
+kernel checked. ∎
+
+The [transfer verifier](../verify_horizon_transfer.py) checks 1,760
+arithmetic-progression rows, exact full Syracuse laws through depth
+six, 266 joint and marginal transfer cases and exact smoothing
+errors, 31,120 single-atom inequalities, and 266 cylinder lower
+bounds. Binary widths include 32 and 64 as support-size controls.
+It gives explicit positive lower-bound certificates for \(1\le K\le64\).
+The 14 kernel roots cover finite arithmetic. The total-variation
+assembly, asymptotic implications and the conditioning identity
+(8.2) are written proofs, without independent review. These results
+use the existing mixing input, not the new \(L^p\) estimate of
+Proposition 2.11. They strengthen the canonical marginal continuation
+window and do not remove the conditioning limitation of Remark 8.2.
+
+**Proposition 8.4 (rare-event transfer for uniform integer starts).**
+Put \(\alpha=\tfrac12\log_2 3\), and let
+\[
+ \mathcal B_{s,L}(x)=
+       (\varepsilon(T^s x),\ldots,\varepsilon(T^{s+L-1}x)).
+\]
+For every \(0<c<\alpha\) and \(A>0\), there is \(C_{A,c}\) such
+that for all integers \(s\ge1\), \(0\le L\le cs\), and every set
+\(B\subseteq\{0,1\}^L\),
+\[
+ \mathbf P_{1\le x<2^s}\bigl(\mathcal B_{s,L}(x)\in B\bigr)
+       \le s^2\frac{|B|}{2^L}+C_{A,c}s^{-A}.             \tag{8.7}
+\]
+The probability on the left is uniform on the indicated positive
+integers. This is an upper bound for rare events, not a claim that
+the whole block law is close to uniform in total variation.
+
+In particular, for \(0<c_1<c_2<\alpha\), \(\eta>0\) and every
+\(A>0\), uniformly for \(c_1s\le L\le c_2s\),
+\[
+ \#\left\{1\le x<2^s:
+     \left|\frac1L\sum_{j=0}^{L-1}\varepsilon(T^{s+j}x)
+                          -\frac12\right|>\eta\right\}
+                     \ll_{A,c_1,c_2,\eta}2^s s^{-A}.    \tag{8.8}
+\]
+One can use each start's own binary horizon
+\(s(x)=\lceil\log_2(x+1)\rceil\) and
+\(L(x)=\lfloor c s(x)\rfloor\), \(0<c<\alpha\): the analogous
+exceptional count for \(x\le X\) is
+\(O_{A,c,\eta}(X(\log X)^{-A})\), omitting the finitely many
+starts with \(L(x)=0\).
+
+*Proof for odd starts.* The first \(s\) parities of a uniform odd
+integer below \(2^s\) have first entry one and \(s-1\) independent
+fair entries (Lemma 1.1). Let \(t<s\) be the position of the last
+odd entry and let \(n\) be the number of earlier odd entries. Thus
+the first \(n\) complete Syracuse valuations have total \(t\),
+and \(n\) has law \({\rm Binom}(s-1,1/2)\).
+
+Choose small \(\zeta,\varepsilon>0\) with
+\(c<(1-\varepsilon)(1/2-\zeta)\log_2 3\). For an arbitrarily
+large fixed \(D_0\), put \(D=\lceil D_0\log_2(s+1)\rceil\).
+Except for probability \(O(e^{-\kappa s}+s^{-D_0})\), elementary
+binomial concentration and the trailing-zero count give
+\[
+                n\ge(1/2-\zeta)s,\qquad s-t\le D.
+\]
+For large \(s\) these are positive \(n\), and
+\(H=s-t+L-1\le cs+D\le(1-\varepsilon)n\log_2 3\).
+
+Fix one such \((n,t)\). A word \(w\) of length \(n\) and total
+\(t\) has one least odd representative \(N_w<2^{t+1}\). All its
+representatives below \(2^s\) are exactly
+\[
+ N_w+2^{t+1}k,\qquad 0\le k<K:=2^{s-t-1}.
+\]
+After \(t\) steps they are
+\(Y_w+2\cdot3^n k\), by the kernel identity `iter_class`.
+For each fixed \(k\), adding \(2\cdot3^n k\) permutes the odd
+binary classes modulo \(2^{H+1}\). Consequently Proposition 8.3
+bounds the distance of this shifted word-law continuation from
+fair \(H\)-bit strings by \(O_Q(s^{-Q})\) for every \(Q>0\),
+uniformly in \(n,t,k\) in these ranges. Under fair \(H\)-bit strings,
+the selected coordinates \(s-t,\ldots,s-t+L-1\) fall in \(B\)
+with probability \(|B|/2^L\).
+
+Each word of total \(t\) has geometric probability \(2^{-t}\).
+Dropping the restriction on its total, as well as the restriction
+that \(t\) was the last odd position before \(s\), therefore bounds
+the number of bad words at fixed \((n,t,k)\) by
+\[
+            2^t\bigl(|B|/2^L+O_Q(s^{-Q})\bigr).
+\]
+Distinct words have distinct least representatives, because an
+integer has only one initial valuation word. Sum over \(k<K\) and
+divide by the number \(2^{s-1}\) of odd starts. The factor cancels
+exactly: \(K2^t=2^{s-1}\), proved by `binary_class_partition`.
+There are at most \(s^2\) possible pairs \((n,t)\). Adding the bad
+prefixes and taking \(Q>A+2\), \(D_0>A\), proves (8.7) for odd
+starts. The case \(L=0\) is immediate.
+
+*All positive starts.* Write \(x=2^a u\) with \(u\) odd. The
+fraction with \(a>\lceil D_1\log_2(s+1)\rceil\) is
+\(O(s^{-D_1})\). In every other group, \(u\) is uniform among the
+odd integers below \(2^{s-a}\), and
+\(T^{s+j}x=T^{s-a+j}u\). Fix \(c'\) strictly between \(c\) and
+\(\alpha\). For large \(s\), one has
+\(L\le cs\le c'(s-a)\), so the odd-start result applies with
+height \(s-a\), with \((s-a)^2\le s^2\) and error
+\(O_A(s^{-A})\). Average the groups, and choose \(D_1>A\).
+
+*Frequency and the individual horizon.* For independent fair bits,
+the probability of the deviation in (8.8) is at most
+\(2\exp(-2\eta^2L)\), by the elementary exponential-moment bound
+for a binomial variable. Substitute this set \(B\) into (8.7).
+For each individual horizon, sum (8.8) over the dyadic bands
+\([2^{s-1},2^s)\), discarding \(x\le\sqrt X\). On the other
+bands \(s\) is comparable to \(\log X\), and their lengths sum
+to \(O(X)\). This gives the claimed count. ∎
+
+The same [verifier](../verify_horizon_transfer.py) checks 16,382
+actual odd integer starts across binary heights 2 through 14, the
+representative and translation identities, and 116 exact rare-event
+counting inequalities against the full finite Syracuse laws, 36 of
+them with a nonzero exceptional count. These checks do not certify
+the asymptotic estimates. Proposition 8.4 is a written consequence
+of Tao 1.14 and the preceding finite counting, with no independent
+review. Its exceptional upper bound is still compatible with a
+sparse non-descending orbit or additional cycles. It supplies no
+estimate conditioned on that exceptional set.
+
+**No pointwise convergence conclusion.** The integers form a null set in
+\(\widehat{\mathbb Z}\). Section 6 supplies density statements, and
+Proposition 8.4 bounds exceptional counts for a finite continuation
+window. Neither excludes every individual exceptional orbit.
 
 ## 9. Verification scope
 
@@ -1983,6 +2194,7 @@ python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
 python3 verify_syracuse_collision.py --threads 16
 python3 verify_syracuse_diagonal.py --threads 16
 python3 verify_syracuse_energy.py --threads 16
+python3 verify_horizon_transfer.py --threads 16
 ```
 
 - **Kernel.** One fresh Lean 4.33.1 build (commit
@@ -2064,9 +2276,20 @@ python3 verify_syracuse_energy.py --threads 16
   record identifies the external manuscript supplying the counting
   method; its companion Lean development was not rebuilt. Proposition
   2.10 needs no mixing theorem. Proposition 2.11 retains Tao 1.14.
+- **Canonical-residue and integer transfer, separate record.** Fourteen kernel
+  roots in `HorizonTransfer.lean` check odd lifts, arithmetic
+  progressions, permutation modulo powers of two, the cleared
+  total-variation formula and the concentration-cylinder arithmetic.
+  Exact checks cover 1,760 progression rows and 266 transfer cases,
+  as detailed after Proposition 8.3, plus 16,382 actual integer starts
+  and 116 exact rare-event comparisons for Proposition 8.4.
+  The revised horizon proof uses
+  only the existing external Proposition 1.14; no Fourier theorem or
+  additional analytic estimate is required.
 - **Written, not machine checked.** Theorems 1 to 7, Propositions 2.2,
-  2.4 to 2.11, 5.3 and 8.1, Lemma 7.1 and the corollaries. Propositions
-  2.6 to 2.11 have no independent review; their finite arithmetic is
+  2.4 to 2.11, 5.3, 8.1, 8.3 and 8.4, Lemma 7.1 and the corollaries.
+  Propositions 2.6 to 2.11, the revised Proposition 8.1 and Proposition
+  8.3 and 8.4 have no independent review; their finite arithmetic is
   checked separately as above. The first independent
   adversarial reading found no error in Theorems 1 to 4 and
   Corollaries 6.1 to 6.4, asked for fuller proofs of Theorems 5 to 7,
@@ -2080,8 +2303,8 @@ python3 verify_syracuse_energy.py --threads 16
   wording, and asked for the short sentences now added. The
   corrections made after the third reading were not re-read.
 - **External, not replayed.** Tao's Proposition 1.14 and identities
-  (1.3), (1.23), used by Theorems 1 to 7. His Proposition 1.17 and the
-  Erdős–Turán inequality, used in Proposition 8.1. The positive predecessor
+  (1.3), (1.23), used by Theorems 1 to 7 and Propositions 8.1 and
+  8.3 and 8.4. The positive predecessor
   density theorem, used in Corollary 6.4, in the remark after
   Theorem 5 and in Section 8. This project's written minimum law,
   used in the remark after Corollary 6.2 and in Section 8; it is not
