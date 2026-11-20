@@ -3011,6 +3011,58 @@ these two valuation forms exhaust d>3,d=3 mod4. The residual pairs
 remain unresolved; no complete family convergence or full Collatz
 proof is claimed.
 
+A separate [profinite ergodicity note](docs/PROFINITE-ERGODICITY.md)
+changes direction from family exclusions to the structure of invariant
+sets. The shortcut map extends to the profinite integers as a skew
+product over the Bernoulli parity shift. Tao's fine-scale mixing makes
+the three-adic Syracuse law absolutely continuous, with uniformly
+integrable level densities. A written argument then shows that bounded
+harmonic functions of the branch chain `y -> y/2`, `y -> (3y+1)/2` are
+almost everywhere constant, and that the extended map is ergodic for
+Haar measure. Consequently every set of positive integers invariant in
+both directions has the same density in every residue class, for every
+generalized limit taken along long logarithmic windows; no natural
+density inside a class is asserted. This applies to the basin of
+one, the nonconvergent set, each coalescence component and each
+predecessor set. Total stopping times in the basin are uniformly
+distributed modulo every q, jointly with the residue class of the
+start. Positive lower natural density of an invariant set passes to
+each residue class, so with the external predecessor-density theorem
+the conjecture is equivalent to relative upper density one of
+convergent starts in a single residue class. A companion proposition
+shows that the three-adic law becomes singular when odd steps have
+frequency above 0.6091, which covers divergent orbits and every cycle
+with minimum at least nine; the
+uniform integrability behind the ergodic argument fails there.
+The map has exactly one absolutely continuous invariant probability,
+and the orbit of Haar-almost every profinite integer is
+equidistributed for it. An exact recursion,
+`|rho_(n+1)|^2 = |rho_n|^2 + 2 sum_d 4^-d <rho_n, rho_n o theta^d>`
+with `theta(x) = 4x+1`, shows without external input that the level
+densities of the Syracuse law are unbounded in L2, so the density is
+not square integrable and a second-moment argument cannot give the
+fine-scale mixing. Twenty-two kernel roots check the exact class
+transport and the supporting identities, including the horizon bound:
+for `n < 2^s` the iterate `T^s(n)` is below `3^j` and is therefore the
+least residue of its three-adic class. What an integer orbit does
+after that time depends on the position of three-adic residues on the
+real line. With Tao's Proposition 1.17 as a second external input, the
+parities of the least integer with given Syracuse valuations stay fair
+for logarithmically many steps past the horizon, with error `n^-A`;
+nothing is proved beyond that range, and nothing for ascending words.
+The stopped-chain law, the stationary law and the second-moment
+recursion are confirmed in exact rational arithmetic at small levels;
+18,560 finite counting identities, 1,572,840 horizon cases and 131,071
+valuation tuples hold on actual integers. The measure theory is
+written and depends on Tao's Propositions 1.14 and 1.17, which were
+not replayed.
+Three independent adversarial readings, each of the parts written
+since the previous one, found no theorem-level error once their
+corrections were incorporated. A review is not a certification. The same theorems hold for `3x-1`, whose three known basins
+are each uniformly distributed in the tested range, so no result of
+this type can exclude an exceptional component. The conjecture remains
+unresolved.
+
 ## Reproduction
 
 ```sh
@@ -3153,6 +3205,8 @@ python3 verify_minimum_five_odd_exit.py --threads 16
 python3 verify_minimum_five_predecessor.py --threads 16
 python3 verify_minimum_five_inverse_cone.py --threads 16
 python3 verify_minimum_five_even_exit.py --threads 16
+python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
+  --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

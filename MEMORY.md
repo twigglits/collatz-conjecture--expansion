@@ -1,6 +1,334 @@
 # Collatz project memory
 
-Last updated: 2026-10-26 local time, at the user's explicit request to stop
+Last updated: 2026-11-20 local time (Africa/Johannesburg), during an
+active goal turn with Claude Code (Fable 5.2, max effort).
+
+STATUS: ACTIVE. On 2026-11-20 the user resumed work with the session
+goal "solve the conjecture" (a Stop hook holds the session open until
+the goal is met). The objective is unchanged: prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. Nothing in
+this entry is a proof, and no progress percentage is implied.
+All processes are terminal; no running job needs observation.
+
+2026-11-20 MILESTONE: PROFINITE ERGODICITY (WRITTEN + KERNEL ARITHMETIC)
+
+Artifacts: docs/PROFINITE-ERGODICITY.md, lean/ProfiniteErgodicity.lean,
+verify_profinite_ergodicity.py, results/profinite-ergodicity/.
+README row and ATTEMPT paragraph + reproduction command were added.
+Nothing was staged or committed; the user handles git.
+
+What is claimed, and at what level:
+- KERNEL (20 roots after the late addition of iter_bound,
+  iter_horizon, iter_least_residue: a start below 2^t*B lands below
+  3^j*B; so for n<2^t the iterate T^t(n) is below 3^j and equals the
+  least residue mod 3^j of the iterate of every member of its class
+  mod 2^t; Lean 4.33.1, commit 819816b2..., standalone, no
+  native evaluation; axioms only propext, Quot.sound, and
+  Classical.choice in preimage_classification; basin_invariant and
+  predecessor_invariant are axiom free): one-step class transport
+  T(c+2Mk)=T(c)+Mk (c even), T(c)+3Mk (c odd); t-step transport
+  iter t (n+2^t M k)=iter t n+3^(odds t n) M k with equal odd counts;
+  three-adic contraction iter_residue; inverse branches and their
+  classification; pointwise transport of any T-invariant predicate;
+  invariance of the basin of one and of predecessor sets away from the
+  target; T^2(4a+2)=T^2(4a+1)+1 and the modular form of
+  A1 A0 = A0 A1 + 1/4; sum over parity words of 3^(odd letters)=4^t.
+- WRITTEN, with Tao's Proposition 1.14 (fine-scale mixing of Syracuse
+  offsets, arXiv 1909.03562) as an EXTERNAL input that was not
+  replayed: (1) the three-adic Syracuse law is absolutely continuous
+  with L1-convergent, uniformly integrable level densities; (2) bounded
+  harmonic functions of the branch chain y->y/2, y->(3y+1)/2 on
+  Z_3 x prod_{p>=5} Z_p are constant; (3) the shortcut map is
+  nonsingular and Haar-ergodic on the profinite integers, also after
+  adjoining a stopping-time counter mod q, an irrational rotation
+  (solenoid dual to Z[1/6]) or the logarithmic scale mod L; (4) every
+  set E of positive integers with E symmetric-difference T^-1(E) of
+  density zero has d_Lambda(E cap (c+MZ))=d_Lambda(E)/M for every
+  generalized limit Lambda built from long logarithmic windows (Banach
+  limits of window averages; only positivity, normalization, vanishing
+  on null functions and dilation invariance are used; NO natural
+  density inside a class is claimed); lower/upper logarithmic densities
+  scale exactly by 1/M; positive lower natural density passes to every
+  class; (5) in the basin of one, total stopping time and odd-step
+  count are uniformly distributed mod q, q' jointly with residue
+  classes; (6) with the external PLD theorem: Collatz iff in SOME one
+  residue class the convergent starts have relative upper natural
+  density one.
+  Also WRITTEN and self-contained (no external input): Proposition
+  2.2, the theta-tilted three-adic law is SINGULAR for theta above
+  theta_c=0.6091 (root of H_2(theta)=theta log_2 3), by the
+  entropy-versus-ball-measure count; divergent orbits (lower odd
+  frequency at least 0.6309) and cycles with minimum at least 9
+  (frequency at least 1/log_2(3+1/n_0)) lie on the singular side, where
+  uniform integrability fails. Lemma 7.1 is the general transfer
+  lemma (fibre group Gamma, approximate equivariance, domination)
+  from which Theorems 4 to 7 follow.
+- SECOND INDEPENDENT REVIEW (another referee subagent, same day)
+  covered Proposition 2.2, the generalized-limit paragraph, Lemma 7.1,
+  the rewritten proofs of Theorems 5 to 7, Section 8 and Remarks 4.2,
+  5.2: no failing step; it corrected the numerical description in
+  Remark 2.3 (level-to-level L1 distances do NOT plateau except at
+  theta=0.9; the right statistic is the distance to level one; L2
+  growth is forced for every theta>1/2 by the diagonal term) and two
+  wording slips. It also found that single cutoffs can mislead for
+  Theorem 5: joint cells of (sigma mod 2, odd count mod 5) deviate by
+  0.033 to 0.026 from 1/10 up to 2^24, oscillating with period two
+  octaves (near resonance 5 log_2 3 = 7.925), while two-octave window
+  means are within 0.0017. Added after the second review:
+  Proposition 5.3 (unique absolutely continuous invariant probability
+  lambda_2 x rho_inf lambda_3 x lambda', ergodic, Haar-a.e. orbit
+  equidistribution) and the horizon paragraph of Section 8.
+- THIRD INDEPENDENT REVIEW (narrow, same day) covered Proposition 5.3,
+  the rewritten Remark 2.3, the resonance remark after Theorem 5 and
+  the horizon paragraph: no theorem-level error. It corrected the
+  damping heuristic (amplitude is proportional to |E e(0.0075 o(n))|,
+  measured 0.65 at 2^16 and 0.53 at 2^24 with std of the odd-step
+  count about 20 and 25; a factor 1/10 extrapolates to about 2^78;
+  reviewer figures, not in the record), the wording "next L parities
+  ARE the low binary digits" (false: they determine each other), and
+  added the clause 3 not dividing k for Tao's Proposition 1.17. The
+  corrections made after it were not re-read.
+- INDEPENDENT REVIEW (one adversarial referee subagent, 2026-11-20):
+  no error found in Theorems 1 to 4 and Corollaries 6.1 to 6.4;
+  Theorems 5 to 7 were judged true but under-proved, now repaired via
+  Lemma 7.1; one wrong inference in Section 8 (level sets of the
+  relative time) corrected; a false aside in Remark 2.1 removed;
+  external-input accounting corrected. The rewritten Section 7 and
+  Proposition 2.2 were NOT re-read by the referee. This is a review,
+  not a certification.
+- EXACT FINITE: rational Syracuse laws for m<=6 (mass, support, 15
+  marginal consistencies); the stopped-chain law of Lemma 3.1 equals
+  L_1 rho_{n-1} for n<=5 (81 residue masses, exact); exact fixed-time
+  collision sums t<=16;
+  18,560 integer counting identities (stopping-time residues, joint
+  residues with odd counts, 3x-1 basin labels) up to about 1.68e7;
+  the stationary-law formula of Proposition 5.3 for k<=4; the horizon
+  bound and binary-digit identity exhaustively for all starts below
+  2^s, s<=16, L<=12 (1,572,840 cases). Final verifier command:
+  python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216
+  --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
+  (about ten minutes). Any edit to the script or the Lean file
+  invalidates the recorded hashes; rerun before reporting.
+- STATISTICAL ILLUSTRATION ONLY: n<=2^24. 3x-1 basins 0.3276, 0.3243,
+  0.3482, uniform over classes within 0.0031; stopping-time residues
+  within 0.0038; odd-count residues within 0.0091; exponential sums
+  against sqrt2, golden ratio, log2(3) below 1e-4.
+
+Method in one paragraph: a T-invariant set of integers defines, via a
+dilation-invariant mean, a measure on the profinite integers dominated
+by Haar measure; its density phi satisfies phi o T = phi. Conditioning
+on the first t parities (Bernoulli base) turns phi into a bounded
+harmonic function h of the fibre chain. Stopping the chain at odd
+steps gives the law L_1 rho_{n-1}, uniformly integrable by Tao; an L1
+approximation removes the Z_3 dependence; strict convexity in L2 and
+the commutator translation by 1/4 remove the rest.
+
+Observations recorded but NOT proved: the Syracuse density appears not
+to be square integrable. ||rho_m||_2^2 grows by about 0.47 per level
+(m<=13) and the fixed-time norm by about 0.36 per step (t<=16). The
+diagonal part is exactly 1 for all t, i.e. (1+3)/4=1, the same
+identity as mean-one multipliers; among qx+1 maps only q=3 is
+critical in this sense. Level-to-level L1 distances fall from 0.476
+to 0.140 (m=2..13) with steepening local exponent.
+
+Numerical observation, NOT a theorem (scratch scripts only): for
+parity sequences drawn i.i.d. Bernoulli(theta), theta from 0.2 to
+0.99, the binary digits of the corresponding two-adic integer look
+normal over 60,000 digits (digit frequency within 0.005 of 1/2,
+5-block frequencies within 0.002 of 1/32) and independent of the
+parity bits. Exact identity behind it: digit_s = parity_s XOR
+parity(T^s(x mod 2^s)), and T^s(x mod 2^s) is the least residue of the
+three-adic chain started at 0. A proof would need Tao-type Fourier
+decay for theta-tilted Syracuse offsets. It would explain why no
+finite automaton can recognise ascending residues.
+
+Second numerical observation (singularity above theta_c is now the
+written Proposition 2.2; the numbers and the absolute continuity
+below theta_c remain unproved illustration): tilted Syracuse laws
+(gaps i.i.d. with P(a=k)=theta(1-theta)^(k-1); theta=1/2 is Tao's
+case) computed exactly modulo 3^m, m<=11. theta=0.2: level-to-level
+L1 distances and Fourier maxima decay geometrically and the squared
+L2 norm stays near 1.576. theta=1/2: critical (linear L2 growth).
+theta=0.631, 0.75, 0.9: squared L2 norms grow geometrically and the
+L1 distances stay near 0.47, 0.79, 1.13, so the law looks singular.
+This matches the dimension count H_2(theta)/(theta log_2 3), which
+drops below one at theta_c = 0.6091, where 2^H(theta)=3^theta. All
+ascending regimes (theta > log_3 2 = 0.6309) are on the singular
+side: typical ascending parity words have essentially distinct
+three-adic images. Maximal Fourier coefficients over frequencies
+prime to three still decrease slowly at theta=0.75 (0.72 to 0.35) and
+barely at theta=0.9 (0.87 to 0.76). Tao's Proposition 1.14 therefore
+has no direct analogue for ascending tilts; any normality proof there
+needs a different argument.
+
+LIMITS, STATED PLAINLY (do not rediscover):
+- Theorems 1 to 7 also hold for 3x-1 (Sections 1 to 5 by the
+  reflection n->-n; the integer transfer is rerun with C={x=1 mod 3}).
+  It has three basins, each uniformly distributed; their positive
+  density is numerical only (the external PLD theorem is about 3x+1).
+  So density, ergodic, Bohr and scale uniformity can never exclude an
+  exceptional component. Any proof must separate 3x+1 from 3x-1, and
+  the only known separating information is explicit and finite
+  (verified ranges, small cycles).
+- With PLD, "p_1=1" is equivalent to the conjecture, and each
+  hypothetical component of minimum m carries density of order 1/m.
+  Upper bounds on the density of starts never going below y would
+  need to beat 1/y; that is again the full problem.
+- Integer-valued equivariant data (relative time on a divergent
+  component) have level sets of d_Lambda zero for every Lambda (via
+  Lemma 7.1 with a counter mod q; logarithmic density zero, natural
+  density zero NOT shown); finitely additive limits see no
+  contradiction.
+- Heuristic only: pointwise level densities rho_m(n) at integers equal
+  sums over m-th generation Syracuse predecessors p of 3^m/2^|a|, about
+  n/p. They converge slowly and irregularly (rho_m(1): 1.00 at m=1,
+  0.50 at m=13) and involve the residue 2^sigma/(3^odd p) of
+  predecessors, so no clean constant such as 2 ln(4/3) was confirmed.
+  Do not quote a numerical identity for rho*(1).
+- Finite-state certificates (matrix interpretations for the
+  Yolcu-Aaronson-Heule rewriting system, automatic ranking relations)
+  were judged hopeless on a heuristic argument only: a potential would
+  have to anticipate digits of 3^-k mod 2^(k+1) inside generic-looking
+  blocks. No barrier theorem was proved and no search was run.
+
+Literature check on 2026-11-20 (web search, not exhaustive): no
+accepted proof of Collatz exists. An arXiv paper 2608.27617 on
+Wirsching's predecessor-density program and several unrefereed
+preprints were listed; none was reviewed.
+
+ENVIRONMENT CHANGES 2026-11-20:
+- elan installed leanprover/lean4:v4.33.1 under
+  ~/.elan/toolchains/leanprover--lean4---v4.33.1 (compiler commit
+  819816b2e0a3bf405af45ae5c7af2491d8f5bee6, identical to the recorded
+  one). The new verifier finds this binary from lean-toolchain, or
+  takes --lean /path/to/lean. /tmp/lean-4.33.1-linux and
+  /tmp/collatz-locality-dev no longer exist.
+- Running `lean` through elan OUTSIDE the repository directory pulls
+  the default channel; this once installed v4.36.0, which was removed
+  again. Call the pinned binary by absolute path when working in /tmp.
+- Scratch files are in /tmp/cz and are not part of the project.
+
+Third numerical observation, NOT a theorem: for a uniform below 2^s
+the residue T^s(a) mod 8 tends to uniform with error about 0.69^s
+(1e-4 at s=26). For ASCENDING a below 2^s (multiplier 3^j/2^t never
+below 1 through time s; 286,581 classes at s=24) the collision
+probability of T^s(a) mod 2^L times 2^L is 1.0000, 1.0008, 1.0138 for
+L=4, 8, 12, which is the pure sampling value 1+2^L/count. So the first
+parities beyond the information horizon look uniform even on the
+never-descending classes. Exact reformulation: T^s(a_w) mod 2^L is
+-3^j times the two-adic digits s..s+L-1 of Q^-1(w 0^infinity), and
+T^s(a_w) is the least non-negative residue of the three-adic offset.
+A power-saving proof of this equidistribution for L proportional to s
+would improve the classical count X^0.95 of starts below X that never
+descend. Averaging over the top digits h (starts a_w + 2^s h) is easy
+and exact; the slice h=0 is the whole difficulty.
+
+Fourth numerical observation, NOT a theorem: the relative entropy
+int rho_m log rho_m of the Syracuse level laws is 0.462, 0.630, 0.742,
+0.824, 0.886, 0.935, 0.975, 1.009, 1.037, 1.062, 1.083, 1.101 for
+m=1..12 (floating point). Increments shrink roughly like
+0.76 m^-1.5, so the entropy looks bounded (rho in L log L) while the
+squared L2 norm grows linearly and the maximal density grows like
+1.5^m. The minimal density on units decreases slowly (1.0 at m=1,
+0.053 at m=12); whether it stays bounded below is open. A bounded
+entropy would by itself give uniform integrability.
+
+Fifth observation, partly proved in scratch only: the branch chain
+modulo 3^k M (M prime to six) has a UNIQUE stationary distribution
+(A_1^k is constant = -1 mod 3^k; translation by 1/4 is transitive mod
+M), so T has an invariant probability lambda_2 x m_3 x lambda' with
+m_3 the unique stationary law on Z_3; with Tao it is absolutely
+continuous with density rho_inf(u)=(1/2) sum_k 2^-k kappa(2^k u),
+kappa=L_1 rho (checked against the finite chain for k<=3 to 1e-14;
+masses mod 9 are 8,16,11,4,2,22 over 63 on residues 1,2,4,5,7,8).
+Then T is ergodic for it, it is the only absolutely continuous
+invariant probability, and Haar-almost every profinite orbit
+equidistributes for it (classes 0,1,2 mod 3 with frequencies 0, 1/3,
+2/3; random 4000-bit integers agree within 0.0014 over 3000 steps).
+This is now Proposition 5.3 of the note (read by the third review,
+no error found), with an exact rational check of the stationary formula
+for k<=4 and of the single recurrent class for M in {1,5,7,11,35} in
+the verifier.
+
+Sixth observation (exact identities, numerics, NO theorem): for a
+parity word w of length s with j odd letters, T^s(a_w) mod 2^L is
+determined by j and by the first L binary digits of the real number
+lr(c_w 2^-(s+L) mod 3^j)/3^j in [0,1) (lr = least non-negative
+residue; the two-adic digits of -c/q are the parities of
+lr(c 2^-i mod q)). So "the next L parities beyond the horizon are
+equidistributed" is equidistribution of Syracuse offsets in the
+ARCHIMEDEAN sense at dyadic scale 2^-L. The residue involved is the
+one attached to the word w 0^L, that is 2^-L times the offset of w, so
+the Fourier coefficients at integer frequency k are values of the
+characteristic function of the offset at xi = k 2^-L mod 3^j
+(equivalently small integer frequencies k for the offset whose last
+gap is lengthened by L). Tao's Proposition 1.17 gives n^-A for every
+frequency prime to three, for fair coins. The numbers below were
+computed for xi = k itself (no shift by 2^-L); the shifted case was
+not computed separately. Numerically (levels 4..12) fixed low
+frequencies decay geometrically for every tilt (theta=0.5 about
+0.55^n; 0.75 about 0.84^n; 0.9 slowly), and the maximum over the band
+3 not dividing k < 2^n decays like 0.76^n at theta=0.5, 0.94^n at
+0.75, 0.99^n at 0.9. An improvement of the classical exponent 0.95
+for starts that never descend would follow (heuristic reduction by
+Parseval and Cauchy-Schwarz, tails and the dependence on j not
+worked out) from a MEAN-square bound
+2^-L sum_{0<|k|<=2^L} |phi(k)|^2 << 2^-1.05L for the uniform law on
+ascending words with L = c s; with band decay 0.94^n this allows c
+about 0.1 and exponent about 0.945. Exact form of the identity,
+checked on 3,983 random cases with no mismatch:
+T^s(a) = -3^j floor(2^L z/3^j) mod 2^L, z = lr(c_w 2^-(s+L) mod 3^j),
+for a below 2^s with parity word w, j odd letters and offset c_w. Proving such decay runs into the
+same near-aligned phases (backward doubling orbit of k/3^M near 0)
+that limit Tao to polynomial decay. Not attempted.
+
+Research lead (heuristic analysis only, nothing proved): a route to
+the exponent below 0.95. Write the characteristic function at an
+integer frequency k as E prod_m e(k 2^-S_m / 3^m), S_m the sum of the
+last n-m+1 gaps. Then (k 2^-l mod 3^m)/3^m = t/2^l + k/(2^l 3^m)
+with t = -k 3^-m mod 2^l, so a factor is nearly 1 ("black", Tao's
+terminology) exactly when the two-adic digits of -k/3^m just below
+position l form a long run of equal digits. Runs persist under
+multiplication by three, which gives Tao's triangles in the (m,l)
+plane: the lower edge rises by log_2 3 = 1.585 per level, the top is
+fixed, and the renewal walk rises by 1/theta per level (2 for fair
+coins, 1.585 at the ascending boundary theta = log_3 2, where the
+walk runs PARALLEL to the lower edge). Two runs of length >= B at one
+level are at least about B apart (same computation as Tao's
+separation lemma). For |k| <= 2^(cn) a triangle of size about cn can
+sit anywhere on the walk's path (take a continued-fraction convergent
+of 2^l/3^m), costing a fraction O(c) of the steps; frequency
+2^(1.585n) at theta = log_3 2 is black on the whole path, consistent
+with singularity, but lies far outside the low band. What is missing
+is an exponential (not polynomial) version of Tao's renewal estimate
+for the uniform measure on ascending words. Numerics in this entry
+support exponential decay in the band. This is a multi-week project,
+not a session task.
+
+CANDIDATE NEXT STEPS (none started): exactness (trivial tail field) of
+the profinite map; an averaged Wirsching-type formula tying
+predecessor densities to the Syracuse density over three-adic classes;
+normality of binary digits for Bernoulli(theta)-typical two-adic
+integers under the parity conjugacy (digit s equals parity s XOR the
+s-th parity of the truncation mod 2^s); a rigorous finite-state
+barrier theorem; archimedean (mod 2^L) equidistribution of least
+residues of Syracuse offsets on ascending words, aimed at the
+exponent 0.95; polynomial phases through Lemma 7.1 (labels
+(n^2 alpha, n alpha) in the square of the solenoid; the commutator
+B_1 B_0 (B_0 B_1)^-1 is then an Anzai skew translation
+(z,u,v) -> (z+1/4, u+v/2+const, v+const), ergodic by the usual
+Fourier argument since Z[1/6] is torsion free; equidistribution is
+Weyl for quadratics; this would give Lambda-orthogonality of every
+invariant set to e(alpha n^2); SKETCH ONLY, not written up, not
+reviewed); an elementary proof of uniform integrability through a
+bounded relative entropy m log 3 - H(Syr_m) (convexity alone gives
+growth (2/3) log 2 per level; the needed gain is the overlap of the
+branches L_a rho_m, which is where Tao uses Fourier analysis; not
+attempted). None of these is a route to the full conjecture.
+
+--- PREVIOUS HEADER, 2026-10-26 (status line superseded above) ---
+
+Last updated (previous entry): 2026-10-26 local time, at the user's explicit request to stop
 for now and save memory, after the later even-exit milestone.
 
 STATUS: PAUSED BY USER. update_goal returned status "paused".
