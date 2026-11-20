@@ -1,0 +1,9 @@
+'ConditionalFourier.tail_factor_cross' depends on axioms: [propext, Quot.sound]
+'ConditionalFourier.falling_ratio' depends on axioms: [propext, Quot.sound]
+'ConditionalFourier.total_ge_length' depends on axioms: [propext, Quot.sound]
+'ConditionalFourier.numerator_baseline' depends on axioms: [propext, Quot.sound]
+'ConditionalFourier.phase_congruence' depends on axioms: [propext]
+'ConditionalFourier.endpoint_not_below' depends on axioms: [propext, Quot.sound]
+'ConditionalFourier.small_excess_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalFourier.baseline_tail' depends on axioms: [propext]
+'ConditionalFourier.probability_margin' does not depend on any axioms

@@ -1,6 +1,299 @@
 # Collatz project memory
 
 Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
+after the universal finite coefficient-stopping certificate.
+
+STATUS: ACTIVE. The full goal remains to prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. Previous
+turn and this turn: progress. This turn proves a finite-horizon
+equivalence for every positive start above one, not eventual descent
+of every source. It also gives a written comparison of two conditioned
+laws. All of this turn's jobs are terminal; no live handle remains.
+
+2026-11-21 LATEST MILESTONE: EXACT SURVIVOR CONDITIONING THROUGH 19,456
+
+New artifacts:
+- docs/COEFFICIENT-STOPPING.md
+- lean/CoefficientStopping.lean
+- verify_coefficient_stopping.py
+- results/coefficient-stopping/{verification.json,axioms.txt}
+README and ATTEMPT, including reproduction, are updated. The preceding
+Fourier artifacts remain unchanged by this turn and their8 hashes were
+authenticated. No external computational verification interval is used.
+
+UNIVERSAL FINITE THEOREM (with native dependencies):
+For EVERY positive integer x>1 and every s<=19456,
+  [T^i(x)>=x for all i<=s] IFF [3^J_i(x)>=2^i for all i<=s],
+where T is shortcut Collatz and J_i counts odd inputs before time i.
+Equivalently, a first coefficient drop by time19456 is the first actual
+descent. Nothing asserts that every source has a drop by then, that
+every source eventually has one, or that the statement fails at19457.
+The source1 must be excluded: its coefficient drops at2 without actual
+descent. The theorem does not resolve the full CST conjecture or Collatz.
+
+THE EXACT REDUCTION:
+At a first coefficient drop t with j=J_t(x), every earlier prefix has
+2^i<=3^J_i. The integer affine numerator satisfies
+  2^t*T^t(x)=3^j*x+B_t,
+  B_t=sum_(odd positions i<t) 2^i*3^(j-J_i-1),
+  3*B_t<=j*3^j.
+The last bound is kernel proved using the actual prefix hypotheses.
+If actual descent fails at t, then
+  3*(2^t-3^j)*x<=j*3^j,
+  x<=floor(j*3^j/(3*(2^t-3^j))).
+The quotient increases with j below the contracting threshold. Define
+  j_t=floor(t*log_3(2)),
+  K_s=max_(1<=t<=s) floor(j_t*3^j_t/(3*(2^t-3^j_t))).
+Its exactly checked maximum through19456 is13814799, attained at
+t18403,j11611. A linear-time Lean sweep maintains q=3^j<p<=3q, doubles
+p and increases j by at most one. Its soundness covers EVERY eligible j.
+Python independently uses binary search in a table of powers of three.
+
+CERTIFICATES AND AUDIT:
+1. Native cutoff_19456 checks all times1..19456 with the strict
+   comparison j*3^j<3*(13814799+1)*(2^t-3^j).
+2. Native small_13814799 checks every start2..13814799. It stops at
+   first coefficient drop and requires actual descent. Fuel1024;
+   exhaustion is failure. Kernel scanCST_sound, scanCST_first and
+   rangeCST_at prove the meaning of these finite checks.
+3. Generic bounded_CST and survival_equivalence combine the two.
+   CST_through_19456 and survivors_through_19456 are instantiated
+   universal theorems, and RETAIN BOTH native evaluation axioms.
+There are21 audited roots:17 kernel-only generic proofs,2 native
+finite certificates, and2 native-dependent universal consequences.
+Generic axioms are only standard propext/Quot.sound/Classical.choice.
+The two extra axiom names are exactly
+  CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1
+  CoefficientStopping.small_13814799._native.native_decide.ax_1_1.
+Do not call the numerical universal result kernel-only.
+Fresh sequential builds of CollatzAffine and CoefficientStopping passed
+on Lean4.33.1, compiler819816b2e0a3bf405af45ae5c7af2491d8f5bee6. The final
+verifier authenticated and reused those same successful objects; the
+source/object/compiler receipt is embedded in its record. Development
+cache: /tmp/collatz-coefficient-stopping. Default reproduction rebuilds.
+
+INDEPENDENT PYTHON REPLAY:
+- All13814798 starts2..13814799, stopping at first ACTUAL descent and
+  rejecting any earlier coefficient drop.48233504 shortcut steps;
+  zero disagreements. Maximum first descent287, first attained at
+  start13421671. Last full replay took9.281seconds.
+- 19456 cutoff rows;20882 separate monotonicity comparisons.
+- 196397 direct prefix/affine cases and63421 first crossings, checking
+  the numerator bound; the only non-descending first crossing is(1,2),
+  explicitly outside the theorem.
+- Independent coefficient-word DP through256. Counts at12,16,20,24
+  exactly match the four earlier actual survivor censuses. At32,64,
+  counts41347483 and27542195013871668; larger exact counts in record.
+- Exact binomial-tail sum at19456 with minimum endpoint odd count12276
+  is less than10^-295 (decimal illustration8.0367994446434e-296).
+Final verification passed2026-11-20T23:40:17.891161+00:00. All7 manifest
+hashes authenticated. Reproduce:
+  python3 verify_coefficient_stopping.py --threads 16
+Optional --cache accepts only matching successful build receipts.
+
+WRITTEN DENSITY AND ALL-HORIZON CONDITIONING DEDUCTIONS:
+Parity words label residues modulo2^s, so coefficient-survivor word
+count W_s gives natural density W_s/2^s. The numerical theorem makes
+the actual survivor SET exactly these classes for x>1,s<=19456.
+Even without the finite certificates, the reduction bounds the global
+discrepancy set at each fixed s by finitely many starts belowK_s, so
+the same natural-density formula already holds at EVERY fixed s.
+The positive density bound10^-295 is NOT a pointwise exclusion, and
+the all-odd source2^s-1 proves the survivor set is nonempty.
+
+At ANY s>=2, within2<=x<2^s let A_s be actual survivors and G_s be
+coefficient survivors. Then G_s is contained in A_s, and
+  A_s\G_s is contained in[2,K_s].
+Thus TV(Unif A_s,Unif G_s)=|A_s\G_s|/|A_s|<=K_s/|G_s|.
+The same bound applies to EVERY deterministic future observable,
+including a parity block of arbitrary length, by pushforward.
+For s<=19456 the new finite theorem makes this distance exactly zero.
+
+For the asymptotic bound ONLY, use the local WRITTEN logarithm theorem
+in EXPLICIT-LOG-GAP.md. Let lambda=t*log2-j*log3>0. The cutoff is
+j/[3*(exp(lambda)-1)]. Contracting pairs have11j<7t because3^7>2^11.
+If t<2j and t>=10^4000, the local theorem gives lambda>t^(-21/5),
+hence cutoff<t^(26/5)/3. If t>=2j then lambda>=t*log(4/3)/2 and the
+bound is smaller. Finitely many smaller t are absorbed in a constant:
+  K_s=O(s^(26/5)).
+This is not a new kernel analytic theorem or a finite-test extrapolation.
+
+Put theta=log_3(2), h=H_2(theta). Rotating any word with ceil(theta*s)
+ones after a minimum partial sum gives a coefficient survivor, with
+at most s preimages. Endpoint counting gives the other inequality:
+  binom(s,ceil(theta*s))/s <=|G_s|<=sum_(j>=ceil(theta*s))binom(s,j).
+Stirling and a geometric tail bound give lower2^(h*s)*s^(-3/2) and
+upper2^(h*s)*s^(-1/2), up to constants. Therefore the WRITTEN result is
+  TV(Unif A_s,Unif G_s)=O(s^(67/10)*2^(-h*s)).
+This replaces actual survival by coefficient survival at the dyadic
+source scale, NOT by independent fair bits or unrestricted geometric
+gaps. It does not solve conditional binary mixing or force a drop.
+
+EXTERNAL CONTEXT:
+Normal web search was used under the user's standing fallback permission
+because Tavily's extraction had dropped mathematical equations. Read
+Rozier/Terracol's primary arXiv2502.00948v2, Sections1 and4, for CST and
+paradoxical-prefix context. No theorem/computational range from it is
+assumed by the finite Lean result. No novelty claim. The later Niu note
+was inspected as context, but none of its claims are proof inputs.
+No installations, credentials, agents, staging, commits or Git writes.
+
+CONCURRENT WORK / NEXT ACTION:
+PowerSavingDescent.lean, verify_power_saving_descent.py, the new
+docs/POWER-SAVING-DESCENT.md and results/power-saving-descent appeared
+from concurrent work. They were read-only here and left untouched.
+The note states a WRITTEN fixed-total collision transfer, recursive
+power-saving descent below x^theta for every theta>0, and a subpower
+minimum bound with exponent gamma>~0.7487, without Tao mixing. The
+Section9 review field still contained REVIEW-STATUS-PLACEHOLDER at the
+last read. Inspect its newest state before relying on it or attributing
+its work; this turn does not certify its asymptotic claims.
+The full individual-orbit gap remains: no proof forces eventual
+coefficient descent or excludes both cycles and escape. Study the new
+power-saving note and the precise G_s conditional binary law next.
+
+HEAD at final read:adbfb3a. The staged-entry SHA256 remains
+db70a99dc91fd732e85e8b47a79bb2238703e2f4c6dbd5cb53a468a16ac50f98.
+The index and all concurrent work were preserved. Use
+--no-optional-locks for Git reads. These artifacts are unstaged here.
+
+--- PREVIOUS HEADER, 2026-11-21 (conditioned Fourier obstruction) ---
+
+Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
+after the conditioned Fourier obstruction milestone.
+
+STATUS: ACTIVE. The full goal remains to prove or disprove the
+positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. This turn
+established a written obstruction to a proposed uniform estimate, not
+universal descent or an infinite counterexample. Previous turn and this
+turn: progress, not completion or external blockage. All of this turn's
+verification jobs are terminal; there is no live handle to poll.
+
+2026-11-21 LATEST MILESTONE: LARGE CONDITIONAL FOURIER COEFFICIENT
+
+Artifacts:
+- docs/CONDITIONAL-FOURIER-OBSTRUCTION.md
+- lean/ConditionalFourier.lean
+- verify_conditional_fourier.py
+- results/conditional-fourier/{verification.json,axioms.txt}
+README and ATTEMPT, including its reproduction command, are updated.
+The probability and complex-analysis argument is WRITTEN and has no
+independent review. Nine supporting arithmetic roots are KERNEL proofs.
+Exact finite Python checks are separate evidence, not an infinite proof.
+No native Lean evaluation or new external theorem is used.
+
+THE WRITTEN RESULT AND ITS PRECISE CONDITIONING:
+Choose uniformly a positive gap word w=(a1,...,an) of total t=n+k,
+where n>=16, k>=0, 128*k<=n-1. Put A_j=sum_(i<=j) a_i, A_0=0,
+  B(w)=sum_(j=0)^(n-1) 3^(n-j-1)*2^A_j,
+  q=3^n, F_n=2^(-t)*B mod q,
+  G={w: 2^A_j<=3^j for every 1<=j<=n}.
+Then P(G)>54034/64000>4/5. For the primitive frequency xi=2^t mod q,
+  |E(exp(2*pi*i*xi*F_n/q) | G)| >22558/27017>4/5.
+This rules out decay uniformly over ALL primitive frequencies AND
+fixed totals after imposing coefficient survival. It does NOT disprove
+decay for the geometric law conditioned ONLY on survival, with no total
+fixed. Nor does it address only the near-critical growth ratio: these
+families have k/n<=1/128 and strongly expanding affine multipliers.
+The law is uniform words, equivalently uniform least representatives,
+not uniform all actual integer survivors below a cutoff.
+
+Every G word has a distinct least positive odd representative N_w<2^(t+1).
+Every positive integer in its class mod2^(t+1) stays at least its own
+start through all t shortcut steps. Odd endpoints follow from
+  2^A_j*Syr^j(N)=3^j*N+B_j>=2^A_j*N;
+intervening halving states are at least the later odd endpoint.
+These finite prefixes may subsequently converge. For n=128*k+1, k>=1,
+  #G >(4/5)*binom(129*k,k)>=(4/5)*129^k,
+so the obstruction occurs on exponentially large families.
+
+ELEMENTARY PROOF:
+Write a_i=1+r_i, a uniform weak composition of k into n coordinates.
+With D=n+k-1 and v=k/D, selected joint tails of total h satisfy
+  P(r_i>=h_i for all selected i)=(k)_h/(D)_h<=v^h
+when h<=k, and vanish otherwise. The termwise falling-ratio bound
+is kernel checked. Expanding 2^r=1+sum_(h=1)^r 2^(h-1) then gives
+  E 2^(r1+...+rj) <= ((1-v)/(1-2*v))^j.
+Put a=2/3, Q_j=2^A_j/3^j, rho=2*(n-1)/(3*(n-k-1)), d=n-3*k-1.
+Then Q_j>=a^j and E Q_j<=rho^j. For R=B/3^n=(1/3)*sum_(j<n)Q_j,
+  R>=1-a^n, E R<=1+2*k/d,
+  E|R-1|<=2*k/d+2*a^n.
+If some Q_j>1, then Q_j-a^j>1/3; summing yields
+  P(G^c)<=18*k/d+9*a^(n+1).
+The assumptions imply d>=125*k, d>0 and a^n<1/512, so
+  P(G)>54034/64000, E|R-1|<1274/64000.
+Since xi*F_n=B mod q and 2*pi<7,
+  |E(exp(2*pi*i*R)|G)-1|<7*1274/54034.
+The reverse triangle inequality gives 22558/27017>4/5.
+Infinite geometric sums, conditional expectations and complex estimates
+are not formalized in Lean.
+
+KERNEL AND EXACT VERIFICATION:
+- Fresh sequential Lean4.33.1 builds of SyracuseEnergy and
+  ConditionalFourier passed. Nine roots: tail_factor_cross,
+  falling_ratio, total_ge_length, numerator_baseline, phase_congruence,
+  endpoint_not_below, small_excess_denominator, baseline_tail,
+  probability_margin. Only standard axioms; Classical.choice appears
+  only in small_excess_denominator, probability_margin is axiom-free.
+- Authenticated54 parent hash entries (9 from integer-horizon and its
+  45 authenticated ancestors), then8 new manifest entries.
+- 37,422 falling-ratio/tail-count checks;19,440 small compositions;
+  63 generating-function moment groups;756 joint-tail identities;
+  343 prefix moments;18 mean/path-failure comparisons.
+- 165,124 exact word-phase and affine certificates in families
+  (n,k)=(16,0),(129,1),(257,2),(513,2), with respectively
+  1,128,32893,131325 coefficient survivors. Independently checked
+  geometric-segment numerators against the gap recurrence and moments.
+  1,350 translated actual word replays,421,878 shortcut steps,
+  128 exponential-family count comparisons. Fourier certificates use
+  exact rational moments and2*pi<7, not floating complex sums.
+- Separate actual-survivor census:8,947,708 odd start/height cases,
+  3<=x<2^s for s=12,16,20,24. Survivors226,2114,27328,286581.
+  Four coefficient-count DP comparisons and16 exact binary-law TV
+  checks. At s=24, the next12 bits have TV about0.04697247 from fair.
+  This is a finite observation on a DIFFERENT law from the theorem.
+  Actual and coefficient survivor counts agree in this finite census;
+  no all-time Collatz stopping-time conjecture is inferred or assumed.
+- Final record passed2026-11-20T23:21:51.956904+00:00. Reproduce:
+    python3 verify_conditional_fourier.py --threads 16
+  Default max height24; the last full check took about11 seconds.
+
+WEB CONTEXT AND USER STEERING:
+The user explicitly allowed normal web search if Tavily does not work.
+The tavily-dynamic-search skill was read and disclosed. Tavily search
+worked, but its extraction stripped equations; the normal web tool
+supplied the mathematical source text. Inspected Tao's primary source
+https://arxiv.org/html/1909.03562v7#S7 (version2026-07-16), Proposition7.1,
+paired factors and the renewal/triangle slopes in Section7. This is
+CONTEXT ONLY, not an input to the new theorem. Do not describe a tilted
+version of Tao's estimate as proved. No installation or credential
+access was needed. No subagents were used.
+
+FULL-GOAL LIMIT AND NEXT WORK:
+The obstruction leaves binary-adapted frequencies and the geometric
+law conditioned only on survival open. The finite binary census does
+not establish conditional mixing. Individual positive cycles and
+escape both remain unexcluded. Do not iterate marginally fair blocks
+as though independent of the entire history. The preceding sharp
+integer-horizon UPPER theorem still depends on local WRITTEN premise(J),
+not merely Tao1.14; its support LOWER theorem is unconditional.
+
+CONCURRENT USER WORK:
+The user committed during this turn. HEAD at final read:adbfb3a,
+"updated with latest work from codex and claude". It includes the
+preceding integer-horizon milestone and the first version of this
+turn's new note/Lean file. A later untracked lean/PowerSavingDescent.lean
+appeared; it was inspected read-only and left untouched, and its
+referenced forthcoming note may be relevant next turn. Do not treat
+concurrent files as assistant output or overwrite them. The index was
+preserved; staged-entry SHA256 at this handoff is
+db70a99dc91fd732e85e8b47a79bb2238703e2f4c6dbd5cb53a468a16ac50f98.
+No assistant staging, commits, or Git writes occurred. Use
+--no-optional-locks for further Git reads.
+
+--- PREVIOUS HEADER, 2026-11-21 (integer horizon transition) ---
+
+Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
 after the sharp uniform-integer continuation transition milestone.
 
 STATUS: ACTIVE. The full goal remains to prove or disprove the

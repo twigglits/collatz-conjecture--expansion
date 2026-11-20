@@ -1,0 +1,1077 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Every positive start above one: actual and coefficient survival agree through 19,456 shortcut steps. Generic Lean soundness plus two native finite certificates; independently replayed in Python. No eventual-drop theorem.",
+  "kernel_and_native": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 21,
+    "kernel_only_roots": 17,
+    "native_certificate_roots": [
+      "cutoff_19456",
+      "small_13814799"
+    ],
+    "derived_native_roots": [
+      "CST_through_19456",
+      "survivors_through_19456"
+    ],
+    "axioms": {
+      "orbit_snoc": [],
+      "weight_snoc": [
+        "propext"
+      ],
+      "weight_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shortcut_exact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "numerator_snoc": [
+        "Quot.sound",
+        "propext"
+      ],
+      "first_drop_numerator": [
+        "Quot.sound",
+        "propext"
+      ],
+      "first_drop_obstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "failure_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "current_cutoff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cutoffScan_sound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cutoff_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scanCST_sound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rangeCST_at": [
+        "Quot.sound",
+        "propext"
+      ],
+      "scanCST_first": [
+        "Quot.sound",
+        "propext"
+      ],
+      "checked_first_drop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bounded_CST": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "survival_equivalence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cutoff_19456": [
+        "CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1"
+      ],
+      "small_13814799": [
+        "CoefficientStopping.small_13814799._native.native_decide.ax_1_1"
+      ],
+      "CST_through_19456": [
+        "Classical.choice",
+        "CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1",
+        "CoefficientStopping.small_13814799._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ],
+      "survivors_through_19456": [
+        "Classical.choice",
+        "CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1",
+        "CoefficientStopping.small_13814799._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "authenticated_build_reuse": true,
+    "build_receipt": {
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "inputs": {
+        "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
+        "lean/CoefficientStopping.lean": "221b8590c98b6544c5411431c2a4d7c23ffd122035fb9b00226272dbac715dfa"
+      },
+      "objects": {
+        "CollatzAffine.olean": "ad724c5b74bc37d176a26decc50040de8474b6b841c5894eb769f4844c8e19a0",
+        "CoefficientStopping.olean": "728b5ec51414ba5e8713f562ed34bb9606d87e4c8547e008328fb1fa3fca9b81"
+      },
+      "successful_sequential_builds": [
+        "CollatzAffine",
+        "CoefficientStopping"
+      ],
+      "build_evidence": "Completed exec commands, including native certificates, exit code 0."
+    },
+    "elapsed_seconds": 0.199
+  },
+  "cutoff_replay": {
+    "time_rows": 19456,
+    "monotonicity_pairs": 20882,
+    "maximum_cutoff": 13814799,
+    "record_rows": [
+      {
+        "time": 2,
+        "odd_count": 1,
+        "cutoff": 1
+      },
+      {
+        "time": 5,
+        "odd_count": 3,
+        "cutoff": 5
+      },
+      {
+        "time": 8,
+        "odd_count": 5,
+        "cutoff": 31
+      },
+      {
+        "time": 27,
+        "odd_count": 17,
+        "cutoff": 144
+      },
+      {
+        "time": 46,
+        "odd_count": 29,
+        "cutoff": 381
+      },
+      {
+        "time": 65,
+        "odd_count": 41,
+        "cutoff": 1185
+      },
+      {
+        "time": 149,
+        "odd_count": 94,
+        "cutoff": 3326
+      },
+      {
+        "time": 233,
+        "odd_count": 147,
+        "cutoff": 6700
+      },
+      {
+        "time": 317,
+        "odd_count": 200,
+        "cutoff": 12790
+      },
+      {
+        "time": 401,
+        "odd_count": 253,
+        "cutoff": 27071
+      },
+      {
+        "time": 485,
+        "odd_count": 306,
+        "cutoff": 99729
+      },
+      {
+        "time": 1539,
+        "odd_count": 971,
+        "cutoff": 330587
+      },
+      {
+        "time": 2593,
+        "odd_count": 1636,
+        "cutoff": 583014
+      },
+      {
+        "time": 3647,
+        "odd_count": 2301,
+        "cutoff": 860179
+      },
+      {
+        "time": 4701,
+        "odd_count": 2966,
+        "cutoff": 1165905
+      },
+      {
+        "time": 5755,
+        "odd_count": 3631,
+        "cutoff": 1504843
+      },
+      {
+        "time": 6809,
+        "odd_count": 4296,
+        "cutoff": 1882715
+      },
+      {
+        "time": 7863,
+        "odd_count": 4961,
+        "cutoff": 2306635
+      },
+      {
+        "time": 8917,
+        "odd_count": 5626,
+        "cutoff": 2785564
+      },
+      {
+        "time": 9971,
+        "odd_count": 6291,
+        "cutoff": 3330949
+      },
+      {
+        "time": 11025,
+        "odd_count": 6956,
+        "cutoff": 3957649
+      },
+      {
+        "time": 12079,
+        "odd_count": 7621,
+        "cutoff": 4685312
+      },
+      {
+        "time": 13133,
+        "odd_count": 8286,
+        "cutoff": 5540466
+      },
+      {
+        "time": 14187,
+        "odd_count": 8951,
+        "cutoff": 6559828
+      },
+      {
+        "time": 15241,
+        "odd_count": 9616,
+        "cutoff": 7795714
+      },
+      {
+        "time": 16295,
+        "odd_count": 10281,
+        "cutoff": 9325297
+      },
+      {
+        "time": 17349,
+        "odd_count": 10946,
+        "cutoff": 11267375
+      },
+      {
+        "time": 18403,
+        "odd_count": 11611,
+        "cutoff": 13814799
+      }
+    ],
+    "scope": "Exact finite power comparisons, not an all-horizon CST claim."
+  },
+  "independent_python": {
+    "starts": 13814798,
+    "inclusive_range": [
+      2,
+      13814799
+    ],
+    "shortcut_steps": 48233504,
+    "max_first_descent": 287,
+    "first_start_attaining_max": 13421671,
+    "fuel_limit": 1024,
+    "coefficient_actual_disagreements": 0,
+    "histogram": [
+      {
+        "time": 1,
+        "odd_count": 0,
+        "count": 6907399
+      },
+      {
+        "time": 2,
+        "odd_count": 1,
+        "count": 3453699
+      },
+      {
+        "time": 4,
+        "odd_count": 2,
+        "count": 863425
+      },
+      {
+        "time": 5,
+        "odd_count": 3,
+        "count": 863425
+      },
+      {
+        "time": 7,
+        "odd_count": 4,
+        "count": 323786
+      },
+      {
+        "time": 8,
+        "odd_count": 5,
+        "count": 377748
+      },
+      {
+        "time": 10,
+        "odd_count": 6,
+        "count": 161892
+      },
+      {
+        "time": 12,
+        "odd_count": 7,
+        "count": 101183
+      },
+      {
+        "time": 13,
+        "odd_count": 8,
+        "count": 143341
+      },
+      {
+        "time": 15,
+        "odd_count": 9,
+        "count": 72937
+      },
+      {
+        "time": 16,
+        "odd_count": 10,
+        "count": 100337
+      },
+      {
+        "time": 18,
+        "odd_count": 11,
+        "count": 50661
+      },
+      {
+        "time": 20,
+        "odd_count": 12,
+        "count": 34955
+      },
+      {
+        "time": 21,
+        "odd_count": 13,
+        "count": 52995
+      },
+      {
+        "time": 23,
+        "odd_count": 14,
+        "count": 29057
+      },
+      {
+        "time": 24,
+        "odd_count": 15,
+        "count": 41956
+      },
+      {
+        "time": 26,
+        "odd_count": 16,
+        "count": 22262
+      },
+      {
+        "time": 27,
+        "odd_count": 17,
+        "count": 32225
+      },
+      {
+        "time": 29,
+        "odd_count": 18,
+        "count": 17136
+      },
+      {
+        "time": 31,
+        "odd_count": 19,
+        "count": 12234
+      },
+      {
+        "time": 32,
+        "odd_count": 20,
+        "count": 19292
+      },
+      {
+        "time": 34,
+        "odd_count": 21,
+        "count": 10799
+      },
+      {
+        "time": 35,
+        "odd_count": 22,
+        "count": 16263
+      },
+      {
+        "time": 37,
+        "odd_count": 23,
+        "count": 8912
+      },
+      {
+        "time": 39,
+        "odd_count": 24,
+        "count": 6483
+      },
+      {
+        "time": 40,
+        "odd_count": 25,
+        "count": 10413
+      },
+      {
+        "time": 42,
+        "odd_count": 26,
+        "count": 5911
+      },
+      {
+        "time": 43,
+        "odd_count": 27,
+        "count": 9024
+      },
+      {
+        "time": 45,
+        "odd_count": 28,
+        "count": 4956
+      },
+      {
+        "time": 46,
+        "odd_count": 29,
+        "count": 7410
+      },
+      {
+        "time": 48,
+        "odd_count": 30,
+        "count": 4103
+      },
+      {
+        "time": 50,
+        "odd_count": 31,
+        "count": 3044
+      },
+      {
+        "time": 51,
+        "odd_count": 32,
+        "count": 4951
+      },
+      {
+        "time": 53,
+        "odd_count": 33,
+        "count": 2832
+      },
+      {
+        "time": 54,
+        "odd_count": 34,
+        "count": 4327
+      },
+      {
+        "time": 56,
+        "odd_count": 35,
+        "count": 2482
+      },
+      {
+        "time": 58,
+        "odd_count": 36,
+        "count": 1770
+      },
+      {
+        "time": 59,
+        "odd_count": 37,
+        "count": 2950
+      },
+      {
+        "time": 61,
+        "odd_count": 38,
+        "count": 1715
+      },
+      {
+        "time": 62,
+        "odd_count": 39,
+        "count": 2657
+      },
+      {
+        "time": 64,
+        "odd_count": 40,
+        "count": 1461
+      },
+      {
+        "time": 65,
+        "odd_count": 41,
+        "count": 2215
+      },
+      {
+        "time": 67,
+        "odd_count": 42,
+        "count": 1288
+      },
+      {
+        "time": 69,
+        "odd_count": 43,
+        "count": 974
+      },
+      {
+        "time": 70,
+        "odd_count": 44,
+        "count": 1567
+      },
+      {
+        "time": 72,
+        "odd_count": 45,
+        "count": 965
+      },
+      {
+        "time": 73,
+        "odd_count": 46,
+        "count": 1383
+      },
+      {
+        "time": 75,
+        "odd_count": 47,
+        "count": 786
+      },
+      {
+        "time": 77,
+        "odd_count": 48,
+        "count": 595
+      },
+      {
+        "time": 78,
+        "odd_count": 49,
+        "count": 999
+      },
+      {
+        "time": 80,
+        "odd_count": 50,
+        "count": 585
+      },
+      {
+        "time": 81,
+        "odd_count": 51,
+        "count": 922
+      },
+      {
+        "time": 83,
+        "odd_count": 52,
+        "count": 515
+      },
+      {
+        "time": 85,
+        "odd_count": 53,
+        "count": 389
+      },
+      {
+        "time": 86,
+        "odd_count": 54,
+        "count": 645
+      },
+      {
+        "time": 88,
+        "odd_count": 55,
+        "count": 385
+      },
+      {
+        "time": 89,
+        "odd_count": 56,
+        "count": 592
+      },
+      {
+        "time": 91,
+        "odd_count": 57,
+        "count": 376
+      },
+      {
+        "time": 92,
+        "odd_count": 58,
+        "count": 546
+      },
+      {
+        "time": 94,
+        "odd_count": 59,
+        "count": 307
+      },
+      {
+        "time": 96,
+        "odd_count": 60,
+        "count": 231
+      },
+      {
+        "time": 97,
+        "odd_count": 61,
+        "count": 387
+      },
+      {
+        "time": 99,
+        "odd_count": 62,
+        "count": 228
+      },
+      {
+        "time": 100,
+        "odd_count": 63,
+        "count": 358
+      },
+      {
+        "time": 102,
+        "odd_count": 64,
+        "count": 188
+      },
+      {
+        "time": 104,
+        "odd_count": 65,
+        "count": 139
+      },
+      {
+        "time": 105,
+        "odd_count": 66,
+        "count": 259
+      },
+      {
+        "time": 107,
+        "odd_count": 67,
+        "count": 140
+      },
+      {
+        "time": 108,
+        "odd_count": 68,
+        "count": 231
+      },
+      {
+        "time": 110,
+        "odd_count": 69,
+        "count": 116
+      },
+      {
+        "time": 111,
+        "odd_count": 70,
+        "count": 202
+      },
+      {
+        "time": 113,
+        "odd_count": 71,
+        "count": 92
+      },
+      {
+        "time": 115,
+        "odd_count": 72,
+        "count": 78
+      },
+      {
+        "time": 116,
+        "odd_count": 73,
+        "count": 123
+      },
+      {
+        "time": 118,
+        "odd_count": 74,
+        "count": 68
+      },
+      {
+        "time": 119,
+        "odd_count": 75,
+        "count": 121
+      },
+      {
+        "time": 121,
+        "odd_count": 76,
+        "count": 76
+      },
+      {
+        "time": 123,
+        "odd_count": 77,
+        "count": 64
+      },
+      {
+        "time": 124,
+        "odd_count": 78,
+        "count": 86
+      },
+      {
+        "time": 126,
+        "odd_count": 79,
+        "count": 53
+      },
+      {
+        "time": 127,
+        "odd_count": 80,
+        "count": 79
+      },
+      {
+        "time": 129,
+        "odd_count": 81,
+        "count": 60
+      },
+      {
+        "time": 130,
+        "odd_count": 82,
+        "count": 88
+      },
+      {
+        "time": 132,
+        "odd_count": 83,
+        "count": 48
+      },
+      {
+        "time": 134,
+        "odd_count": 84,
+        "count": 43
+      },
+      {
+        "time": 135,
+        "odd_count": 85,
+        "count": 67
+      },
+      {
+        "time": 137,
+        "odd_count": 86,
+        "count": 44
+      },
+      {
+        "time": 138,
+        "odd_count": 87,
+        "count": 67
+      },
+      {
+        "time": 140,
+        "odd_count": 88,
+        "count": 50
+      },
+      {
+        "time": 142,
+        "odd_count": 89,
+        "count": 22
+      },
+      {
+        "time": 143,
+        "odd_count": 90,
+        "count": 45
+      },
+      {
+        "time": 145,
+        "odd_count": 91,
+        "count": 34
+      },
+      {
+        "time": 146,
+        "odd_count": 92,
+        "count": 50
+      },
+      {
+        "time": 148,
+        "odd_count": 93,
+        "count": 28
+      },
+      {
+        "time": 149,
+        "odd_count": 94,
+        "count": 33
+      },
+      {
+        "time": 151,
+        "odd_count": 95,
+        "count": 24
+      },
+      {
+        "time": 153,
+        "odd_count": 96,
+        "count": 25
+      },
+      {
+        "time": 154,
+        "odd_count": 97,
+        "count": 29
+      },
+      {
+        "time": 156,
+        "odd_count": 98,
+        "count": 17
+      },
+      {
+        "time": 157,
+        "odd_count": 99,
+        "count": 27
+      },
+      {
+        "time": 159,
+        "odd_count": 100,
+        "count": 9
+      },
+      {
+        "time": 161,
+        "odd_count": 101,
+        "count": 10
+      },
+      {
+        "time": 162,
+        "odd_count": 102,
+        "count": 14
+      },
+      {
+        "time": 164,
+        "odd_count": 103,
+        "count": 13
+      },
+      {
+        "time": 165,
+        "odd_count": 104,
+        "count": 16
+      },
+      {
+        "time": 167,
+        "odd_count": 105,
+        "count": 8
+      },
+      {
+        "time": 169,
+        "odd_count": 106,
+        "count": 6
+      },
+      {
+        "time": 170,
+        "odd_count": 107,
+        "count": 11
+      },
+      {
+        "time": 172,
+        "odd_count": 108,
+        "count": 2
+      },
+      {
+        "time": 173,
+        "odd_count": 109,
+        "count": 10
+      },
+      {
+        "time": 175,
+        "odd_count": 110,
+        "count": 11
+      },
+      {
+        "time": 176,
+        "odd_count": 111,
+        "count": 14
+      },
+      {
+        "time": 178,
+        "odd_count": 112,
+        "count": 13
+      },
+      {
+        "time": 180,
+        "odd_count": 113,
+        "count": 8
+      },
+      {
+        "time": 181,
+        "odd_count": 114,
+        "count": 11
+      },
+      {
+        "time": 183,
+        "odd_count": 115,
+        "count": 9
+      },
+      {
+        "time": 184,
+        "odd_count": 116,
+        "count": 12
+      },
+      {
+        "time": 186,
+        "odd_count": 117,
+        "count": 2
+      },
+      {
+        "time": 188,
+        "odd_count": 118,
+        "count": 4
+      },
+      {
+        "time": 189,
+        "odd_count": 119,
+        "count": 2
+      },
+      {
+        "time": 191,
+        "odd_count": 120,
+        "count": 3
+      },
+      {
+        "time": 192,
+        "odd_count": 121,
+        "count": 4
+      },
+      {
+        "time": 194,
+        "odd_count": 122,
+        "count": 3
+      },
+      {
+        "time": 195,
+        "odd_count": 123,
+        "count": 3
+      },
+      {
+        "time": 197,
+        "odd_count": 124,
+        "count": 2
+      },
+      {
+        "time": 199,
+        "odd_count": 125,
+        "count": 1
+      },
+      {
+        "time": 200,
+        "odd_count": 126,
+        "count": 4
+      },
+      {
+        "time": 202,
+        "odd_count": 127,
+        "count": 2
+      },
+      {
+        "time": 203,
+        "odd_count": 128,
+        "count": 6
+      },
+      {
+        "time": 205,
+        "odd_count": 129,
+        "count": 1
+      },
+      {
+        "time": 208,
+        "odd_count": 131,
+        "count": 2
+      },
+      {
+        "time": 211,
+        "odd_count": 133,
+        "count": 1
+      },
+      {
+        "time": 213,
+        "odd_count": 134,
+        "count": 2
+      },
+      {
+        "time": 214,
+        "odd_count": 135,
+        "count": 3
+      },
+      {
+        "time": 218,
+        "odd_count": 137,
+        "count": 1
+      },
+      {
+        "time": 219,
+        "odd_count": 138,
+        "count": 2
+      },
+      {
+        "time": 221,
+        "odd_count": 139,
+        "count": 1
+      },
+      {
+        "time": 222,
+        "odd_count": 140,
+        "count": 3
+      },
+      {
+        "time": 224,
+        "odd_count": 141,
+        "count": 2
+      },
+      {
+        "time": 229,
+        "odd_count": 144,
+        "count": 1
+      },
+      {
+        "time": 230,
+        "odd_count": 145,
+        "count": 1
+      },
+      {
+        "time": 245,
+        "odd_count": 154,
+        "count": 1
+      },
+      {
+        "time": 246,
+        "odd_count": 155,
+        "count": 1
+      },
+      {
+        "time": 287,
+        "odd_count": 181,
+        "count": 1
+      }
+    ],
+    "elapsed_seconds": 9.281
+  },
+  "word_checks": {
+    "direct_prefix_cases": 196397,
+    "first_crossings": 63421,
+    "excluded_start_one_failure": [
+      [
+        1,
+        2
+      ]
+    ],
+    "dp_depth": 256,
+    "earlier_census_comparisons": 4,
+    "rows": [
+      {
+        "time": 12,
+        "coefficient_surviving_words": 226
+      },
+      {
+        "time": 16,
+        "coefficient_surviving_words": 2114
+      },
+      {
+        "time": 20,
+        "coefficient_surviving_words": 27328
+      },
+      {
+        "time": 24,
+        "coefficient_surviving_words": 286581
+      },
+      {
+        "time": 32,
+        "coefficient_surviving_words": 41347483
+      },
+      {
+        "time": 64,
+        "coefficient_surviving_words": 27542195013871668
+      },
+      {
+        "time": 128,
+        "coefficient_surviving_words": 23744222584883638495407855640356220
+      },
+      {
+        "time": 256,
+        "coefficient_surviving_words": 37933744616918826336506027646167154052909131283110018145640477926649259
+      }
+    ]
+  },
+  "density_bound": {
+    "horizon": 19456,
+    "minimum_endpoint_odd_count": 12276,
+    "binomial_tail_numerator_sha256": "a8cc706a9bcdb09ea595c0b39fe71ac4c476cb40261d588e3be542ad8b3a8698",
+    "denominator_power_of_two": 19456,
+    "strict_upper_power_of_ten": -295,
+    "decimal_illustration": "8.03679944464342256482360683218E-296",
+    "scope": "Written periodic-density deduction from the finite Lean theorem; exact Python binomial sum. Positive density bound is not zero."
+  },
+  "parent_hashes_authenticated": 8,
+  "asymptotic_scope": "The all-horizon conditioning comparison and the polynomial cutoff implication of the local logarithm theorem are written, not checked by the finite certificate.",
+  "verified_at_utc": "2026-11-20T23:40:17.891161+00:00",
+  "sha256": {
+    "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
+    "lean/CoefficientStopping.lean": "221b8590c98b6544c5411431c2a4d7c23ffd122035fb9b00226272dbac715dfa",
+    "verify_coefficient_stopping.py": "e9660cf9873475cf46f878ecbe5282437856722ed5e6cb985cbedf9bce578f48",
+    "docs/COEFFICIENT-STOPPING.md": "30452f6b1d452f1e3d8bfdc2f545daa378ce9d0417d3fab935f3631dfc96abc2",
+    "docs/EXPLICIT-LOG-GAP.md": "3dc71a12650ad08794fc1f82ae93b0e86177f03d1743b10cce700af37b723d3c",
+    "results/coefficient-stopping/axioms.txt": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+    "results/conditional-fourier/verification.json": "fe3aa1d972b5d7223c2e4e1587de9e3b2bdeb054b424905b5db935946b06a09b"
+  }
+}

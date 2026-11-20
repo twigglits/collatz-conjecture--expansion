@@ -1,0 +1,581 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Kernel finite arithmetic and exact finite Python checks of the counting lemmas. The binomial tail bound, the unrolled recursion and every asymptotic statement are written mathematics with no independent review recorded here. No mixing theorem is used.",
+  "cited_kernel_roots": {
+    "syracuse_energy_roots": [
+      "fixed_total_injective",
+      "ranked_square_bound",
+      "append_outer"
+    ],
+    "profinite_roots": [
+      "iter_class",
+      "iter_bound",
+      "iter_horizon"
+    ]
+  },
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 8,
+    "axioms": {
+      "collision_congruence": [
+        "propext"
+      ],
+      "mark_image_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "scale_bound": [
+        "propext"
+      ],
+      "two_mul_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cross_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cauchy_schwarz_list": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transfer_square": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transfer_bound": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 0.678
+  },
+  "words": {
+    "max_total": 18,
+    "words": 262143,
+    "fixed_total_groups": 171,
+    "nonempty_fibres": 146253,
+    "append_recursions": 262143,
+    "largest_collision_to_bound_ratio": "9/20",
+    "diagonal_energy_partial_sums": [
+      {
+        "n": 1,
+        "partial_diagonal_energy": "68719476735/68719476736",
+        "bound": "5/3"
+      },
+      {
+        "n": 2,
+        "partial_diagonal_energy": "68753039193/68719476736",
+        "bound": "7/3"
+      },
+      {
+        "n": 3,
+        "partial_diagonal_energy": "17361135891/17179869184",
+        "bound": "3"
+      },
+      {
+        "n": 4,
+        "partial_diagonal_energy": "17616264507/17179869184",
+        "bound": "11/3"
+      },
+      {
+        "n": 5,
+        "partial_diagonal_energy": "35859320217/34359738368",
+        "bound": "13/3"
+      },
+      {
+        "n": 6,
+        "partial_diagonal_energy": "36554279805/34359738368",
+        "bound": "5"
+      },
+      {
+        "n": 7,
+        "partial_diagonal_energy": "290623869/268435456",
+        "bound": "17/3"
+      },
+      {
+        "n": 8,
+        "partial_diagonal_energy": "9392655429/8589934592",
+        "bound": "19/3"
+      },
+      {
+        "n": 9,
+        "partial_diagonal_energy": "37350244287/34359738368",
+        "bound": "7"
+      },
+      {
+        "n": 10,
+        "partial_diagonal_energy": "36266419575/34359738368",
+        "bound": "23/3"
+      },
+      {
+        "n": 11,
+        "partial_diagonal_energy": "2129838381/2147483648",
+        "bound": "25/3"
+      },
+      {
+        "n": 12,
+        "partial_diagonal_energy": "15210372861/17179869184",
+        "bound": "9"
+      }
+    ]
+  },
+  "moments": {
+    "enumerated_coefficients_compared": 171,
+    "tilted_first_moment_rows": [
+      {
+        "n": 1,
+        "series_total": 220,
+        "limit": "1/3",
+        "gap_below_limit_float": 1.1740339428947112e-133
+      },
+      {
+        "n": 2,
+        "series_total": 220,
+        "limit": "2/3",
+        "gap_below_limit_float": 5.934729841099874e-67
+      },
+      {
+        "n": 3,
+        "series_total": 220,
+        "limit": "1",
+        "gap_below_limit_float": 1.317510024724172e-64
+      },
+      {
+        "n": 4,
+        "series_total": 220,
+        "limit": "4/3",
+        "gap_below_limit_float": 1.4559672719170321e-62
+      },
+      {
+        "n": 5,
+        "series_total": 220,
+        "limit": "5/3",
+        "gap_below_limit_float": 1.0678857920397656e-60
+      },
+      {
+        "n": 6,
+        "series_total": 220,
+        "limit": "2",
+        "gap_below_limit_float": 5.848143913137179e-59
+      },
+      {
+        "n": 7,
+        "series_total": 220,
+        "limit": "7/3",
+        "gap_below_limit_float": 2.550656808375198e-57
+      },
+      {
+        "n": 8,
+        "series_total": 220,
+        "limit": "8/3",
+        "gap_below_limit_float": 9.228846391419672e-56
+      },
+      {
+        "n": 9,
+        "series_total": 220,
+        "limit": "3",
+        "gap_below_limit_float": 2.849249869823965e-54
+      },
+      {
+        "n": 10,
+        "series_total": 220,
+        "limit": "10/3",
+        "gap_below_limit_float": 7.662103959388882e-53
+      },
+      {
+        "n": 11,
+        "series_total": 220,
+        "limit": "11/3",
+        "gap_below_limit_float": 1.8231865630344956e-51
+      },
+      {
+        "n": 12,
+        "series_total": 220,
+        "limit": "4",
+        "gap_below_limit_float": 3.886569986789414e-50
+      }
+    ]
+  },
+  "marks": {
+    "max_height": 16,
+    "odd_starts": 65535,
+    "marks_with_n_positive": 680,
+    "extremal_target_set_checks": 46279,
+    "largest_image_collision_to_bound_ratio": "9/20",
+    "rows": [
+      {
+        "s": 1,
+        "marks": 1
+      },
+      {
+        "s": 2,
+        "marks": 2
+      },
+      {
+        "s": 3,
+        "marks": 4
+      },
+      {
+        "s": 4,
+        "marks": 7
+      },
+      {
+        "s": 5,
+        "marks": 11
+      },
+      {
+        "s": 6,
+        "marks": 16
+      },
+      {
+        "s": 7,
+        "marks": 22
+      },
+      {
+        "s": 8,
+        "marks": 29
+      },
+      {
+        "s": 9,
+        "marks": 37
+      },
+      {
+        "s": 10,
+        "marks": 46
+      },
+      {
+        "s": 11,
+        "marks": 56
+      },
+      {
+        "s": 12,
+        "marks": 67
+      },
+      {
+        "s": 13,
+        "marks": 79
+      },
+      {
+        "s": 14,
+        "marks": 92
+      },
+      {
+        "s": 15,
+        "marks": 106
+      },
+      {
+        "s": 16,
+        "marks": 121
+      }
+    ]
+  },
+  "stages": {
+    "max_height": 11,
+    "horizons": [
+      0,
+      3,
+      9
+    ],
+    "zeta": "1/20",
+    "orbit_minimum_comparisons": 6138,
+    "per_mark_stage_bounds": 3930,
+    "per_mark_bounds_with_proper_target": 1880,
+    "summed_stage_inequalities": 342
+  },
+  "recursion": {
+    "scope": "floating-point illustration, not a certificate",
+    "lambda_0": 2.9801703114065097,
+    "gamma_0": 0.7487544698441256,
+    "unrolled_rows": [
+      {
+        "zeta": 0.002,
+        "s": 10000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -0.104,
+        "log2_closed_bound": 42.929
+      },
+      {
+        "zeta": 0.002,
+        "s": 10000,
+        "theta": 0.5,
+        "stages": 4,
+        "J": 4,
+        "log2_recursion": 37.158,
+        "log2_closed_bound": 45.026
+      },
+      {
+        "zeta": 0.002,
+        "s": 10000,
+        "theta": 0.1,
+        "stages": 11,
+        "J": 11,
+        "log2_recursion": 42.024,
+        "log2_closed_bound": 46.493
+      },
+      {
+        "zeta": 0.002,
+        "s": 1000000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -9.387,
+        "log2_closed_bound": 53.577
+      },
+      {
+        "zeta": 0.002,
+        "s": 1000000,
+        "theta": 0.5,
+        "stages": 4,
+        "J": 4,
+        "log2_recursion": 54.008,
+        "log2_closed_bound": 64.368
+      },
+      {
+        "zeta": 0.002,
+        "s": 1000000,
+        "theta": 0.1,
+        "stages": 11,
+        "J": 11,
+        "log2_recursion": 61.934,
+        "log2_closed_bound": 66.423
+      },
+      {
+        "zeta": 0.002,
+        "s": 100000000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -1037.74,
+        "log2_closed_bound": -954.844
+      },
+      {
+        "zeta": 0.002,
+        "s": 100000000,
+        "theta": 0.5,
+        "stages": 4,
+        "J": 4,
+        "log2_recursion": 0.035,
+        "log2_closed_bound": 12.886
+      },
+      {
+        "zeta": 0.002,
+        "s": 100000000,
+        "theta": 0.1,
+        "stages": 11,
+        "J": 11,
+        "log2_recursion": 81.736,
+        "log2_closed_bound": 86.244
+      },
+      {
+        "zeta": 0.01,
+        "s": 10000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -2.597,
+        "log2_closed_bound": 40.436
+      },
+      {
+        "zeta": 0.01,
+        "s": 10000,
+        "theta": 0.5,
+        "stages": 4,
+        "J": 4,
+        "log2_recursion": 37.04,
+        "log2_closed_bound": 44.853
+      },
+      {
+        "zeta": 0.01,
+        "s": 10000,
+        "theta": 0.1,
+        "stages": 12,
+        "J": 12,
+        "log2_recursion": 42.15,
+        "log2_closed_bound": 46.618
+      },
+      {
+        "zeta": 0.01,
+        "s": 1000000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -258.685,
+        "log2_closed_bound": -195.72
+      },
+      {
+        "zeta": 0.01,
+        "s": 1000000,
+        "theta": 0.5,
+        "stages": 4,
+        "J": 4,
+        "log2_recursion": 36.752,
+        "log2_closed_bound": 47.056
+      },
+      {
+        "zeta": 0.01,
+        "s": 1000000,
+        "theta": 0.1,
+        "stages": 12,
+        "J": 12,
+        "log2_recursion": 62.058,
+        "log2_closed_bound": 66.536
+      },
+      {
+        "zeta": 0.01,
+        "s": 100000000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -25967.511,
+        "log2_closed_bound": -25884.615
+      },
+      {
+        "zeta": 0.01,
+        "s": 100000000,
+        "theta": 0.5,
+        "stages": 4,
+        "J": 4,
+        "log2_recursion": -1731.143,
+        "log2_closed_bound": -1718.348
+      },
+      {
+        "zeta": 0.01,
+        "s": 100000000,
+        "theta": 0.1,
+        "stages": 12,
+        "J": 12,
+        "log2_recursion": 80.585,
+        "log2_closed_bound": 85.073
+      },
+      {
+        "zeta": 0.03,
+        "s": 10000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -23.372,
+        "log2_closed_bound": 19.661
+      },
+      {
+        "zeta": 0.03,
+        "s": 10000,
+        "theta": 0.5,
+        "stages": 5,
+        "J": 6,
+        "log2_recursion": 39.118,
+        "log2_closed_bound": 45.212
+      },
+      {
+        "zeta": 0.03,
+        "s": 10000,
+        "theta": 0.1,
+        "stages": 17,
+        "J": 17,
+        "log2_recursion": 42.431,
+        "log2_closed_bound": 47.12
+      },
+      {
+        "zeta": 0.03,
+        "s": 1000000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -2336.166,
+        "log2_closed_bound": -2273.201
+      },
+      {
+        "zeta": 0.03,
+        "s": 1000000,
+        "theta": 0.5,
+        "stages": 5,
+        "J": 5,
+        "log2_recursion": -22.474,
+        "log2_closed_bound": -15.803
+      },
+      {
+        "zeta": 0.03,
+        "s": 1000000,
+        "theta": 0.1,
+        "stages": 17,
+        "J": 17,
+        "log2_recursion": 62.357,
+        "log2_closed_bound": 67.048
+      },
+      {
+        "zeta": 0.03,
+        "s": 100000000,
+        "theta": 0.9,
+        "stages": 1,
+        "J": 1,
+        "log2_recursion": -233715.597,
+        "log2_closed_bound": -233632.7
+      },
+      {
+        "zeta": 0.03,
+        "s": 100000000,
+        "theta": 0.5,
+        "stages": 5,
+        "J": 5,
+        "log2_recursion": -8037.796,
+        "log2_closed_bound": -8029.879
+      },
+      {
+        "zeta": 0.03,
+        "s": 100000000,
+        "theta": 0.1,
+        "stages": 17,
+        "J": 17,
+        "log2_recursion": 81.896,
+        "log2_closed_bound": 86.587
+      }
+    ],
+    "sample_exponents": [
+      {
+        "theta": 0.9,
+        "kappa_float": 0.0044724267615078315,
+        "zeta": 0.0415,
+        "stages": 1
+      },
+      {
+        "theta": 0.75,
+        "kappa_float": 0.00109068286101846,
+        "zeta": 0.0449,
+        "stages": 3
+      },
+      {
+        "theta": 0.5,
+        "kappa_float": 8.223722406827314e-05,
+        "zeta": 0.0302,
+        "stages": 5
+      },
+      {
+        "theta": 0.25,
+        "kappa_float": 1.9706876126893035e-06,
+        "zeta": 0.0187,
+        "stages": 8
+      },
+      {
+        "theta": 0.1,
+        "kappa_float": 2.2723855775877044e-08,
+        "zeta": 0.0127,
+        "stages": 12
+      }
+    ]
+  },
+  "sha256": {
+    "lean/PowerSavingDescent.lean": "6117b4ec905d1246e22434c2a0d9bfbbfc399a602761cc3dfe5bd7de7cfc8e12",
+    "verify_power_saving_descent.py": "3067fa18bbcf7f009647e44a11f9bc180a4015524e7f0bbba810301a6a1c749a",
+    "docs/POWER-SAVING-DESCENT.md": "3fe91fe7a1ccfeb4a00e5d81b4f85bf7b80f992d4a54d6fe2e1f72e3dab40e29",
+    "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
+    "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
+    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd",
+    "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
+    "results/power-saving-descent/axioms.txt": "3863d470e1d1b9a5afc7e6e1784fea0ac6a53ab7bde04b433f238019eceedf27"
+  },
+  "verified_at_utc": "2026-11-20T23:29:33.977712+00:00"
+}

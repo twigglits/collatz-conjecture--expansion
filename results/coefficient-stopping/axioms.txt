@@ -1,0 +1,29 @@
+'CoefficientStopping.orbit_snoc' does not depend on any axioms
+'CoefficientStopping.weight_snoc' depends on axioms: [propext]
+'CoefficientStopping.weight_le' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.shortcut_exact' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.numerator_snoc' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.first_drop_numerator' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.first_drop_obstruction' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.failure_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientStopping.current_cutoff' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.cutoffScan_sound' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.cutoff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientStopping.scanCST_sound' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.rangeCST_at' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.scanCST_first' depends on axioms: [propext, Quot.sound]
+'CoefficientStopping.checked_first_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientStopping.bounded_CST' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientStopping.survival_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientStopping.cutoff_19456' depends on axioms: [CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1]
+'CoefficientStopping.small_13814799' depends on axioms: [CoefficientStopping.small_13814799._native.native_decide.ax_1_1]
+'CoefficientStopping.CST_through_19456' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1,
+ CoefficientStopping.small_13814799._native.native_decide.ax_1_1]
+'CoefficientStopping.survivors_through_19456' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CoefficientStopping.cutoff_19456._native.native_decide.ax_1_1,
+ CoefficientStopping.small_13814799._native.native_decide.ax_1_1]

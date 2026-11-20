@@ -11,8 +11,8 @@ The positive-integer Collatz conjecture remains unresolved.
 The preceding [integer horizon argument](INTEGER-HORIZON-TRANSITION.md)
 showed that ternary smoothing fails after normalizing rare ascending
 totals. One might try to bypass that failure using only Fourier decay.
-The theorem below rules out a uniform primitive-frequency decay estimate
-on all coefficient-surviving histories as well. It gives an explicitly
+The theorem below rules out primitive-frequency decay uniformly over
+fixed totals after imposing coefficient survival. It gives an explicitly
 large coefficient on an exponentially large family of actual positive
 integer prefixes. It does not rule out a suitably restricted frequency
 estimate for binary continuation.
@@ -20,8 +20,9 @@ estimate for binary continuation.
 For context, [Tao's Proposition 7.1 and Sections 7.1--7.4](https://arxiv.org/html/1909.03562v7#S7)
 prove decay for independent geometric gaps. His paired renewal process
 has average slope four, exceeding the triangle slope \(\log_2 9\).
-That proof cannot simply be applied after survivor conditioning. The
-result here is a direct counterexample to the normalized extension;
+That proof cannot simply be applied after conditioning on both a fixed
+total and survival. The result here is a direct counterexample to an
+extension uniform over those totals and primitive frequencies;
 it does not depend on Tao's theorem or on the project's written
 extension (J).
 
@@ -217,8 +218,10 @@ outside that census.
 The new obstruction is stronger than the earlier failure of normalized
 \(L^1\) smoothing: here a single primitive Fourier coefficient stays
 bounded away from zero. Consequently a bound uniform over all primitive
-ternary frequencies cannot establish fairness after arbitrary surviving
-history conditions. A frequency estimate adapted specifically to binary
+ternary frequencies and fixed totals cannot establish fairness after
+arbitrary surviving history conditions. This does not disprove decay
+for the geometric law conditioned only on survival, without fixing its
+total. A frequency estimate adapted specifically to binary
 residue tests could still work, since pushforward can reduce total
 variation. That estimate, the necessary control of actual survivor
 weights, and exclusion of every positive counterexample remain open.

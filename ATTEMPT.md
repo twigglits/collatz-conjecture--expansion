@@ -3177,6 +3177,52 @@ extends only to times below roughly `1.79248*s`, still short of the
 existing endpoint descent certificate near `5*s`. Neither individual
 counterexample type is excluded, and the full Collatz goal remains open.
 
+The [conditioned Fourier obstruction](docs/CONDITIONAL-FOURIER-OBSTRUCTION.md)
+then tests whether primitive-character decay could bypass the failure
+of ternary smoothing. For `n>=16`, `128*k<=n-1`, choose valuation words
+of total `t=n+k`, conditioned on every prefix satisfying `2^A_j<=3^j`.
+More than `54034/64000` of the fixed-total words meet this condition.
+Their normalized ternary character at the primitive frequency `2^t`
+has modulus greater than `22558/27017 > 4/5`. This unconditional written
+theorem uses a joint-tail bound for weak compositions and the real
+affine numerator, with no analytic mixing premise. At `n=128*k+1`
+there are more than `(4/5)*129^k` surviving words, all realized by
+distinct positive starts with no descent through the prescribed prefix.
+These prefixes may subsequently converge; they are not counterexamples.
+Nine new kernel roots check supporting arithmetic. Exact certificates
+cover 165,124 words and 1,350 translated actual trajectories. A separate
+binary census concerns all actual finite survivors, without asserting
+an asymptotic law. The result rules out a normalized estimate uniform
+over all primitive ternary frequencies and fixed totals on these
+histories. It does not disprove decay when conditioning only on survival,
+without fixing the total, or rule out a frequency estimate adapted to
+binary residues. It does not close either part of the Collatz conjecture.
+
+The [coefficient-stopping certificate](docs/COEFFICIENT-STOPPING.md)
+now removes the distinction between actual and coefficient survival
+through 19,456 shortcut steps for **every** positive start above one.
+At a first coefficient drop, prefix survival bounds the additive
+numerator by `3*B <= j*3^j`; a failure of actual descent therefore
+forces `x <= j*3^j/(3*(2^t-3^j))`. The maximum integer cutoff through
+19,456 is 13,814,799. Seventeen generic kernel roots prove the reduction
+and checker soundness; two native finite certificates check the cutoff
+and every start from 2 through that bound. The instantiated universal
+theorems retain those native dependencies. Independent Python replay
+covers 13,814,798 starts and 48,233,504 shortcut steps, with no
+coefficient/actual disagreement. The exact binomial tail gives a written
+natural-density upper bound below `10^-295` for no descent by that
+horizon; a positive density bound cannot exclude an individual orbit.
+
+At an arbitrary horizon `s`, any discrepancy before first descent lies
+below the computable cutoff `K_s`. On starts `2 <= x < 2^s`, the uniform
+actual-survivor and coefficient-survivor laws consequently differ in
+total variation by at most `K_s/|G_s|`. Combining the project's local
+written logarithm bound with a rotation count gives the written error
+`O(s^(67/10)*2^(-h*s))`, where `h` is binary entropy at `log_3(2)`.
+This comparison passes to every future parity block, but supplies no
+fairness or independence for that block. No theorem forces every
+individual orbit to have a coefficient drop, and Collatz remains open.
+
 ## Reproduction
 
 ```sh
@@ -3326,6 +3372,8 @@ python3 verify_syracuse_diagonal.py --threads 16
 python3 verify_syracuse_energy.py --threads 16
 python3 verify_horizon_transfer.py --threads 16
 python3 verify_integer_horizon_transition.py
+python3 verify_conditional_fourier.py --threads 16
+python3 verify_coefficient_stopping.py --threads 16
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

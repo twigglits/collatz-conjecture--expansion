@@ -1,0 +1,281 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Kernel arithmetic, exact finite composition/phase certificates, and a finite actual-survivor census. The infinite theorem is written; no conditional binary limit, universal descent, or complete Collatz proof is asserted.",
+  "parent_hash_entries_authenticated": 54,
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "sequential_builds": [
+      "SyracuseEnergy",
+      "ConditionalFourier"
+    ],
+    "new_roots": 9,
+    "axioms": {
+      "tail_factor_cross": [
+        "Quot.sound",
+        "propext"
+      ],
+      "falling_ratio": [
+        "Quot.sound",
+        "propext"
+      ],
+      "total_ge_length": [
+        "Quot.sound",
+        "propext"
+      ],
+      "numerator_baseline": [
+        "Quot.sound",
+        "propext"
+      ],
+      "phase_congruence": [
+        "propext"
+      ],
+      "endpoint_not_below": [
+        "Quot.sound",
+        "propext"
+      ],
+      "small_excess_denominator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "baseline_tail": [
+        "propext"
+      ],
+      "probability_margin": []
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 1.079
+  },
+  "tails": {
+    "falling_ratio_and_tail_count_checks": 37422
+  },
+  "small_compositions": {
+    "enumerated_weak_compositions": 19440,
+    "generating_function_moment_groups": 63,
+    "enumerated_joint_tail_identities": 756,
+    "prefix_exponential_moment_bounds": 343,
+    "mean_and_path_failure_bounds": 18
+  },
+  "large_families": {
+    "counts": {
+      "exact_word_phase_and_affine_checks": 165124,
+      "direct_shortcut_steps": 421878,
+      "translated_actual_word_replays": 1350,
+      "exponential_family_count_comparisons": 128
+    },
+    "rows": [
+      {
+        "n": 16,
+        "excess_k": 0,
+        "total_t": 16,
+        "words": 1,
+        "coefficient_surviving_words": 1,
+        "surviving_fraction_exact": "1",
+        "mean_abs_real_offset_exact": "65536/43046721",
+        "conditional_mean_abs_exact": "65536/43046721",
+        "fourier_modulus_lower_exact": "42587969/43046721",
+        "fourier_modulus_lower_decimal_illustration": 0.9893429281175679
+      },
+      {
+        "n": 129,
+        "excess_k": 1,
+        "total_t": 130,
+        "words": 129,
+        "coefficient_surviving_words": 128,
+        "surviving_fraction_exact": "128/129",
+        "mean_abs_real_offset_exact": "70741107466431499028950332031877749623849095005435117793893382/4562801431584831687378577797366644723617467886210750509220523907",
+        "conditional_mean_abs_exact": "3930061525912861057159162286543366337195543776609430220712107/377285906487634661488667931565200597301702770952826915491102752",
+        "fourier_modulus_lower_exact": "349775475806244634088553795559397032941333964516560903946118003/377285906487634661488667931565200597301702770952826915491102752",
+        "fourier_modulus_lower_decimal_illustration": 0.9270833333333334
+      },
+      {
+        "n": 257,
+        "excess_k": 2,
+        "total_t": 259,
+        "words": 33153,
+        "coefficient_surviving_words": 32893,
+        "surviving_fraction_exact": "32893/33153",
+        "mean_abs_real_offset_exact": "217687236422608651509895706112609600676866689416089097852607280291147906766023348583074569216269286404539438761399155057532446/13825641664978437976068146254312923546437092682565499535507024232986957747683939952256094958298587653429866442997452988957483139",
+        "conditional_mean_abs_exact": "143209596715653995799613522568193289163892989813559924247288111513160352106304394168756682658002724439574001810307681625931896/13717215072124265084511493220616987730008001978934846807873572469931529611032722132222113578358382158002853343875824847397776759",
+        "fourier_modulus_lower_exact": "1816392556444955301987742651805662100837250150034275334020365098477058163755513053291545257107480440989405047314810153716607641/1959602153160609297787356174373855390001143139847835258267653209990218515861817447460301939765483165428979049125117835342539537",
+        "fourier_modulus_lower_decimal_illustration": 0.9269190450292812
+      },
+      {
+        "n": 513,
+        "excess_k": 2,
+        "total_t": 515,
+        "words": 131841,
+        "coefficient_surviving_words": 131325,
+        "surviving_fraction_exact": "43775/43947",
+        "mean_abs_real_offset_exact": "59941031179760214657118521175704740433855346792493525162672435724855451847380995774055633914446098901038637278312028992430460872725670574931483265993770046620953695380194382345391929683748486824138690730507829451518952880322158987353554198055173150/7642829295716408569254509623139350757775553942426633318154638876596390354942512440858095457087259688336428533129582585745036831380286508777301109264268187697792176470542262225626827543945531129290649448566982189964415151297236073399939139918180368643",
+        "conditional_mean_abs_exact": "39694454633261940274403869170299779394695811000058037581756859075905422800858938672925726322913875075736943730455980039794996279221930983064172884956818947755686836235379192050988790490916450289168074049939521930616057313984923743953635478709462136/7612916750176025328671266724757664446301792473427671365558953212346849336419061189582067686849950914895832685683834566432042853748197645384812525497607115763780292738935252211227487103470444516911238073384295750920251058048023963253062458186414217975",
+        "fourier_modulus_lower_exact": "7335055567743191746750439640565565990538921796427265102486655198815511376813048618871587602589553789365674079570642706153477879793644128503363315302909383129490484885287597866870565570034029364887061555034719097405938656850129497045387009835447983023/7612916750176025328671266724757664446301792473427671365558953212346849336419061189582067686849950914895832685683834566432042853748197645384812525497607115763780292738935252211227487103470444516911238073384295750920251058048023963253062458186414217975",
+        "fourier_modulus_lower_decimal_illustration": 0.9635013501984756
+      }
+    ],
+    "scope": "Exact rational phase-error certificates; no numerical complex decision."
+  },
+  "binary_survivors": {
+    "counts": {
+      "odd_start_horizon_cases": 8947708,
+      "coefficient_count_dp_comparisons": 4,
+      "binary_continuation_laws": 16
+    },
+    "rows": [
+      {
+        "s": 12,
+        "source_range": [
+          3,
+          4095
+        ],
+        "odd_sources_only": true,
+        "actual_survivors": 226,
+        "coefficient_survivors": 226,
+        "actual_survivors_without_coefficient_survival": 0,
+        "binary_continuation": [
+          {
+            "L": 1,
+            "tv_exact": "2/113",
+            "tv_decimal_illustration": 0.017699115044247787
+          },
+          {
+            "L": 4,
+            "tv_exact": "153/1808",
+            "tv_decimal_illustration": 0.08462389380530974
+          },
+          {
+            "L": 8,
+            "tv_exact": "101/256",
+            "tv_decimal_illustration": 0.39453125
+          },
+          {
+            "L": 12,
+            "tv_exact": "3887/4096",
+            "tv_decimal_illustration": 0.948974609375
+          }
+        ]
+      },
+      {
+        "s": 16,
+        "source_range": [
+          3,
+          65535
+        ],
+        "odd_sources_only": true,
+        "actual_survivors": 2114,
+        "coefficient_survivors": 2114,
+        "actual_survivors_without_coefficient_survival": 0,
+        "binary_continuation": [
+          {
+            "L": 1,
+            "tv_exact": "19/2114",
+            "tv_decimal_illustration": 0.008987701040681173
+          },
+          {
+            "L": 4,
+            "tv_exact": "585/16912",
+            "tv_decimal_illustration": 0.03459082308420057
+          },
+          {
+            "L": 8,
+            "tv_exact": "37871/270592",
+            "tv_decimal_illustration": 0.1399560962630085
+          },
+          {
+            "L": 12,
+            "tv_exact": "1257/2048",
+            "tv_decimal_illustration": 0.61376953125
+          }
+        ]
+      },
+      {
+        "s": 20,
+        "source_range": [
+          3,
+          1048575
+        ],
+        "odd_sources_only": true,
+        "actual_survivors": 27328,
+        "coefficient_survivors": 27328,
+        "actual_survivors_without_coefficient_survival": 0,
+        "binary_continuation": [
+          {
+            "L": 1,
+            "tv_exact": "13/27328",
+            "tv_decimal_illustration": 0.00047570257611241216
+          },
+          {
+            "L": 4,
+            "tv_exact": "219/27328",
+            "tv_decimal_illustration": 0.008013758782201405
+          },
+          {
+            "L": 8,
+            "tv_exact": "1991/54656",
+            "tv_decimal_illustration": 0.03642783957845433
+          },
+          {
+            "L": 12,
+            "tv_exact": "65955/437248",
+            "tv_decimal_illustration": 0.15084117022833723
+          }
+        ]
+      },
+      {
+        "s": 24,
+        "source_range": [
+          3,
+          16777215
+        ],
+        "odd_sources_only": true,
+        "actual_survivors": 286581,
+        "coefficient_survivors": 286581,
+        "actual_survivors_without_coefficient_survival": 0,
+        "binary_continuation": [
+          {
+            "L": 1,
+            "tv_exact": "73/191054",
+            "tv_decimal_illustration": 0.00038209092717242247
+          },
+          {
+            "L": 4,
+            "tv_exact": "1127/573162",
+            "tv_decimal_illustration": 0.001966285273622466
+          },
+          {
+            "L": 8,
+            "tv_exact": "814303/73364736",
+            "tv_decimal_illustration": 0.011099378862346073
+          },
+          {
+            "L": 12,
+            "tv_exact": "27568985/586917888",
+            "tv_decimal_illustration": 0.04697247360094092
+          }
+        ]
+      }
+    ],
+    "elapsed_seconds": 9.748,
+    "scope": "Finite actual survivor populations; no all-time CST or binary-mixing claim."
+  },
+  "external_context": {
+    "url": "https://arxiv.org/html/1909.03562v7#S7",
+    "author": "Terence Tao",
+    "version_date": "2026-07-16",
+    "inspected": "Proposition 7.1, paired factors, triangle geometry, and holding-time slope in Section 7.",
+    "role": "Context for the extension being ruled out, not a proof input.",
+    "research_tools": "Tavily found sources; normal web tool preserved equations."
+  },
+  "verified_at_utc": "2026-11-20T23:21:51.956904+00:00",
+  "sha256": {
+    "lean/ConditionalFourier.lean": "0206ac355a6629d1ebbf6ae25778312edb65d63c53c4f6913e74edd012264905",
+    "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
+    "verify_conditional_fourier.py": "9e7b546adf1f8af69f567a637a0b4f88e4ca6a9e756620000d72a24c81639bdd",
+    "verify_integer_horizon_transition.py": "7c81971f2b5e20a2225f9d6f5d723849737bd4c6615a5dcf89761d06ea058def",
+    "docs/CONDITIONAL-FOURIER-OBSTRUCTION.md": "fcd850d491aade23830043df112e92e1c5fa75860860cd45a92016734fce4236",
+    "results/conditional-fourier/axioms.txt": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+    "results/integer-horizon-transition/verification.json": "3ac99330073a30e17130eeb7e7640b65d95ecf26046245a8adff6fb81e9c1b3a",
+    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+  }
+}
