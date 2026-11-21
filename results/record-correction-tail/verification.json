@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:07:55.754574+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 15,
+    "axioms": {
+      "square_root_envelope": [],
+      "geometric_letter_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lyapunov_factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lyapunov_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branch_pointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branch_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "supersolution_iteration": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "geometric_prefix_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tail_constant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positive_seed": [],
+      "ranked_low_cap": [
+        "Quot.sound",
+        "propext"
+      ],
+      "strict_record_from_margin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "small_prefix_margin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "large_gap_margin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "record_from_coarse_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 0.676
+  },
+  "authenticated_inputs": {
+    "central-bridge-density": {
+      "manifest_entries": 12,
+      "record_sha256": "dfc39aa7a7aea1ca2a64c36ba0469fe3b5bfc1bb55a22a494b26db5b6e84e47f"
+    },
+    "record-minimum-transfer": {
+      "manifest_entries": 9,
+      "record_sha256": "455067efde07f14011aaecfe84ad98bad00837985147d3e27795098c4f5b3b4c"
+    },
+    "syracuse-energy": {
+      "manifest_entries": 7,
+      "record_sha256": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+    }
+  },
+  "finite_summary": {
+    "words": 65535,
+    "coefficient_records": 20219,
+    "actual_strict_records": 20130,
+    "actual_suffix_identities": 524288,
+    "nonvacuous_actual_record_margins": 36134,
+    "fibre_rank_checks": 12709,
+    "target_split_checks": 76254,
+    "lyapunov_states": 91,
+    "moment_depth": 128,
+    "independent_moment_cross_checks": 78,
+    "truncated_moment_bounds": 640
+  },
+  "written_unconditional": [
+    "Exponential correction moment on coefficient-record words",
+    "Uniform fixed-total exponential density bound and logarithmic target transfer",
+    "Polynomial all-total Lp bounds and an integer test for actual records"
+  ],
+  "written_conditional": {
+    "all_total_density": "All finite Lp limits, using Tao fine-scale mixing",
+    "central_actual_records": "All finite Lp limits and every target exponent eta<1, additionally using written premise (J)"
+  },
+  "not_kernel_formalized": [
+    "Probability law and square-root envelope interpretation",
+    "Exponential and moment series, infinite sums and fibre ordering",
+    "Tao input, joint premise (J), interpolation and density limits",
+    "Canonical integer-mark probability assembly"
+  ],
+  "not_proved": [
+    "Uniform density bound at p=infinity",
+    "Occurrence of the next actual record",
+    "Transport over arbitrarily late passage times",
+    "Exclusion of all cycles or divergent orbits"
+  ],
+  "commands": [
+    "python3 verify_record_correction_tail.py --threads 16 --max-total 16 --moment-depth 128"
+  ],
+  "sha256": {
+    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
+    "lean/RecordCorrectionTail.lean": "dd7a1634ce44b5a168996ddc8f9ba208416be591aa73c79ec0c79465428b3cff",
+    "verify_record_correction_tail.py": "9d5823a841ec1359dadad757ba465aca35979dd857f36b93747b7115ed0cd7dc",
+    "results/record-correction-tail/axioms.txt": "5cac009ca2038dfcc7ed0ce47a75643f14a738b21ae3d644a8b9d7390203e2b3",
+    "results/record-correction-tail/finite-checks.json": "d8c9b10ff0b8441e66bebe6a7fcc557010138cc8ae5f38931937b00a4ce38933",
+    "docs/RECORD-MINIMUM-DESCENT.md": "2e271ac70e67514592bf0bfa3f0d32b845ebfbfb5199f3659528b6e46b93bf53",
+    "docs/CENTRAL-BRIDGE-DENSITY.md": "5e7c396a6f26c38cc1e493d4e8c09e3863262d441d8bf5e56c5482c6413502b6",
+    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
+    "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
+    "results/central-bridge-density/verification.json": "dfc39aa7a7aea1ca2a64c36ba0469fe3b5bfc1bb55a22a494b26db5b6e84e47f",
+    "results/record-minimum-transfer/verification.json": "455067efde07f14011aaecfe84ad98bad00837985147d3e27795098c4f5b3b4c",
+    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+  }
+}

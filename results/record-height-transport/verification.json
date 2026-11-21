@@ -1,0 +1,176 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:08:24.535517+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 10,
+    "axioms": {
+      "quantile_long": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quantile_short": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "offset_position": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalized_affine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "record_numerator_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rational_error_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physical_error_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "critical_volume": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "first_block_overlap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlap_residues": []
+    },
+    "native_evaluation": false,
+    "fresh_modules": [
+      "CollatzAffine",
+      "RecordWaitingLaw",
+      "RecordRenewal",
+      "RecordStationarity",
+      "RecordHeightTransport"
+    ],
+    "elapsed_seconds": 2.821
+  },
+  "authenticated_inputs": {
+    "record-stationarity": {
+      "manifest_entries": 17,
+      "record_sha256": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64"
+    },
+    "record-renewal": {
+      "manifest_entries": 13,
+      "record_sha256": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382"
+    },
+    "record-waiting-law": {
+      "manifest_entries": 12,
+      "record_sha256": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8"
+    },
+    "record-correction-tail": {
+      "manifest_entries": 12,
+      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+    },
+    "horizon-transfer": {
+      "manifest_entries": 7,
+      "record_sha256": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0"
+    },
+    "coefficient-stopping": {
+      "manifest_entries": 7,
+      "record_sha256": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    }
+  },
+  "finite_summary": {
+    "kernel_roots": 10,
+    "quantile_parameter_cases": 280041,
+    "rational_quantile_endpoints": 862848,
+    "progression_bin_laws": 1440,
+    "informative_progression_bounds": 584,
+    "large_actual_starts": 1024,
+    "large_odd_records": 4601,
+    "central_words": 125475,
+    "joint_transport_checks": 189,
+    "informative_actual_bounds": 5,
+    "scale_dependence_word_checks": 65535,
+    "unique_scale_witnesses": 8,
+    "rectangle_overlap_volume": "1/48"
+  },
+  "written_claims": [
+    "Joint quantile coupling retaining initial height, coarse address and future bits",
+    "Actual odd-record height transport retaining complete future block tuples",
+    "Binned height/coarse-residue product approximation at every inverse-power rate",
+    "Exact scale/residue independence fails for every finite positive record count"
+  ],
+  "analytic_dependencies": {
+    "finite_transport_inequality": [
+      "Written coupling",
+      "previous all-pairs arithmetic",
+      "written model stationarity"
+    ],
+    "actual_independent_gap_asymptotics": [
+      "Tao mixing",
+      "written record-density results"
+    ],
+    "actual_central_asymptotics": [
+      "Tao mixing",
+      "written premise (J)",
+      "written record-density results"
+    ]
+  },
+  "not_kernel_formalized": [
+    "Measure coupling and bin-boundary estimate",
+    "Infinite probability laws and stationarity",
+    "Mixing and asymptotic conclusions"
+  ],
+  "not_proved": [
+    "Fresh full canonical law at the new physical height",
+    "Independence of physical height and final residue",
+    "Joint stationary density or disjoint stationary support",
+    "Exclusion of individual infinite waits, all cycles or divergence"
+  ],
+  "external_context": {
+    "title": "Rational self-affine tiles",
+    "authors": [
+      "Wolfgang Steiner",
+      "J\u00f6rg M. Thuswaldner"
+    ],
+    "url": "https://www.math.tugraz.at/~tichy/publications/padic.pdf",
+    "use": "Literature context only; no tile theorem imported"
+  },
+  "censoring": "Finite nonentry is censored, never classified as infinite",
+  "commands": [
+    "python3 verify_record_height_transport.py --threads 16"
+  ],
+  "sha256": {
+    "docs/RECORD-HEIGHT-TRANSPORT.md": "3a62d396dfa4669183a1a19b126d384478d5dc040a174e525b7bfcf49a1c1e1a",
+    "lean/RecordHeightTransport.lean": "a92afaeb33687fed3c148114eba2998dc78e21e156de57dd25f787c143f67e0b",
+    "verify_record_height_transport.py": "f940b0d58a96ad53d338efdc9b871e9bc05d6c83157ac42bbbc228ae0d0eec76",
+    "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
+    "lean/RecordWaitingLaw.lean": "5dacfacf7fb936be4f73baf48b457b9335003c98d0c7004bd0d5680175d82fe7",
+    "lean/RecordRenewal.lean": "aa6f26c3a64b1bb5eb24a7a130c7604da5ec9600b25e6f73927e91bd3087cdae",
+    "lean/RecordStationarity.lean": "45ddf93fbb2d03a92af8986d212d18bbc38b8c4abb8f655f99921522185d6531",
+    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "docs/RECORD-RENEWAL.md": "0db8b6e27c3cdadf6cc7e13888e6270c00f3f457eb872f080ce476fe5263bfc9",
+    "docs/RECORD-STATIONARITY.md": "3b118b711f66e140f1d7c961f450e2617d917986a1873b408ede8314829eeec3",
+    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
+    "results/record-waiting-law/finite-checks.json": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+    "results/record-stationarity/finite-checks.json": "bf0c4b9cd89d7c24b5b31ad61c4c57a65d8f4f3a3be070e68723688acb4ecdae",
+    "results/record-height-transport/axioms.txt": "d7de78229faeb97055b94764e417cd24a81ad192cec8a05d9248dc4d8bc4b26d",
+    "results/record-height-transport/finite-checks.json": "68dc5518258399a5805b0fbf7d160dd95566019115d7a8642e40b18134c34499",
+    "results/record-stationarity/verification.json": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64",
+    "results/record-renewal/verification.json": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382",
+    "results/record-waiting-law/verification.json": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8",
+    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
+    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
+    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+  }
+}

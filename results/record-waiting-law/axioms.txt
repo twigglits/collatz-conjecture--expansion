@@ -1,0 +1,12 @@
+'RecordWaitingLaw.weight_bound' depends on axioms: [propext, Quot.sound]
+'RecordWaitingLaw.shortcut_identity' depends on axioms: [propext, Quot.sound]
+'RecordWaitingLaw.numerator_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordWaitingLaw.numerator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordWaitingLaw.large_start_descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordWaitingLaw.first_hit_congr' depends on axioms: [propext, Quot.sound]
+'RecordWaitingLaw.truncated_wait_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordWaitingLaw.block_drop' depends on axioms: [propext, Quot.sound]
+'RecordWaitingLaw.surviving_count' depends on axioms: [propext, Quot.sound]
+'RecordWaitingLaw.chernoff_base' does not depend on any axioms
+'RecordWaitingLaw.expectation_tail_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordWaitingLaw.uncensor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

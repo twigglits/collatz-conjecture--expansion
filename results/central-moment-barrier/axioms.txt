@@ -1,0 +1,10 @@
+'CentralMomentBarrier.scale_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralMomentBarrier.linear_scale_margin' depends on axioms: [propext, Quot.sound]
+'CentralMomentBarrier.forward_ratio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralMomentBarrier.backward_ratio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralMomentBarrier.fourth_root_two_upper' does not depend on any axioms
+'CentralMomentBarrier.fourth_root_three_lower' does not depend on any axioms
+'CentralMomentBarrier.quarter_moment_gain' does not depend on any axioms
+'CentralMomentBarrier.layer_constant' does not depend on any axioms
+'CentralMomentBarrier.explicit_source_scale' does not depend on any axioms
+'CentralMomentBarrier.explicit_polynomial_failure' does not depend on any axioms

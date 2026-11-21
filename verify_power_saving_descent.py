@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Check the finite counting behind the power-saving descent theorem.
+"""Check the finite counting behind the power-saving descent note.
 
 Kernel: the finite arithmetic roots of lean/PowerSavingDescent.lean.
-Exact: valuation words and their numerators, fixed-total fibres and
-collision counts, marks and images of actual odd integers, the transfer
-inequality against every target set, and stage bounds for finite-horizon
-minima.  Float: an illustration of the unrolled recursion and of the
-resulting exponents.  The binomial tail bound, the unrolling and the
-asymptotic statements of docs/POWER-SAVING-DESCENT.md are written
-mathematics.  No assertion here proves the Collatz conjecture.
+Exact, first passages: bounded distortion, the multiplicity and transfer
+bounds at first passages of actual integers, the one-stage block lemma and
+the chain of stages.  Exact, fixed times: valuation words and numerators,
+fixed-total fibres and collision counts, marks and images, the
+second-moment transfer against every target set, stage bounds for
+finite-horizon minima, and the parity block after the binary horizon
+against every block set.  Float: observed passage multiplicities and an
+illustration of the final bounds.  Hoeffding's inequality, the
+real-variable estimates and every asymptotic statement of
+docs/POWER-SAVING-DESCENT.md are written mathematics.  No assertion here
+proves the Collatz conjecture.
 """
 import argparse
 from collections import defaultdict
@@ -16,7 +20,7 @@ from datetime import datetime, timezone
 from fractions import Fraction as F
 import hashlib
 import json
-from math import ceil, comb, exp, floor, isqrt, log, log2
+from math import ceil, comb, floor, isqrt, log, log2
 from pathlib import Path
 import re
 import subprocess
@@ -27,6 +31,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results/power-saving-descent"
 SOURCE = ROOT / "lean/PowerSavingDescent.lean"
 ROOTS = [
+    "T_even", "T_odd", "half_le_T", "affine_lower", "distortion_upper",
+    "one_power_of_three",
     "collision_congruence", "mark_image_bound", "scale_bound", "two_mul_le",
     "cross_bound", "cauchy_schwarz_list", "transfer_square", "transfer_bound",
 ]
@@ -210,6 +216,7 @@ def mark_checks(collisions, max_height):
     rows = []
     for s in range(1, max_height + 1):
         by_mark = defaultdict(lambda: defaultdict(int))
+        words_of_mark = defaultdict(set)
         for x in range(1, 1 << s, 2):
             orbit = trajectory(x, s)
             odd_times = [i for i in range(s) if orbit[i] & 1]
@@ -221,7 +228,16 @@ def mark_checks(collisions, max_height):
             assert (3 * z + 1) % 2 ** d == 0 and (3 * z + 1) // 2 ** d == orbit[s]
             assert orbit[s] < 3 ** (n + 1) and z < 3 ** n * 2 ** d
             by_mark[(n, t)][z] += 1
+            words_of_mark[(n, t)].add(word)
             starts += 1
+        # distinct starts of one mark have distinct words; the laws (5.2)
+        assert all(len(words_of_mark[mark]) == sum(mult.values()) for mark, mult in by_mark.items())
+        for count in range(s):
+            assert sum(sum(mult.values()) for (n, t), mult in by_mark.items() if n == count) \
+                == comb(s - 1, count)
+        for j in range(1, s + 1):
+            assert sum(sum(mult.values()) for (n, t), mult in by_mark.items() if s - t >= j) \
+                == 2 ** (s - j)
         # exactly one start has no odd position after time zero; it is its own image
         assert sum(by_mark[(0, 0)].values()) == 1
         for (n, t), mult in by_mark.items():
@@ -240,7 +256,7 @@ def mark_checks(collisions, max_height):
                 set_checks += 1
             marks += 1
         rows.append({"s": s, "marks": len(by_mark)})
-    return {"max_height": max_height, "odd_starts": starts, "marks_with_n_positive": marks,
+    return {"max_height": max_height, "height_start_pairs": starts, "marks_with_n_positive": marks,
             "extremal_target_set_checks": set_checks,
             "largest_image_collision_to_bound_ratio": str(worst), "rows": rows}
 
@@ -325,55 +341,234 @@ def stage_checks(max_height, horizons, zeta):
             "per_mark_bounds_with_proper_target": proper, "summed_stage_inequalities": full}
 
 
-def recursion_illustration():
-    """Float illustration only: the unrolled bound and sample exponents."""
+def passage(x, h):
+    """First time below h, the number of odd steps before it, and the location."""
+    y, u, k = x, 0, 0
+    while y >= h:
+        k += y & 1
+        y = T(y)
+        u += 1
+    return u, k, y
+
+
+def minimum(y, steps):
+    low = y
+    for _ in range(steps):
+        y = T(y)
+        low = min(low, y)
+    return low
+
+
+def passage_checks(max_height):
+    """Lemmas 2.1 to 2.3 for every start of every dyadic block."""
+    starts = groups_checked = targets = horizons = 0
+    tightest = F(0)
+    for s in range(6, max_height + 1):
+        for mu in range(3, s):
+            h = 1 << mu
+            groups = defaultdict(list)
+            for x in range(1 << (s - 1), 1 << s):
+                u, k, y = passage(x, h)
+                assert u >= 1 and h <= 2 * y < 2 * h                       # (2.1)
+                assert 3 ** k * x <= 2 ** u * y                            # affine_lower
+                assert (3 * h) ** k * 2 ** u * y <= (3 * h + 1) ** k * 3 ** k * x   # (2.2)
+                groups[(u, k, y)].append(x)
+                starts += 1
+            exponents, per_target = defaultdict(set), defaultdict(lambda: defaultdict(int))
+            for (u, k, y), members in groups.items():
+                top = F(2 ** u * y, 3 ** k)
+                low = top * F(3 * h, 3 * h + 1) ** k
+                assert len(members) <= floor(top) - ceil(low) + 1 <= 1 + top * k / (3 * h)
+                groups_checked += 1
+                if u <= h:                    # Lemma 2.3 allows passage times up to N <= h
+                    exponents[(u, y)].add(k)
+                    per_target[y][u] += len(members)
+            assert all(len(v) == 1 for v in exponents.values())            # one k per (u, y)
+            # (2.3) for a single target and every 2 <= N <= h: the count changes only at a
+            # passage time, and the bound increases with N, so those times are the binding cases.
+            for times in per_target.values():
+                count = 0
+                for u in sorted(times):
+                    count += times[u]
+                    horizon = max(u, 2)
+                    bound = horizon * (1 + horizon * F(2 ** (s - mu), 2))
+                    assert count <= bound
+                    tightest = max(tightest, count / bound)
+                    horizons += 1
+                targets += 1
+    return {"max_height": max_height, "start_threshold_pairs": starts,
+            "passage_classes": groups_checked, "transfer_targets": targets,
+            "target_horizon_pairs": horizons,
+            "largest_count_to_transfer_bound_ratio": str(tightest)}
+
+
+def block_checks(max_height, zetas):
+    """Lemma 3.1, and the inclusion and sizes used in Proposition 4.1."""
+    stage_heights = stages_with_descent = chains = long_chains = chain_starts = 0
+    transfer_bounds = transfer_bounds_below_block = 0
     rows = []
-    for zeta in (0.002, 0.01, 0.03):
-        a = ALPHA + zeta * (1 + B)
-        c = 2 / (1 - a)
-        for s in (10 ** 4, 10 ** 6, 10 ** 8):
-            for theta in (0.9, 0.5, 0.1):
-                m = int(theta * s)
-                if m <= c:
+    for zeta in zetas:
+        following = {}
+        for sigma in range(2, max_height + 1):
+            length = sigma - 1
+            kstar = floor((F(1, 2) + zeta) * length)
+            following[sigma] = scale_exponent(kstar) + 2
+            bad = 0
+            for y in range(1 << (sigma - 1), 1 << sigma):
+                z, k = y, 0
+                for _ in range(length):
+                    k += z & 1
+                    z = T(z)
+                if k <= kstar:
+                    assert minimum(y, length) < 2 ** following[sigma]
+                else:
+                    bad += 1
+            assert bad == sum(comb(length, j) for j in range(kstar + 1, length + 1))
+            stage_heights += 1
+            stages_with_descent += following[sigma] < sigma    # otherwise the lemma is empty
+        for s in range(8, max_height + 1):
+            scales = [s]
+            while 2 <= following[scales[-1]] < scales[-1]:
+                scales.append(following[scales[-1]])
+            stages = len(scales) - 1
+            if stages < 1:
+                continue
+            horizon = sum(v - 1 for v in scales[:-1])
+            allowed = [sum(v - 1 for v in scales[:j]) for j in range(stages)]
+            exceptional = [
+                {y for y in range(1 << (scales[j] - 1), 1 << scales[j])
+                 if minimum(y, scales[j] - 1) >= 2 ** scales[j + 1]} for j in range(stages)]
+            sizes = [0] * stages
+            survivors = 0
+            for x in range(1 << (s - 1), 1 << s):
+                y, low, j = x, x, 1
+                found = [None] * stages          # first passages below 2^scales[j], if by the horizon
+                for step in range(1, horizon + 1):
+                    y = T(y)
+                    low = min(low, y)
+                    while j < stages and y < 2 ** scales[j]:
+                        found[j] = (step, y)
+                        j += 1
+                for i in range(1, stages):
+                    sizes[i] += found[i] is not None and found[i][1] in exceptional[i]
+                if low < 2 ** scales[stages]:
                     continue
-                sizes = [s]
-                while sizes[-1] > m:
-                    sizes.append(floor(a * sizes[-1]) + 2)
-                actual = len(sizes) - 1
-                J = ceil(log(s / (m - c)) / log(1 / a))
-                assert 1 <= actual <= J
-                assert sum(sizes[:-1]) <= s / (1 - a) + c * J
-                log2_beta = log2(exp(-2 * zeta * zeta * m) + 2 ** (-zeta * m)) if zeta * m < 900 \
-                    else max(-2 * zeta * zeta * m / log(2), -zeta * m) + 1
-                # V_j = beta + 3 S_j^(3/2) sqrt(V_{j+1}), in base-two logarithms
-                value = None
-                for size in reversed(sizes[:-1]):
-                    if value is None:
-                        value = log2_beta
-                    else:
-                        inner = log2(3) + 1.5 * log2(size) + value / 2
-                        hi, lo = max(log2_beta, inner), min(log2_beta, inner)
-                        value = hi + log2(1 + 2 ** (lo - hi))
-                closed = log2(9) + 3 * log2(s) + log2(J) + log2_beta * 2 ** (1 - J)
-                assert value <= closed + 1e-9
-                rows.append({"zeta": zeta, "s": s, "theta": theta, "stages": actual, "J": J,
-                             "log2_recursion": round(value, 3), "log2_closed_bound": round(closed, 3)})
-    exponents = []
-    for theta in (0.9, 0.75, 0.5, 0.25, 0.1):
-        best = (0.0, None, None)
-        for i in range(1, 500):
-            zeta = i / 10000
-            a = ALPHA + zeta * (1 + B)
-            J = 1 + floor(log(1 / theta) / log(1 / a))
-            rate = min(2 * zeta * zeta / log(2), zeta)
-            kappa = theta * rate * 2 ** (1 - J)
-            if kappa > best[0]:
-                best = (kappa, zeta, J)
-        exponents.append({"theta": theta, "kappa_float": best[0], "zeta": best[1], "stages": best[2]})
-    lam = log(2) / log(1 / ALPHA)
+                survivors += 1
+                assert x in exceptional[0] or any(
+                    found[i] is not None and found[i][0] <= allowed[i]
+                    and found[i][1] in exceptional[i] for i in range(1, stages))
+                chain_starts += 1
+            for i in range(1, stages):
+                if 2 <= horizon <= 2 ** scales[i]:
+                    bound = len(exceptional[i]) * horizon * (1 + horizon * F(2 ** (s - scales[i]), 2))
+                    assert sizes[i] <= bound
+                    transfer_bounds += 1
+                    transfer_bounds_below_block += bound < 2 ** (s - 1)
+            chains += 1
+            long_chains += stages >= 2
+            if s == max_height:
+                rows.append({"zeta": str(zeta), "scales": scales, "horizon": horizon,
+                             "survivors": survivors,
+                             "exceptional_sizes": [len(a) for a in exceptional],
+                             "transfer_sizes": sizes[1:]})
+    return {"max_height": max_height, "zetas": [str(z) for z in zetas],
+            "stage_heights": stage_heights, "stage_heights_with_descent": stages_with_descent,
+            "chains": chains, "chains_with_two_or_more_stages": long_chains,
+            "surviving_starts_located": chain_starts,
+            "transfer_size_bounds": transfer_bounds,
+            "transfer_size_bounds_below_block_size": transfer_bounds_below_block, "rows": rows}
+
+
+def window_checks(max_height, max_block):
+    """Proposition 5 against the worst block sets of every size."""
+    checks = per_mark = 0
+    tightest = F(0)
+    for s in range(2, max_height + 1):
+        for length in range(1, max_block + 1):
+            odd_blocks, all_blocks, marks = defaultdict(int), defaultdict(int), defaultdict(int)
+            by_mark = defaultdict(lambda: defaultdict(int))
+            for x in range(1, 1 << s):
+                orbit = trajectory(x, s + length)
+                block = tuple(v & 1 for v in orbit[s:s + length])
+                all_blocks[block] += 1
+                if x & 1:
+                    odd_times = [i for i in range(s) if orbit[i] & 1]
+                    odd_blocks[block] += 1
+                    marks[(len(odd_times) - 1, odd_times[-1])] += 1
+                    by_mark[(len(odd_times) - 1, odd_times[-1])][block] += 1
+            # the single-mark inequality of Section 5.4, against the most frequent blocks
+            for (n, t), blocks in by_mark.items():
+                if n == 0:
+                    continue
+                hits = 0
+                for size, c in enumerate(sorted(blocks.values(), reverse=True), 1):
+                    hits += c
+                    bound = (2 * n + 3) * 4 ** t * ceil(F(3 ** n, 2 ** length)) * size * 2 ** (s - t - 1)
+                    assert 3 ** (n + 1) * hits * hits <= bound
+                    tightest = max(tightest, F(3 ** (n + 1) * hits * hits, bound))
+                    per_mark += 1
+            charged = sum(c for (n, t), c in marks.items() if 3 ** n < 2 ** length)
+            terms = [(F(2 * n + 3, 3 * 2 ** (s - t - 1)), F(2 ** length, 3 ** n))
+                     for (n, t) in marks if 3 ** n >= 2 ** length]
+            hits = 0
+            for size, c in enumerate(sorted(odd_blocks.values(), reverse=True), 1):
+                hits += c
+                delta = F(size, 2 ** length)
+                assert F(hits, 2 ** (s - 1)) <= F(charged, 2 ** (s - 1)) + sum(
+                    sqrt_lower(weight * delta * (1 + ratio)) for weight, ratio in terms)
+                checks += 1
+            tail = F(sum(comb(s, j) for j in range(s + 1) if j == 0 or 3 ** (j - 1) < 2 ** length),
+                     2 ** s)
+            hits = 0
+            for size, c in enumerate(sorted(all_blocks.values(), reverse=True), 1):
+                hits += c
+                assert F(hits, 2 ** s - 1) <= tail + F(2, 2 ** s) + sqrt_lower(
+                    F(25 * s ** 3 * size, 2 ** length))                    # (1.5)
+                checks += 1
+    return {"max_height": max_height, "max_block": max_block, "extremal_block_set_checks": checks,
+            "single_mark_block_bounds": per_mark,
+            "largest_single_mark_ratio": str(tightest)}
+
+
+def illustration():
+    """Float only: observed passage multiplicities and sample values of the bounds."""
+    observed = []
+    for s, mu in ((14, 8), (16, 8), (16, 10), (17, 12)):
+        h = 1 << mu
+        counts = defaultdict(int)
+        for x in range((1 << (s - 1)) + 1, 1 << s, 2):
+            counts[passage(x, h)[2]] += 1
+        average = 2 ** (s - 2) / (h // 2)
+        observed.append({"s": s, "mu": mu, "largest_multiplicity_over_average":
+                         round(max(counts.values()) / average, 3),
+                         "mean_square_of_multiplicity_over_average":
+                         round(sum(c * c for c in counts.values()) / (average * average * (h // 2)), 3)})
+    rows = []
+    for zeta in (0.05, 0.1):
+        a = B * (0.5 + zeta)
+        rate_bits = 2 * zeta * zeta / log(2)
+        row = {"zeta": zeta, "a": a, "horizon_per_bit": 3 / (1 - a),
+               "least_m": 1 + 3 / (1 - a), "rate_bits_per_bit": rate_bits,
+               "polylog_exponent_per_unit": 1 / rate_bits, "samples": []}
+        for s, m in ((10 ** 4, 5000), (10 ** 4, 2000), (10 ** 6, 10 ** 4), (10 ** 6, 2000)):
+            horizon = ceil(3 * s / (1 - a))
+            assert s > m >= 1 + 3 / (1 - a) and m + 1 >= log2(horizon)
+            row["samples"].append({"s": s, "m": m, "log2_of_proportion_bound": round(
+                log2(s) + 2 * log2(horizon) - rate_bits * m, 2)})
+        height = 2
+        while True:                      # least s with a non-vacuous instance, m = s - 1
+            horizon = ceil(3 * height / (1 - a))
+            m = height - 1
+            if m >= 1 + 3 / (1 - a) and m + 1 >= log2(horizon) \
+                    and log2(height) + 2 * log2(horizon) - rate_bits * m < 0:
+                break
+            height += 1
+        row["least_height_with_nonvacuous_bound"] = height
+        rows.append(row)
+    supremum = 2 * ((1 - ALPHA) / B) ** 2 / log(2)
     return {"scope": "floating-point illustration, not a certificate",
-            "lambda_0": lam, "gamma_0": lam / (1 + lam),
-            "unrolled_rows": rows, "sample_exponents": exponents}
+            "observed_passage_multiplicity": observed, "theorem_rows": rows,
+            "supremum_rate_bits_per_bit": supremum}
 
 
 def main():
@@ -383,6 +578,9 @@ def main():
     ap.add_argument("--max-total", type=int, default=18)
     ap.add_argument("--max-height", type=int, default=16)
     ap.add_argument("--stage-height", type=int, default=11)
+    ap.add_argument("--passage-height", type=int, default=16)
+    ap.add_argument("--block-height", type=int, default=17)
+    ap.add_argument("--window-height", type=int, default=13)
     args = ap.parse_args()
     assert args.max_height <= args.max_total + 1 and args.stage_height <= args.max_height
     pin = (ROOT / "lean-toolchain").read_text().strip().replace("/", "--").replace(":", "---")
@@ -393,16 +591,19 @@ def main():
     report = {
         "status": "passed", "collatz_status": "unresolved",
         "scope": "Kernel finite arithmetic and exact finite Python checks of the counting "
-                 "lemmas. The binomial tail bound, the unrolled recursion and every asymptotic "
-                 "statement are written mathematics with no independent review recorded here. "
-                 "No mixing theorem is used.",
+                 "lemmas. Hoeffding's inequality, the real-variable estimates, the chain of "
+                 "stages and every asymptotic statement are written mathematics. No mixing "
+                 "theorem is used.",
         "cited_kernel_roots": cited,
         "kernel": kernel(lean, args.threads),
         "words": words,
         "moments": moment_checks(numerator_sums, args.max_total, 12, 220),
         "marks": mark_checks(collisions, args.max_height),
         "stages": stage_checks(args.stage_height, (0, 3, 9), F(1, 20)),
-        "recursion": recursion_illustration(),
+        "passages": passage_checks(args.passage_height),
+        "blocks": block_checks(args.block_height, (F(1, 100), F(1, 50), F(1, 20), F(1, 10))),
+        "window": window_checks(args.window_height, 8),
+        "illustration": illustration(),
     }
     paths = ["lean/PowerSavingDescent.lean", "verify_power_saving_descent.py",
              "docs/POWER-SAVING-DESCENT.md", "lean/SyracuseEnergy.lean",
@@ -415,10 +616,13 @@ def main():
     print(json.dumps({
         "status": report["status"], "kernel_roots": len(ROOTS),
         "words": words["words"], "fixed_total_groups": words["fixed_total_groups"],
-        "odd_starts": report["marks"]["odd_starts"],
+        "height_start_pairs": report["marks"]["height_start_pairs"],
         "extremal_target_set_checks": report["marks"]["extremal_target_set_checks"],
         "per_mark_stage_bounds": report["stages"]["per_mark_stage_bounds"],
-        "summed_stage_inequalities": report["stages"]["summed_stage_inequalities"]}, indent=2))
+        "passage_classes": report["passages"]["passage_classes"],
+        "target_horizon_pairs": report["passages"]["target_horizon_pairs"],
+        "chains": report["blocks"]["chains"],
+        "single_mark_block_bounds": report["window"]["single_mark_block_bounds"]}, indent=2))
 
 
 if __name__ == "__main__":

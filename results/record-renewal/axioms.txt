@@ -1,0 +1,21 @@
+'RecordRenewal.orbit_add' depends on axioms: [propext]
+'RecordRenewal.weight_add' depends on axioms: [propext]
+'RecordRenewal.half_bound' depends on axioms: [propext, Quot.sound]
+'RecordRenewal.suffix_large' depends on axioms: [propext, Quot.sound]
+'RecordRenewal.power_ratio_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.pair_order_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.ladder_index' depends on axioms: [propext, Quot.sound]
+'RecordRenewal.ladder_congr' depends on axioms: [propext, Quot.sound]
+'RecordRenewal.actual_ladder_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.ladder_tracks_minimum' depends on axioms: [propext]
+'RecordRenewal.min_le_current' depends on axioms: [propext, Quot.sound]
+'RecordRenewal.record_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.enough_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.coefficient_grid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.many_record_drop' depends on axioms: [propext, Quot.sound]
+'RecordRenewal.coefficient_many_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.renewal_chernoff_base' does not depend on any axioms
+'RecordRenewal.mgf_tail_ratio' does not depend on any axioms
+'RecordRenewal.renewal_mgf_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordRenewal.renewal_mgf_budget' does not depend on any axioms
+'RecordRenewal.conditioning_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

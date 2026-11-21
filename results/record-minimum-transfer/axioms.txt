@@ -1,0 +1,21 @@
+'RecordMinimumTransfer.chain_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordMinimumTransfer.endpoint_forces_contraction' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.record_suffixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordMinimumTransfer.numerator_record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordMinimumTransfer.actual_record_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordMinimumTransfer.record_slope' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.ranked_fibre_cap' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.sum_fibre_caps' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.source_annulus_scale' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.record_image_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordMinimumTransfer.chernoff_margin' does not depend on any axioms
+'RecordMinimumTransfer.logarithm_three_bracket' does not depend on any axioms
+'RecordMinimumTransfer.scale_ratio_margin' does not depend on any axioms
+'RecordMinimumTransfer.annular_factor_bound' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.scale_step_decreases' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.walk_add' depends on axioms: [propext]
+'RecordMinimumTransfer.first_entry_distinct' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.distortion_factor' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.ordered_distortion' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.finite_geometric_sum' depends on axioms: [propext, Quot.sound]
+'RecordMinimumTransfer.passage_count_margin' depends on axioms: [propext, Quot.sound]

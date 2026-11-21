@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:08:35.545461+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "new_roots": 18,
+    "reused_roots_audited": [
+      "SyracuseEnergy.fixed_total_injective",
+      "RecordCorrectionTail.record_from_coarse_bounds"
+    ],
+    "axioms": {
+      "RecordTiltSingularity.descending_and_entropy_constants": [],
+      "RecordTiltSingularity.root_enclosures": [],
+      "RecordTiltSingularity.fractional_moment_budget": [],
+      "RecordTiltSingularity.seed_root_bound": [],
+      "RecordTiltSingularity.seed_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.geometric_constants": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.cover_constants": [],
+      "RecordTiltSingularity.markov_reduction": [],
+      "RecordTiltSingularity.rank_record_fibre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.atom_coefficient_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.atom_exponential_budget": [],
+      "RecordTiltSingularity.dyadic_block_budgets": [],
+      "RecordTiltSingularity.explicit_depth_arithmetic": [],
+      "RecordTiltSingularity.explicit_record_loss_budget": [],
+      "RecordTiltSingularity.explicit_fine_loss_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.bridge_weight_cancellation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.redistribute_powers": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.rare_mark_constant": [],
+      "SyracuseEnergy.fixed_total_injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordCorrectionTail.record_from_coarse_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "fresh_modules": [
+      "RecordCorrectionTail",
+      "SyracuseEnergy",
+      "RecordTiltSingularity"
+    ],
+    "elapsed_seconds": 2.02
+  },
+  "authenticated_inputs": {
+    "record-scale-mixing": {
+      "manifest_entries": 24,
+      "record_sha256": "ee39c3b6f550893b189af01e1fd15689f99627867c239971dcc515824d4d4903"
+    },
+    "record-height-transport": {
+      "manifest_entries": 22,
+      "record_sha256": "f300d6d3a9bc20a043008796eb90799b5ec37a2bfe43c3c1c91a2f7e8558630f"
+    },
+    "record-stationarity": {
+      "manifest_entries": 17,
+      "record_sha256": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64"
+    },
+    "record-renewal": {
+      "manifest_entries": 13,
+      "record_sha256": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382"
+    },
+    "record-waiting-law": {
+      "manifest_entries": 12,
+      "record_sha256": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8"
+    },
+    "record-correction-tail": {
+      "manifest_entries": 12,
+      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+    },
+    "horizon-transfer": {
+      "manifest_entries": 7,
+      "record_sha256": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0"
+    },
+    "coefficient-stopping": {
+      "manifest_entries": 7,
+      "record_sha256": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    },
+    "syracuse-energy": {
+      "manifest_entries": 7,
+      "record_sha256": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+    }
+  },
+  "finite_summary": {
+    "new_kernel_roots": 18,
+    "reused_kernel_roots_audited": 2,
+    "valuation_words": 65535,
+    "coefficient_record_words": 20219,
+    "actual_record_words": 20130,
+    "record_margin_checks": 155763,
+    "independent_mark_convolution_cells": 213,
+    "binomial_cover_checks": 64,
+    "conditional_mark_fibres": 135,
+    "conditional_residue_cells": 1801,
+    "explicit_word_depth": 1048576,
+    "explicit_coarse_depth": 8192,
+    "explicit_depth_scope": "Constants checked; population not enumerated"
+  },
+  "written_claims": [
+    "Strictly descending biased record process with stationary singular ternary law",
+    "Pointwise atom bound and exponential coefficient/actual-record transfer at bias 5/8",
+    "Explicit actual canonical biased law has fine-lift TV greater than 1-2^-400 at the stated depths",
+    "Exact fixed-clock/count bridge laws are invariant under the bias change",
+    "Nearly maximal fine-lift failure occurs in exponentially rare fair-model retained histories"
+  ],
+  "analytic_dependencies": [
+    "Previous written maximum-split stationarity",
+    "Written finite-stopping and geometric-tail arguments",
+    "Kernel numerator injection and record-margin arithmetic",
+    "Written counting, conditioning and strong-law assembly"
+  ],
+  "external_mixing_used": false,
+  "not_kernel_formalized": [
+    "Infinite stopping and stationarity",
+    "Counting bounds as probability inequalities",
+    "Singularity and actual-law approximation",
+    "The complete explicit-depth TV theorem",
+    "Rare-mark probability limits"
+  ],
+  "not_proved": [
+    "Typical fair-mark fine-scale restart",
+    "A law for every deterministic orbit",
+    "Nonconvergence of any constructed source",
+    "Exclusion of all cycles or divergence"
+  ],
+  "finite_evidence_limits": [
+    "No enumeration of the depth-2^20 population",
+    "Truncated word and bridge populations are reported with their finite scope",
+    "The singular biased law is not uniform interval sampling and is not a counterexample to Collatz"
+  ],
+  "commands": [
+    "python3 verify_record_tilt_singularity.py --threads 16"
+  ],
+  "sha256": {
+    "docs/RECORD-TILT-SINGULARITY.md": "30b46284af9a5283ba802e61cbcd879ee562b339ca30cc39f92974ecfb766ea5",
+    "lean/RecordTiltSingularity.lean": "cb97ae87a4e822a3fc5d46335cbb5f1a120377cce79d4984f021bb0ce1dc3d25",
+    "verify_record_tilt_singularity.py": "e789fa6c131229637a849de89a5931c2278b329d5c3c3bf88ae794d14748c472",
+    "lean/RecordCorrectionTail.lean": "dd7a1634ce44b5a168996ddc8f9ba208416be591aa73c79ec0c79465428b3cff",
+    "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "verify_record_scale_mixing.py": "e5de1bdd4704345c71272375ea44a017da505c115c185bfc967ab8dede1f3c5f",
+    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
+    "docs/RECORD-STATIONARITY.md": "3b118b711f66e140f1d7c961f450e2617d917986a1873b408ede8314829eeec3",
+    "docs/RECORD-SCALE-MIXING.md": "52579bb4ec910acca5dbdfdfd068ddeb928549622f5825ab4a5a859e9c21860c",
+    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
+    "results/record-tilt-singularity/axioms.txt": "df2da64f873cbf12602a8910a08119434dbfe577b5de1a3ea54628f8e68470d9",
+    "results/record-tilt-singularity/finite-checks.json": "b6e22878902c14d5e1a1ba30a896742fd9e4a3d01f327c47fdc6c504300b722c",
+    "results/record-scale-mixing/verification.json": "ee39c3b6f550893b189af01e1fd15689f99627867c239971dcc515824d4d4903",
+    "results/record-height-transport/verification.json": "f300d6d3a9bc20a043008796eb90799b5ec37a2bfe43c3c1c91a2f7e8558630f",
+    "results/record-stationarity/verification.json": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64",
+    "results/record-renewal/verification.json": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382",
+    "results/record-waiting-law/verification.json": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8",
+    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
+    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
+    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9",
+    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+  }
+}

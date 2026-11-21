@@ -1,0 +1,431 @@
+{
+  "status": "passed",
+  "collatz_status": "unresolved",
+  "scope": "Kernel proofs of the first-passage transfer, the one-stage lemma, the chain and an explicit descent count, with exact replays of the intermediate statements on actual integers. The explicit count is vacuous at every enumerable height and is not replayed. The asymptotic corollaries are written mathematics.",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 77,
+    "main_roots": [
+      "class_count",
+      "transfer_count",
+      "stage_descent",
+      "block_word_count",
+      "chain_count",
+      "chernoff",
+      "tail_three_fifths",
+      "block_descent",
+      "descent_count",
+      "rate_two",
+      "polylog_descent",
+      "million_bits",
+      "ten_thousand_bits"
+    ],
+    "axioms": {
+      "T_even": [
+        "Quot.sound",
+        "propext"
+      ],
+      "T_odd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "half_le_T": [
+        "Quot.sound",
+        "propext"
+      ],
+      "affine_lower": [
+        "Quot.sound",
+        "propext"
+      ],
+      "distortion_upper": [
+        "Quot.sound",
+        "propext"
+      ],
+      "odds_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "bern": [
+        "Quot.sound",
+        "propext"
+      ],
+      "squeeze": [
+        "Quot.sound",
+        "propext"
+      ],
+      "odds_not_lt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "span": [
+        "Quot.sound",
+        "propext"
+      ],
+      "class_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "filter_split": [
+        "Quot.sound",
+        "propext"
+      ],
+      "filter_filter_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fibres": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transfer_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stage_descent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atLeast_zero": [
+        "propext"
+      ],
+      "count_add": [
+        "Quot.sound",
+        "propext"
+      ],
+      "count_congr": [
+        "Quot.sound",
+        "propext"
+      ],
+      "count_true": [
+        "Quot.sound",
+        "propext"
+      ],
+      "count_pair": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pow3_odd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shift": [
+        "Quot.sound",
+        "propext"
+      ],
+      "odds_last": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pair_lift": [
+        "Quot.sound",
+        "propext"
+      ],
+      "word_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "block_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "inc_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "length_zero": [
+        "propext"
+      ],
+      "inc_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "block_word_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "two_pow_pred": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pow_lt_pow_two": [
+        "Quot.sound",
+        "propext"
+      ],
+      "lt_pow3": [
+        "Quot.sound",
+        "propext"
+      ],
+      "iter_add": [
+        "Quot.sound",
+        "propext"
+      ],
+      "iter_succ_last": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fp_floor": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fp_hit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fp_min": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fp_lt": [
+        "propext"
+      ],
+      "fp_location": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exists_below": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stage_step": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chain_orbit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "union_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "badList_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stage_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valid_scales": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chain_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atLeast_gt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atLeast_succ_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atLeast_mono": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chernoff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "tail_three_fifths": [
+        "Quot.sound",
+        "propext"
+      ],
+      "tail_rate": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pow3_le_aux": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pow3_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stage_ok": [
+        "Quot.sound",
+        "propext"
+      ],
+      "nxt_lt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "nxt_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chain_next": [
+        "propext"
+      ],
+      "chain_valid": [
+        "Quot.sound",
+        "propext"
+      ],
+      "bottomOf_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chain_total": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chain_mem": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chain_length": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cost_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sum_cost_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "block_descent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pow_ratio": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rate_two": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cubic_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "polylog_descent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cancel_rate": [
+        "Quot.sound",
+        "propext"
+      ],
+      "million_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ten_thousand_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "definitions_probed": 12,
+    "elapsed_seconds": 4.059
+  },
+  "classes": {
+    "max_height": 13,
+    "classes": 763170,
+    "target_horizon_pairs": 30058
+  },
+  "stages": {
+    "max_length": 15,
+    "starts": 65534,
+    "pascal_lengths": 65
+  },
+  "chains": {
+    "max_height": 15,
+    "chains": 12,
+    "rows": [
+      {
+        "zeta": "1/100",
+        "stages": [
+          [
+            15,
+            7
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            10,
+            4
+          ]
+        ],
+        "bottom": 9,
+        "horizon": 47,
+        "survivors": 2110,
+        "bound": 27403340
+      },
+      {
+        "zeta": "1/20",
+        "stages": [
+          [
+            15,
+            7
+          ]
+        ],
+        "bottom": 14,
+        "horizon": 14,
+        "survivors": 1214,
+        "bound": 6476
+      }
+    ]
+  },
+  "explicit": {
+    "max_length": 120,
+    "chernoff_cases": 29524,
+    "max_scale": 1500,
+    "explicit_chains": 777,
+    "polylog_examples": [
+      {
+        "A": 1,
+        "log2_s": 20,
+        "least_m": 3255
+      },
+      {
+        "A": 1,
+        "log2_s": 40,
+        "least_m": 6055
+      },
+      {
+        "A": 2,
+        "log2_s": 20,
+        "least_m": 3955
+      }
+    ],
+    "float_rate_bits_per_bit": 0.029049405545331343,
+    "float_least_height_with_nonvacuous_bound": 1541
+  },
+  "sha256": {
+    "lean/FirstPassageCount.lean": "c7cdefd5f918fd12b1c63dcddec1389fc69934cdc3c0e7b7d500ee5fe3e39306",
+    "verify_first_passage_count.py": "80ae4ceda4c17926fe160f469d7b15afd769d1270e440af42d2045f67d00d5f0",
+    "docs/FIRST-PASSAGE-COUNT.md": "cbbfef987c3fcf961d4ebdc86b47c75cd8e616f09e3b8ef682cdfee5a44ea29c",
+    "results/first-passage-count/axioms.txt": "78e4761ef705c401bc4a6498f13012e2e93ffb5cebed6d23ab91e76c3f801610",
+    "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b"
+  },
+  "verified_at_utc": "2026-11-21T04:52:28.187631+00:00"
+}

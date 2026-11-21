@@ -1,0 +1,10 @@
+'RecordHeightTransport.quantile_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.quantile_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.offset_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.normalized_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.record_numerator_budget' depends on axioms: [propext, Quot.sound]
+'RecordHeightTransport.rational_error_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.physical_error_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.critical_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.first_block_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordHeightTransport.overlap_residues' does not depend on any axioms

@@ -3,7 +3,8 @@
 These checks support, but do not prove, the written natural-density argument:
 1. Lemma 2.1 at small n: the tilted characteristic function never exceeds
    Tao's absolute-value bound in floating-point evaluations truncated at AMAX.
-2. Lemma 3.1 with psi(z)=2^z: four renewal sums are close to 1/ln(4/3).
+2. Lemma 3.1 with psi(z)=2^z: selected renewal sums, an independent
+   adjacent-term recurrence, phase-grid diagnostics and narrow-window mass.
 3. Monte Carlo: coarsened first-passage histograms for uniform starts at two
    scales and log-uniform starts are compared with a same-law noise diagnostic.
 
@@ -76,6 +77,67 @@ def renewal(tau):
     return total
 
 
+def renewal_recurrence(tau, width=40):
+    """Independent floating recurrence, returning total and W-mass fraction.
+
+    The weighted summand is C(s-1,k-1)*2**(-k*beta-tau).
+    When k increases by one, s increases by d=1 or d=2. The ratio
+    is s/(3*k) for d=1, or s*(s+1)/(3*k*(s-k+1)) for d=2.
+    Only the first term uses lgamma. Neither rounding nor tails are certified.
+    """
+    kstar = tau / (2 - BETA)
+    lo = max(1, int(kstar - width * math.sqrt(kstar)))
+    hi = int(kstar + width * math.sqrt(kstar)) + 1
+    s = math.ceil(lo * BETA + tau)
+    term = math.exp(math.lgamma(s) - math.lgamma(lo)
+                    - math.lgamma(s - lo + 1)
+                    - (lo * BETA + tau) * math.log(2))
+    total = inside = 0.0
+    for k in range(lo, hi + 1):
+        total += term
+        if abs(k - kstar) <= kstar ** 0.6:
+            inside += term
+        if k == hi:
+            break
+        next_s = math.ceil((k + 1) * BETA + tau)
+        delta = next_s - s
+        assert delta in (1, 2), (k, s, next_s)
+        if delta == 1:
+            term *= s / (3 * k)
+        else:
+            term *= s * (s + 1) / (3 * k * (s - k + 1))
+        s = next_s
+    return total, inside / total
+
+
+def renewal_calibration(selected):
+    """Phase sampling is a lower estimate of a supremum, not an upper bound."""
+    target = 1 / math.log(4 / 3)
+    agreement = {tau: abs(renewal_recurrence(tau)[0] - value)
+                 for tau, value in selected.items()}
+    for tau in (20.0, 1000.0, 100000.0):
+        agreement[tau] = abs(renewal(tau) - renewal_recurrence(tau)[0])
+    assert max(agreement.values()) < 5e-8, agreement
+    grids = []
+    for base in (20, 1000, 100000):
+        samples = [(base + j / 400, *renewal_recurrence(base + j / 400))
+                   for j in range(400)]
+        worst = max(samples, key=lambda row: abs(row[1] - target))
+        widened, _ = renewal_recurrence(worst[0], width=80)
+        assert abs(widened - worst[1]) < 5e-8, (base, worst, widened)
+        grids.append({'interval': [base, base + 1], 'grid_points': 400,
+                      'right_endpoint_included': False,
+                      'sampled_max_absolute_error': abs(worst[1] - target),
+                      'sampled_argmax_tau': worst[0],
+                      'wider_window_discrepancy_at_argmax': abs(widened - worst[1]),
+                      'narrow_W_mass_fraction_min': min(row[2] for row in samples),
+                      'narrow_W_mass_fraction_max': max(row[2] for row in samples)})
+    assert grids[0]['sampled_max_absolute_error'] > 0.01
+    return {'independent_recurrence_max_difference': max(agreement.values()),
+            'phase_grids': grids,
+            'interpretation': 'Sampled maxima only; no certified supremum, tail or roundoff bound'}
+
+
 X_LOG2 = 40
 
 
@@ -137,6 +199,7 @@ def main():
     target = 1 / math.log(4 / 3)
     ren = {tau: renewal(tau) for tau in (300.9, 1000.37, 3000.11, 10000.5)}
     assert all(abs(r - target) < 1e-3 for r in ren.values()), ren
+    calibration = renewal_calibration(ren)
     count = 60000
     laws, diagnostics = {}, {}
     for key, kind, seed in (('unif60', 'unif60', 1), ('unif80', 'unif80', 2),
@@ -152,10 +215,12 @@ def main():
         'verified_at_utc': datetime.now(timezone.utc).isoformat(),
         'conjecture_status': 'unresolved',
         'written_scope': ['Lemma 2.1, Corollary 2.2, Proposition 2.3 (joint fine-scale mixing)',
-                          'Lemma 3.1 (renewal lemma)', 'Proposition 4.1 and Theorem ND (natural density)'],
+                          'Lemma 3.1 (renewal lemma)', 'Proposition 4.1 and Theorem ND (natural density)',
+                          'Section 6 (existence of the minimum distribution)'],
         'external_inputs': ['Tao, arXiv:1909.03562 (Forum Math. Pi 2022): Props 1.9, 5.2, 7.3, Lemma 2.2, Section 3',
-                            'local limit theorem with rate (Petrov VII.3)', 'Erdos-Turan-Koksma inequality',
-                            'a finite irrationality exponent for log_2 3 (e.g. Rhin 1987)'],
+                            'Vaaler (1985), Theorems 19-20; weighted discrepancy follows by replication and a limit',
+                            'Wu-Wang (2014), Theorem 1: two-sided absolute logarithm bound'],
+        'written_local_limit': 'Direct characteristic-function proof in Lemma 3.1; no Petrov theorem assumed',
         'not_proved': ['Collatz convergence or divergence',
                        'explicit constants; positive-density Collatz via numerical verification',
                        'universal analytic statements by these finite numerical checks'],
@@ -166,12 +231,14 @@ def main():
             'product_omitted_mass_upper_by_n': {
                 n: (n // 2) * (AMAX + 1) * 2.0 ** -AMAX for n in ratios},
             'renewal_window': '40 sqrt(kstar) on either side; no certified tail or roundoff bound',
+            'renewal_phase_scope': '400 samples in each of three unit intervals; grid maxima are not uniform upper bounds',
             'mc_bins': '(min(floor(log2(x/n)/0.5), 11), n mod 9)',
             'mc_interpretation': 'TV of coarsened empirical histograms only; heuristic noise comparison',
             'log_sampler': 'odd-only proposal and integer rejection; ideal accepted mass proportional to 1/n',
             'passage_fuel': PASSAGE_FUEL,
         },
         'replay_summary': {'tilted_over_bound_7_5_max_by_n': ratios, 'renewal_values': ren,
+                           'renewal_calibration': calibration,
                            'renewal_target_1_over_ln_4_3': target, 'mc_samples_per_law': count,
                            'mc_coarse_same_law_tv': noise, 'mc_coarse_pairwise_tv': pairs,
                            'mc_diagnostics': diagnostics, 'fuel_exhausted': exhausted,

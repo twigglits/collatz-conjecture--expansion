@@ -1,0 +1,20 @@
+'RecordTiltSingularity.descending_and_entropy_constants' does not depend on any axioms
+'RecordTiltSingularity.root_enclosures' does not depend on any axioms
+'RecordTiltSingularity.fractional_moment_budget' does not depend on any axioms
+'RecordTiltSingularity.seed_root_bound' does not depend on any axioms
+'RecordTiltSingularity.seed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordTiltSingularity.geometric_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordTiltSingularity.cover_constants' does not depend on any axioms
+'RecordTiltSingularity.markov_reduction' does not depend on any axioms
+'RecordTiltSingularity.rank_record_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordTiltSingularity.atom_coefficient_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordTiltSingularity.atom_exponential_budget' does not depend on any axioms
+'RecordTiltSingularity.dyadic_block_budgets' does not depend on any axioms
+'RecordTiltSingularity.explicit_depth_arithmetic' does not depend on any axioms
+'RecordTiltSingularity.explicit_record_loss_budget' does not depend on any axioms
+'RecordTiltSingularity.explicit_fine_loss_budget' depends on axioms: [propext, Quot.sound]
+'RecordTiltSingularity.bridge_weight_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordTiltSingularity.redistribute_powers' depends on axioms: [propext, Quot.sound]
+'RecordTiltSingularity.rare_mark_constant' does not depend on any axioms
+'SyracuseEnergy.fixed_total_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.record_from_coarse_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,168 @@
+{
+  "verified_at_utc": "2026-11-21T04:07:50.732340+00:00",
+  "status": "passed",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 17,
+    "axioms": {
+      "geometric_letter_relation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tilted_moment_transform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coefficient_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniform_coefficient_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "segment_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ratio_rise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ratio_fall": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probability_mode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mode_to_central": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central_scaled_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central_scaled_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central_doubling_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prefix_ratio_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prefix_log_coefficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "even_bias_constant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "geometric_tail_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 0.893
+  },
+  "authenticated_inputs": {
+    "central-moment-barrier": {
+      "files": 8,
+      "record_sha256": "ebba54e4c4356f24b7a25df5a021cafbccd5b87c28c591f3a65aae4922bc250b"
+    },
+    "integer-horizon-transition": {
+      "files": 9,
+      "record_sha256": "3ac99330073a30e17130eeb7e7640b65d95ecf26046245a8adff6fb81e9c1b3a"
+    },
+    "syracuse-energy": {
+      "files": 7,
+      "record_sha256": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+    }
+  },
+  "finite_summary": {
+    "negative_binomial_ratio_checks": 24896,
+    "point_mass_mode_checks": 24896,
+    "central_recurrence_and_lower_bounds": 2048,
+    "prefix_likelihood_checks": 56776,
+    "largest_prefix_likelihood": "8/3",
+    "all_total_words": 262143,
+    "coefficient_identities": 171,
+    "fibre_rank_checks": 146253,
+    "prefix_coupling_comparisons": 40,
+    "nontrivial_prefix_coupling_bounds": 7,
+    "central_words": 1830270,
+    "max_central_depth": 12,
+    "prefix_projection_checks": 11,
+    "first_digit_laws": 515,
+    "max_first_digit_depth": 8192
+  },
+  "written_claim": "Conditional central densities converge in every Lp, 1<=p<2; transfer below exponent 1/2 has constant normalized cost",
+  "unconditional_written_claim": "Every fixed-total unnormalized collision energy is at most 3, by an exact coefficient identity",
+  "analytic_dependencies": [
+    "WRITTEN joint fixed-total fine-scale mixing (J)",
+    "WRITTEN unconditioned subcritical Lp convergence using Tao's external mixing"
+  ],
+  "analytic_dependencies_scope": "Central-density convergence only; the fixed-total energy bound has no mixing premise",
+  "not_kernel_formalized": [
+    "formal power series identification and coefficient extraction",
+    "fixed-total fibre probability assembly",
+    "binomial table identification",
+    "probability coupling",
+    "Lp interpolation and limits",
+    "first-digit Taylor expansion",
+    "integer-mark probability assembly"
+  ],
+  "not_proved": [
+    "mixing under ascent conditioning",
+    "critical weak L2 transfer",
+    "linear minimum-tail bound",
+    "Collatz convergence or divergence"
+  ],
+  "commands": [
+    "python3 verify_central_bridge_density.py --threads 16 --max-depth 12"
+  ],
+  "sha256": {
+    "docs/CENTRAL-BRIDGE-DENSITY.md": "5e7c396a6f26c38cc1e493d4e8c09e3863262d441d8bf5e56c5482c6413502b6",
+    "lean/CentralBridgeDensity.lean": "9917892a84bcd26fe284e10b7673714f9fb961a7dabb407fc7793f74ab2586e9",
+    "verify_central_bridge_density.py": "ba0c71387707ba0da00993a0d6600e66cee6b2bece11fd1e31c9eee7cbeee5df",
+    "results/central-bridge-density/axioms.txt": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+    "results/central-bridge-density/finite-checks.json": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
+    "docs/CENTRAL-MOMENT-BARRIER.md": "b69c0281991857eeb88d28185193f33255826a44a64448927a1142cf8368636c",
+    "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
+    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
+    "results/central-moment-barrier/verification.json": "ebba54e4c4356f24b7a25df5a021cafbccd5b87c28c591f3a65aae4922bc250b",
+    "results/integer-horizon-transition/verification.json": "3ac99330073a30e17130eeb7e7640b65d95ecf26046245a8adff6fb81e9c1b3a",
+    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+  }
+}

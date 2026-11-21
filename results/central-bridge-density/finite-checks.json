@@ -1,0 +1,1713 @@
+{
+  "fixed_total_coefficients": {
+    "max_total": 18,
+    "enumerated_words": 262143,
+    "coefficient_identities": 171,
+    "fibre_rank_checks": 146253,
+    "largest_coefficient_in_finite_range": "5/4",
+    "rows": [
+      {
+        "n": 1,
+        "t": 1,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/4",
+        "unnormalized_collision_energy": "3/4"
+      },
+      {
+        "n": 1,
+        "t": 2,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/16",
+        "unnormalized_collision_energy": "3/16"
+      },
+      {
+        "n": 1,
+        "t": 3,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/64",
+        "unnormalized_collision_energy": "3/64"
+      },
+      {
+        "n": 1,
+        "t": 4,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/256",
+        "unnormalized_collision_energy": "3/256"
+      },
+      {
+        "n": 1,
+        "t": 5,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/1024",
+        "unnormalized_collision_energy": "3/1024"
+      },
+      {
+        "n": 1,
+        "t": 6,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/4096",
+        "unnormalized_collision_energy": "3/4096"
+      },
+      {
+        "n": 1,
+        "t": 7,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/16384",
+        "unnormalized_collision_energy": "3/16384"
+      },
+      {
+        "n": 1,
+        "t": 8,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/65536",
+        "unnormalized_collision_energy": "3/65536"
+      },
+      {
+        "n": 1,
+        "t": 9,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/262144",
+        "unnormalized_collision_energy": "3/262144"
+      },
+      {
+        "n": 1,
+        "t": 10,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/1048576",
+        "unnormalized_collision_energy": "3/1048576"
+      },
+      {
+        "n": 1,
+        "t": 11,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/4194304",
+        "unnormalized_collision_energy": "3/4194304"
+      },
+      {
+        "n": 1,
+        "t": 12,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/16777216",
+        "unnormalized_collision_energy": "3/16777216"
+      },
+      {
+        "n": 1,
+        "t": 13,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/67108864",
+        "unnormalized_collision_energy": "3/67108864"
+      },
+      {
+        "n": 1,
+        "t": 14,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/268435456",
+        "unnormalized_collision_energy": "3/268435456"
+      },
+      {
+        "n": 1,
+        "t": 15,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/1073741824",
+        "unnormalized_collision_energy": "3/1073741824"
+      },
+      {
+        "n": 1,
+        "t": 16,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/4294967296",
+        "unnormalized_collision_energy": "3/4294967296"
+      },
+      {
+        "n": 1,
+        "t": 17,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/17179869184",
+        "unnormalized_collision_energy": "3/17179869184"
+      },
+      {
+        "n": 1,
+        "t": 18,
+        "words": 1,
+        "coefficient_from_integer_numerators": "5/68719476736",
+        "unnormalized_collision_energy": "3/68719476736"
+      },
+      {
+        "n": 2,
+        "t": 2,
+        "words": 1,
+        "coefficient_from_integer_numerators": "19/16",
+        "unnormalized_collision_energy": "9/16"
+      },
+      {
+        "n": 2,
+        "t": 3,
+        "words": 2,
+        "coefficient_from_integer_numerators": "21/32",
+        "unnormalized_collision_energy": "9/32"
+      },
+      {
+        "n": 2,
+        "t": 4,
+        "words": 3,
+        "coefficient_from_integer_numerators": "73/256",
+        "unnormalized_collision_energy": "27/256"
+      },
+      {
+        "n": 2,
+        "t": 5,
+        "words": 4,
+        "coefficient_from_integer_numerators": "15/128",
+        "unnormalized_collision_energy": "9/256"
+      },
+      {
+        "n": 2,
+        "t": 6,
+        "words": 5,
+        "coefficient_from_integer_numerators": "199/4096",
+        "unnormalized_collision_energy": "45/4096"
+      },
+      {
+        "n": 2,
+        "t": 7,
+        "words": 6,
+        "coefficient_from_integer_numerators": "171/8192",
+        "unnormalized_collision_energy": "27/8192"
+      },
+      {
+        "n": 2,
+        "t": 8,
+        "words": 7,
+        "coefficient_from_integer_numerators": "613/65536",
+        "unnormalized_collision_energy": "81/65536"
+      },
+      {
+        "n": 2,
+        "t": 9,
+        "words": 8,
+        "coefficient_from_integer_numerators": "285/65536",
+        "unnormalized_collision_energy": "27/65536"
+      },
+      {
+        "n": 2,
+        "t": 10,
+        "words": 9,
+        "coefficient_from_integer_numerators": "2179/1048576",
+        "unnormalized_collision_energy": "135/1048576"
+      },
+      {
+        "n": 2,
+        "t": 11,
+        "words": 10,
+        "coefficient_from_integer_numerators": "2121/2097152",
+        "unnormalized_collision_energy": "81/2097152"
+      },
+      {
+        "n": 2,
+        "t": 12,
+        "words": 11,
+        "coefficient_from_integer_numerators": "8353/16777216",
+        "unnormalized_collision_energy": "189/16777216"
+      },
+      {
+        "n": 2,
+        "t": 13,
+        "words": 12,
+        "coefficient_from_integer_numerators": "1035/4194304",
+        "unnormalized_collision_energy": "27/8388608"
+      },
+      {
+        "n": 2,
+        "t": 14,
+        "words": 13,
+        "coefficient_from_integer_numerators": "32959/268435456",
+        "unnormalized_collision_energy": "261/268435456"
+      },
+      {
+        "n": 2,
+        "t": 15,
+        "words": 14,
+        "coefficient_from_integer_numerators": "32871/536870912",
+        "unnormalized_collision_energy": "153/536870912"
+      },
+      {
+        "n": 2,
+        "t": 16,
+        "words": 15,
+        "coefficient_from_integer_numerators": "131293/4294967296",
+        "unnormalized_collision_energy": "351/4294967296"
+      },
+      {
+        "n": 2,
+        "t": 17,
+        "words": 16,
+        "coefficient_from_integer_numerators": "65595/4294967296",
+        "unnormalized_collision_energy": "99/4294967296"
+      },
+      {
+        "n": 2,
+        "t": 18,
+        "words": 17,
+        "coefficient_from_integer_numerators": "524539/68719476736",
+        "unnormalized_collision_energy": "441/68719476736"
+      },
+      {
+        "n": 3,
+        "t": 3,
+        "words": 1,
+        "coefficient_from_integer_numerators": "65/64",
+        "unnormalized_collision_energy": "27/64"
+      },
+      {
+        "n": 3,
+        "t": 4,
+        "words": 3,
+        "coefficient_from_integer_numerators": "223/256",
+        "unnormalized_collision_energy": "81/256"
+      },
+      {
+        "n": 3,
+        "t": 5,
+        "words": 6,
+        "coefficient_from_integer_numerators": "269/512",
+        "unnormalized_collision_energy": "81/512"
+      },
+      {
+        "n": 3,
+        "t": 6,
+        "words": 10,
+        "coefficient_from_integer_numerators": "577/2048",
+        "unnormalized_collision_energy": "135/2048"
+      },
+      {
+        "n": 3,
+        "t": 7,
+        "words": 15,
+        "coefficient_from_integer_numerators": "2391/16384",
+        "unnormalized_collision_energy": "459/16384"
+      },
+      {
+        "n": 3,
+        "t": 8,
+        "words": 21,
+        "coefficient_from_integer_numerators": "4953/65536",
+        "unnormalized_collision_energy": "783/65536"
+      },
+      {
+        "n": 3,
+        "t": 9,
+        "words": 28,
+        "coefficient_from_integer_numerators": "1297/32768",
+        "unnormalized_collision_energy": "81/16384"
+      },
+      {
+        "n": 3,
+        "t": 10,
+        "words": 36,
+        "coefficient_from_integer_numerators": "5497/262144",
+        "unnormalized_collision_energy": "1053/524288"
+      },
+      {
+        "n": 3,
+        "t": 11,
+        "words": 45,
+        "coefficient_from_integer_numerators": "46957/4194304",
+        "unnormalized_collision_energy": "3321/4194304"
+      },
+      {
+        "n": 3,
+        "t": 12,
+        "words": 55,
+        "coefficient_from_integer_numerators": "100643/16777216",
+        "unnormalized_collision_energy": "4833/16777216"
+      },
+      {
+        "n": 3,
+        "t": 13,
+        "words": 66,
+        "coefficient_from_integer_numerators": "107907/33554432",
+        "unnormalized_collision_energy": "1701/16777216"
+      },
+      {
+        "n": 3,
+        "t": 14,
+        "words": 78,
+        "coefficient_from_integer_numerators": "231051/134217728",
+        "unnormalized_collision_energy": "2349/67108864"
+      },
+      {
+        "n": 3,
+        "t": 15,
+        "words": 91,
+        "coefficient_from_integer_numerators": "986963/1073741824",
+        "unnormalized_collision_energy": "12717/1073741824"
+      },
+      {
+        "n": 3,
+        "t": 16,
+        "words": 105,
+        "coefficient_from_integer_numerators": "2101693/4294967296",
+        "unnormalized_collision_energy": "16875/4294967296"
+      },
+      {
+        "n": 3,
+        "t": 17,
+        "words": 120,
+        "coefficient_from_integer_numerators": "1115413/4294967296",
+        "unnormalized_collision_energy": "1377/1073741824"
+      },
+      {
+        "n": 3,
+        "t": 18,
+        "words": 136,
+        "coefficient_from_integer_numerators": "1180387/8589934592",
+        "unnormalized_collision_energy": "7047/17179869184"
+      },
+      {
+        "n": 4,
+        "t": 4,
+        "words": 1,
+        "coefficient_from_integer_numerators": "211/256",
+        "unnormalized_collision_energy": "81/256"
+      },
+      {
+        "n": 4,
+        "t": 5,
+        "words": 4,
+        "coefficient_from_integer_numerators": "61/64",
+        "unnormalized_collision_energy": "81/256"
+      },
+      {
+        "n": 4,
+        "t": 6,
+        "words": 10,
+        "coefficient_from_integer_numerators": "1487/2048",
+        "unnormalized_collision_energy": "405/2048"
+      },
+      {
+        "n": 4,
+        "t": 7,
+        "words": 20,
+        "coefficient_from_integer_numerators": "1929/4096",
+        "unnormalized_collision_energy": "405/4096"
+      },
+      {
+        "n": 4,
+        "t": 8,
+        "words": 35,
+        "coefficient_from_integer_numerators": "18729/65536",
+        "unnormalized_collision_energy": "3159/65536"
+      },
+      {
+        "n": 4,
+        "t": 9,
+        "words": 56,
+        "coefficient_from_integer_numerators": "11085/65536",
+        "unnormalized_collision_energy": "405/16384"
+      },
+      {
+        "n": 4,
+        "t": 10,
+        "words": 84,
+        "coefficient_from_integer_numerators": "26035/262144",
+        "unnormalized_collision_energy": "405/32768"
+      },
+      {
+        "n": 4,
+        "t": 11,
+        "words": 120,
+        "coefficient_from_integer_numerators": "30479/524288",
+        "unnormalized_collision_energy": "6237/1048576"
+      },
+      {
+        "n": 4,
+        "t": 12,
+        "words": 165,
+        "coefficient_from_integer_numerators": "569023/16777216",
+        "unnormalized_collision_energy": "45927/16777216"
+      },
+      {
+        "n": 4,
+        "t": 13,
+        "words": 220,
+        "coefficient_from_integer_numerators": "165189/8388608",
+        "unnormalized_collision_energy": "9963/8388608"
+      },
+      {
+        "n": 4,
+        "t": 14,
+        "words": 286,
+        "coefficient_from_integer_numerators": "1525149/134217728",
+        "unnormalized_collision_energy": "4131/8388608"
+      },
+      {
+        "n": 4,
+        "t": 15,
+        "words": 364,
+        "coefficient_from_integer_numerators": "1748127/268435456",
+        "unnormalized_collision_energy": "105381/536870912"
+      },
+      {
+        "n": 4,
+        "t": 16,
+        "words": 455,
+        "coefficient_from_integer_numerators": "15917173/4294967296",
+        "unnormalized_collision_energy": "325863/4294967296"
+      },
+      {
+        "n": 4,
+        "t": 17,
+        "words": 560,
+        "coefficient_from_integer_numerators": "8996203/4294967296",
+        "unnormalized_collision_energy": "122553/4294967296"
+      },
+      {
+        "n": 4,
+        "t": 18,
+        "words": 680,
+        "coefficient_from_integer_numerators": "10103381/8589934592",
+        "unnormalized_collision_energy": "179739/17179869184"
+      },
+      {
+        "n": 5,
+        "t": 5,
+        "words": 1,
+        "coefficient_from_integer_numerators": "665/1024",
+        "unnormalized_collision_energy": "243/1024"
+      },
+      {
+        "n": 5,
+        "t": 6,
+        "words": 5,
+        "coefficient_from_integer_numerators": "3849/4096",
+        "unnormalized_collision_energy": "1215/4096"
+      },
+      {
+        "n": 5,
+        "t": 7,
+        "words": 15,
+        "coefficient_from_integer_numerators": "14051/16384",
+        "unnormalized_collision_energy": "3645/16384"
+      },
+      {
+        "n": 5,
+        "t": 8,
+        "words": 35,
+        "coefficient_from_integer_numerators": "42319/65536",
+        "unnormalized_collision_energy": "8505/65536"
+      },
+      {
+        "n": 5,
+        "t": 9,
+        "words": 70,
+        "coefficient_from_integer_numerators": "58213/131072",
+        "unnormalized_collision_energy": "4617/65536"
+      },
+      {
+        "n": 5,
+        "t": 10,
+        "words": 126,
+        "coefficient_from_integer_numerators": "153395/524288",
+        "unnormalized_collision_energy": "20655/524288"
+      },
+      {
+        "n": 5,
+        "t": 11,
+        "words": 210,
+        "coefficient_from_integer_numerators": "395621/2097152",
+        "unnormalized_collision_energy": "23571/1048576"
+      },
+      {
+        "n": 5,
+        "t": 12,
+        "words": 330,
+        "coefficient_from_integer_numerators": "1007129/8388608",
+        "unnormalized_collision_energy": "104733/8388608"
+      },
+      {
+        "n": 5,
+        "t": 13,
+        "words": 495,
+        "coefficient_from_integer_numerators": "5073007/67108864",
+        "unnormalized_collision_energy": "442989/67108864"
+      },
+      {
+        "n": 5,
+        "t": 14,
+        "words": 715,
+        "coefficient_from_integer_numerators": "12642023/268435456",
+        "unnormalized_collision_energy": "887679/268435456"
+      },
+      {
+        "n": 5,
+        "t": 15,
+        "words": 1001,
+        "coefficient_from_integer_numerators": "31164565/1073741824",
+        "unnormalized_collision_energy": "1692981/1073741824"
+      },
+      {
+        "n": 5,
+        "t": 16,
+        "words": 1365,
+        "coefficient_from_integer_numerators": "75997193/4294967296",
+        "unnormalized_collision_energy": "3081483/4294967296"
+      },
+      {
+        "n": 5,
+        "t": 17,
+        "words": 1820,
+        "coefficient_from_integer_numerators": "22923309/2147483648",
+        "unnormalized_collision_energy": "337041/1073741824"
+      },
+      {
+        "n": 5,
+        "t": 18,
+        "words": 2380,
+        "coefficient_from_integer_numerators": "109535387/17179869184",
+        "unnormalized_collision_energy": "4555521/34359738368"
+      },
+      {
+        "n": 6,
+        "t": 6,
+        "words": 1,
+        "coefficient_from_integer_numerators": "2059/4096",
+        "unnormalized_collision_energy": "729/4096"
+      },
+      {
+        "n": 6,
+        "t": 7,
+        "words": 6,
+        "coefficient_from_integer_numerators": "7123/8192",
+        "unnormalized_collision_energy": "2187/8192"
+      },
+      {
+        "n": 6,
+        "t": 8,
+        "words": 21,
+        "coefficient_from_integer_numerators": "60239/65536",
+        "unnormalized_collision_energy": "15309/65536"
+      },
+      {
+        "n": 6,
+        "t": 9,
+        "words": 56,
+        "coefficient_from_integer_numerators": "51279/65536",
+        "unnormalized_collision_energy": "5103/32768"
+      },
+      {
+        "n": 6,
+        "t": 10,
+        "words": 126,
+        "coefficient_from_integer_numerators": "313037/524288",
+        "unnormalized_collision_energy": "48843/524288"
+      },
+      {
+        "n": 6,
+        "t": 11,
+        "words": 252,
+        "coefficient_from_integer_numerators": "451123/1048576",
+        "unnormalized_collision_energy": "115911/2097152"
+      },
+      {
+        "n": 6,
+        "t": 12,
+        "words": 462,
+        "coefficient_from_integer_numerators": "2519189/8388608",
+        "unnormalized_collision_energy": "286497/8388608"
+      },
+      {
+        "n": 6,
+        "t": 13,
+        "words": 792,
+        "coefficient_from_integer_numerators": "215383/1048576",
+        "unnormalized_collision_energy": "702027/33554432"
+      },
+      {
+        "n": 6,
+        "t": 14,
+        "words": 1287,
+        "coefficient_from_integer_numerators": "37113613/268435456",
+        "unnormalized_collision_energy": "3335175/268435456"
+      },
+      {
+        "n": 6,
+        "t": 15,
+        "words": 2002,
+        "coefficient_from_integer_numerators": "49234401/536870912",
+        "unnormalized_collision_energy": "235467/33554432"
+      },
+      {
+        "n": 6,
+        "t": 16,
+        "words": 3003,
+        "coefficient_from_integer_numerators": "257564033/4294967296",
+        "unnormalized_collision_energy": "16194735/4294967296"
+      },
+      {
+        "n": 6,
+        "t": 17,
+        "words": 4368,
+        "coefficient_from_integer_numerators": "166117223/4294967296",
+        "unnormalized_collision_energy": "4145823/2147483648"
+      },
+      {
+        "n": 6,
+        "t": 18,
+        "words": 6188,
+        "coefficient_from_integer_numerators": "422932597/17179869184",
+        "unnormalized_collision_energy": "32493717/34359738368"
+      },
+      {
+        "n": 7,
+        "t": 7,
+        "words": 1,
+        "coefficient_from_integer_numerators": "6305/16384",
+        "unnormalized_collision_energy": "2187/16384"
+      },
+      {
+        "n": 7,
+        "t": 8,
+        "words": 7,
+        "coefficient_from_integer_numerators": "50579/65536",
+        "unnormalized_collision_energy": "15309/65536"
+      },
+      {
+        "n": 7,
+        "t": 9,
+        "words": 28,
+        "coefficient_from_integer_numerators": "1891/2048",
+        "unnormalized_collision_energy": "15309/65536"
+      },
+      {
+        "n": 7,
+        "t": 10,
+        "words": 84,
+        "coefficient_from_integer_numerators": "228685/262144",
+        "unnormalized_collision_energy": "45927/262144"
+      },
+      {
+        "n": 7,
+        "t": 11,
+        "words": 210,
+        "coefficient_from_integer_numerators": "1525505/2097152",
+        "unnormalized_collision_energy": "120285/1048576"
+      },
+      {
+        "n": 7,
+        "t": 12,
+        "words": 462,
+        "coefficient_from_integer_numerators": "4748339/8388608",
+        "unnormalized_collision_energy": "150903/2097152"
+      },
+      {
+        "n": 7,
+        "t": 13,
+        "words": 924,
+        "coefficient_from_integer_numerators": "7099129/16777216",
+        "unnormalized_collision_energy": "1559331/33554432"
+      },
+      {
+        "n": 7,
+        "t": 14,
+        "words": 1716,
+        "coefficient_from_integer_numerators": "20681545/67108864",
+        "unnormalized_collision_energy": "2040471/67108864"
+      },
+      {
+        "n": 7,
+        "t": 15,
+        "words": 3003,
+        "coefficient_from_integer_numerators": "236239435/1073741824",
+        "unnormalized_collision_energy": "21036753/1073741824"
+      },
+      {
+        "n": 7,
+        "t": 16,
+        "words": 5005,
+        "coefficient_from_integer_numerators": "662848913/4294967296",
+        "unnormalized_collision_energy": "52512057/4294967296"
+      },
+      {
+        "n": 7,
+        "t": 17,
+        "words": 8008,
+        "coefficient_from_integer_numerators": "457287557/4294967296",
+        "unnormalized_collision_energy": "62559135/8589934592"
+      },
+      {
+        "n": 7,
+        "t": 18,
+        "words": 12376,
+        "coefficient_from_integer_numerators": "620950237/8589934592",
+        "unnormalized_collision_energy": "35527815/8589934592"
+      },
+      {
+        "n": 8,
+        "t": 8,
+        "words": 1,
+        "coefficient_from_integer_numerators": "19171/65536",
+        "unnormalized_collision_energy": "6561/65536"
+      },
+      {
+        "n": 8,
+        "t": 9,
+        "words": 8,
+        "coefficient_from_integer_numerators": "43623/65536",
+        "unnormalized_collision_energy": "6561/32768"
+      },
+      {
+        "n": 8,
+        "t": 10,
+        "words": 36,
+        "coefficient_from_integer_numerators": "232327/262144",
+        "unnormalized_collision_energy": "59049/262144"
+      },
+      {
+        "n": 8,
+        "t": 11,
+        "words": 120,
+        "coefficient_from_integer_numerators": "480695/524288",
+        "unnormalized_collision_energy": "98415/524288"
+      },
+      {
+        "n": 8,
+        "t": 12,
+        "words": 330,
+        "coefficient_from_integer_numerators": "6929375/8388608",
+        "unnormalized_collision_energy": "1121931/8388608"
+      },
+      {
+        "n": 8,
+        "t": 13,
+        "words": 792,
+        "coefficient_from_integer_numerators": "2883343/4194304",
+        "unnormalized_collision_energy": "1489347/16777216"
+      },
+      {
+        "n": 8,
+        "t": 14,
+        "words": 1716,
+        "coefficient_from_integer_numerators": "36615463/67108864",
+        "unnormalized_collision_energy": "7958493/134217728"
+      },
+      {
+        "n": 8,
+        "t": 15,
+        "words": 3432,
+        "coefficient_from_integer_numerators": "56358785/134217728",
+        "unnormalized_collision_energy": "21657861/536870912"
+      },
+      {
+        "n": 8,
+        "t": 16,
+        "words": 6435,
+        "coefficient_from_integer_numerators": "1356393193/4294967296",
+        "unnormalized_collision_energy": "118183293/4294967296"
+      },
+      {
+        "n": 8,
+        "t": 17,
+        "words": 11440,
+        "coefficient_from_integer_numerators": "1000238823/4294967296",
+        "unnormalized_collision_energy": "79368417/4294967296"
+      },
+      {
+        "n": 8,
+        "t": 18,
+        "words": 19448,
+        "coefficient_from_integer_numerators": "1448456891/8589934592",
+        "unnormalized_collision_energy": "103040505/8589934592"
+      },
+      {
+        "n": 9,
+        "t": 9,
+        "words": 1,
+        "coefficient_from_integer_numerators": "58025/262144",
+        "unnormalized_collision_energy": "19683/262144"
+      },
+      {
+        "n": 9,
+        "t": 10,
+        "words": 9,
+        "coefficient_from_integer_numerators": "589693/1048576",
+        "unnormalized_collision_energy": "177147/1048576"
+      },
+      {
+        "n": 9,
+        "t": 11,
+        "words": 45,
+        "coefficient_from_integer_numerators": "3451345/4194304",
+        "unnormalized_collision_energy": "885735/4194304"
+      },
+      {
+        "n": 9,
+        "t": 12,
+        "words": 165,
+        "coefficient_from_integer_numerators": "15479545/16777216",
+        "unnormalized_collision_energy": "3247695/16777216"
+      },
+      {
+        "n": 9,
+        "t": 13,
+        "words": 495,
+        "coefficient_from_integer_numerators": "59759155/67108864",
+        "unnormalized_collision_energy": "10018647/67108864"
+      },
+      {
+        "n": 9,
+        "t": 14,
+        "words": 1287,
+        "coefficient_from_integer_numerators": "211135747/268435456",
+        "unnormalized_collision_energy": "28166373/268435456"
+      },
+      {
+        "n": 9,
+        "t": 15,
+        "words": 3003,
+        "coefficient_from_integer_numerators": "706751191/1073741824",
+        "unnormalized_collision_energy": "77767533/1073741824"
+      },
+      {
+        "n": 9,
+        "t": 16,
+        "words": 6435,
+        "coefficient_from_integer_numerators": "2284281583/4294967296",
+        "unnormalized_collision_energy": "217162539/4294967296"
+      },
+      {
+        "n": 9,
+        "t": 17,
+        "words": 12870,
+        "coefficient_from_integer_numerators": "3598454741/8589934592",
+        "unnormalized_collision_energy": "307231947/8589934592"
+      },
+      {
+        "n": 9,
+        "t": 18,
+        "words": 24310,
+        "coefficient_from_integer_numerators": "11099351359/34359738368",
+        "unnormalized_collision_energy": "868748571/34359738368"
+      },
+      {
+        "n": 10,
+        "t": 10,
+        "words": 1,
+        "coefficient_from_integer_numerators": "175099/1048576",
+        "unnormalized_collision_energy": "59049/1048576"
+      },
+      {
+        "n": 10,
+        "t": 11,
+        "words": 10,
+        "coefficient_from_integer_numerators": "981305/2097152",
+        "unnormalized_collision_energy": "295245/2097152"
+      },
+      {
+        "n": 10,
+        "t": 12,
+        "words": 55,
+        "coefficient_from_integer_numerators": "12500965/16777216",
+        "unnormalized_collision_energy": "3247695/16777216"
+      },
+      {
+        "n": 10,
+        "t": 13,
+        "words": 220,
+        "coefficient_from_integer_numerators": "3768205/4194304",
+        "unnormalized_collision_energy": "3247695/16777216"
+      },
+      {
+        "n": 10,
+        "t": 14,
+        "words": 715,
+        "coefficient_from_integer_numerators": "247678825/268435456",
+        "unnormalized_collision_energy": "43164819/268435456"
+      },
+      {
+        "n": 10,
+        "t": 15,
+        "words": 2002,
+        "coefficient_from_integer_numerators": "461629241/536870912",
+        "unnormalized_collision_energy": "1003833/8388608"
+      },
+      {
+        "n": 10,
+        "t": 16,
+        "words": 5005,
+        "coefficient_from_integer_numerators": "3240316663/4294967296",
+        "unnormalized_collision_energy": "367461927/4294967296"
+      },
+      {
+        "n": 10,
+        "t": 17,
+        "words": 11440,
+        "coefficient_from_integer_numerators": "2734152433/4294967296",
+        "unnormalized_collision_energy": "524296071/8589934592"
+      },
+      {
+        "n": 10,
+        "t": 18,
+        "words": 24310,
+        "coefficient_from_integer_numerators": "17950565729/34359738368",
+        "unnormalized_collision_energy": "1517972643/34359738368"
+      },
+      {
+        "n": 11,
+        "t": 11,
+        "words": 1,
+        "coefficient_from_integer_numerators": "527345/4194304",
+        "unnormalized_collision_energy": "177147/4194304"
+      },
+      {
+        "n": 11,
+        "t": 12,
+        "words": 11,
+        "coefficient_from_integer_numerators": "6456135/16777216",
+        "unnormalized_collision_energy": "1948617/16777216"
+      },
+      {
+        "n": 11,
+        "t": 13,
+        "words": 66,
+        "coefficient_from_integer_numerators": "22204795/33554432",
+        "unnormalized_collision_energy": "5845851/33554432"
+      },
+      {
+        "n": 11,
+        "t": 14,
+        "words": 286,
+        "coefficient_from_integer_numerators": "114443955/134217728",
+        "unnormalized_collision_energy": "25332021/134217728"
+      },
+      {
+        "n": 11,
+        "t": 15,
+        "words": 1001,
+        "coefficient_from_integer_numerators": "995353505/1073741824",
+        "unnormalized_collision_energy": "180512793/1073741824"
+      },
+      {
+        "n": 11,
+        "t": 16,
+        "words": 3003,
+        "coefficient_from_integer_numerators": "3896332023/4294967296",
+        "unnormalized_collision_energy": "568464723/4294967296"
+      },
+      {
+        "n": 11,
+        "t": 17,
+        "words": 8008,
+        "coefficient_from_integer_numerators": "3568324343/4294967296",
+        "unnormalized_collision_energy": "422141301/4294967296"
+      },
+      {
+        "n": 11,
+        "t": 18,
+        "words": 19448,
+        "coefficient_from_integer_numerators": "6260256741/8589934592",
+        "unnormalized_collision_energy": "153940743/2147483648"
+      },
+      {
+        "n": 12,
+        "t": 12,
+        "words": 1,
+        "coefficient_from_integer_numerators": "1586131/16777216",
+        "unnormalized_collision_energy": "531441/16777216"
+      },
+      {
+        "n": 12,
+        "t": 13,
+        "words": 12,
+        "coefficient_from_integer_numerators": "2630581/8388608",
+        "unnormalized_collision_energy": "1594323/16777216"
+      },
+      {
+        "n": 12,
+        "t": 14,
+        "words": 78,
+        "coefficient_from_integer_numerators": "77677381/134217728",
+        "unnormalized_collision_energy": "20726199/134217728"
+      },
+      {
+        "n": 12,
+        "t": 15,
+        "words": 364,
+        "coefficient_from_integer_numerators": "212847535/268435456",
+        "unnormalized_collision_energy": "48361131/268435456"
+      },
+      {
+        "n": 12,
+        "t": 16,
+        "words": 1365,
+        "coefficient_from_integer_numerators": "3903052191/4294967296",
+        "unnormalized_collision_energy": "736045785/4294967296"
+      },
+      {
+        "n": 12,
+        "t": 17,
+        "words": 4368,
+        "coefficient_from_integer_numerators": "3996414369/4294967296",
+        "unnormalized_collision_energy": "4782969/33554432"
+      },
+      {
+        "n": 12,
+        "t": 18,
+        "words": 12376,
+        "coefficient_from_integer_numerators": "7613099843/8589934592",
+        "unnormalized_collision_energy": "1892461401/17179869184"
+      },
+      {
+        "n": 13,
+        "t": 13,
+        "words": 1,
+        "coefficient_from_integer_numerators": "4766585/67108864",
+        "unnormalized_collision_energy": "1594323/67108864"
+      },
+      {
+        "n": 13,
+        "t": 14,
+        "words": 13,
+        "coefficient_from_integer_numerators": "68097137/268435456",
+        "unnormalized_collision_energy": "20726199/268435456"
+      },
+      {
+        "n": 13,
+        "t": 15,
+        "words": 91,
+        "coefficient_from_integer_numerators": "536717327/1073741824",
+        "unnormalized_collision_energy": "145083393/1073741824"
+      },
+      {
+        "n": 13,
+        "t": 16,
+        "words": 455,
+        "coefficient_from_integer_numerators": "3114742851/4294967296",
+        "unnormalized_collision_energy": "725416965/4294967296"
+      },
+      {
+        "n": 13,
+        "t": 17,
+        "words": 1820,
+        "coefficient_from_integer_numerators": "468837897/536870912",
+        "unnormalized_collision_energy": "1468371483/8589934592"
+      },
+      {
+        "n": 13,
+        "t": 18,
+        "words": 6188,
+        "coefficient_from_integer_numerators": "16026207531/17179869184",
+        "unnormalized_collision_energy": "161026623/1073741824"
+      },
+      {
+        "n": 14,
+        "t": 14,
+        "words": 1,
+        "coefficient_from_integer_numerators": "14316139/268435456",
+        "unnormalized_collision_energy": "4782969/268435456"
+      },
+      {
+        "n": 14,
+        "t": 15,
+        "words": 14,
+        "coefficient_from_integer_numerators": "109516767/536870912",
+        "unnormalized_collision_energy": "33480783/536870912"
+      },
+      {
+        "n": 14,
+        "t": 16,
+        "words": 105,
+        "coefficient_from_integer_numerators": "1835149291/4294967296",
+        "unnormalized_collision_energy": "502211745/4294967296"
+      },
+      {
+        "n": 14,
+        "t": 17,
+        "words": 560,
+        "coefficient_from_integer_numerators": "2809753901/4294967296",
+        "unnormalized_collision_energy": "167403915/1073741824"
+      },
+      {
+        "n": 14,
+        "t": 18,
+        "words": 2380,
+        "coefficient_from_integer_numerators": "14181138949/17179869184",
+        "unnormalized_collision_energy": "2874564369/17179869184"
+      },
+      {
+        "n": 15,
+        "t": 15,
+        "words": 1,
+        "coefficient_from_integer_numerators": "42981185/1073741824",
+        "unnormalized_collision_energy": "14348907/1073741824"
+      },
+      {
+        "n": 15,
+        "t": 16,
+        "words": 15,
+        "coefficient_from_integer_numerators": "700999291/4294967296",
+        "unnormalized_collision_energy": "215233605/4294967296"
+      },
+      {
+        "n": 15,
+        "t": 17,
+        "words": 120,
+        "coefficient_from_integer_numerators": "1555052431/4294967296",
+        "unnormalized_collision_energy": "215233605/2147483648"
+      },
+      {
+        "n": 15,
+        "t": 18,
+        "words": 680,
+        "coefficient_from_integer_numerators": "5010507147/8589934592",
+        "unnormalized_collision_energy": "1219657095/8589934592"
+      },
+      {
+        "n": 16,
+        "t": 16,
+        "words": 1,
+        "coefficient_from_integer_numerators": "129009091/4294967296",
+        "unnormalized_collision_energy": "43046721/4294967296"
+      },
+      {
+        "n": 16,
+        "t": 17,
+        "words": 16,
+        "coefficient_from_integer_numerators": "558493261/4294967296",
+        "unnormalized_collision_energy": "43046721/1073741824"
+      },
+      {
+        "n": 16,
+        "t": 18,
+        "words": 136,
+        "coefficient_from_integer_numerators": "2615757437/8589934592",
+        "unnormalized_collision_energy": "731794257/8589934592"
+      },
+      {
+        "n": 17,
+        "t": 17,
+        "words": 1,
+        "coefficient_from_integer_numerators": "387158345/17179869184",
+        "unnormalized_collision_energy": "129140163/17179869184"
+      },
+      {
+        "n": 17,
+        "t": 18,
+        "words": 17,
+        "coefficient_from_integer_numerators": "7093271781/68719476736",
+        "unnormalized_collision_energy": "2195382771/68719476736"
+      },
+      {
+        "n": 18,
+        "t": 18,
+        "words": 1,
+        "coefficient_from_integer_numerators": "1161737179/68719476736",
+        "unnormalized_collision_energy": "387420489/68719476736"
+      }
+    ]
+  },
+  "probabilities": {
+    "negative_binomial_ratio_checks": 24896,
+    "point_mass_mode_checks": 24896,
+    "central_recurrence_and_lower_bounds": 2048,
+    "prefix_likelihood_checks": 56776,
+    "largest_prefix_likelihood": "8/3"
+  },
+  "couplings": {
+    "exact_comparisons": 40,
+    "nontrivial_bounds": 7,
+    "rows": [
+      {
+        "n": 4,
+        "m": 1,
+        "prefix_total_variation": "59/560",
+        "coupling_upper_bound": "3859/896",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 8,
+        "m": 1,
+        "prefix_total_variation": "1051/22880",
+        "coupling_upper_bound": "7099/1920",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 8,
+        "m": 2,
+        "prefix_total_variation": "581/6864",
+        "coupling_upper_bound": "1016363/245760",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 16,
+        "m": 1,
+        "prefix_total_variation": "181/8352",
+        "coupling_upper_bound": "13579/3968",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 16,
+        "m": 2,
+        "prefix_total_variation": "24271/647280",
+        "coupling_upper_bound": "1541243/507904",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 16,
+        "m": 4,
+        "prefix_total_variation": "300713867/3811184640",
+        "coupling_upper_bound": "41031980123/8321499136",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 32,
+        "m": 1,
+        "prefix_total_variation": "25483/2418528",
+        "coupling_upper_bound": "26539/8064",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 32,
+        "m": 2,
+        "prefix_total_variation": "407641/22976016",
+        "coupling_upper_bound": "2591003/1032192",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 32,
+        "m": 4,
+        "prefix_total_variation": "1608659201/44534083584",
+        "coupling_upper_bound": "47919455483/16911433728",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 32,
+        "m": 8,
+        "prefix_total_variation": "186694241017219861/2513374469259788288",
+        "coupling_upper_bound": "37477189506907433147/4539628424389459968",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 64,
+        "m": 1,
+        "prefix_total_variation": "21647/4165600",
+        "coupling_upper_bound": "52459/16256",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 64,
+        "m": 2,
+        "prefix_total_variation": "10887947/1260094000",
+        "coupling_upper_bound": "4690523/2080768",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 64,
+        "m": 4,
+        "prefix_total_variation": "22458545323/1296201420800",
+        "coupling_upper_bound": "61694406203/34091302912",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 64,
+        "m": 8,
+        "prefix_total_variation": "13479572885698198343347/393631716038938820608000",
+        "coupling_upper_bound": "38070155967340022267/9151314442816847872",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 64,
+        "m": 16,
+        "prefix_total_variation": "4095082702918665677461312311/57223123314386483765221261312",
+        "coupling_upper_bound": "10636004355505212728658214216414450043/659421701033923108823373033810952192",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 128,
+        "m": 1,
+        "prefix_total_variation": "445771/172728160",
+        "coupling_upper_bound": "104299/32640",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 128,
+        "m": 2,
+        "prefix_total_variation": "6114629/1433643728",
+        "coupling_upper_bound": "8889563/4177920",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 128,
+        "m": 4,
+        "prefix_total_variation": "769715512057/90652160208896",
+        "coupling_upper_bound": "89244307643/68451041280",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 128,
+        "m": 8,
+        "prefix_total_variation": "27023947716174639412171/1639924261833733347999744",
+        "coupling_upper_bound": "39256088888205200507/18374686479671623680",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 128,
+        "m": 16,
+        "prefix_total_variation": "7886740353423942496646418107169515/237704334469926353469895446519349248",
+        "coupling_upper_bound": "10638201913150199936648395239831589883/1324035698926381045275276563951124480",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 256,
+        "m": 1,
+        "prefix_total_variation": "1808971/1406615392",
+        "coupling_upper_bound": "207979/65408",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 256,
+        "m": 2,
+        "prefix_total_variation": "150523855/71034077296",
+        "coupling_upper_bound": "17287643/8372224",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 256,
+        "m": 4,
+        "prefix_total_variation": "917324330157067/218219283270995968",
+        "coupling_upper_bound": "144344110523/137170518016",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 256,
+        "m": 8,
+        "prefix_total_variation": "56981937354506417131924391/7045494551296548215278272512",
+        "coupling_upper_bound": "41627954729935556987/36821430553381175296",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 256,
+        "m": 16,
+        "prefix_total_variation": "1197703200123033726519878719986295841503785/74637349563537434054039899912831603249774592",
+        "coupling_upper_bound": "10642597028440174352628757286665869563/2653263694711296918179083624231469056",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 512,
+        "m": 1,
+        "prefix_total_variation": "235093/366220448",
+        "coupling_upper_bound": "415339/130944",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 512,
+        "m": 2,
+        "prefix_total_variation": "2032405081/1924305344016",
+        "coupling_upper_bound": "34083803/16760832",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 512,
+        "m": 4,
+        "prefix_total_variation": "10089540383598937/4823920477112152064",
+        "coupling_upper_bound": "254543716283/274609471488",
+        "nontrivial_upper_bound": true
+      },
+      {
+        "n": 512,
+        "m": 8,
+        "prefix_total_variation": "8011843738096377336243440153/1999452906986364807386993262592",
+        "coupling_upper_bound": "46371686413396269947/73714918700800278528",
+        "nontrivial_upper_bound": true
+      },
+      {
+        "n": 512,
+        "m": 16,
+        "prefix_total_variation": "87973690501025282670030869051276273345911654949865/11144132242305059926555894853490971120572456182480896",
+        "coupling_upper_bound": "10651387259020123184589481380334428923/5311719686281128663986697744792158208",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 1024,
+        "m": 1,
+        "prefix_total_variation": "5851151/18244763616",
+        "coupling_upper_bound": "830059/262016",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 1024,
+        "m": 2,
+        "prefix_total_variation": "49084382987/93093906350640",
+        "coupling_upper_bound": "67676123/33538048",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 1024,
+        "m": 4,
+        "prefix_total_variation": "983470912432155659/942714474483129913344",
+        "coupling_upper_bound": "474942927803/549487378432",
+        "nontrivial_upper_bound": true
+      },
+      {
+        "n": 1024,
+        "m": 8,
+        "prefix_total_variation": "2210740600327815368208361891123943/1108457037614668672591201071329443840",
+        "coupling_upper_bound": "55859149780317695867/147501894995638484992",
+        "nontrivial_upper_bound": true
+      },
+      {
+        "n": 1024,
+        "m": 16,
+        "prefix_total_variation": "390496138333039500153942597450381808820851621890564103/99730412584180425707780313162542649752477622774330818560",
+        "coupling_upper_bound": "10668967720180020848510929567671547643/10628631669420792155601925985913536512",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 2048,
+        "m": 1,
+        "prefix_total_variation": "117231691/731398143840",
+        "coupling_upper_bound": "1659499/524160",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 2048,
+        "m": 2,
+        "prefix_total_variation": "2020025369/7668428231184",
+        "coupling_upper_bound": "134860763/67092480",
+        "nontrivial_upper_bound": false
+      },
+      {
+        "n": 2048,
+        "m": 4,
+        "prefix_total_variation": "6342212878090299599/12173580423562873196544",
+        "coupling_upper_bound": "915741350843/1099243192320",
+        "nontrivial_upper_bound": true
+      },
+      {
+        "n": 2048,
+        "m": 8,
+        "prefix_total_variation": "2159154065782218886527685599519583/2170087308513545696742126758426050560",
+        "coupling_upper_bound": "74834076514160547707/295075847585314897920",
+        "nontrivial_upper_bound": true
+      },
+      {
+        "n": 2048,
+        "m": 16,
+        "prefix_total_variation": "525121956565620302573721708943117200751602519696308075154107/269298896770561334367961910110396855231079006283123613887365120",
+        "coupling_upper_bound": "10704128642499816176353825942345785083/21262455635700119138832382468156293120",
+        "nontrivial_upper_bound": true
+      }
+    ]
+  },
+  "central_laws": {
+    "max_depth": 12,
+    "enumerated_words": 1830270,
+    "independent_prefix_projection_checks": 11,
+    "rows": [
+      {
+        "n": 1,
+        "word_count": 1,
+        "nonzero_residues": 1,
+        "mark_mass": "1/4",
+        "conditional_second_moment": "3",
+        "conditional_3_over_2_moment_lower": "476102500705/274877906944",
+        "conditional_3_over_2_moment_upper": "1904410002821/1099511627776",
+        "first_ternary_class_one_mass": "1"
+      },
+      {
+        "n": 2,
+        "word_count": 3,
+        "nonzero_residues": 3,
+        "mark_mass": "3/16",
+        "conditional_second_moment": "3",
+        "conditional_3_over_2_moment_lower": "3298534883328/1904410002821",
+        "conditional_3_over_2_moment_upper": "824633720832/476102500705",
+        "first_ternary_class_one_mass": "1/3"
+      },
+      {
+        "n": 3,
+        "word_count": 10,
+        "nonzero_residues": 10,
+        "mark_mass": "5/32",
+        "conditional_second_moment": "27/10",
+        "conditional_3_over_2_moment_lower": "2856615004231/1738480528806",
+        "conditional_3_over_2_moment_upper": "5713230008463/3476961057611",
+        "first_ternary_class_one_mass": "2/5"
+      },
+      {
+        "n": 4,
+        "word_count": 35,
+        "nonzero_residues": 33,
+        "mark_mass": "35/256",
+        "conditional_second_moment": "3159/1225",
+        "conditional_3_over_2_moment_lower": "362741737365036/227667947932915",
+        "conditional_3_over_2_moment_upper": "1743950660409/1094557441985",
+        "first_ternary_class_one_mass": "13/35"
+      },
+      {
+        "n": 5,
+        "word_count": 126,
+        "nonzero_residues": 104,
+        "mark_mass": "63/512",
+        "conditional_second_moment": "255/98",
+        "conditional_3_over_2_moment_lower": "679492301925586420678322555/427459998075665640308342784",
+        "conditional_3_over_2_moment_upper": "6066895552909058943248099/3816607125675276836536320",
+        "first_ternary_class_one_mass": "23/63"
+      },
+      {
+        "n": 6,
+        "word_count": 462,
+        "nonzero_residues": 324,
+        "mark_mass": "231/2048",
+        "conditional_second_moment": "31833/11858",
+        "conditional_3_over_2_moment_lower": "265005607507623/165431746362169",
+        "conditional_3_over_2_moment_upper": "1943374455056649/1213166139989188",
+        "first_ternary_class_one_mass": "83/231"
+      },
+      {
+        "n": 7,
+        "word_count": 1716,
+        "nonzero_residues": 1011,
+        "mark_mass": "429/4096",
+        "conditional_second_moment": "226719/81796",
+        "conditional_3_over_2_moment_lower": "11573379354536128747908391339/7161340644092687896652283904",
+        "conditional_3_over_2_moment_upper": "17360069031810701029544227697/10742010966138795999734267904",
+        "first_ternary_class_one_mass": "305/858"
+      },
+      {
+        "n": 8,
+        "word_count": 6435,
+        "nonzero_residues": 3157,
+        "mark_mass": "6435/65536",
+        "conditional_second_moment": "1459053/511225",
+        "conditional_3_over_2_moment_lower": "102742410190167126/63063801124120225",
+        "conditional_3_over_2_moment_upper": "34247470063401069/21021267041373170",
+        "first_ternary_class_one_mass": "2269/6435"
+      },
+      {
+        "n": 9,
+        "word_count": 24310,
+        "nonzero_residues": 9856,
+        "mark_mass": "12155/131072",
+        "conditional_second_moment": "868748571/295488050",
+        "conditional_3_over_2_moment_lower": "10068135892613554014140558753/6125978856371611182196326400",
+        "conditional_3_over_2_moment_upper": "3510939695886961379424450977/2136238780683421181890527232",
+        "first_ternary_class_one_mass": "4259/12155"
+      },
+      {
+        "n": 10,
+        "word_count": 92378,
+        "nonzero_residues": 30732,
+        "mark_mass": "46189/524288",
+        "conditional_second_moment": "6466278843/2133423721",
+        "conditional_3_over_2_moment_lower": "2844943673157542943/1715063303627084125",
+        "conditional_3_over_2_moment_upper": "51208986116851918137/30871139465287421872",
+        "first_ternary_class_one_mass": "16103/46189"
+      },
+      {
+        "n": 11,
+        "word_count": 352716,
+        "nonzero_residues": 95625,
+        "mark_mass": "88179/1048576",
+        "conditional_second_moment": "5334093/1708252",
+        "conditional_3_over_2_moment_lower": "3804568290321186113530097/2272520587705991116619776",
+        "conditional_3_over_2_moment_upper": "423969828751376899514105693177849/253242967633015652487059340263424",
+        "first_ternary_class_one_mass": "30616/88179"
+      },
+      {
+        "n": 12,
+        "word_count": 1352078,
+        "nonzero_residues": 296924,
+        "mark_mass": "676039/8388608",
+        "conditional_second_moment": "1469372717844/457028729521",
+        "conditional_3_over_2_moment_lower": "417211759488658088241/246947370442478349800",
+        "conditional_3_over_2_moment_upper": "162249017578965102033/96035088505408172029",
+        "first_ternary_class_one_mass": "233921/676039"
+      }
+    ]
+  },
+  "first_digit_bias": {
+    "exact_first_digit_laws": 515,
+    "max_depth": 8192,
+    "note": "finite inequalities do not prove the asymptotic expansion",
+    "illustrations": [
+      {
+        "n": 2,
+        "n_times_bias_decimal_illustration": 0.0,
+        "n_squared_remainder_decimal_illustration": -0.2962962962962963,
+        "exact_positive_remainder_below_one_sixteenth": false
+      },
+      {
+        "n": 4,
+        "n_times_bias_decimal_illustration": 0.1523809523809524,
+        "n_squared_remainder_decimal_illustration": 0.016931216931216932,
+        "exact_positive_remainder_below_one_sixteenth": false
+      },
+      {
+        "n": 8,
+        "n_times_bias_decimal_illustration": 0.15415695415695416,
+        "n_squared_remainder_decimal_illustration": 0.04807044807044807,
+        "exact_positive_remainder_below_one_sixteenth": false
+      },
+      {
+        "n": 16,
+        "n_times_bias_decimal_illustration": 0.15120442708170864,
+        "n_squared_remainder_decimal_illustration": 0.048900462936968106,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 32,
+        "n_times_bias_decimal_illustration": 0.14968494340625016,
+        "n_squared_remainder_decimal_illustration": 0.049177448259264504,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 64,
+        "n_times_bias_decimal_illustration": 0.14891828351524672,
+        "n_squared_remainder_decimal_illustration": 0.049288663494308084,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 128,
+        "n_times_bias_decimal_illustration": 0.14853359960091547,
+        "n_squared_remainder_decimal_illustration": 0.04933778595421765,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 256,
+        "n_times_bias_decimal_illustration": 0.1483409636515026,
+        "n_squared_remainder_decimal_illustration": 0.049360768858736144,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 512,
+        "n_times_bias_decimal_illustration": 0.14824457758397402,
+        "n_squared_remainder_decimal_illustration": 0.04937187114284457,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 1024,
+        "n_times_bias_decimal_illustration": 0.148196368192749,
+        "n_squared_remainder_decimal_illustration": 0.049377325671289315,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 2048,
+        "n_times_bias_decimal_illustration": 0.14817225949036836,
+        "n_squared_remainder_decimal_illustration": 0.049380028866997584,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 4096,
+        "n_times_bias_decimal_illustration": 0.14816020414777176,
+        "n_squared_remainder_decimal_illustration": 0.04938137445833873,
+        "exact_positive_remainder_below_one_sixteenth": true
+      },
+      {
+        "n": 8192,
+        "n_times_bias_decimal_illustration": 0.1481541762299052,
+        "n_squared_remainder_decimal_illustration": 0.04938204575370825,
+        "exact_positive_remainder_below_one_sixteenth": true
+      }
+    ]
+  }
+}

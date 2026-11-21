@@ -1,0 +1,208 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:31:43.823375+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "new_roots": 19,
+    "reused_roots_audited": [
+      "SyracuseEnergy.fixed_total_injective",
+      "RecordTiltSingularity.rank_record_fibre",
+      "RecordCorrectionTail.record_from_coarse_bounds"
+    ],
+    "axioms": {
+      "RecordFairTransfer.fair_clock_mgf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.exponential_block_constants": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.fair_polynomial_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.central_polynomial_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.normalization_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.explicit_depth_budget": [],
+      "RecordFairTransfer.gap_three_actual_descent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.first_exit_arithmetic": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.central_linear_coefficient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.score_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.weighted_score_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.score_martingale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.score_absolute_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.negative_boundary_score": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.first_boundary_scores": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.exponential_remainder_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.exponential_series_constant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.geometric_moment_recurrences": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.fair_centred_moments": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SyracuseEnergy.fixed_total_injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordTiltSingularity.rank_record_fibre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordCorrectionTail.record_from_coarse_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "fresh_modules": [
+      "RecordCorrectionTail",
+      "SyracuseEnergy",
+      "RecordTiltSingularity",
+      "RecordFairTransfer"
+    ],
+    "elapsed_seconds": 8.376
+  },
+  "authenticated_inputs": {
+    "record-tilt-singularity": {
+      "manifest_entries": 22,
+      "record_sha256": "408bdc948e72883aa6b20e1cb5c959c750cdc1236d977f26998fb33909ed4ca1"
+    },
+    "record-stationarity": {
+      "manifest_entries": 17,
+      "record_sha256": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64"
+    },
+    "record-correction-tail": {
+      "manifest_entries": 12,
+      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+    },
+    "central-bridge-density": {
+      "manifest_entries": 12,
+      "record_sha256": "dfc39aa7a7aea1ca2a64c36ba0469fe3b5bfc1bb55a22a494b26db5b6e84e47f"
+    },
+    "syracuse-energy": {
+      "manifest_entries": 7,
+      "record_sha256": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+    }
+  },
+  "finite_summary": {
+    "new_kernel_roots": 19,
+    "reused_kernel_roots": 3,
+    "independent_exit_matches": 2048,
+    "max_exit_clock": 3246,
+    "central_count_matches": 256,
+    "likelihood_remainder_checks": 573,
+    "binomial_likelihood_matches": 69,
+    "finite_martingale_checks": 192,
+    "valuation_words": 65535,
+    "actual_record_words": 20130,
+    "fixed_total_atom_cells": 12709,
+    "margin_checks": 155763,
+    "explicit_transfer_depth": 4608
+  },
+  "written_claims": [
+    "Exponential coefficient/actual record comparison for fair and central canonical populations",
+    "Exponential full-depth fair actual approximation to the stationary record projection",
+    "Central actual record probability is q_infinity+c/n+O(n^-2), with the stated positive c"
+  ],
+  "external_mixing_used": false,
+  "analytic_dependencies": [
+    "Written rational multiplier envelope and record margin",
+    "Kernel numerator injection and rank arithmetic",
+    "Written geometric sums, finite-product logarithmic expansion and conditioning",
+    "Written maximum-split identification of the stationary law"
+  ],
+  "not_kernel_formalized": [
+    "Probability/counting interpretation of finite words",
+    "Infinite remainder bounds and asymptotic expansion",
+    "Total-variation and actual probability theorems"
+  ],
+  "not_proved": [
+    "Fine-scale uniformity from a coarse address without mixing inputs",
+    "A full-depth central stationary limit without premise (J)",
+    "Occurrence of the next record on every deterministic orbit",
+    "Exclusion of all cycles or divergence"
+  ],
+  "commands": [
+    "python3 verify_record_fair_transfer.py --threads 16"
+  ],
+  "sha256": {
+    "docs/RECORD-FAIR-TRANSFER.md": "e1e2c7e638a52b163871a8aae61efd406bb41dda20275af7de88d5accf0c52f8",
+    "lean/RecordFairTransfer.lean": "142381692297ba72718e191e4bdfe18f4bad82a2cc71c4e62be882837f2b3ff5",
+    "verify_record_fair_transfer.py": "797029c0c63461b811979786e12b3d542108ad9e3cdcc559ef0e953a1ad4edb5",
+    "lean/RecordCorrectionTail.lean": "dd7a1634ce44b5a168996ddc8f9ba208416be591aa73c79ec0c79465428b3cff",
+    "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
+    "lean/RecordTiltSingularity.lean": "cb97ae87a4e822a3fc5d46335cbb5f1a120377cce79d4984f021bb0ce1dc3d25",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
+    "docs/RECORD-STATIONARITY.md": "3b118b711f66e140f1d7c961f450e2617d917986a1873b408ede8314829eeec3",
+    "docs/RECORD-TILT-SINGULARITY.md": "30b46284af9a5283ba802e61cbcd879ee562b339ca30cc39f92974ecfb766ea5",
+    "docs/CENTRAL-BRIDGE-DENSITY.md": "5e7c396a6f26c38cc1e493d4e8c09e3863262d441d8bf5e56c5482c6413502b6",
+    "results/record-fair-transfer/axioms.txt": "fd48a62559b20604f9daacfc71cbf44974218eeed22ba5ba2510709eafeb6e6c",
+    "results/record-fair-transfer/finite-checks.json": "2f14ae5724c49cebeadd9ad02ea6d2c564b80859644452b95f2d9af1d607020f",
+    "results/record-tilt-singularity/verification.json": "408bdc948e72883aa6b20e1cb5c959c750cdc1236d977f26998fb33909ed4ca1",
+    "results/record-stationarity/verification.json": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64",
+    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
+    "results/central-bridge-density/verification.json": "dfc39aa7a7aea1ca2a64c36ba0469fe3b5bfc1bb55a22a494b26db5b6e84e47f",
+    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+  }
+}

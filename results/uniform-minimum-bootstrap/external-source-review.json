@@ -1,0 +1,66 @@
+{
+  "reviewed_at_utc": "2026-11-21T00:44:13.219764+00:00",
+  "repository": "https://github.com/harappa/collatz-fixed-barrier-power-saving",
+  "commit": "976fffb160744c56f1f26912f7bd23d195fe02d2",
+  "author": "Hiroyuki Nashida",
+  "paper_doi": "10.5281/zenodo.22986670",
+  "evidence_kind": "pinned primary-source reading; external build NOT replayed",
+  "local_analytic_dependency": false,
+  "conditional_rate_dependency": [
+    "stepHyp_nd_explicit",
+    "top_general",
+    "window_blocks"
+  ],
+  "publisher_reports_kernel_replay": true,
+  "local_external_kernel_replay": false,
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/README.md",
+      "utf8_bytes": 23420,
+      "sha256": "dc193798c5498ebab968338c29b65540b927dcf2c00cf3880433eb0d40a92fa5"
+    },
+    {
+      "path": "CollatzND/Core/Uniform.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzND/Core/Uniform.lean",
+      "utf8_bytes": 32284,
+      "sha256": "bae8cbbce5e9de4513613f9314429a0a4ac01b5df1f18a2758778af9a5234136"
+    },
+    {
+      "path": "CollatzND/Core/Bridge.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzND/Core/Bridge.lean",
+      "utf8_bytes": 6407,
+      "sha256": "ab83d927f77f40b9f7edb3f146fff4e11f99aeeda2049c624decdd0c733a44ae"
+    },
+    {
+      "path": "CollatzND/Core/ShaikBridge.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzND/Core/ShaikBridge.lean",
+      "utf8_bytes": 1541,
+      "sha256": "339eb9cf5a92572963cad2d832d1196c3ccc86293e95721ac846e1bf2ff3a00b"
+    },
+    {
+      "path": "CollatzND/Core/Explicit.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzND/Core/Explicit.lean",
+      "utf8_bytes": 13507,
+      "sha256": "bd50f9ce15d53d61fff7fb19a6d9e64af1e7c8d9c936c047a33f93d3178aa897"
+    },
+    {
+      "path": "CollatzND/Core/Power.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzND/Core/Power.lean",
+      "utf8_bytes": 5129,
+      "sha256": "e062f9cc3e7464353d0ea310a2fc916e534b551aa441d2d0b314a9c002b3ff6d"
+    },
+    {
+      "path": "CollatzProof/Core/TaoRec.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzProof/Core/TaoRec.lean",
+      "utf8_bytes": 5531,
+      "sha256": "f45cbb2cbe22b73d23f8fc65c8ef603451772cf9a34cb9d6681bf8caf6573236"
+    },
+    {
+      "path": "CollatzProof/Core/TaoDefs.lean",
+      "url": "https://github.com/harappa/collatz-fixed-barrier-power-saving/blob/976fffb160744c56f1f26912f7bd23d195fe02d2/CollatzProof/Core/TaoDefs.lean",
+      "utf8_bytes": 1442,
+      "sha256": "f9db1189cd5c3083a8452a77ac290422ba7990df8b74f811ddf95267469540a5"
+    }
+  ]
+}

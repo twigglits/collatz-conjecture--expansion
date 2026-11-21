@@ -53,7 +53,10 @@ which is \(F_n\) with its arguments reversed. Reversal preserves
 ## 1. Where logarithmic density entered
 
 Tao's Section 3 deduces the theorem from Proposition 1.11 for the family
-\(\mathbf N_y\), and that deduction uses nothing else about the family.
+\(\mathbf N_y\). Its first-passage iteration uses the two stabilisation
+estimates together with the scale support of that family. For
+\(\mathbf U_y\), Section 5 below supplies the corresponding base case
+and converts the uniform dyadic-block estimate to natural density.
 Proposition 1.11 is proved in Section 5. There, logarithmic density
 enters at exactly one point: \(\mathbf P(\mathbf N_y=N')\propto1/N'\). With
 \(N'=2^{|\vec a|}(M-F)/3^{n'}\), this turns preimage counts into the weights
@@ -111,7 +114,7 @@ of \(X_n\).
 
 *Range \(0.9n\le m\le n\).* Tao's exceptional events \(\overline E\),
 \(E_k\setminus E\) contribute \(O(n^{-A-1})\) to Osc. Here \(\overline E\)
-is the failure of his (6.1). These bounds use \(\mathbf P(\overline E)\),
+is the failure of his (6.2). These bounds use \(\mathbf P(\overline E)\),
 with no conditioning. On \(E_k\wedge B_k\wedge C_{k,l}\wedge\{|\vec{\mathbf a}|=s\}\)
 the second block must satisfy \(\mathbf a_{[k+2,n]}=s-l\), and the blocks
 are independent. Write \(F^{\leftarrow}_r\) for \(F_r\) applied to the
@@ -147,12 +150,29 @@ Here \(c_1>0\) depends only on an irrationality exponent for \(\beta\).
 
 *Proof.* Put \(k_*=\tau/(2-\beta)\) and \(W=\{k:|k-k_*|\le k_*^{0.6}\}\).
 
-1. *Tails.* Since \(\lceil t_k\rceil-2k=(2-\beta)(k_*-k)+O(1)\), Lemma 2.2(i)
-   bounds the terms with \(k\notin W\) by \(\exp(-ck_*^{0.2})\).
+1. *Tails.* Since \(\lceil t_k\rceil-2k=(2-\beta)(k_*-k)+O(1)\),
+   Tao's Lemma 2.2(i), summed over \(k\notin W\), bounds the omitted
+   sum by \(O(\exp(-ck_*^{0.2}))\). Split the sum into
+   \([k_*/2,2k_*]\) and its complement: the former is a Gaussian tail,
+   and the latter has exponentially decreasing tails. This is an
+   asymptotic estimate; it does not make this narrow window adequate
+   for the finite numerical evaluations below.
 2. *Local limit.* \(S_k\) is a lattice walk with mean \(2k\), variance \(2k\)
-   and finite third moment. The local limit theorem with rate (Petrov,
-   *Sums of Independent Random Variables*, VII §3) gives
-   \(\mathbf P(S_k=s)=g_k(s)+O(k^{-1})\), with \(g_k\) the Gaussian density.
+   and characteristic function \(\phi(t)=e^{it}/(2-e^{it})\). The
+   required uniform local estimate follows directly by Fourier inversion.
+   For \(\eta(t)=e^{-2it}\phi(t)\), near zero
+   \(\log\eta(t)=-t^2+O(|t|^3)\), while
+   \(|\eta(t)|=(5-4\cos t)^{-1/2}\). Thus, for a fixed small \(t_0>0\),
+   \[
+    |\eta(t)^k-e^{-kt^2}|\ll k|t|^3e^{-ck t^2}
+       \quad(|t|\le t_0).
+   \]
+   Outside this interval and inside \([-\pi,\pi]\), \(|\eta|\) is
+   bounded strictly below one. Integrating the displayed error gives
+   \(O(k^{-1})\); the remaining Fourier and Gaussian tails are exponential.
+   Fourier inversion therefore gives, uniformly in every integer \(s\),
+   \(\mathbf P(S_k=s)=g_k(s)+O(k^{-1})\), where
+   \(g_k(s)=(4\pi k)^{-1/2}\exp(-(s-2k)^2/(4k))\).
    Since \(g_k'=O(k^{-1})\), we get
    \(R=\sum_{k\in W}w_k\psi(\{-t_k\})+O(k_*^{-0.4})\), where
    \(w_k=g_k(t_k)\) and \(\lceil t\rceil-t=\{-t\}\).
@@ -169,20 +189,42 @@ Here \(c_1>0\) depends only on an irrationality exponent for \(\beta\).
    The integral-test error for a unimodal function is at most twice
    its maximum. Removing the exponentially small tails outside \(W\)
    gives \(\sum_{k\in W}w_k=1/\delta+O(k_*^{-1/2})\).
-4. *Equidistribution.* Koksma's inequality with the weighted Erdős–Turán
-   bound gives, for every \(H\ge1\),
+4. *Equidistribution.* Set \(M_W=\sum_{k\in W}w_k\). The weighted
+   Erdős–Turán inequality, followed by integration against the variation
+   of \(\psi\) (Koksma's inequality), gives, for every integer \(H\ge1\),
    \[
    \Bigl|\sum_Ww_k\psi(\{-t_k\})-\textstyle\sum_Ww_k\int_0^1\psi\Bigr|
-   \ll V\Bigl(\frac1H+\sum_{h\le H}\frac1h\Bigl|\sum_Ww_ke(hk\beta)\Bigr|\Bigr).
+   \ll V\Bigl(\frac{M_W}{H+1}+\sum_{h\le H}\frac1h\Bigl|\sum_Ww_ke(hk\beta)\Bigr|\Bigr).
    \]
+   For the interval discrepancy estimate, use Vaaler's Theorem 20 and
+   its proof from Theorem 19 in
+   [*Some extremal functions in Fourier analysis*, pp. 211–214](https://doi.org/10.1090/S0273-0979-1985-15349-2).
+   Nonnegative rational weights follow by repeating each point with its
+   integer multiplicity and scaling; arbitrary nonnegative weights follow
+   by a finite-dimensional limit. The resulting zero-frequency term is
+   \(M_W/(H+1)\). Interval endpoints follow by one-sided limits, so atoms
+   at a discontinuity cause no difficulty. The phase \(e(h\tau)\) has
+   modulus one. Step 3 gives \(M_W=O(1)\).
    By Abel summation, \(|\sum_Ww_ke(hk\beta)|\ll k_*^{-1/2}\|h\beta\|^{-1}\).
    An irrationality exponent \(\mu\) for \(\beta\) gives
    \(\|h\beta\|\gg h^{-\kappa}\) with \(\kappa=\mu-1+\varepsilon\), for all
-   \(h\ge1\). For instance Rhin (1987) gives \(\mu\le8.616\). The repository's
-   [explicit bound](EXPLICIT-LOG-GAP.md) gives \(\mu\le5.2\) for
-   \(h\ge10^{4000}\); the finitely many smaller \(h\) do not affect the
-   exponent. Taking \(H=k_*^{1/(2\kappa+2)}\) leaves an error
-   \(O(k_*^{-1/(2\kappa+2)})\). \(\square\)
+   \(h\ge1\). One sufficient primary input is
+   [Wu–Wang (2014), Theorem 1](https://doi.org/10.1016/j.jnt.2014.03.007).
+   It bounds the absolute value of the linear form
+   \(p+q_1\log2+q_2\log3\) by a constant times
+   \(\max(|q_1|,|q_2|)^{-4.1163051-\varepsilon}\) from below for large
+   coefficient height. Put \(p=0,q_1=-b,q_2=h\), where \(b\) is the
+   nearest integer to \(h\beta\); then \(|b|\le2h\). Choose
+   \(\varepsilon=21/5-4.1163051>0\), and absorb the finitely many smaller
+   heights into a positive constant, using \(h\beta\notin\mathbb Z\).
+   This gives \(\|h\beta\|\gg h^{-21/5}\) for every \(h\ge1\), on
+   both sides of the nearest integer. Taking
+   \(H=\lfloor k_*^{1/(2\kappa+2)}\rfloor\) leaves an error
+   \(O(k_*^{-1/(2\kappa+2)})\). In particular, this proof permits
+   \(c_1=5/52\), with an unspecified constant and starting threshold.
+   The repository's [explicit logarithm bound](EXPLICIT-LOG-GAP.md)
+   assumes a positive linear form, so it does **not** supply this
+   two-sided estimate or an explicit threshold for it. \(\square\)
 
 For \(\psi(z)=2^z\) the main term is
 \(1/((2-\beta)\ln2)=1/\ln(4/3)\), because \((2-\beta)\ln2=\ln(4/3)\).
@@ -190,7 +232,13 @@ This is the constant in Tao's logarithmic-density formula. Floating-point
 evaluation at the four tested values
 \(\tau=300.9,1000.37,3000.11,10000.5\) is within
 \(4\cdot10^{-4}\) of \(1/\ln(4/3)=3.476059\ldots\). This finite check
-does not supply a uniform error estimate.
+does not supply a uniform error estimate. The verifier also samples
+different phases in three unit intervals and records the larger sampled
+errors. Those grid maxima are lower estimates for the supremum, not
+certified upper bounds. It separately reports the fraction of the
+evaluated renewal mass inside \(W\); at the tested sizes that fraction
+can be far below one. Numerical sums use a wider window of
+\(40\sqrt{k_*}\) on each side, not \(k_*^{0.6}\).
 
 We also need \(R(\tau)\ll1\) uniformly for **all real** \(\tau\), with
 the same definition and \(0\le\psi\le2\). The \(k=0\) term is at most
@@ -451,11 +499,11 @@ numerical or Lean certification, and no novelty is asserted.
 | Component | Evidence |
 |---|---|
 | Lemma 2.1, Corollary 2.2, Proposition 2.3 | Written modifications of Tao §§6–7; Tao's Proposition 7.3 is an external input |
-| Lemma 3.1 | Written proof; external local limit theorem, Erdős–Turán–Koksma, and an irrationality exponent for \(\log_23\) |
+| Lemma 3.1 | Written Fourier proof of the local limit estimate; external Tao Chernoff bound, Vaaler discrepancy inequality, and Wu–Wang two-sided logarithm bound |
 | Proposition 4.1, Theorem ND | Written adaptation of Tao §§3–5 |
 | Existence of \(d_B\) and the distribution \((p_m)\) | Written consequence of Proposition 4.1, uniform over its entire interval of scales |
 | Lemma 2.1 inequality, \(n=2,3,4,5\), 6 tilts | Floating-point evaluation, truncation \(a_i,b_j\le70\); no certified roundoff bound |
-| Renewal main term | Floating-point evaluation of truncated negative binomial sums at four specified \(\tau\); no uniform numerical error bound |
+| Renewal main term | Floating-point negative-binomial sums and an independent adjacent-term recurrence; specified phases, sampled grid maxima and narrow-window mass fractions; no uniform numerical error bound |
 | Comparison of passage laws | Monte Carlo at \(x=2^{40}\), using 108 coarsened bins; this does not estimate total variation of the full integer-valued laws |
 
 The logarithmic sampler selects odd integers directly and uses integer

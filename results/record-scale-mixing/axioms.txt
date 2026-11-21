@@ -1,0 +1,12 @@
+'RecordScaleMixing.odd_step_cannot_first_drop' depends on axioms: [propext, Quot.sound]
+'RecordScaleMixing.dyadic_clock_unique' depends on axioms: [propext, Quot.sound]
+'RecordScaleMixing.shift_basis' depends on axioms: [propext, Quot.sound]
+'RecordScaleMixing.shape_mixture_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordScaleMixing.stopped_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordScaleMixing.stopped_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordScaleMixing.binomial_peak_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordScaleMixing.negative_binomial_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordScaleMixing.smoothing_numeric_budget' does not depend on any axioms
+'RecordScaleMixing.shorter_record_clock_budget' does not depend on any axioms
+'RecordScaleMixing.inverse_scale_budget' does not depend on any axioms
+'RecordScaleMixing.height_resolution_budget' does not depend on any axioms

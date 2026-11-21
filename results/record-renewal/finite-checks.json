@@ -1,0 +1,1769 @@
+{
+  "binary_renewal": {
+    "binary_words": 34944,
+    "joint_law_checks": 24,
+    "exact_tuple_cells": 6425,
+    "record_floor_checks": 549888,
+    "rows": [
+      {
+        "clock": 8,
+        "record_count": 1,
+        "tuple_cells": 6,
+        "censored_mass": "19/128"
+      },
+      {
+        "clock": 8,
+        "record_count": 2,
+        "tuple_cells": 11,
+        "censored_mass": "11/32"
+      },
+      {
+        "clock": 8,
+        "record_count": 3,
+        "tuple_cells": 18,
+        "censored_mass": "65/128"
+      },
+      {
+        "clock": 8,
+        "record_count": 4,
+        "tuple_cells": 17,
+        "censored_mass": "91/128"
+      },
+      {
+        "clock": 8,
+        "record_count": 5,
+        "tuple_cells": 13,
+        "censored_mass": "109/128"
+      },
+      {
+        "clock": 8,
+        "record_count": 6,
+        "tuple_cells": 7,
+        "censored_mass": "121/128"
+      },
+      {
+        "clock": 8,
+        "record_count": 7,
+        "tuple_cells": 2,
+        "censored_mass": "127/128"
+      },
+      {
+        "clock": 8,
+        "record_count": 8,
+        "tuple_cells": 1,
+        "censored_mass": "1"
+      },
+      {
+        "clock": 12,
+        "record_count": 1,
+        "tuple_cells": 8,
+        "censored_mass": "113/1024"
+      },
+      {
+        "clock": 12,
+        "record_count": 2,
+        "tuple_cells": 28,
+        "censored_mass": "205/1024"
+      },
+      {
+        "clock": 12,
+        "record_count": 3,
+        "tuple_cells": 63,
+        "censored_mass": "165/512"
+      },
+      {
+        "clock": 12,
+        "record_count": 4,
+        "tuple_cells": 117,
+        "censored_mass": "945/2048"
+      },
+      {
+        "clock": 12,
+        "record_count": 5,
+        "tuple_cells": 148,
+        "censored_mass": "159/256"
+      },
+      {
+        "clock": 12,
+        "record_count": 6,
+        "tuple_cells": 161,
+        "censored_mass": "1541/2048"
+      },
+      {
+        "clock": 12,
+        "record_count": 7,
+        "tuple_cells": 129,
+        "censored_mass": "221/256"
+      },
+      {
+        "clock": 12,
+        "record_count": 8,
+        "tuple_cells": 81,
+        "censored_mass": "1917/2048"
+      },
+      {
+        "clock": 16,
+        "record_count": 1,
+        "tuple_cells": 11,
+        "censored_mass": "1057/16384"
+      },
+      {
+        "clock": 16,
+        "record_count": 2,
+        "tuple_cells": 47,
+        "censored_mass": "2291/16384"
+      },
+      {
+        "clock": 16,
+        "record_count": 3,
+        "tuple_cells": 161,
+        "censored_mass": "3605/16384"
+      },
+      {
+        "clock": 16,
+        "record_count": 4,
+        "tuple_cells": 392,
+        "censored_mass": "665/2048"
+      },
+      {
+        "clock": 16,
+        "record_count": 5,
+        "tuple_cells": 765,
+        "censored_mass": "14451/32768"
+      },
+      {
+        "clock": 16,
+        "record_count": 6,
+        "tuple_cells": 1170,
+        "censored_mass": "4627/8192"
+      },
+      {
+        "clock": 16,
+        "record_count": 7,
+        "tuple_cells": 1508,
+        "censored_mass": "22451/32768"
+      },
+      {
+        "clock": 16,
+        "record_count": 8,
+        "tuple_cells": 1561,
+        "censored_mass": "13009/16384"
+      }
+    ]
+  },
+  "comparison_clocks": {
+    "comparison_clock": 1024,
+    "mgf_parameter": "257/256",
+    "finite_mgf_upper_dyadic": "348517186454972009520432966033154938251/340282366920938463463374607431768211456",
+    "infinite_remainder_upper_dyadic": "193170528192561064726367573/85070591730234615865843651857942052864",
+    "star_mgf_cap": "41/40",
+    "later_mgf_cap": "2597/2560",
+    "renewal_chernoff_ratio_cap": "999/1000",
+    "rational_binomial_tail_checks": 64,
+    "joint_clock_convolution_checks": 6,
+    "clock_rows": [
+      {
+        "records": 5,
+        "clock": 15,
+        "tail": "7837/16384",
+        "tail_decimal_illustration": 0.47833251953125,
+        "bound": "40959/40000",
+        "bound_below_one": false
+      },
+      {
+        "records": 9,
+        "clock": 30,
+        "tail": "118960575/268435456",
+        "tail_decimal_illustration": 0.4431626759469509,
+        "bound": "40918041/40000000",
+        "bound_below_one": false
+      },
+      {
+        "records": 17,
+        "clock": 60,
+        "tail": "121195986386501227/288230376151711744",
+        "tail_decimal_illustration": 0.4204830455576584,
+        "bound": "40836245836041/40000000000000",
+        "bound_below_one": false
+      },
+      {
+        "records": 33,
+        "clock": 120,
+        "tail": "132018567566645505452600889617339647/332306998946228968225951765070086144",
+        "tail_decimal_illustration": 0.3972789257683002,
+        "bound": "40673145706867705147672041/40000000000000000000000000",
+        "bound_below_one": false
+      },
+      {
+        "records": 65,
+        "clock": 240,
+        "tail": "20241658695386332331383948007305114243927600889160754032449649151346815/55213970774324510299478046898216203619608871777363092441300193790394368",
+        "tail_decimal_illustration": 0.36660393033712163,
+        "bound": "40348897114441239859487201288148986597044919344041/40000000000000000000000000000000000000000000000000",
+        "bound_below_one": false
+      },
+      {
+        "records": 129,
+        "clock": 480,
+        "tail": "504906672433864467659524137299906571772808106781590957835787573769222039444238024922607050896350608866975786120172902637354151038424725186754739/1560874275157996115690798614896583152874299071332485575429578479812685869409882810060153051531745985579913465560703311447723987839644142653145088",
+        "tail_decimal_illustration": 0.3234768363279973,
+        "bound": "39708134106140600302006938921079603428089589600673106534619080172270312337049617058156660334688041/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bound_below_one": true
+      }
+    ],
+    "infinite_scope": "The tail assembly and renewal independence remain written"
+  },
+  "large_sources": {
+    "actual_sources": 1280,
+    "actual_prefixes": 63488,
+    "pairwise_order_checks": 2825216,
+    "record_list_agreements": 1280,
+    "many_record_cases": 880,
+    "max_clock": 128,
+    "sources": "256 consecutive starts strictly above 3^H at each horizon; both parities"
+  },
+  "central_records": {
+    "max_depth": 10,
+    "central_words": 125475,
+    "strict_record_words": 44962,
+    "canonical_shortcut_steps": 2419280,
+    "joint_transfer_checks": 144,
+    "nonvacuous_vector_agreements": 167052,
+    "rows": [
+      {
+        "depth": 2,
+        "central_words": 3,
+        "strict_record_words": 1,
+        "distinct_record_endpoints": 1,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "3/8",
+            "fine_tv": "2/3",
+            "progression_tv": "5/8",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "1/8",
+            "fine_tv": "2/3",
+            "progression_tv": "5/8",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "0",
+            "fine_tv": "2/3",
+            "progression_tv": "5/8",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "15/16",
+            "fine_tv": "2/3",
+            "progression_tv": "125/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "63/64",
+            "fine_tv": "2/3",
+            "progression_tv": "125/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "37/128",
+            "fine_tv": "2/3",
+            "progression_tv": "125/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "15/16",
+            "fine_tv": "2/3",
+            "progression_tv": "2045/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "63/64",
+            "fine_tv": "2/3",
+            "progression_tv": "2045/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "127/128",
+            "fine_tv": "2/3",
+            "progression_tv": "2045/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 3,
+        "central_words": 10,
+        "strict_record_words": 4,
+        "distinct_record_endpoints": 4,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "7/16",
+            "fine_tv": "7/9",
+            "progression_tv": "7/72",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "3/8",
+            "fine_tv": "7/9",
+            "progression_tv": "7/72",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/4",
+            "fine_tv": "7/9",
+            "progression_tv": "7/72",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "21/32",
+            "fine_tv": "7/9",
+            "progression_tv": "119/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "107/128",
+            "fine_tv": "7/9",
+            "progression_tv": "119/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "31/64",
+            "fine_tv": "7/9",
+            "progression_tv": "119/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "21/32",
+            "fine_tv": "7/9",
+            "progression_tv": "2039/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "107/128",
+            "fine_tv": "7/9",
+            "progression_tv": "2039/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "2005/2048",
+            "fine_tv": "7/9",
+            "progression_tv": "2039/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 4,
+        "central_words": 35,
+        "strict_record_words": 15,
+        "distinct_record_endpoints": 15,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "23/120",
+            "fine_tv": "292/405",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "8/15"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "17/120",
+            "fine_tv": "292/405",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "8/15"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/15",
+            "fine_tv": "292/405",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "8/15"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "221/640",
+            "fine_tv": "292/405",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "217/480",
+            "fine_tv": "292/405",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "131/480",
+            "fine_tv": "292/405",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "6877/15360",
+            "fine_tv": "292/405",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "17899/30720",
+            "fine_tv": "292/405",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "227/384",
+            "fine_tv": "292/405",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "29/120",
+            "fine_tv": "16/27",
+            "progression_tv": "7/72",
+            "small_endpoint_mass": "8/15"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "19/120",
+            "fine_tv": "16/27",
+            "progression_tv": "7/72",
+            "small_endpoint_mass": "8/15"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/15",
+            "fine_tv": "16/27",
+            "progression_tv": "7/72",
+            "small_endpoint_mass": "8/15"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "823/1920",
+            "fine_tv": "16/27",
+            "progression_tv": "119/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "1003/1920",
+            "fine_tv": "16/27",
+            "progression_tv": "119/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "179/480",
+            "fine_tv": "16/27",
+            "progression_tv": "119/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "2631/5120",
+            "fine_tv": "16/27",
+            "progression_tv": "2039/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "19187/30720",
+            "fine_tv": "16/27",
+            "progression_tv": "2039/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "6983/10240",
+            "fine_tv": "16/27",
+            "progression_tv": "2039/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 5,
+        "central_words": 126,
+        "strict_record_words": 52,
+        "distinct_record_endpoints": 51,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "7/104",
+            "fine_tv": "319/468",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "3/26"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "9/208",
+            "fine_tv": "319/468",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "3/26"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/52",
+            "fine_tv": "319/468",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "3/26"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "27/208",
+            "fine_tv": "319/468",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "279/1664",
+            "fine_tv": "319/468",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "133/832",
+            "fine_tv": "319/468",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "6445/26624",
+            "fine_tv": "319/468",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "35591/106496",
+            "fine_tv": "319/468",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "21197/53248",
+            "fine_tv": "319/468",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "5/52",
+            "fine_tv": "197/351",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "3/26"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "1/16",
+            "fine_tv": "197/351",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "3/26"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/52",
+            "fine_tv": "197/351",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "3/26"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "103/416",
+            "fine_tv": "197/351",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "1821/6656",
+            "fine_tv": "197/351",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "791/3328",
+            "fine_tv": "197/351",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "19831/53248",
+            "fine_tv": "197/351",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "24983/53248",
+            "fine_tv": "197/351",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 2,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "50517/106496",
+            "fine_tv": "197/351",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 6,
+        "central_words": 462,
+        "strict_record_words": 185,
+        "distinct_record_endpoints": 176,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "29/1480",
+            "fine_tv": "5689/8991",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "9/185"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "3/296",
+            "fine_tv": "5689/8991",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "9/185"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/185",
+            "fine_tv": "5689/8991",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "9/185"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "53/1184",
+            "fine_tv": "5689/8991",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "249/2960",
+            "fine_tv": "5689/8991",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "1759/23680",
+            "fine_tv": "5689/8991",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "40397/378880",
+            "fine_tv": "5689/8991",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "37591/189440",
+            "fine_tv": "5689/8991",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "26283/94720",
+            "fine_tv": "5689/8991",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "7/74",
+            "fine_tv": "2131/4995",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "9/185"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "71/1480",
+            "fine_tv": "2131/4995",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "9/185"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/185",
+            "fine_tv": "2131/4995",
+            "progression_tv": "5/72",
+            "small_endpoint_mass": "9/185"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "5483/23680",
+            "fine_tv": "2131/4995",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "3273/11840",
+            "fine_tv": "2131/4995",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "651/2960",
+            "fine_tv": "2131/4995",
+            "progression_tv": "101/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "6637/18944",
+            "fine_tv": "2131/4995",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "1157/2560",
+            "fine_tv": "2131/4995",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "18489/37888",
+            "fine_tv": "2131/4995",
+            "progression_tv": "2021/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 7,
+        "central_words": 1716,
+        "strict_record_words": 664,
+        "distinct_record_endpoints": 581,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "21/1328",
+            "fine_tv": "144301/242028",
+            "progression_tv": "7/5832",
+            "small_endpoint_mass": "5/332"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "19/1328",
+            "fine_tv": "144301/242028",
+            "progression_tv": "7/5832",
+            "small_endpoint_mass": "5/332"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/664",
+            "fine_tv": "144301/242028",
+            "progression_tv": "7/5832",
+            "small_endpoint_mass": "5/332"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "169/5312",
+            "fine_tv": "144301/242028",
+            "progression_tv": "1157/31104",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "2141/42496",
+            "fine_tv": "144301/242028",
+            "progression_tv": "1157/31104",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "437/10624",
+            "fine_tv": "144301/242028",
+            "progression_tv": "1157/31104",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "21787/339968",
+            "fine_tv": "144301/242028",
+            "progression_tv": "1319/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "20433/169984",
+            "fine_tv": "144301/242028",
+            "progression_tv": "1319/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "104527/679936",
+            "fine_tv": "144301/242028",
+            "progression_tv": "1319/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "123/2656",
+            "fine_tv": "22241/53784",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "5/332"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "45/2656",
+            "fine_tv": "22241/53784",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "5/332"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/664",
+            "fine_tv": "22241/53784",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "5/332"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "9499/84992",
+            "fine_tv": "22241/53784",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "11833/84992",
+            "fine_tv": "22241/53784",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "10079/84992",
+            "fine_tv": "22241/53784",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "258901/1359872",
+            "fine_tv": "22241/53784",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "376499/1359872",
+            "fine_tv": "22241/53784",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 3,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "225211/679936",
+            "fine_tv": "22241/53784",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 8,
+        "central_words": 6435,
+        "strict_record_words": 2399,
+        "distinct_record_endpoints": 1910,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "133/19192",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "5/5832",
+            "small_endpoint_mass": "13/2399"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "25/19192",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "5/5832",
+            "small_endpoint_mass": "13/2399"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/2399",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "5/5832",
+            "small_endpoint_mass": "13/2399"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "4225/307072",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "143/31104",
+            "small_endpoint_mass": "1200/2399"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "1981/76768",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "143/31104",
+            "small_endpoint_mass": "1200/2399"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "5297/307072",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "143/31104",
+            "small_endpoint_mass": "1200/2399"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "16247/614144",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "265351/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "117425/2456576",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "265351/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "162473/2456576",
+            "fine_tv": "2927086/5246613",
+            "progression_tv": "265351/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "803/19192",
+            "fine_tv": "2642/7197",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "13/2399"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "377/19192",
+            "fine_tv": "2642/7197",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "13/2399"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/2399",
+            "fine_tv": "2642/7197",
+            "progression_tv": "7/648",
+            "small_endpoint_mass": "13/2399"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "32649/307072",
+            "fine_tv": "2642/7197",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1200/2399"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "18963/153536",
+            "fine_tv": "2642/7197",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1200/2399"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "4115/38384",
+            "fine_tv": "2642/7197",
+            "progression_tv": "47/128",
+            "small_endpoint_mass": "1200/2399"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "919613/4913152",
+            "fine_tv": "2642/7197",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "314487/1228288",
+            "fine_tv": "2642/7197",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "1546209/4913152",
+            "fine_tv": "2642/7197",
+            "progression_tv": "1967/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 9,
+        "central_words": 24310,
+        "strict_record_words": 8830,
+        "distinct_record_endpoints": 6358,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "107/35320",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "7/52488",
+            "small_endpoint_mass": "9/4415"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "83/35320",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "7/52488",
+            "small_endpoint_mass": "9/4415"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/4415",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "7/52488",
+            "small_endpoint_mass": "9/4415"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "211/28256",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "1045/279936",
+            "small_endpoint_mass": "1469/8830"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "7611/565120",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "1045/279936",
+            "small_endpoint_mass": "1469/8830"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "1151/113024",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "1045/279936",
+            "small_endpoint_mass": "1469/8830"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "114833/9041920",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "226709/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "62317/2260480",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "226709/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "307581/9041920",
+            "fine_tv": "2953672/5793363",
+            "progression_tv": "226709/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "1267/70640",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "9/4415"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "377/35320",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "9/4415"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/4415",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "9/4415"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "54173/1130240",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "1469/8830"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "17207/282560",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "1469/8830"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "13973/282560",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "1469/8830"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "408207/4520960",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "1298619/9041920",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 4,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "3287479/18083840",
+            "fine_tv": "732113/2145690",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      },
+      {
+        "depth": 10,
+        "central_words": 92378,
+        "strict_record_words": 32812,
+        "distinct_record_endpoints": 20780,
+        "joint_checks": [
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "32/8203",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "5/52488",
+            "small_endpoint_mass": "19/32812"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "33/16406",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "5/52488",
+            "small_endpoint_mass": "19/32812"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/32812",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "5/52488",
+            "small_endpoint_mass": "19/32812"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "17137/2099968",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "319/279936",
+            "small_endpoint_mass": "456/8203"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "18573/2099968",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "319/279936",
+            "small_endpoint_mass": "456/8203"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "13769/2099968",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "319/279936",
+            "small_endpoint_mass": "456/8203"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "44067/4199936",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "110783/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "249571/16799744",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "110783/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 1,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "656869/33599488",
+            "fine_tv": "75316313/161459649",
+            "progression_tv": "110783/4478976",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 4,
+            "records": 2,
+            "joint_tv": "4819/262496",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "19/32812"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 4,
+            "records": 3,
+            "joint_tv": "153/16406",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "19/32812"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 4,
+            "records": 4,
+            "joint_tv": "1/32812",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "5/648",
+            "small_endpoint_mass": "19/32812"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 8,
+            "records": 2,
+            "joint_tv": "203261/4199936",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "456/8203"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 8,
+            "records": 3,
+            "joint_tv": "64191/1049984",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "456/8203"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 8,
+            "records": 4,
+            "joint_tv": "205347/4199936",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "1495/31104",
+            "small_endpoint_mass": "456/8203"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 12,
+            "records": 2,
+            "joint_tv": "6016015/67198976",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 12,
+            "records": 3,
+            "joint_tv": "4691629/33599488",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          },
+          {
+            "coarse_depth": 5,
+            "clock": 12,
+            "records": 4,
+            "joint_tv": "1488005/8399872",
+            "fine_tv": "1193443/3986658",
+            "progression_tv": "1805/2048",
+            "small_endpoint_mass": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "conditioning": {
+    "finite_conditioning_checks": 128,
+    "rare_history_examples": [
+      {
+        "rare_history_mass": "1/2",
+        "joint_tv": "1/4",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/4",
+        "joint_tv": "1/8",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/8",
+        "joint_tv": "1/16",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/16",
+        "joint_tv": "1/32",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/32",
+        "joint_tv": "1/64",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/64",
+        "joint_tv": "1/128",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/128",
+        "joint_tv": "1/256",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/256",
+        "joint_tv": "1/512",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/512",
+        "joint_tv": "1/1024",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/1024",
+        "joint_tv": "1/2048",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/2048",
+        "joint_tv": "1/4096",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/4096",
+        "joint_tv": "1/8192",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/8192",
+        "joint_tv": "1/16384",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/16384",
+        "joint_tv": "1/32768",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/32768",
+        "joint_tv": "1/65536",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/65536",
+        "joint_tv": "1/131072",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/131072",
+        "joint_tv": "1/262144",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/262144",
+        "joint_tv": "1/524288",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/524288",
+        "joint_tv": "1/1048576",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/1048576",
+        "joint_tv": "1/2097152",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/2097152",
+        "joint_tv": "1/4194304",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/4194304",
+        "joint_tv": "1/8388608",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/8388608",
+        "joint_tv": "1/16777216",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/16777216",
+        "joint_tv": "1/33554432",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/33554432",
+        "joint_tv": "1/67108864",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/67108864",
+        "joint_tv": "1/134217728",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/134217728",
+        "joint_tv": "1/268435456",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/268435456",
+        "joint_tv": "1/536870912",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/536870912",
+        "joint_tv": "1/1073741824",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/1073741824",
+        "joint_tv": "1/2147483648",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/2147483648",
+        "joint_tv": "1/4294967296",
+        "conditional_tv": "1/2"
+      },
+      {
+        "rare_history_mass": "1/4294967296",
+        "joint_tv": "1/8589934592",
+        "conditional_tv": "1/2"
+      }
+    ],
+    "scope": "Abstract probability examples, not Collatz trajectories"
+  }
+}

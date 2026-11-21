@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:08:07.662871+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 12,
+    "fresh_modules": [
+      "CollatzAffine",
+      "RecordWaitingLaw"
+    ],
+    "axioms": {
+      "weight_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shortcut_identity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "numerator_head": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "numerator_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "large_start_descent_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "first_hit_congr": [
+        "Quot.sound",
+        "propext"
+      ],
+      "truncated_wait_agreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "block_drop": [
+        "Quot.sound",
+        "propext"
+      ],
+      "surviving_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "chernoff_base": [],
+      "expectation_tail_constant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uncensor_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "elapsed_seconds": 1.345
+  },
+  "authenticated_inputs": {
+    "record-correction-tail": {
+      "manifest_entries": 12,
+      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+    },
+    "horizon-transfer": {
+      "manifest_entries": 7,
+      "record_sha256": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0"
+    },
+    "coefficient-stopping": {
+      "manifest_entries": 7,
+      "record_sha256": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    }
+  },
+  "finite_summary": {
+    "central_words": 1830269,
+    "strict_record_words": 633211,
+    "canonical_shortcut_steps": 42628904,
+    "joint_transfer_checks": 160,
+    "censored_wait_transfer_checks": 40,
+    "nonvacuous_large_endpoint_comparisons": 627350,
+    "kernel_roots": 12,
+    "comparison_clock": 1024,
+    "comparison_tail_checks": 128,
+    "independent_binary_words": 32768,
+    "large_sources": 5120,
+    "large_source_prefixes": 126976
+  },
+  "written_conditional_claim": "The next-record waiting distribution in the specified record populations converges in TV to the fair-parity first-descent law with all inverse-power rates",
+  "analytic_dependencies": {
+    "independent_gap_population": [
+      "Tao fine-scale mixing",
+      "written record-density analysis"
+    ],
+    "central_population": [
+      "Tao fine-scale mixing",
+      "written joint fixed-total premise (J)",
+      "written record-density analysis"
+    ]
+  },
+  "comparison_mean_enclosure": [
+    "5.98530370437",
+    "5.98530370438"
+  ],
+  "not_kernel_formalized": [
+    "Probability pushforwards and TV assembly",
+    "Mixing inputs and density limits",
+    "Bernoulli exponential Markov bound and infinite tail sum",
+    "Asymptotic waiting law and truncated moments"
+  ],
+  "not_proved": [
+    "Every record has a successor",
+    "Vanishing of each actual infinity atom",
+    "Finiteness of untruncated actual waiting moments",
+    "Independence from the full history",
+    "Exclusion of all positive cycles or divergent orbits"
+  ],
+  "censoring": "Finite nonentry is censored, never labeled infinite",
+  "commands": [
+    "python3 verify_record_waiting_law.py --threads 16 --max-depth 12"
+  ],
+  "sha256": {
+    "docs/RECORD-WAITING-LAW.md": "1ec7687b31ef0158f337a956f05427ab93cfb375cc516bb9905a2a75108fa5e3",
+    "lean/RecordWaitingLaw.lean": "5dacfacf7fb936be4f73baf48b457b9335003c98d0c7004bd0d5680175d82fe7",
+    "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
+    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "results/record-waiting-law/axioms.txt": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+    "results/record-waiting-law/finite-checks.json": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
+    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
+    "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
+    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
+    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
+    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+  }
+}

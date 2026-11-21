@@ -1,0 +1,172 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:08:32.184604+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "roots": 12,
+    "axioms": {
+      "odd_step_cannot_first_drop": [
+        "Quot.sound",
+        "propext"
+      ],
+      "dyadic_clock_unique": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shift_basis": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shape_mixture_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stopped_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stopped_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "binomial_peak_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "negative_binomial_mode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "smoothing_numeric_budget": [],
+      "shorter_record_clock_budget": [],
+      "inverse_scale_budget": [],
+      "height_resolution_budget": []
+    },
+    "native_evaluation": false,
+    "fresh_modules": [
+      "CollatzAffine",
+      "RecordWaitingLaw",
+      "RecordRenewal",
+      "RecordStationarity",
+      "RecordHeightTransport",
+      "RecordScaleMixing"
+    ],
+    "elapsed_seconds": 3.291
+  },
+  "authenticated_inputs": {
+    "record-height-transport": {
+      "manifest_entries": 22,
+      "record_sha256": "f300d6d3a9bc20a043008796eb90799b5ec37a2bfe43c3c1c91a2f7e8558630f"
+    },
+    "record-stationarity": {
+      "manifest_entries": 17,
+      "record_sha256": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64"
+    },
+    "record-renewal": {
+      "manifest_entries": 13,
+      "record_sha256": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382"
+    },
+    "record-waiting-law": {
+      "manifest_entries": 12,
+      "record_sha256": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8"
+    },
+    "record-correction-tail": {
+      "manifest_entries": 12,
+      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+    },
+    "horizon-transfer": {
+      "manifest_entries": 7,
+      "record_sha256": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0"
+    },
+    "coefficient-stopping": {
+      "manifest_entries": 7,
+      "record_sha256": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    }
+  },
+  "finite_summary": {
+    "kernel_roots": 12,
+    "moment_clock_cutoff": 512,
+    "shape_bit_matches": 323,
+    "stopped_fair_words": 131070,
+    "translation_checks": 119,
+    "valuation_words": 65535,
+    "positive_full_model_dependence_bounds": 5,
+    "uniform_odd_sources": 88533,
+    "censored_physical_transfer_checks": 126,
+    "informative_actual_bounds": 18
+  },
+  "written_claims": [
+    "Independent geometric excess clock and Var(A-2K)=E(A)",
+    "Explicit two-dimensional translation smoothing of accumulated record marks",
+    "Scale/residue and physical-height/residue dependence is Theta(r^-1/2) at fixed depth",
+    "Conditional coarse residue control after selecting actual physical height bins",
+    "Actual binned physical-height/residue dependence is Theta(n^-1/2) at fixed depth under the stated inputs"
+  ],
+  "analytic_dependencies": {
+    "stochastic_model": [
+      "Written stopping limit, moment remainders, couplings and characteristic expansions"
+    ],
+    "actual_independent_gap_law": [
+      "Tao mixing",
+      "previous written density and height-transport results"
+    ],
+    "actual_central_law": [
+      "Tao mixing",
+      "written premise (J)",
+      "previous written density and height-transport results"
+    ]
+  },
+  "not_kernel_formalized": [
+    "Infinite moment and covariance bounds",
+    "Translation-coupling probability theorem",
+    "Characteristic-function lower limit",
+    "Actual-population asymptotic and conditional claims"
+  ],
+  "not_proved": [
+    "Fresh canonical restart at the smaller physical height",
+    "Control of all finer integer digits",
+    "Unrestricted rare-event conditioning",
+    "Exclusion of individual infinite waits, all cycles or divergence"
+  ],
+  "finite_evidence_limits": [
+    "Truncated dependence calculations retain their comparison error",
+    "Actual finite transfer uses uniform odd intervals and a correlated censored model",
+    "Finite numerical laws do not establish the infinite square-root theorem"
+  ],
+  "censoring": "Finite nonentry is censored, never classified as infinite",
+  "commands": [
+    "python3 verify_record_scale_mixing.py --threads 16"
+  ],
+  "sha256": {
+    "docs/RECORD-SCALE-MIXING.md": "52579bb4ec910acca5dbdfdfd068ddeb928549622f5825ab4a5a859e9c21860c",
+    "lean/RecordScaleMixing.lean": "663bd2a61845219775b8ef94461d57e751064bfec9d7d0cf0844c4f06c893d6a",
+    "verify_record_scale_mixing.py": "e5de1bdd4704345c71272375ea44a017da505c115c185bfc967ab8dede1f3c5f",
+    "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
+    "lean/RecordWaitingLaw.lean": "5dacfacf7fb936be4f73baf48b457b9335003c98d0c7004bd0d5680175d82fe7",
+    "lean/RecordRenewal.lean": "aa6f26c3a64b1bb5eb24a7a130c7604da5ec9600b25e6f73927e91bd3087cdae",
+    "lean/RecordStationarity.lean": "45ddf93fbb2d03a92af8986d212d18bbc38b8c4abb8f655f99921522185d6531",
+    "lean/RecordHeightTransport.lean": "a92afaeb33687fed3c148114eba2998dc78e21e156de57dd25f787c143f67e0b",
+    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "verify_record_height_transport.py": "f940b0d58a96ad53d338efdc9b871e9bc05d6c83157ac42bbbc228ae0d0eec76",
+    "docs/RECORD-WAITING-LAW.md": "1ec7687b31ef0158f337a956f05427ab93cfb375cc516bb9905a2a75108fa5e3",
+    "docs/RECORD-STATIONARITY.md": "3b118b711f66e140f1d7c961f450e2617d917986a1873b408ede8314829eeec3",
+    "docs/RECORD-HEIGHT-TRANSPORT.md": "3a62d396dfa4669183a1a19b126d384478d5dc040a174e525b7bfcf49a1c1e1a",
+    "results/record-waiting-law/finite-checks.json": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+    "results/record-scale-mixing/axioms.txt": "8ebe3c1abc51591d8780ab83711936cb4a0d62d782698e417676fd2a6342298c",
+    "results/record-scale-mixing/finite-checks.json": "03830793a88cc937214a0e8c18ff41376a589da51c2d0c44fb7183f874360325",
+    "results/record-height-transport/verification.json": "f300d6d3a9bc20a043008796eb90799b5ec37a2bfe43c3c1c91a2f7e8558630f",
+    "results/record-stationarity/verification.json": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64",
+    "results/record-renewal/verification.json": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382",
+    "results/record-waiting-law/verification.json": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8",
+    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
+    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
+    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+  }
+}

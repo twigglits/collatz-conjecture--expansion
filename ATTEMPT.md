@@ -3223,6 +3223,483 @@ This comparison passes to every future parity block, but supplies no
 fairness or independence for that block. No theorem forces every
 individual orbit to have a coefficient drop, and Collatz remains open.
 
+The [central-moment barrier](docs/CENTRAL-MOMENT-BARRIER.md) now
+settles one limitation of the
+[fixed-total collision transfer](docs/POWER-SAVING-DESCENT.md).
+For the central mark with n odd gaps and total 2n, let P_n(A) be
+the unnormalized probability of hitting an arbitrary set A of odd
+targets below twice 3^n, and let delta=|A|/3^n. The existing bound
+has exponent 1/2. The new written theorem proves that any uniform
+bound P_n(A) <= K_n*delta^eta with 1/2<eta<1 requires
+K_n >= C_eta*exp(c_eta*n)/n. Bounded-gap higher moments grow
+exponentially; embedding their prefixes in a central-total word
+costs exp(-O(m^2/n))/n, which preserves that growth for small
+positive m/n. Level-set integration then forces the lower bound.
+It already fails with eta=3/5 and K_n=n at n=150,999,040.
+The target set at that depth is proved to exist in the written
+argument, not enumerated. Ten supporting arithmetic results are
+kernel checked, with no native evaluation. Exact finite checks
+include 33,097 central words replayed under the actual map and
+9,840 bounded-gap words. This rules out a generic improvement of
+the transfer exponent; it leaves open bounds using the structure
+of actual survivor sets. It does not establish individual descent
+or resolve Collatz.
+
+The current [power-saving argument](docs/POWER-SAVING-DESCENT.md)
+uses first passages instead of unrestricted fixed-time images.
+It reaches a polylogarithmic threshold for almost all starts by
+comparing every stage directly with the original source block.
+The new [record-minimum refinement](docs/RECORD-MINIMUM-DESCENT.md)
+extends the transfer to every allowed horizon and improves the
+exceptional count to O(X*(log X)^2*H^(-r)), where
+r=2*zeta^2*log_2(e) and 0<zeta<1/log_2(3)-1/2.
+Before a first passage, states are distinct; sorting its k odd
+inputs above h bounds their exact distortion product by 1+k/(3h).
+Summing the geometric sequence of possible odd-count scales gives
+a target-density cost at most 2*N^2 for any time limit N, even N>h.
+The strictly decreasing stage heights then make the error probabilities
+sum as a geometric tail, removing the previous extra factor log X.
+
+Consequently, for every A>0 and C>(A+2)/r, all but
+O(X/(log X)^A) starts reach below (log_2 x)^C within O(log x)
+shortcut steps. Twenty-one supporting arithmetic roots are kernel
+checked, without native evaluation. Independent finite checks include
+425,984 actual start/threshold pairs and 15,272,679 shortcut steps,
+with tests specifically covering horizons above their thresholds.
+The interval counting, probability assembly and asymptotic theorem
+remain written and independently unreviewed. At a fixed threshold
+the bound eventually exceeds X; it does not force the minimum to
+equal one or rule out every individual exceptional orbit.
+
+The [uniform minimum bootstrap](docs/UNIFORM-MINIMUM-BOOTSTRAP.md)
+combines that finite-range count with the project's WRITTEN
+natural-density passage stability. If its error is O((log Y)^(-c)),
+the resulting WRITTEN bound is E(X,H) <= K*X*H^(-rho), uniformly
+in both variables, with rho=r*c/(2+c)>0. Choosing the base scale
+Y=exp(H^(r/(2+c))) balances the finite-range error against the
+summed stability errors. It also gives bounded positive moments
+of orbit minima for exponents below rho.
+
+Eleven new supporting rational statements are kernel checked;
+7,695 exact recurrence checks, 80 rate balances, 1,360 optimality
+comparisons and 1,200 integer-power balances passed. These do not
+formalize the analytic passage law. A related external uniform
+power-bound source was reviewed at a pinned commit, without
+replaying its Lean build. Its explicit recursion and conversion
+would give rho=r/81 if adopted; that numerical rate is a separate
+conditional calculation. The uniform tail still permits positive
+mass at an unknown larger minimum, so p_1=1 and Collatz remain open.
+
+The [fixed-total energy refinement](docs/CENTRAL-BRIDGE-DENSITY.md)
+keeps the valuation total in the earlier fibre-rank calculation.
+Its exact generating function expresses the coefficient as
+`H_n(t)=D_n(t)+2*G_n(t)-V_n(t)`, where G and V are two
+negative-binomial probability masses and D is their cumulative
+difference. Since D<=1, G<=1 and V>=0, every unnormalized
+fixed-total collision energy is at most 3. This WRITTEN finite
+counting argument needs no mixing and improves the square-root
+transfer coefficient from sqrt(1+2*n/3) to sqrt(3).
+
+For the central total A_n=2*n, conditioning changes any prefix of
+length at most n/2 by a likelihood ratio at most four. A binary
+sampling coupling bounds its total-variation change by
+`8*m^2/(2*n-1)+5*(81/128)^m`. Under the existing WRITTEN joint
+fine-scale mixing premise, these comparisons and interpolation
+give central-density convergence in every Lp, 1<=p<2, at every
+rate n^(-beta) with beta<(2-p)/p. The corresponding arbitrary-target
+transfer is `P_n(A)<=C_eta*p_n*delta^eta`, 0<eta<1/2, with a
+constant cost after division by the central mark mass p_n.
+The first ternary digit has mass `1/3+4/(27*n)+O(n^-2)` on class
+one, so the unconditioned all-orders convergence rate cannot be
+carried over unchanged. Failure of strong L2 bounds does not
+decide the endpoint weak L2 estimate.
+
+Seventeen supporting arithmetic roots are kernel checked, without
+native evaluation. Independent exact checks include 262,143 words
+over all totals through 18, 171 coefficient identities, 146,253
+fibre-rank comparisons, and 1,830,270 central words through depth 12.
+The generating-function identification, probability coupling and
+analytic conclusions remain written; the two mixing inputs are
+not established by these computations. None of these estimates
+controls conditioning on survival, forces minimum one, or resolves
+Collatz.
+
+The [record-correction refinement](docs/RECORD-CORRECTION-TAIL.md)
+uses the structure of actual minima. Read the chronological gaps backward:
+every prefix multiplier `L_j=3^j/2^A_j` is at most one at a record.
+For independent geometric gaps, kill the multiplier process at its first
+value above one. The function `1+sqrt(L)` gives the WRITTEN bound
+`E[exp(C_n/24)*1_(record coefficient constraint)]<=2`, where
+`C_n=(L_1+...+L_n)/3` is the real additive correction.
+The exact contraction budget is `73*35 < 71*36`.
+
+Together with numerator injection, this bounds each unnormalized
+fixed-total record density in every finite Lp, uniformly in depth,
+and gives target transfer `delta*(2+24*log(2/delta))` without mixing.
+Weighted summation over totals gives polynomial Lp bounds of every
+order. Tao's existing L1 mixing then gives a restricted limiting
+density in every finite Lp. Under the additional WRITTEN joint
+premise (J), the central-total record densities converge to that
+limit at every rate `n^(-beta)`, `beta<1/p`.
+
+An integer margin test connects the coefficient constraint back to
+strict actual records. If the canonical endpoint exceeds `2*n*3^m`
+and all reversed prefix multipliers after m are at most one half,
+the coefficient record is an actual record. The two excluded events
+have rapidly vanishing mass under the stated analytic inputs. Hence
+the actual central-record transfer is `C_eta*p_n*delta^eta` for every
+`0<eta<1`. The unrestricted square-root obstruction is unchanged;
+this improvement relies on retaining the actual record event.
+
+Fifteen supporting kernel roots and independent exact checks passed:
+65,535 words through total 16, 524,288 actual suffix identities,
+36,134 nonvacuous record-margin tests, and moment recurrences through
+depth 128 and total 256. Of the enumerated words, 20,219 satisfy the
+coefficient constraint and 20,130 give strict actual records. The
+89 differences are retained, not silently identified. Probability,
+mixing and limit arguments remain written. Bounds on record endpoints
+do not force the next record, sum over arbitrarily late passage times,
+or establish individual convergence.
+
+The [next-record waiting law](docs/RECORD-WAITING-LAW.md) now uses
+that fine-scale information to control continuation after an actual
+record. Within each coarse ternary residue, the uniform fine lift is
+an arithmetic progression. Counting it modulo a binary power shows
+that a linear block of future parities is asymptotically fair, jointly
+with the coarse endpoint address, even after retaining the record
+event. The whole earlier word still determines the future, so this
+does not supply independence conditional on the full history.
+
+For any actual start y>3^H, kernel arithmetic proves that actual and
+coefficient descent agree through H steps. Under an initially odd
+fair-parity model, the first coefficient drop tau satisfies
+`Pr(tau>8*b)<=(3/4)*(7/9)^b`. Combining the two statements with
+the written record-density bounds proves convergence of the entire
+next-record waiting distribution, including a possible infinity
+atom, at every inverse-power rate in the depth n. The central integer
+populations require Tao's input and written premise (J); the separate
+independent-gap population requires Tao alone.
+
+Every fixed moment truncated at clock n consequently converges to
+the comparison moment. Exact finite counts and the written geometric
+tail give `5.98530370437<E[tau]<5.98530370438` shortcut steps for the
+comparison mean. Finiteness of the untruncated actual mean is not
+proved. A tiny infinity atom is compatible with all these estimates.
+
+The new verification passed 12 kernel roots, 32,768 independent
+binary-word checks, and exact model recurrences through clock 1024.
+Replay of 1,830,269 central words found 633,211 strict record words;
+160 joint continuation-transfer and 40 censored waiting-transfer
+inequalities passed. Further checks cover 5,120 large starts and
+126,976 prefixes. Nonentry at a finite cutoff is recorded as censored.
+The probability limits remain written, and no next record is forced
+for every individual exceptional start.
+
+The [joint record-renewal extension](docs/RECORD-RENEWAL.md) uses a
+single shared future parity block to control successive records.
+If y>3^H, every suffix state satisfies T^s(y)>3^(H-s). The earlier
+descent comparison therefore preserves every pairwise order through
+H, and hence the complete list of strict shortcut records, including
+even record states. These statements and equality of the finite
+record-list programs are kernel checked.
+
+In the comparison process, the first waiting law is tau; subsequent
+waits are independent with law nu=(delta_1+law(tau))/2. Their mean
+is between 3.492651852185 and 3.492651852190. A written cylinder
+factorization proves the renewal law. Exact counts through clock
+1024 and a written geometric remainder give
+`E[(257/256)^tau]<41/40` and
+`Pr(first 4*b+1 comparison records take more than 15*b steps)
+ <=(41/40)*(999/1000)^b`.
+
+Combining this with the preceding fine-scale bounds controls the
+joint law of `4*floor(n/16)+1` actual record waits, together with
+the current coarse ternary address, at every inverse-power rate.
+The central population retains Tao and written premise (J); the
+independent-gap population retains Tao alone. A general written
+range covers any number lambda*n with lambda<1/E[nu], approximately
+0.2863154. The same joint approximation permits conditioning on
+observed record histories of probability at least n^(-B), with
+error at most twice the original error divided by that probability.
+This does not retain the full original word or supply a fresh block
+after the initial linear window. Individual infinity atoms remain
+possible under the estimates.
+
+Verification passed 21 new kernel roots, 34,944 complete binary words,
+24 joint product laws with 6,425 exact tuple cells, and 2,825,216
+pairwise order checks on 1,280 large actual sources. Replay of 125,475
+central words supplied 144 joint-transfer checks and 167,052
+nonvacuous record-vector agreements. The probability factorization,
+infinite remainder and asymptotic statements remain written.
+
+The [stationary odd-record law](docs/RECORD-STATIONARITY.md) gives
+a partial answer to the restart question. On an infinite reversed
+coefficient-record word, its multipliers tend to zero and have a
+unique largest member. Splitting there yields a reversed first-descent
+block and a tail with the original record constraint. The resulting
+WRITTEN measure identity makes the normalized restricted ternary
+law stationary for independent first odd-record affine blocks.
+
+The finite split also gives a renewal recurrence for record masses.
+Its written generating-function limit identifies
+`q_infinity=1/E[K]=2/(1+E[tau])`, with the rigorous written enclosure
+`0.2863153965297<q_infinity<0.2863153965302`. This is a coefficient
+record probability, not a probability of Collatz convergence.
+Each block gains at least one ternary digit of contraction. Coupling
+the same blocks therefore erases any initial residue modulo 3^m
+after m blocks, proving uniqueness of the stationary ternary law.
+
+For actual populations, retain the current initial coarse address
+and use one shared parity block. With b=floor(n/16), the endpoint
+of the 2*b-th subsequent strict ODD record, modulo 3^(2*b), is
+independent of that initial address up to every inverse-power error
+and has the stationary residue law. This WRITTEN deduction uses
+Tao, plus written premise (J) for the central population. Cemetery
+marks for absent records remain in the actual law.
+
+The full endpoint distribution has a different behavior. After j
+additional odd steps ending at a new record, its support still lies
+below 2*3^n. At the extended word depth n+j, its normalized squared
+L2 norm is therefore at least 3^j. The TV distance to a fresh
+canonical record law tends to one as j grows, under the preceding
+density dependencies. Coarse stationarity thus does not supply the
+missing control at the shrinking real height.
+
+Verification passed 14 supporting kernel roots, 65,535 words and
+20,219 maximum splits, including the total-retaining residue renewal
+identity. A finite kernel modulo 27 has exactly identical rows after
+three blocks; its truncation error is retained. An independent
+depth-256 record recurrence agrees within that explicit error.
+Replay covers 125,475 central words, 21 nonempty continued populations
+and 63 joint-transfer checks; only two of those finite upper bounds
+are below one. Infinite measure identities and the asymptotic
+conclusions remain written, and Collatz remains unresolved.
+
+The [joint height transport](docs/RECORD-HEIGHT-TRANSPORT.md) keeps
+real height in this comparison. Within each lifted coarse class,
+write its progression index as k=r+M*h, where M=2^H. Conditional
+on r, a uniform point in the h-th quantile interval gives a real
+uniform variable U independent of the future fair parity word.
+Its distance from the original normalized height is at most
+`(2^H+1)/3^(n-m)`, outside the existing fine-scale and progression
+coupling errors. The natural-number quantile inequalities are
+kernel checked; the probability coupling is written.
+
+At a subsequent odd record, retain the entire sequence of record
+blocks and its multiplier Lambda=3^K/2^A. The exact affine identity
+and record-correction bound control
+`V=Y_record/(2*3^n*Lambda)` by U, with additional error at most
+`H*2^H/(6*3^n)`. Physical normalized height instead approaches
+Lambda*U. Binning V into J intervals costs at most twice J+1 times
+the height error. For b=floor(n/16), r=m=2*b, H=15*b and J=2^(2*b),
+the joint law of initial coarse address, binned V and final coarse
+residue approaches the product of the current initial marginal,
+uniform bins and the stationary record residue law at every
+inverse-power rate. This uses the same Tao input, plus written
+premise (J) for the central population.
+
+Exact independence of the physical scale and final residue fails:
+the scale (3/4)^r forces all r blocks to equal (2), an event of
+probability 4^(-r) with final residue one modulo three. The stationary
+residue-two mass is at least 1/8, so the TV distance from independent
+scale and residue is at least 4^(-r)/8. This is compatible with
+all inverse-power approximation when r grows linearly. Restricting
+the new physical height still requires the joint scale/residue
+model; a fresh full canonical population and an unlimited sequence
+of new parity windows are not obtained.
+A separate exact example shows that the first-record maps for
+words (2) and (1,4) have images of [0,1) times Z_3 overlapping in
+product volume 1/48. Equality of block probability and product
+Jacobian alone does not prove disjoint images or a joint density.
+The reviewed rational self-affine tile literature is context only.
+
+Verification passed ten supporting kernel roots, 280,041 quantile
+parameter cases, 862,848 rational quantile endpoints and 1,440
+exact progression/bin laws. Replay covers 1,024 large starts and
+4,601 odd records, plus 125,475 central words supplying 189 joint
+transport inequalities. Only five actual-population upper bounds
+are below one. A further 65,535 words check the unique scale witness
+for up to eight records. Missing records are censored, all analytic limits
+remain written, and individual convergence remains unresolved.
+
+The [record-scale mixing theorem](docs/RECORD-SCALE-MIXING.md)
+quantifies the remaining dependence. If K is the odd count of a
+first odd-record block, its first coefficient-drop clock is the
+unique h_K with `2^(h_K-1)<3^K<2^h_K`. Its total clock is h_K+G,
+where G is an independent geometric variable of mean one, also
+independent of the preceding block shape. The centered mark
+D=A-2*K is a stopped fair-sign sum. Finite binary stopping trees
+satisfy `E[D]=0` and `E[D^2]=E[A]`; the written infinite limit gives
+`Var(D)=E[A]<7`.
+
+The geometric clocks smooth integer shifts in A, while an explicit
+mixture of the K=1 and K=2 blocks smooths shifts in K. Replacing
+the last m block marks by an independent copy, while retaining their
+residue, yields a WRITTEN TV bound `18*sqrt(m/(r-m+1))` after r>m
+records. It applies to the accumulated scale and to that scale
+times an independent uniform real height. Exact shape and fair-bit
+recurrences through first-drop clock 512, with a written geometric
+remainder, give `Var(K)<29` and strictly negative covariances of
+both D and K with the indicator of final residue one modulo three.
+
+Those covariances prevent a faster product approximation. A written
+characteristic-function calculation proves that at any fixed
+positive ternary depth, the scale/residue and physical-height/residue
+TV distances are both of order `r^(-1/2)`. This strengthens the
+previous exponentially small dependence witness. The lower rate
+is proved analytically using certified covariance signs; it is not
+extrapolated from finite numerical data.
+
+For actual populations take b=floor(n/16), r=b records, clock H=8*b,
+initial lift depth floor(sqrt(b)), and 2^(8*b) physical-height bins.
+The comparison with the correlated model has all inverse-power
+errors under the preceding Tao input, plus written (J) for the
+central law. The model square-root upper and lower rates therefore
+transfer to fixed-depth residues in the actual binned law. At a
+final depth of order sqrt(n), the upper error is O(n^(-1/4)); selecting
+a physical-height event of probability at least n^(-beta) preserves
+coarse residue convergence for beta<1/4. The bins still contain
+many integers in every controlled residue class. No fresh canonical
+law or arbitrary future parity window is supplied.
+
+Verification passed twelve supporting kernel roots, 323 independent
+shape/bit probability matches, 131,070 stopped fair words, 119
+negative-binomial translation checks and 65,535 valuation words.
+Exact convolutions retain their missing mass and give five positive
+full-model dependence lower bounds. Separate physical-height
+transfer checks replay 88,533 uniform odd sources and 166,471 odd
+records; all 126 inequalities passed, with 18 upper bounds below
+one. These finite sources are complete odd intervals, distinct from
+the canonical word populations in the written asymptotic theorem.
+All infinite probability arguments remain written. Collatz remains
+unresolved.
+
+The [descending tilt obstruction](docs/RECORD-TILT-SINGULARITY.md)
+shows why retaining clock and odd count cannot supply uniform
+fine-digit control over every history. Take independent positive
+gaps with probabilities `(5/8)*(3/8)^(a-1)`. Their mean logarithmic
+coefficient drift is strictly negative, so the first-record blocks
+descend and define a normalized stationary ternary law. Yet this
+law is singular. At depth n=8*b, words of total at most 13*b cover
+all but `512*alpha^b` of its mass with Haar mass at most `beta^b`,
+where `alpha<399/400` and `beta<9/10`. Both estimates are proved
+by written geometric-moment and counting arguments, with kernel
+constants. No Tao mixing theorem or premise (J) is used.
+
+Numerator injectivity and the record correction give a new bound
+on each endpoint atom. Summing over all totals bounds its
+unnormalized coefficient-record mass by
+`(8/5+8*n/3)*(75/512)^(n/2)`. This makes the discrepancy between
+coefficient records and actual canonical integer records
+exponentially small. At the explicit word depth n=2^20, the actual
+record event has probability greater than 1/1024 and its endpoint
+law has TV greater than `1-2^-400` from the uniform lift of its own
+coarse law at depth 8192. This is a written finite-parameter
+theorem with checked constants, not an enumeration of that
+population. The sources carry the specified biased word weights;
+they are not uniformly sampled from a fixed integer interval.
+
+For r independent first-record blocks, conditioning on total
+clock A and odd count K cancels the word weights. The conditional
+tuple law is exactly the same under the fair and biased models.
+Stationarity and convexity therefore locate mark fibres with
+nearly maximal fine-lift failure in a set of asymptotically full
+biased probability. These include the region `5*K>=3*A`, whose
+fair probability is at most `(1024/1125)^(2*r/5)`. Thus uniform
+normalized mixing over all retained histories is false. The
+conclusion does not contradict unnormalized all-orders estimates,
+which can absorb exponentially rare events, or establish any
+nonconvergent actual orbit.
+
+Verification passed eighteen supporting kernel roots and audited
+the reused numerator injection and record-margin roots. Exact
+replay covers 65,535 positive words, including 20,130 actual
+records, plus 155,763 margin checks, 64 binomial cover identities
+and 135 conditional mark fibres with 1,801 residue cells.
+Independent block-count convolutions agree in 213 cells.
+Singularity, stopping limits and the complete explicit-depth
+probability theorem remain written. Typical fair-mark control
+and a pointwise route to convergence remain open.
+
+The [fair record-transfer theorem](docs/RECORD-FAIR-TRANSFER.md)
+removes mixing assumptions from the coefficient/actual record
+comparison. At fixed total t, the mass of one coefficient-record
+endpoint is at most `2^(-t)+n/(3*3^n)`. Summing through t=4*n
+and bounding the omitted geometric clock tail gives an exponential
+bound for small endpoints. The existing affine margin then proves,
+with b=floor(n/36), discrepancy at most `2*(n+1)^3*(3/8)^b` in
+the fair law and `4*(n+1)^3*(3/8)^b` in the central law, for n>=36.
+The normalized fair actual endpoint law is within
+`12*(n+1)^3*(3/8)^b` of the stationary record law modulo 3^n.
+At n=4608 this is less than `2^-128`, by checked constants and
+a written probability argument; that population is not enumerated.
+This compares with the stationary law's own finite projection,
+without asserting a uniform lift from a coarse address.
+
+The central record probability has a more precise correction.
+Let T be the first failure of the reversed coefficient constraint.
+At a finite exit j the last gap is one and its total is necessarily
+H_j=floor(j*log_2(3)). If b_j counts these exit words, then
+u_j=b_j*2^(-H_j) is at most `(35/36)^j`. Expanding the exact
+central prefix likelihood gives
+`P(E_n | A_n=2*n)=q_infinity+c/n+O(n^(-2))`, where
+`c=sum_j u_j*((2*j-H_j)^2+3*(2*j-H_j)-2*j)/4` is positive.
+Two independent exact recurrences and geometric remainders enclose
+it between 0.6789045671350545 and 0.6789045671350547. They also
+sharpen q_infinity to the interval
+(0.2863153965300013, 0.2863153965300015).
+This is a correction to the record event's probability before
+normalization. It does not itself bound the distance between two
+endpoint laws after both are conditioned on their record events.
+
+Verification passed nineteen supporting kernel roots and three
+reused injection, rank and margin roots. Independent gap and binary
+recurrences agree through 2,048 first-exit odd counts, at shortcut
+clock 3,246. Direct central counts agree with exit decomposition
+for all n<=256. Exact checks include 573 likelihood remainders,
+192 finite martingale identities, 65,535 canonical word replays
+and 155,763 record margins. No external mixing or local limit
+theorem is used. The probability assembly and asymptotic limits
+remain written; exceptional individual orbits remain uncontrolled.
+
+The [central residue-response theorem](docs/RECORD-RESIDUE-RESPONSE.md)
+extends this to endpoint laws. A negative-binomial peak bound improves
+the central/fair prefix TV estimate to `(m+1)/(2*(n-m-1))`.
+Combining it with first-exit decomposition and the certified moment
+`sum j^2*P(T=j)<13` gives central actual/stationary residue TV
+`O((m+1)/n)`, uniformly for every m=o(n). No Tao or joint-mixing
+assumption is used. One explicit bound is below 1/8 at n=4608,
+m=64; its constants are checked without enumerating that population.
+The comparison is with the stationary law's own projection, and
+does not assert uniformity of the remaining fine digits.
+
+For each fixed depth m, the normalized actual law has a written
+expansion `sigma_m+Gamma_m/n+O_m(n^(-2))` in total variation.
+The signed correction is formed from a prefix score and an absolutely
+convergent first-exit series. It has total mass zero and is consistent
+under projection. At residue one modulo three, its coefficient is
+between 0.0324829733946 and 0.0324829733948. Thus the `1/n` rate
+survives normalization by the record probability and is sharp.
+Modulo nine the leading TV coefficient is about 0.2769967137275.
+
+The correction is not just a small change of geometric gap bias.
+Let sigma_p be the stationary record law for gaps of weights
+`p*(1-p)^(a-1)`. Explicit derivative bounds near p=1/2 and two
+residue coordinates show that every sequence p_n approaching 1/2
+satisfies `liminf n*TV(actual_central_mod9,sigma_p_n_mod9)>=1/256`.
+The prefix-conditioning correction contains a second derivative
+with respect to p, which cannot be absorbed by a single bias shift.
+A richer conditional law remains possible.
+
+Verification passed twenty-one supporting kernel roots and three
+reused roots. Two independent recurrences agree in 18,432 residue
+cells through 2,048 exit lengths. Exact central vectors agree in
+256 cases; 31 prefix TV bounds, 254 exit-likelihood estimates and
+128 general likelihood remainders passed. Canonical replay again
+covers 65,535 words, with 20,130 actual records. All infinite tails,
+measure derivatives and asymptotic probability statements remain
+written. No individual positive orbit is forced to converge.
+
 ## Reproduction
 
 ```sh
@@ -3374,6 +3851,21 @@ python3 verify_horizon_transfer.py --threads 16
 python3 verify_integer_horizon_transition.py
 python3 verify_conditional_fourier.py --threads 16
 python3 verify_coefficient_stopping.py --threads 16
+python3 verify_central_moment_barrier.py --threads 16
+python3 verify_power_saving_descent.py --threads 16
+python3 verify_first_passage_count.py --threads 16
+python3 verify_record_minimum_transfer.py --threads 16
+python3 verify_uniform_minimum_bootstrap.py --threads 16
+python3 verify_central_bridge_density.py --threads 16
+python3 verify_record_correction_tail.py --threads 16
+python3 verify_record_waiting_law.py --threads 16
+python3 verify_record_renewal.py --threads 16
+python3 verify_record_stationarity.py --threads 16
+python3 verify_record_height_transport.py --threads 16
+python3 verify_record_scale_mixing.py --threads 16
+python3 verify_record_tilt_singularity.py --threads 16
+python3 verify_record_fair_transfer.py --threads 16
+python3 verify_record_residue_response.py --threads 16
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

@@ -1,0 +1,15 @@
+'RecordCorrectionTail.square_root_envelope' does not depend on any axioms
+'RecordCorrectionTail.geometric_letter_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.lyapunov_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.lyapunov_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.branch_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.branch_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.supersolution_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.geometric_prefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.tail_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.positive_seed' does not depend on any axioms
+'RecordCorrectionTail.ranked_low_cap' depends on axioms: [propext, Quot.sound]
+'RecordCorrectionTail.strict_record_from_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCorrectionTail.small_prefix_margin' depends on axioms: [propext, Quot.sound]
+'RecordCorrectionTail.large_gap_margin' depends on axioms: [propext, Quot.sound]
+'RecordCorrectionTail.record_from_coarse_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

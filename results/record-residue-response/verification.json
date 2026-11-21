@@ -1,0 +1,227 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-21T04:54:16.148681+00:00",
+  "conjecture_status": "unresolved",
+  "kernel": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "new_roots": 21,
+    "reused_roots_audited": [
+      "CentralBridgeDensity.probability_mode",
+      "RecordFairTransfer.score_absolute_budget",
+      "RecordFairTransfer.first_exit_arithmetic"
+    ],
+    "axioms": {
+      "RecordResidueResponse.peak_ratio_local": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.peak_ratio_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.excess_from_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.half_prefix_peak_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.logarithmic_exit_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.general_score_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.prefix_remainder_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.fourth_gap_moment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.tilted_second_moment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.tilted_envelope_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.tilted_envelope_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.weight_derivative_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.normalized_expansion_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.zero_mass_correction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.determinant_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.residual_upper_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.obstruction_constant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.explicit_coarse_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.pair_13_descent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.gap_three_not_one": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordResidueResponse.gap_two_above_one": [
+        "Quot.sound",
+        "propext"
+      ],
+      "CentralBridgeDensity.probability_mode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.score_absolute_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RecordFairTransfer.first_exit_arithmetic": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "native_evaluation": false,
+    "fresh_modules": [
+      "RecordCorrectionTail",
+      "SyracuseEnergy",
+      "RecordTiltSingularity",
+      "RecordFairTransfer",
+      "CentralBridgeDensity",
+      "RecordResidueResponse"
+    ],
+    "elapsed_seconds": 4.461
+  },
+  "authenticated_inputs": {
+    "record-fair-transfer": {
+      "manifest_entries": 18,
+      "record_sha256": "52c450929693e7bfa34a0bd87f2268ca4718c4f3e5121f7ed54000df7952d086"
+    },
+    "central-bridge-density": {
+      "manifest_entries": 12,
+      "record_sha256": "dfc39aa7a7aea1ca2a64c36ba0469fe3b5bfc1bb55a22a494b26db5b6e84e47f"
+    },
+    "record-stationarity": {
+      "manifest_entries": 17,
+      "record_sha256": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64"
+    },
+    "record-tilt-singularity": {
+      "manifest_entries": 22,
+      "record_sha256": "408bdc948e72883aa6b20e1cb5c959c750cdc1236d977f26998fb33909ed4ca1"
+    },
+    "record-correction-tail": {
+      "manifest_entries": 12,
+      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+    }
+  },
+  "finite_summary": {
+    "new_kernel_roots": 21,
+    "reused_kernel_roots": 3,
+    "independent_exit_lengths": 2048,
+    "independent_exit_residue_cells": 18432,
+    "max_exit_clock": 3246,
+    "central_residue_vectors": 256,
+    "exact_prefix_tv_checks": 31,
+    "informative_prefix_tv_bounds": 24,
+    "exit_likelihood_checks": 254,
+    "general_likelihood_remainders": 128,
+    "valuation_words": 65535,
+    "actual_record_words": 20130
+  },
+  "written_claims": [
+    "Central actual residue law approaches stationary projections at O((m+1)/n) for m=o(n)",
+    "Fixed-depth normalized law has the stated signed first-order correction and O(n^-2) remainder",
+    "The fixed-depth 1/n rate is sharp already modulo three",
+    "No gap-bias sequence approaching 1/2 absorbs the correction modulo nine to o(1/n)"
+  ],
+  "external_mixing_used": false,
+  "analytic_dependencies": [
+    "Written negative-binomial counting and prefix-likelihood bounds",
+    "Previous written first-exit and exponential actual-record transfer",
+    "Written geometric remainders and termwise differentiation near bias 1/2",
+    "Written finite-product expansion and normalization"
+  ],
+  "not_kernel_formalized": [
+    "Probability and counting interpretation of the recurrences",
+    "Infinite tails, differentiability and asymptotic measure expansions",
+    "Complete total-variation theorems and nearby-bias obstruction"
+  ],
+  "not_proved": [
+    "Full-depth central stationary limit without joint mixing",
+    "Uniform lifting inside the retained coarse classes",
+    "A finite-variation derivative measure on all ternary integers",
+    "Control of every exceptional deterministic trajectory",
+    "Exclusion of all cycles or divergence"
+  ],
+  "commands": [
+    "python3 verify_record_residue_response.py --threads 16"
+  ],
+  "sha256": {
+    "docs/RECORD-RESIDUE-RESPONSE.md": "9cc950a880a808f2bda8fc18b55caac9842a5da515fbcdfeb231aede5583cfbf",
+    "lean/RecordResidueResponse.lean": "ed4c7d13c5b98d7f763b4b02fe99de9f54446d8c408df3c175d773bad97dfb6d",
+    "verify_record_residue_response.py": "06fe59679b05f85aac9a60a884e91695ecf034f225214695cdb15758511759cc",
+    "lean/RecordFairTransfer.lean": "142381692297ba72718e191e4bdfe18f4bad82a2cc71c4e62be882837f2b3ff5",
+    "lean/CentralBridgeDensity.lean": "9917892a84bcd26fe284e10b7673714f9fb961a7dabb407fc7793f74ab2586e9",
+    "lean/RecordCorrectionTail.lean": "dd7a1634ce44b5a168996ddc8f9ba208416be591aa73c79ec0c79465428b3cff",
+    "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
+    "lean/RecordTiltSingularity.lean": "cb97ae87a4e822a3fc5d46335cbb5f1a120377cce79d4984f021bb0ce1dc3d25",
+    "docs/RECORD-FAIR-TRANSFER.md": "e1e2c7e638a52b163871a8aae61efd406bb41dda20275af7de88d5accf0c52f8",
+    "verify_record_fair_transfer.py": "797029c0c63461b811979786e12b3d542108ad9e3cdcc559ef0e953a1ad4edb5",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "results/record-fair-transfer/finite-checks.json": "2f14ae5724c49cebeadd9ad02ea6d2c564b80859644452b95f2d9af1d607020f",
+    "results/record-residue-response/axioms.txt": "2d9ccea04f8aa91a35267f62dcb6c9d4dd281ea15e244c4d76fb8d3c2404cbc2",
+    "results/record-residue-response/finite-checks.json": "d886585634a3d716a5f4bdcd239d1b0a7493eee198ae698bdef7f5277f091dd5",
+    "results/record-residue-response/exit-residues.json": "02c3c9f24f09588a0b980a7eb7b3f3bf9dc7fa14f9f6cfe4637a88c0e65304de",
+    "results/record-fair-transfer/verification.json": "52c450929693e7bfa34a0bd87f2268ca4718c4f3e5121f7ed54000df7952d086",
+    "results/central-bridge-density/verification.json": "dfc39aa7a7aea1ca2a64c36ba0469fe3b5bfc1bb55a22a494b26db5b6e84e47f",
+    "results/record-stationarity/verification.json": "e4ca947cf5b2f28f7e9926f72502c2a6860b8e76915fb018707937d119824d64",
+    "results/record-tilt-singularity/verification.json": "408bdc948e72883aa6b20e1cb5c959c750cdc1236d977f26998fb33909ed4ca1",
+    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+  }
+}

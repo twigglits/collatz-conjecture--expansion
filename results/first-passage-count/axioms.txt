@@ -1,0 +1,150 @@
+'FirstPassageCount.T_even' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.T_odd' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.half_le_T' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.affine_lower' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.distortion_upper' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.odds_le' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.bern' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.squeeze' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.odds_not_lt' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.span' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.class_count' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.filter_split' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.filter_filter_le' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.fibres' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.transfer_count' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.stage_descent' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.atLeast_zero' depends on axioms: [propext]
+'FirstPassageCount.count_add' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.count_congr' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.count_true' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.count_pair' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.pow3_odd' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.shift' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.odds_last' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.pair_lift' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.word_count' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.block_count' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.inc_bound' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.length_zero' depends on axioms: [propext]
+'FirstPassageCount.inc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.block_word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.two_pow_pred' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.pow_lt_pow_two' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.lt_pow3' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.iter_add' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.iter_succ_last' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.fp_floor' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.fp_hit' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.fp_min' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.fp_lt' depends on axioms: [propext]
+'FirstPassageCount.fp_location' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.exists_below' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.stage_step' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.chain_orbit' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.union_bound' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.badList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.stage_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.valid_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.chain_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.atLeast_gt' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.atLeast_succ_le' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.atLeast_mono' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.chernoff' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.tail_three_fifths' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.tail_rate' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.pow3_le_aux' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.pow3_le' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.stage_ok' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.nxt_lt' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.nxt_bound' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.chain_next' depends on axioms: [propext]
+'FirstPassageCount.chain_valid' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.bottomOf_le' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.chain_total' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.chain_mem' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.chain_length' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.cost_bound' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.sum_cost_bound' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.block_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.descent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.pow_ratio' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.rate_two' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.cubic_bound' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.polylog_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.cancel_rate' depends on axioms: [propext, Quot.sound]
+'FirstPassageCount.million_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPassageCount.ten_thousand_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstPassageCount.class_count : ∀ (h u y B : Nat) (l : List Nat),
+  0 < h →
+    u ≤ h →
+      List.Pairwise (fun x1 x2 => x1 < x2) l →
+        (∀ (x : Nat),
+            x ∈ l →
+              (∀ (i : Nat), i < u → h ≤ FirstPassageCount.iter i x) ∧
+                FirstPassageCount.iter u x = y ∧ x < B ∧ B ≤ 2 * x) →
+          2 * h * l.length ≤ 2 * h + u * B
+FirstPassageCount.transfer_count : ∀ (s μ N : Nat) (A l : List Nat) (τ loc : Nat → Nat),
+  N ≤ 2 ^ μ →
+    List.Pairwise (fun x1 x2 => x1 < x2) l →
+      (∀ (x : Nat), x ∈ l → x < 2 ^ s ∧ 2 ^ s ≤ 2 * x) →
+        (∀ (x : Nat),
+            x ∈ l →
+              1 ≤ τ x ∧
+                τ x ≤ N ∧
+                  (∀ (i : Nat), i < τ x → 2 ^ μ ≤ FirstPassageCount.iter i x) ∧
+                    FirstPassageCount.iter (τ x) x = loc x ∧ loc x ∈ A) →
+          2 * 2 ^ μ * l.length ≤ N * (A.length * (2 * 2 ^ μ + N * 2 ^ s))
+FirstPassageCount.stage_descent : ∀ (h L k y : Nat),
+  0 < h →
+    k ≤ h →
+      FirstPassageCount.odds L y ≤ k →
+        y < 2 * 2 ^ L → 3 * 3 ^ k ≤ h → ¬∀ (i : Nat), i ≤ L → h ≤ FirstPassageCount.iter i y
+FirstPassageCount.block_word_count : ∀ (L j : Nat) (l : List Nat),
+  List.Pairwise (fun x1 x2 => x1 < x2) l →
+    (∀ (y : Nat), y ∈ l → 2 ^ L ≤ y ∧ y < 2 * 2 ^ L ∧ j ≤ FirstPassageCount.odds L y) →
+      l.length ≤ FirstPassageCount.atLeast L j
+FirstPassageCount.chain_count : ∀ (s k0 bottom N : Nat) (r : List (Nat × Nat)) (l : List Nat),
+  FirstPassageCount.valid bottom ((s, k0) :: r) →
+    FirstPassageCount.total ((s, k0) :: r) ≤ N →
+      (∀ (q : Nat × Nat), q ∈ r → N ≤ 2 ^ q.fst) →
+        List.Pairwise (fun x1 x2 => x1 < x2) l →
+          (∀ (x : Nat),
+              x ∈ l → x < 2 ^ s ∧ 2 ^ s ≤ 2 * x ∧ ∀ (i : Nat), i ≤ N → 2 ^ bottom ≤ FirstPassageCount.iter i x) →
+            l.length ≤
+              FirstPassageCount.atLeast (s - 1) (k0 + 1) + FirstPassageCount.sumOver (FirstPassageCount.cost s N) r
+FirstPassageCount.chernoff : ∀ (p q : Nat),
+  q ≤ p → ∀ (L j i : Nat), i + j = L → FirstPassageCount.atLeast L j * (p ^ j * q ^ i) ≤ (p + q) ^ L
+FirstPassageCount.tail_three_fifths : ∀ (L : Nat),
+  FirstPassageCount.atLeast L (3 * L / 5 + 1) * 3456 ^ (L / 5) ≤ 3 * 2 ^ L * 3125 ^ (L / 5)
+FirstPassageCount.block_descent : ∀ (s m : Nat) (l : List Nat),
+  70 ≤ m →
+    m < s →
+      50 * s ≤ 2 ^ (m + 1) →
+        List.Pairwise (fun x1 x2 => x1 < x2) l →
+          (∀ (x : Nat),
+              x ∈ l → x < 2 ^ s ∧ 2 ^ s ≤ 2 * x ∧ ∀ (i : Nat), i ≤ 50 * s → 2 ^ m ≤ FirstPassageCount.iter i x) →
+            2 * l.length * 3456 ^ (m / 5) ≤ 3 * (1 + s * (50 * s) ^ 2) * 2 ^ s * 3125 ^ (m / 5)
+FirstPassageCount.descent_count : ∀ (m : Nat),
+  70 ≤ m →
+    ∀ (d : Nat) (l : List Nat),
+      50 * (m + d) ≤ 2 ^ (m + 1) →
+        List.Pairwise (fun x1 x2 => x1 < x2) l →
+          (∀ (x : Nat), x ∈ l → x < 2 ^ (m + d) ∧ ∀ (i : Nat), i ≤ 50 * (m + d) → 2 ^ m ≤ FirstPassageCount.iter i x) →
+            l.length * 3456 ^ (m / 5) ≤ 3 * (1 + (m + d) * (50 * (m + d)) ^ 2) * 2 ^ (m + d) * 3125 ^ (m / 5)
+FirstPassageCount.rate_two : ∀ (M : Nat), 2 ^ (M / 7) * 3125 ^ M ≤ 3456 ^ M
+FirstPassageCount.polylog_descent : ∀ (A m : Nat),
+  70 ≤ m →
+    ∀ (d : Nat) (l : List Nat),
+      7503 * (m + d) ^ (A + 3) ≤ 2 ^ (m / 35) →
+        List.Pairwise (fun x1 x2 => x1 < x2) l →
+          (∀ (x : Nat), x ∈ l → x < 2 ^ (m + d) ∧ ∀ (i : Nat), i ≤ 50 * (m + d) → 2 ^ m ≤ FirstPassageCount.iter i x) →
+            l.length * (m + d) ^ A ≤ 2 ^ (m + d)
+FirstPassageCount.million_bits : ∀ (l : List Nat),
+  List.Pairwise (fun x1 x2 => x1 < x2) l →
+    (∀ (x : Nat), x ∈ l → x < 2 ^ 1048576 ∧ ∀ (i : Nat), i ≤ 52428800 → 2 ^ 3255 ≤ FirstPassageCount.iter i x) →
+      l.length * 1048576 ≤ 2 ^ 1048576
+FirstPassageCount.ten_thousand_bits : ∀ (l : List Nat),
+  List.Pairwise (fun x1 x2 => x1 < x2) l →
+    (∀ (x : Nat), x ∈ l → x < 2 ^ 10000 ∧ ∀ (i : Nat), i ≤ 500000 → 2 ^ 5000 ≤ FirstPassageCount.iter i x) →
+      l.length * 2 ^ 92 ≤ 2 ^ 10000

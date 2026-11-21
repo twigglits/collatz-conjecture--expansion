@@ -1,0 +1,14 @@
+'RecordStationarity.ratio_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.one_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.maximum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.concat_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.offset_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.run_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.degree_at_least_length' depends on axioms: [propext, Quot.sound]
+'RecordStationarity.forget_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.forget_after_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.geometric_zero_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.odd_clock_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordStationarity.odd_clock_budget' does not depend on any axioms
+'RecordStationarity.normalization_bracket' does not depend on any axioms
+'RecordStationarity.small_source_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
