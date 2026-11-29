@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "working_directory": "repository root",
+  "build_command": ["cargo", "build", "--release", "--locked", "--bin", "verify-coalescence-envelope", "--bin", "verify-graph-rank-orientation"],
+  "build_exit_code": 0,
+  "python": {
+    "command": ["python3", "verify_graph_rank_orientation.py"],
+    "exit_code": 0,
+    "stdout_sha256": "34448977d7316b8fdd46593f2957540e5a393156ffddbab23d645c3abe0c43ea"
+  },
+  "rust": {
+    "command": ["cargo", "run", "--release", "--locked", "--quiet", "--bin", "verify-graph-rank-orientation"],
+    "exit_code": 0,
+    "stdout_sha256": "34448977d7316b8fdd46593f2957540e5a393156ffddbab23d645c3abe0c43ea"
+  },
+  "source_sha256": {
+    "verify_graph_rank_orientation.py": "c6351febb8cd6cacd42556dfdb4adeca9fc6ec86d54a365a7bfb1174eb47ec06",
+    "src/bin/verify-graph-rank-orientation.rs": "45a620987e808222cbf19a01ec48e2cc2a6f4cc235f91de2fd4309587449b3f9"
+  },
+  "comparison_method": "cmp on raw bytes, with no normalization",
+  "compared_streams": {
+    "stdout": {"identical": true, "bytes_each": 13971},
+    "stderr": {"identical": true, "bytes_each": 0, "sha256_each": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  },
+  "compared_files": {
+    "results/graph-rank-orientation/replay.json": {
+      "identical_to_both_stdout_streams": true,
+      "sha256": "34448977d7316b8fdd46593f2957540e5a393156ffddbab23d645c3abe0c43ea"
+    }
+  },
+  "verifier_written_files": [],
+  "exclusions": [],
+  "scope": "Finite closed-base and exact path replay only. Separate Lean logs are not outputs of either verifier."
+}

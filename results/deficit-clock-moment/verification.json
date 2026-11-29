@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T14:10:41.497887+00:00",
+  "verified_at_utc": "2026-11-21T13:12:39.188858+00:00",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "lean/DeficitLimitLaw.lean",
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-clock-moment-xnh2gw3f/DeficitLimitLaw.olean",
+        "/tmp/collatz-clock-moment-qtjh826s/DeficitLimitLaw.olean",
         "lean/DeficitLimitLaw.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.347,
+      "elapsed_seconds": 0.586,
       "log": "results/deficit-clock-moment/DeficitLimitLaw.log",
       "log_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
       "olean_sha256": "061792d57ef29d4e7372c035741d5a2fdbd50790dd4144f46b1ca08654962eb2"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-clock-moment-xnh2gw3f/DeficitClockMoment.olean",
+        "/tmp/collatz-clock-moment-qtjh826s/DeficitClockMoment.olean",
         "lean/DeficitClockMoment.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.286,
+      "elapsed_seconds": 0.436,
       "log": "results/deficit-clock-moment/DeficitClockMoment.log",
       "log_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
       "olean_sha256": "c63523093cb66683416e6e42d73b799f299f85b54e9fa0677a9570f063ef3d5f"
@@ -88,9 +88,9 @@
     "docs/WEIGHTED-DISSIPATION.md": "6e3cba758a6efb7041c55d588fd6500d35afdda1db8fb9f8892da3bf0e8bf837",
     "docs/PREARRIVAL-DEFICIT-TRANSFER.md": "48b2b4914af05edd39c3e318f927b950f613d421f361e66abe9c77b5b231cf3a",
     "docs/LOCAL-OBSTRUCTION-REPO-REVIEW.md": "6d31e50d1c2324a9b25bf7e51964b8594f67a602746cca2d5250575b7747e0e1",
-    "results/deficit-limit-law/verification.json": "fc00d51815eb295c05d7a141d3f36066eec17a74a2d1e1d0dfdb90aec0feec83",
+    "results/deficit-limit-law/verification.json": "87853480a8d189f5ae930c425686322a8f252423310a2b527d9c0256e7f1adf2",
     "results/prearrival-deficit-transfer/verification.json": "945d79a4b3132ff060557933003daa290823388cf065596464e7bdf4a145210c",
-    "results/weighted-dissipation/verification.json": "17923c5c90422881992bd24b646073267797073869eb426acfba9443a00bd58d",
+    "results/weighted-dissipation/verification.json": "9a0df71efe72e42b703d36382cbbb3580da74affc31cc6fd09fc47f9faae5463",
     "results/deficit-limit-law/replay.json": "47b2c2ae8369155857559e89c1ca2e7be6b6828a4eadb324d426ae76b5d98385",
     "results/signed-arrival-windows/replay.json": "50778d6a32296ef2fc66463af9182fbf79875f0f09fc1655a5763f52f4c502a4",
     "results/deficit-clock-moment/replay.json": "b154f16f743032a40083fbef71d1ba8b3a4c30c22640f56e20b96f9e91dab3a4",

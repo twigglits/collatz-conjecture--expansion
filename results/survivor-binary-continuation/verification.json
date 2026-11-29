@@ -1,0 +1,163 @@
+{
+  "certified_finite_claims": [
+    "Exhaustive survivor counts and image parities through length 26",
+    "The two-adic start formula, the continuation congruence and the top-bit parity rule for every survivor through length 20",
+    "Agreement of the (time, odd-count) recursion with direct sums at lengths 10 and 14",
+    "Rigorous enclosures of the continuation Fourier coefficients listed in finite-checks.json, through length 2048",
+    "The Erdos-Turan parity-bias bounds listed in finite-checks.json, given the cited inequality",
+    "The run continuation rule for the binary digits of h 3^-n on the checked range",
+    "Exact rational evaluations of the splitting bound listed in finite-checks.json",
+    "Two-sided counts of least starts that survive L further steps at lengths 400 and 1000, given the cited inequality",
+    "The split identity on every survivor through length 20, and the cycle-lemma and concatenation inequalities through length 300",
+    "Exact evaluations of the bounds of Theorem 10 and Corollary 11 at the listed powers of two"
+  ],
+  "commands": [
+    "cargo run --release --locked --bin verify-survivor-binary-continuation"
+  ],
+  "conjecture_status": "unresolved",
+  "external_dependencies": [
+    "Erdos-Turan inequality in the form D <= 6/(m+1) + 6 sum_{h<=m} |S_h|/h, implied by Kuipers and Niederreiter, Uniform Distribution of Sequences, Chapter 2, Theorem 2.5"
+  ],
+  "finite_summary": {
+    "certified_rows": 30,
+    "digit_runs_checked": 15449,
+    "enumerated_lengths": 26,
+    "erdos_turan": [
+      {
+        "L": 1,
+        "block_probability_error_bound": "6/16384 + 2^-33 + 2^-281",
+        "class_decay_bits": 40,
+        "every_abs_S_at_most_two_to_minus": 184,
+        "excluded_mass_below_two_to_minus": 281,
+        "frequencies": 16383,
+        "least_starts_surviving_L_more": {
+          "main_term": "survivors(t+L) / 2^L",
+          "main_term_over_survivors_ppm_floor": 919085,
+          "relative_error_bound": "12/16384 + 2^-32 + 2^-281"
+        },
+        "pooled_discrepancy_bound": "6/16384 + 2^-177",
+        "survivors_at_t_plus_L_bit_length": 372,
+        "survivors_bit_length": 371,
+        "t": 400,
+        "used_odd_counts": [
+          253,
+          384
+        ],
+        "worst_frequency": 1481
+      },
+      {
+        "L": 4,
+        "block_probability_error_bound": "6/16384 + 2^-33 + 2^-281",
+        "class_decay_bits": 40,
+        "every_abs_S_at_most_two_to_minus": 183,
+        "excluded_mass_below_two_to_minus": 281,
+        "frequencies": 16383,
+        "least_starts_surviving_L_more": {
+          "main_term": "survivors(t+L) / 2^L",
+          "main_term_over_survivors_ppm_floor": 871890,
+          "relative_error_bound": "96/16384 + 2^-29 + 2^-281"
+        },
+        "pooled_discrepancy_bound": "6/16384 + 2^-176",
+        "survivors_at_t_plus_L_bit_length": 375,
+        "survivors_bit_length": 371,
+        "t": 400,
+        "used_odd_counts": [
+          253,
+          384
+        ],
+        "worst_frequency": 2962
+      },
+      {
+        "L": 8,
+        "block_probability_error_bound": "6/16384 + 2^-33 + 2^-281",
+        "class_decay_bits": 40,
+        "every_abs_S_at_most_two_to_minus": 183,
+        "excluded_mass_below_two_to_minus": 281,
+        "frequencies": 16383,
+        "least_starts_surviving_L_more": {
+          "main_term": "survivors(t+L) / 2^L",
+          "main_term_over_survivors_ppm_floor": 738632,
+          "relative_error_bound": "1536/16384 + 2^-25 + 2^-280"
+        },
+        "pooled_discrepancy_bound": "6/16384 + 2^-176",
+        "survivors_at_t_plus_L_bit_length": 378,
+        "survivors_bit_length": 371,
+        "t": 400,
+        "used_odd_counts": [
+          253,
+          384
+        ],
+        "worst_frequency": 8886
+      },
+      {
+        "L": 1,
+        "block_probability_error_bound": "6/4096 + 2^-33 + 2^-853",
+        "class_decay_bits": 40,
+        "every_abs_S_at_most_two_to_minus": 481,
+        "excluded_mass_below_two_to_minus": 853,
+        "frequencies": 4095,
+        "least_starts_surviving_L_more": {
+          "main_term": "survivors(t+L) / 2^L",
+          "main_term_over_survivors_ppm_floor": 960699,
+          "relative_error_bound": "12/4096 + 2^-32 + 2^-853"
+        },
+        "pooled_discrepancy_bound": "6/4096 + 2^-474",
+        "survivors_at_t_plus_L_bit_length": 940,
+        "survivors_bit_length": 939,
+        "t": 1000,
+        "used_odd_counts": [
+          631,
+          988
+        ],
+        "worst_frequency": 2327
+      },
+      {
+        "L": 4,
+        "block_probability_error_bound": "6/4096 + 2^-33 + 2^-853",
+        "class_decay_bits": 40,
+        "every_abs_S_at_most_two_to_minus": 481,
+        "excluded_mass_below_two_to_minus": 853,
+        "frequencies": 4095,
+        "least_starts_surviving_L_more": {
+          "main_term": "survivors(t+L) / 2^L",
+          "main_term_over_survivors_ppm_floor": 855228,
+          "relative_error_bound": "96/4096 + 2^-29 + 2^-853"
+        },
+        "pooled_discrepancy_bound": "6/4096 + 2^-474",
+        "survivors_at_t_plus_L_bit_length": 943,
+        "survivors_bit_length": 939,
+        "t": 1000,
+        "used_odd_counts": [
+          631,
+          988
+        ],
+        "worst_frequency": 2953
+      }
+    ],
+    "identity_words": 59058,
+    "largest_certified_length": 2048,
+    "recursion_cases": 36,
+    "splitting_rows": 8
+  },
+  "kernel": null,
+  "not_kernel_formalized": [
+    "All of the above"
+  ],
+  "not_proved": [
+    "Decay of the continuation coefficients at every length; only a mean square over lengths is proved",
+    "The conjectured size two to the minus half the length",
+    "Any bound valid for all lengths for the number of starts below a power of two that survive beyond the binary horizon",
+    "Any statement separating 3x+1 from 3x-1",
+    "Exclusion of nontrivial cycles or divergent trajectories"
+  ],
+  "sha256": {
+    "docs/SURVIVOR-BINARY-CONTINUATION.md": "b58ff56ca4e38a758d02906757fdbb76497e3a2de0944b048ef8066bcf20d140",
+    "results/survivor-binary-continuation/finite-checks.json": "890e3b4ed6a35540c409363ffc680b2e80f498febdbd16f7ed43cb847889173e",
+    "src/bin/verify-survivor-binary-continuation.rs": "a23d5fa3a1e897fe2c0f05a794ac7bf257654a26268e226e25ff3648c793b5e3"
+  },
+  "status": "passed",
+  "verified_at_utc": "2026-11-27T00:29:48.010942+00:00",
+  "written_claims": [
+    "Lemmas 1 to 5 and 9, Propositions 6, 7 and 8, Theorem 10 and Corollary 11 of the note"
+  ]
+}

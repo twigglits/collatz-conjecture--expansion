@@ -5,6 +5,7 @@ pub mod certificates;
 pub mod residue;
 pub mod search;
 pub mod seeds;
+pub mod valuation_graph_rank;
 pub mod verify_helpers;
 
 /// The repository's Lean toolchain, embedded when this binary is built.

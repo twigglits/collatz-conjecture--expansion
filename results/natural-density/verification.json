@@ -1,17 +1,18 @@
 {
-  "verified_at_utc": "2026-10-08T15:57:06.138367+00:00",
+  "verified_at_utc": "2026-11-21T13:06:20.490772+00:00",
   "conjecture_status": "unresolved",
   "written_scope": [
     "Lemma 2.1, Corollary 2.2, Proposition 2.3 (joint fine-scale mixing)",
     "Lemma 3.1 (renewal lemma)",
-    "Proposition 4.1 and Theorem ND (natural density)"
+    "Proposition 4.1 and Theorem ND (natural density)",
+    "Section 6 (existence of the minimum distribution)"
   ],
   "external_inputs": [
     "Tao, arXiv:1909.03562 (Forum Math. Pi 2022): Props 1.9, 5.2, 7.3, Lemma 2.2, Section 3",
-    "local limit theorem with rate (Petrov VII.3)",
-    "Erdos-Turan-Koksma inequality",
-    "a finite irrationality exponent for log_2 3 (e.g. Rhin 1987)"
+    "Vaaler (1985), Theorems 19-20; weighted discrepancy follows by replication and a limit",
+    "Wu-Wang (2014), Theorem 1: two-sided absolute logarithm bound"
   ],
+  "written_local_limit": "Direct characteristic-function proof in Lemma 3.1; no Petrov theorem assumed",
   "not_proved": [
     "Collatz convergence or divergence",
     "explicit constants; positive-density Collatz via numerical verification",
@@ -41,6 +42,7 @@
       "5": 1.2027867851011065e-19
     },
     "renewal_window": "40 sqrt(kstar) on either side; no certified tail or roundoff bound",
+    "renewal_phase_scope": "400 samples in each of three unit intervals; grid maxima are not uniform upper bounds",
     "mc_bins": "(min(floor(log2(x/n)/0.5), 11), n mod 9)",
     "mc_interpretation": "TV of coarsened empirical histograms only; heuristic noise comparison",
     "log_sampler": "odd-only proposal and integer rejection; ideal accepted mass proportional to 1/n",
@@ -54,10 +56,55 @@
       "5": 0.34254590565445264
     },
     "renewal_values": {
-      "300.9": 3.4761865624364026,
-      "1000.37": 3.4760241910899663,
-      "3000.11": 3.475661969673412,
-      "10000.5": 3.4761101035106208
+      "300.9": 3.4761865624366233,
+      "1000.37": 3.4760241910890493,
+      "3000.11": 3.47566196967239,
+      "10000.5": 3.4761101035102646
+    },
+    "renewal_calibration": {
+      "independent_recurrence_max_difference": 4.02290645240555e-10,
+      "phase_grids": [
+        {
+          "interval": [
+            20,
+            21
+          ],
+          "grid_points": 400,
+          "right_endpoint_included": false,
+          "sampled_max_absolute_error": 0.02142042932285726,
+          "sampled_argmax_tau": 20.0175,
+          "wider_window_discrepancy_at_argmax": 5.577760475716786e-13,
+          "narrow_W_mass_fraction_min": 0.3128102235421067,
+          "narrow_W_mass_fraction_max": 0.3473559229494643
+        },
+        {
+          "interval": [
+            1000,
+            1001
+          ],
+          "grid_points": 400,
+          "right_endpoint_included": false,
+          "sampled_max_absolute_error": 0.002831084335092271,
+          "sampled_argmax_tau": 1000.505,
+          "wider_window_discrepancy_at_argmax": 0.0,
+          "narrow_W_mass_fraction_min": 0.47448769863846235,
+          "narrow_W_mass_fraction_max": 0.47919856006971684
+        },
+        {
+          "interval": [
+            100000,
+            100001
+          ],
+          "grid_points": 400,
+          "right_endpoint_included": false,
+          "sampled_max_absolute_error": 0.0010605798584824022,
+          "sampled_argmax_tau": 100000.4075,
+          "wider_window_discrepancy_at_argmax": 0.0,
+          "narrow_W_mass_fraction_min": 0.688808937476468,
+          "narrow_W_mass_fraction_max": 0.6893464186449884
+        }
+      ],
+      "interpretation": "Sampled maxima only; no certified supremum, tail or roundoff bound"
     },
     "renewal_target_1_over_ln_4_3": 3.476059496782208,
     "mc_samples_per_law": 60000,
@@ -105,32 +152,7 @@
     "python3 verify_natural_density.py"
   ],
   "sha256": {
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
-    "verify_natural_density.py": "020af002ba5dd5d346160b3ffeb3fd0121c0f1894909b2e5842f5b23a34f4ff1"
-  },
-  "numerical_run_sha256": {
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "99e3fd23c14035bbfec1074902f866e208e625b2517113db2931596a108d9acd",
-    "verify_natural_density.py": "020af002ba5dd5d346160b3ffeb3fd0121c0f1894909b2e5842f5b23a34f4ff1"
-  },
-  "written_review": {
-    "reviewed_at_utc": "2026-10-08T16:05:08.694930+00:00",
-    "primary_source": "https://arxiv.org/html/1909.03562v7",
-    "added_details": [
-      "joint-mixing block reversal and conditioning",
-      "uniform renewal bound for all real shifts and Gaussian mass integral",
-      "support bound for uniform-start weights",
-      "uniform harmonic count using geometric weights and an exponential-moment tail",
-      "strict corollary and final dyadic block",
-      "stabilisation uniform over the entire power interval",
-      "existence of natural densities d_B and a limiting distribution of orbit minima",
-      "iteration base split giving uniform bounds in both x and N_0"
-    ],
-    "scope": "Written mathematical argument; no Lean proof or independent peer review",
-    "provenance": "Only the mathematical note changed after the numerical run. Its current hash is refreshed above; the Python source is unchanged and the run hashes are preserved.",
-    "does_not_establish": [
-      "positive density for convergence to 1",
-      "density one convergence",
-      "convergence of every positive integer"
-    ]
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+    "verify_natural_density.py": "47ac0676d79d28e11fc4abcfcb6ea2ad662a3b282dc3347e8d1d47a0936b0594"
   }
 }

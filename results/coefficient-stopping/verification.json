@@ -105,7 +105,7 @@
         "propext"
       ]
     },
-    "authenticated_build_reuse": true,
+    "authenticated_build_reuse": false,
     "build_receipt": {
       "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
       "inputs": {
@@ -119,10 +119,9 @@
       "successful_sequential_builds": [
         "CollatzAffine",
         "CoefficientStopping"
-      ],
-      "build_evidence": "Completed exec commands, including native certificates, exit code 0."
+      ]
     },
-    "elapsed_seconds": 0.199
+    "elapsed_seconds": 54.364
   },
   "cutoff_replay": {
     "time_rows": 19456,
@@ -1005,7 +1004,7 @@
         "count": 1
       }
     ],
-    "elapsed_seconds": 9.281
+    "elapsed_seconds": 10.118
   },
   "word_checks": {
     "direct_prefix_cases": 196397,
@@ -1064,7 +1063,7 @@
   },
   "parent_hashes_authenticated": 8,
   "asymptotic_scope": "The all-horizon conditioning comparison and the polynomial cutoff implication of the local logarithm theorem are written, not checked by the finite certificate.",
-  "verified_at_utc": "2026-11-20T23:40:17.891161+00:00",
+  "verified_at_utc": "2026-11-21T13:14:57.224088+00:00",
   "sha256": {
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/CoefficientStopping.lean": "221b8590c98b6544c5411431c2a4d7c23ffd122035fb9b00226272dbac715dfa",
@@ -1072,6 +1071,6 @@
     "docs/COEFFICIENT-STOPPING.md": "30452f6b1d452f1e3d8bfdc2f545daa378ce9d0417d3fab935f3631dfc96abc2",
     "docs/EXPLICIT-LOG-GAP.md": "3dc71a12650ad08794fc1f82ae93b0e86177f03d1743b10cce700af37b723d3c",
     "results/coefficient-stopping/axioms.txt": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
-    "results/conditional-fourier/verification.json": "fe3aa1d972b5d7223c2e4e1587de9e3b2bdeb054b424905b5db935946b06a09b"
+    "results/conditional-fourier/verification.json": "ccfbd6bae49241d7418f0b26e7b9f9e8a73f54fbbc0a44409e77a82a9ed32d6c"
   }
 }

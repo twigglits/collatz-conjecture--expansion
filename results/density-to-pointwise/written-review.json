@@ -50,8 +50,8 @@
   ],
   "sha256": {
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
-    "results/natural-density/verification.json": "8c31e1977c4ca2e85d4bd7534e472d2c9851d3bf874dc3b3ae541773255ef3ef",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+    "results/natural-density/verification.json": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
     "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
     "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
     "docs/PREDECESSOR-DENSITY-REVIEW.md": "1d24f741749586b15418c25376fbfa28ec817b466ea07d0a9503e614fbdc35f5",
@@ -69,6 +69,21 @@
       "previous_sha256": "d2105e10e28a3e187062f86cdf09f5d101085a37d0459be5c66f4e512637ff1f",
       "new_sha256": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
       "change": "Added a link and scope summary for the separately reviewed predecessor-density-flow follow-up. Sections 1-5 and their earlier evidence are unchanged."
+    },
+    {
+      "updated_at_utc": "2026-11-21T13:06:41.909353+00:00",
+      "path": "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md",
+      "previous_sha256": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
+      "new_sha256": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+      "change": "Citation and wording corrections from the 2026-11-21 model referee (findings C1-C3, W1-W4) committed in 95e9f70, plus a sentence on phase-grid window widths. Lemma 3.1 step 2 now proves the local limit estimate by Fourier inversion instead of citing Petrov; step 4 cites Vaaler (1985) Theorems 19-20 for the weighted Erdos-Turan bound with zero-frequency term M_W/(H+1); the irrationality input is Wu-Wang (2014) Theorem 1 instead of Rhin, and the unsupported claim that EXPLICIT-LOG-GAP gives mu<=5.2 was removed. Tao's event reference corrected from (6.1) to (6.2). Statements of Proposition 4.1 and Theorem ND, on which this review's written_scope depends, are unchanged.",
+      "diff_review": "Diff-only review by Claude (Opus 5.5 model, not a human) on 2026-11-21. Checked: phi(t)=e^{it}/(2-e^{it}), |eta|=(5-4cos t)^(-1/2), log eta=-t^2+O(|t|^3), and that the integrated error gives O(1/k) uniformly; the weighted discrepancy reduction by multiplicities and limits; and the reduction p=0,q1=-b,q2=h with |b|<=2h giving ||h beta||>>h^(-21/5) and c1=5/52. The MaRDI review of Wu-Wang 2014 (portal.mardi4nfdi.de/entity/Q403297) states the linear-form exponent as 4.117; any exponent below 21/5 suffices, so the conclusion does not depend on the exact constant 4.1163051 quoted in the note. The original 2026-10-12 review was not repeated."
+    },
+    {
+      "updated_at_utc": "2026-11-21T13:06:41.909353+00:00",
+      "path": "results/natural-density/verification.json",
+      "previous_sha256": "8c31e1977c4ca2e85d4bd7534e472d2c9851d3bf874dc3b3ae541773255ef3ef",
+      "new_sha256": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
+      "change": "Re-run of verify_natural_density.py after fixing its renewal recurrence (seed at the peak, recurse both ways, avoiding underflow) and widening the phase-grid window to 80 sqrt(k*) checked against 160 sqrt(k*). It is the same floating-point and Monte Carlo sanity evidence, not a proof. It passed at 2026-11-21T13:06:20Z."
     }
   ]
 }

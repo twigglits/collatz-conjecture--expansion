@@ -1,0 +1,105 @@
+{
+  "all_checks_passed": true,
+  "working_directory": "repository root",
+  "toolchain": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "python3": "Python 3.14.4"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-digit-block-rank",
+      "--bin",
+      "verify-inverse-fibre-growth"
+    ],
+    "exit_code": 0
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "verify_inverse_fibre_growth.py"
+      ],
+      "environment": {
+        "PYTHONOPTIMIZE": "0"
+      },
+      "exit_code": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-inverse-fibre-growth"
+      ],
+      "exit_code": 0
+    }
+  },
+  "input_files": [
+    "results/inverse-fibre-growth/certificate.json"
+  ],
+  "sha256": {
+    "verify_inverse_fibre_growth.py": "c3504acb94daee225e55bc5ea09aa5b5dd6da36e17aeba166de639142687a17d",
+    "src/bin/verify-inverse-fibre-growth.rs": "0f87f06c442ca1ece6fdda0cf70e32a0ec898e2f03cfaf6dc40b68d7053ae47f",
+    "target/release/verify-inverse-fibre-growth": "310021aaed089760495b778cd941787f2bad33eb8de71276cf4438337583f484",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "results/inverse-fibre-growth/certificate.json": "9c0cbcf0f84a5f57585596250b43fd08d277b182bacf411dac1e0b84586d7071"
+  },
+  "compared_streams": {
+    "stdout": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 7908,
+        "sha256": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b"
+      },
+      "rust": {
+        "bytes": 7908,
+        "sha256": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b"
+      }
+    },
+    "stderr": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rust": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "generated_files": {
+    "python": [],
+    "rust": []
+  },
+  "generated_files_note": "Both verifiers are stdout-only; no changes under results/inverse-fibre-growth during either run.",
+  "archive_comparison": {
+    "file": "results/inverse-fibre-growth/replay.json",
+    "bytes": 7908,
+    "sha256": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b",
+    "comparison": "byte-for-byte",
+    "matches_python_stdout": true,
+    "matches_rust_stdout": true
+  },
+  "archive_manifest_cross_check": {
+    "file": "results/inverse-fibre-growth/verification.json",
+    "sha256": "c6a1066ac93a0637d9ad92e3871d6eb3d6e16cc8f2ee4edd224833e43d2d855d",
+    "matching_sha256_entries": {
+      "verify_inverse_fibre_growth.py": "c3504acb94daee225e55bc5ea09aa5b5dd6da36e17aeba166de639142687a17d",
+      "results/inverse-fibre-growth/replay.json": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b",
+      "results/inverse-fibre-growth/certificate.json": "9c0cbcf0f84a5f57585596250b43fd08d277b182bacf411dac1e0b84586d7071"
+    },
+    "matching_summary_fields": [
+      "independent_replay",
+      "finite_maxima"
+    ],
+    "scope": "Archived replay and verifier inputs only; Lean was not rerun and unrelated historical manifest hashes were not checked."
+  },
+  "exclusions": []
+}

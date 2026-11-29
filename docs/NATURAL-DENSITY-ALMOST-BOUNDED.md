@@ -238,7 +238,10 @@ errors. Those grid maxima are lower estimates for the supremum, not
 certified upper bounds. It separately reports the fraction of the
 evaluated renewal mass inside \(W\); at the tested sizes that fraction
 can be far below one. Numerical sums use a wider window of
-\(40\sqrt{k_*}\) on each side, not \(k_*^{0.6}\).
+\(40\sqrt{k_*}\) on each side, not \(k_*^{0.6}\). The phase grids use
+\(80\sqrt{k_*}\), checked against \(160\sqrt{k_*}\): near
+\(\tau=20\) the far tail decays only geometrically in \(k\), and the
+\(40\sqrt{k_*}\) window omits about \(2\cdot10^{-6}\) of it.
 
 We also need \(R(\tau)\ll1\) uniformly for **all real** \(\tau\), with
 the same definition and \(0\le\psi\le2\). The \(k=0\) term is at most

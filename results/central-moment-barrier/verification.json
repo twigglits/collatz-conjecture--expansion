@@ -33,7 +33,7 @@
       "explicit_polynomial_failure": []
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.488
+    "elapsed_seconds": 0.844
   },
   "authenticated_context_records": {
     "power-saving-descent": 8,
@@ -296,7 +296,7 @@
       }
     ]
   },
-  "verified_at_utc": "2026-11-21T04:07:24.598622+00:00",
+  "verified_at_utc": "2026-11-21T13:15:08.049439+00:00",
   "sha256": {
     "lean/CentralMomentBarrier.lean": "a2dbe9521c47e63a3a5e456c477e898c04128d5e645d7ef9cc580ade7160cab3",
     "verify_central_moment_barrier.py": "9d07a0ef0e17df7b7142f9558f453560ff35b8d7f859fe884d28d8b55b94b883",
@@ -305,6 +305,6 @@
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b",
-    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    "results/coefficient-stopping/verification.json": "743ac75022262c93727f3ddf1828a65da3ef6986ce6ffdac0c00249d25d0efb4"
   }
 }

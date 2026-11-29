@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T16:04:59.284994+00:00",
+  "verified_at_utc": "2026-11-21T13:12:14.128180+00:00",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "lean/DeficitLimitLaw.lean",
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-clocked-progression-ilqcnhs8/DeficitLimitLaw.olean",
+        "/tmp/collatz-clocked-progression-92jlsatk/DeficitLimitLaw.olean",
         "lean/DeficitLimitLaw.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.337,
+      "elapsed_seconds": 1.263,
       "log": "results/clocked-progression-mixing/DeficitLimitLaw.log",
       "log_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
       "olean_sha256": "061792d57ef29d4e7372c035741d5a2fdbd50790dd4144f46b1ca08654962eb2"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-clocked-progression-ilqcnhs8/DeficitClockMoment.olean",
+        "/tmp/collatz-clocked-progression-92jlsatk/DeficitClockMoment.olean",
         "lean/DeficitClockMoment.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.279,
+      "elapsed_seconds": 0.504,
       "log": "results/clocked-progression-mixing/DeficitClockMoment.log",
       "log_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
       "olean_sha256": "c63523093cb66683416e6e42d73b799f299f85b54e9fa0677a9570f063ef3d5f"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-clocked-progression-ilqcnhs8/ClockedProgressionMixing.olean",
+        "/tmp/collatz-clocked-progression-92jlsatk/ClockedProgressionMixing.olean",
         "lean/ClockedProgressionMixing.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.301,
+      "elapsed_seconds": 0.548,
       "log": "results/clocked-progression-mixing/ClockedProgressionMixing.log",
       "log_sha256": "9a1ea4c97695a7ae5d986cd758b187153280dbbc8ecfd2ed6e40ca7649b554a2",
       "olean_sha256": "092b16afc8419bcca1ebb3cca940c6c6f9c0e05050b88785b08cf7fafc065f58"
@@ -110,20 +110,15 @@
     "lean/ClockedProgressionMixing.lean": "3e388a39872c16563b8acb68bac2558a17a96c49d66a94abfd9967e5a5c357f4",
     "verify_clocked_progression_mixing.py": "b2875351ef6188b4f30492c72fdb0539cd8c35bd9ee3e314070ab5aaa9229efb",
     "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "docs/CENSORED-PROGRESSION-TRANSPORT.md": "1878531e833de2b9874882db2c8c2f74ed83ce6a3918846a42cd88f567f9cc73",
     "docs/WEIGHTED-DISSIPATION.md": "6e3cba758a6efb7041c55d588fd6500d35afdda1db8fb9f8892da3bf0e8bf837",
     "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
     "results/censored-progression-transport/verification.json": "40b4f8e03a0dead2126b77921a439f2f82974e82b98a8e9dc13868c6bf372614",
-    "results/natural-density/verification.json": "8c31e1977c4ca2e85d4bd7534e472d2c9851d3bf874dc3b3ae541773255ef3ef",
+    "results/natural-density/verification.json": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
     "results/clocked-progression-mixing/ClockedProgressionMixing.log": "9a1ea4c97695a7ae5d986cd758b187153280dbbc8ecfd2ed6e40ca7649b554a2",
     "results/clocked-progression-mixing/DeficitClockMoment.log": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
     "results/clocked-progression-mixing/DeficitLimitLaw.log": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
     "results/clocked-progression-mixing/replay.json": "7719f8a1ddb71cd4a6bb7fd2cbddff13ab0bdac56a10f6c8d248511f748f505e"
-  },
-  "documentation_review": {
-    "reviewed_at_utc": "2026-10-14T16:10:07.637124+00:00",
-    "change": "Clarified that the final dyadic decomposition uses positive-integer blocks; no mathematical claim or executable source changed.",
-    "finite_replay_reused": true
   }
 }

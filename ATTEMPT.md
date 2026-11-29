@@ -3682,6 +3682,16 @@ between 0.0324829733946 and 0.0324829733948. Thus the `1/n` rate
 survives normalization by the record probability and is sharp.
 Modulo nine the leading TV coefficient is about 0.2769967137275.
 
+A [follow-up note](docs/RECORD-RESIDUE-SECOND-ORDER.md) proves, in writing,
+that the remainder of this expansion is `O((m^2+1)/n^2)` uniformly for
+`m<=n^(1-delta)`. It is therefore `o(1/n)` for every `m=o(n^(1/2))`,
+improving the earlier range `m=o(n^(1/4))`. The proof averages an exact
+product form of the prefix likelihood over the prefix law instead of taking
+its worst case. An independent model referee found no mathematical error.
+Its paired Python and Rust verifiers use only integer arithmetic and agree
+byte for byte. This refines only the canonical word populations; it does
+not reach integer-scale depth or control any individual orbit.
+
 The correction is not just a small change of geometric gap bias.
 Let sigma_p be the stationary record law for gaps of weights
 `p*(1-p)^(a-1)`. Explicit derivative bounds near p=1/2 and two
@@ -3699,6 +3709,167 @@ cells through 2,048 exit lengths. Exact central vectors agree in
 covers 65,535 words, with 20,130 actual records. All infinite tails,
 measure derivatives and asymptotic probability statements remain
 written. No individual positive orbit is forced to converge.
+
+The question left open by the conditional Fourier obstruction, whether the
+binary continuation of coefficient survivors mixes, now has
+[an exact reformulation and certified finite answers](docs/SURVIVOR-BINARY-CONTINUATION.md).
+For a parity word `w` of length `t` with ones at positions `tau_i`, the
+2-adic integer `X_w=-sum_i 2^(tau_i)/3^(i+1)` has parity sequence `w`
+followed by zeros. The next `L` parities of the least start of a survivor
+class are therefore a fixed bijective image of bits `t` to `t+L-1` of `X_w`,
+and fairness of the continuation is equidistribution of the points
+`X_w/2^(t+L)` in `[0,1)`. Their Fourier coefficients are sums over lattice
+paths whose phases are read from the binary digits of `h*3^(-n)`. They
+satisfy a two-term recursion in time and odd count, and by a reciprocity
+identity they are Tao-type characteristic functions at the ternary
+frequencies `h*2^(-L) mod 3^k`.
+
+A native Rust verifier evaluates the recursion in fixed point with exact
+integer error bounds. For `h` in `{1,3,5,7}` and `t=64,...,2048` it
+certifies `2^(-t/2-5) < |S_t(h;1)| < 2^(-t/2+14)`. At `t=2048` there are
+about `2^1932` survivors, and the coefficient is about `2^-47` times the
+inverse square root of that number. Given the Erdos-Turan inequality, the
+next parity of survivors of length 400 is fair within `6/16384+2^-33`, each
+of the sixteen four-step continuations is within the same bound of `1/16`,
+and the number of starts below `2^400` that survive eight further steps is
+known to within ten percent. An exact rational evaluation of a splitting
+inequality alone certifies decay at rate about `2^(-0.04t)` through
+`t=1024`.
+
+The written part explains the mechanism and its limit. Tao's pair splitting
+survives survival conditioning, because an odd-indexed site is conditionally
+uniform on an interval. A local factor gains where the binary digits
+of `h*3^(-n)` change. Runs of equal digits form triangles of slope
+`log_2 3`, and the survivor walk moves parallel to them, so survival
+conditioning is the critical case of Tao's transversal argument. An
+exponential rate at every length needs Diophantine control of digit runs
+and is not proved.
+
+One unconditional statement is proved in writing. Splitting a word of
+length `t` into a prefix and a suffix of length about `log_2 t` writes the
+coefficient as a sum over prefix classes `k'` of suffix sums at the
+frequencies `h*3^(-k') mod 2^(l+L)`. Parseval bounds a suffix sum at all
+but a few frequencies, there are only polynomially many suffix sets, and
+those frequencies are distinct for distinct `k'`. Hence
+`sum_{T<=t<2T} |S_t(h;L)|^2` is at most a power of `log T` times
+`T^(1-0.95)`, with explicit constants. In mean square over lengths the
+parity bias of survivors is therefore at most `T^(-0.95+o(1))`, so the next
+step of survivors is asymptotically fair for all lengths outside a set of
+density zero. The bound is vacuous below about `t=2^50`, far beyond the
+certified computations, and says nothing about an individual length. Even
+the conjectured decay could not control more than about
+`0.95t` continuation bits, far short of the roughly `19t` steps that the
+density heuristic requires, and the coefficients for `3x-1` are complex
+conjugates. No individual orbit is controlled.
+
+The beyond-horizon count now has
+[a second-moment criterion and exhaustive finite evidence](docs/SURVIVOR-COLLISION-CRITERION.md).
+Let `M(t,L)` be the number of starts below `2^t` whose parity word of length
+`t+L` is a coefficient survivor. The residue sieve gives only the survivor
+count, about `2^(0.95t)`, for every `L`. By Cauchy-Schwarz, `M(t,L)` is at
+most the sum over classes of `sqrt(|A|*C)`, where `|A|` is the number of
+admissible continuations and `C` is the number of ordered pairs of
+survivors of the class whose images after `t` steps agree modulo `2^L`. If
+`C` is within a factor `P` of the random value `n^2/2^L+n`, then at
+`L=floor(0.95t)` the count is at most `sqrt(P)(3+2 sqrt t) 2^(0.9262t)`.
+That would lower the classical exponent for integers with no descent. The
+hypothesis is not proved.
+
+The structure behind it is exact. The image of a survivor is its start
+rescaled by `3^k/2^t`, up to fewer than `k/3` units. Two words of a class
+with longest common prefix `p` collide modulo `2^L` exactly when
+`2^(t-p+L)` divides `3^k*delta-q`, where `delta` is the difference of the
+starts divided by `2^p` and `q` is the difference of the offsets of the
+remaining letters. Equivalently an integer multiple of `3^-k` has `L` equal
+binary digits at the depth where the words first differ. Two words that
+share a suffix containing all but `log_3 2^(L-1)` of the ones collide only
+if their images are equal, so such pairs contribute at most `ceil(k/3)-1`
+times the class size, without any digit information. The unconditional
+collision bound, class size times `ceil(k/3) ceil(3^k/2^L)`, gives nothing
+below the sieve bound when inserted in the criterion. A heuristic
+refinement that also uses three-adic residues, in the range where they are
+independent of the residue modulo `2^L`, returns exactly the sieve
+exponent for every `L`: counting with two-adic and three-adic conditions
+separately stops where their moduli multiply to `3^k`.
+
+A native Rust verifier enumerates every survivor of every length from 20
+to 36, the last with 527,682,754 words, and computes the collision count
+of every class modulo every power of two. The ratio to the random value is
+at most `1.2308` over all classes, the maximum occurring in a class of 23
+words, and at most `1.0025` in the classes that carry a tenth of the
+survivors from length 27 on. The deviations are structural rather than
+sampling noise, and close to `3^k` distinct images collide far less often
+than random residues. Following every survivor to its exit gives the exact
+`M(t,L)`. At length 36 it agrees with the density prediction
+`#G_(36+L)/2^L` within `0.11` percent for the tabulated `L` through 96,
+and at `L=34` the two numbers are 72,264,023 and 72,265,017. With the
+exact collision counts the criterion gives 262,750,387 at `L=23`, half of
+the survivor count, against 132,094,330 true survivors. Under the
+hypothesis with `P=1` the criterion would give `95.5` bits below the
+survivor count at length 4096 and `L=3686`; these rows are conditional.
+
+The hypothesis is not a soft property of the affine branches. Put the
+problem in the family `n -> n/2, (3n-D)/2` over odd constants `D`, where
+`D=-1` is `3x+1`. The sieve bound is the same for every `D`. For
+`D=3^k-2^t`, every survivor word `w` of length `t` with `k` ones is the
+parity word, repeated, of the periodic point `c_w`. These points lie below
+`t*2^t`, there are at least `binom(t,k)/t` of them, their coefficients
+stay above one for ever, and two of them agree modulo `2^L` exactly when
+their words share `L` letters. For `D=3^k`, every survivor word `w` of
+length `s` with `k` ones takes the start `2^s+c_w` to the fixed point
+`3^k` along that word. So for these constants the sieve exponent is
+attained and the analogue of the hypothesis fails by an exponential
+factor: at `D=3^12`, two thirds of the survivor classes modulo `2^22` have
+a least start that survives 4000 further steps. The fibre bound and the
+divisibility criterion hold for the constants `3^k-2^t` up to factors of
+order `k`, so they cannot imply the hypothesis. A proof for `3x+1` must
+use a property of the constant `1` that `3^k-2^t` and `3^k` lack.
+
+Across the family the density prediction is nevertheless the rule. The
+mean of the survivor count over all odd constants modulo `2^(t+L)` is
+exactly `#G_(t+L)/2^L`, and in four enumerated cases its variance equals
+that of independent indicators to within one percent. Two written
+theorems keep the mean under control on a much shorter range. If
+`2^(gamma*e) #G_(t+L) >= 11*2^(L+gamma*t)` and `e<=t`, the mean over the
+odd constants `0<D<2^(L+e)`, of either sign, is at most
+`24 #G_(t+L)/2^L`. Without that condition the mean differs from
+`#G_(t+L)/2^L` by at most the relative error `87 rho^(1/(1+gamma))`, with
+`rho = 10.4*2^(L+gamma*t)/(2^(gamma*e) #G_(t+L))`, so it is asymptotic to
+the density prediction once the range exceeds `2^(L/gamma)` by a suitable
+power of `t`. The proofs count lattice points `(n,D)` with
+`n+xD=0 mod 2^(t+L)` for each survivor residue `x`, and use the sieve
+bound to count the survivor classes that are two-adically close to a
+fraction of small height. The range lies below `2^t` when
+`L<=gamma*t-C*log t`. So for each large `t`, all but a proportion `1/t`
+of the constants in that range have at most
+`2^((gamma-(1-gamma)c)t+O(log t))` starts below `2^t` that survive
+`(1+c)t` steps. These are averages: the exceptional set depends on `t`,
+nothing follows for a particular constant, and the constant of the
+conjecture remains open.
+
+The collision counts themselves can be compared across constants. The
+images under `3x-D` and `3x+D` are reflections of each other, so their
+collision counts are equal, and for every odd `D` the count lies within
+the factor `|D|` of the count for `3x+1`. So the collision hypothesis is
+one statement about all bounded constants, it does not separate `3x+1`
+from `3x-1`, and a constant for which it fails by a factor `F` must be at
+least `F/P`. For the constants `3^k-2^t` of either sign the collisions
+are forced: when `3^k<2^t` the words of length `t-1` give periodic points
+of `3x+(2^t-3^k)`, which are not survivors but collide in the same way.
+So the bound of the hypothesis in the lowest class, at the largest power
+of two not above the class size, implies
+`|3^k-2^t| >= 2^(0.0475t)/(6 t^1.11 P)` for all `k` and `t>=9`, and the
+hypothesis as stated at `L=floor(0.95t)` implies the same with
+`48 t^3.11 P`. That inequality is true and more is known, since
+`|3^k-2^t| >= 2^k ||(3/2)^k||`; the proofs use Diophantine approximation
+(linear forms in logarithms, Pade approximation, or Ridout's theorem). A
+proof of the collision hypothesis would therefore yield an exponential
+lower bound for `|3^k-2^t|` by a different kind of argument. This is an
+implication, not evidence against the hypothesis.
+
+The evidence stops at length 36, and even the hypothesis would only lower
+an exponent. No individual orbit is controlled, and the argument does not
+separate `3x+1` from `3x-1`.
 
 ## Reproduction
 
@@ -3866,6 +4037,9 @@ python3 verify_record_scale_mixing.py --threads 16
 python3 verify_record_tilt_singularity.py --threads 16
 python3 verify_record_fair_transfer.py --threads 16
 python3 verify_record_residue_response.py --threads 16
+cargo run --release --locked --bin verify-record-residue-second-order
+cargo run --release --locked --bin verify-survivor-binary-continuation
+cargo run --release --locked --bin verify-survivor-collision-criterion
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

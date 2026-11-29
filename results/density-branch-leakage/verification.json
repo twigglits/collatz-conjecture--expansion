@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-12T16:18:31.609227+00:00",
+  "verified_at_utc": "2026-11-21T13:13:16.795114+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "prior_hashes_validated": {
@@ -498,7 +498,7 @@
         ]
       }
     ],
-    "elapsed_seconds": 5.021
+    "elapsed_seconds": 8.072
   },
   "not_proved": [
     "A positive uniform constant in the logarithmic relative branch estimate.",
@@ -513,25 +513,9 @@
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
     "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
     "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
-    "results/predecessor-density-flow/verification.json": "0d0258b8044b8737443d75e8a96c182ebba55f38d44795c1db839c6a26a5b609",
-    "results/uniform-predecessor-approximation/verification.json": "20124ce46b4da839d6cd4f1ea032d89307c9ceb8a9241482bac56dc39068fe63",
+    "results/predecessor-density-flow/verification.json": "ba1a172965ee50bca162f584791be1c6f672655045f1be299bc49627eb7bc7a5",
+    "results/uniform-predecessor-approximation/verification.json": "27e54d6c588f506bbe291f4f67f1c738f143ef34a4f08faec21600fc7e56a196",
     "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
-    "results/density-branch-leakage/replay.json": "f1236495212fd19f01378266224f2d15125dc96cb3dd8162f9b60063ccbcec61"
-  },
-  "post_run_document_review": {
-    "reviewed_at_utc": "2026-10-12T16:21:26.445301+00:00",
-    "source": "docs/DENSITY-BRANCH-LEAKAGE.md",
-    "prior_sha256": "a643937b63493706ef090629adc7ce5f04e40f62dc19401f7c04f6300f0ab04d",
-    "new_sha256": "2b65a863e0230288d00f092bbbaf47046d9e35c65bc1327652ef903a2af64219",
-    "scope": "Only parenthesized three set intersections inside their cardinalities; exact reconstruction checked against the verified document hash. No mathematical statement or executable source changed; no checks rerun."
-  },
-  "subsequent_document_reviews": [
-    {
-      "reviewed_at_utc": "2026-10-12T16:55:21.650714+00:00",
-      "source": "docs/DENSITY-BRANCH-LEAKAGE.md",
-      "prior_sha256": "2b65a863e0230288d00f092bbbaf47046d9e35c65bc1327652ef903a2af64219",
-      "new_sha256": "f88dd940a058d0da1d40f12afe6c94ad507c92e82be6829fa5494cacfde9f40b",
-      "scope": "Removed an accidental comma in a target subscript; reconstruction confirms this is the only document change. Mathematical content and executable sources unchanged."
-    }
-  ]
+    "results/density-branch-leakage/replay.json": "f478f5f72c2ee40c85490eaf09ab57a7c143cef3e17ee6bc55b239e36506cb9c"
+  }
 }

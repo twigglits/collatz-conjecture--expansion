@@ -1,0 +1,113 @@
+{
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-tower-deposits",
+      "--bin",
+      "verify-first-passage"
+    ],
+    "exit_code": 0
+  },
+  "format_check": {
+    "command": [
+      "rustfmt",
+      "--edition",
+      "2024",
+      "--check",
+      "src/bin/verify-tower-deposits.rs",
+      "src/bin/verify-first-passage.rs"
+    ],
+    "exit_code": 0
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "verify_tower_deposits.py"
+      ],
+      "exit_code": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 2271,
+          "sha256": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "output_files": []
+    },
+    "rust": {
+      "command": [
+        "./target/release/verify-tower-deposits"
+      ],
+      "exit_code": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 2271,
+          "sha256": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "output_files": []
+    }
+  },
+  "inputs": {
+    "verify_tower_deposits.py": {
+      "bytes": 1904,
+      "sha256": "5b137e87d27151b90013e361bec91d97fa1e9e9b7dcd804d9e3c314fcc72a919"
+    },
+    "src/bin/verify-tower-deposits.rs": {
+      "bytes": 2777,
+      "sha256": "9a2bf503452c6c499f5e8d4ff08ebc9a48977704724b4b8b583fc795703ff1d8"
+    },
+    "Cargo.toml": {
+      "bytes": 452,
+      "sha256": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734"
+    },
+    "Cargo.lock": {
+      "bytes": 6276,
+      "sha256": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+    }
+  },
+  "archived_expected_stdout": {
+    "path": "results/tower-deposits/replay.json",
+    "bytes": 2271,
+    "sha256": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e",
+    "manifest": {
+      "path": "results/tower-deposits/verification.json",
+      "bytes": 2326,
+      "sha256": "5d1d5d8c5c9acc6e2d714b3b830a278660c7ca77673cd36311d24ef0f05c184f"
+    },
+    "manifest_log_sha256": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e",
+    "manifest_log_sha256_matches": true,
+    "manifest_python_source_sha256_matches": true
+  },
+  "comparisons": [
+    {
+      "items": [
+        "python.stdout",
+        "rust.stdout",
+        "results/tower-deposits/replay.json"
+      ],
+      "byte_for_byte_equal": true
+    },
+    {
+      "items": [
+        "python.stderr",
+        "rust.stderr"
+      ],
+      "byte_for_byte_equal": true
+    }
+  ],
+  "excluded_fields": [],
+  "scope": "Compared raw captured stream bytes and archived stdout; neither verifier writes output files. The historical verification manifest was consulted for the replay and Python source hashes, not replayed."
+}

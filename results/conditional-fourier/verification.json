@@ -45,7 +45,7 @@
       "probability_margin": []
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.079
+    "elapsed_seconds": 0.966
   },
   "tails": {
     "falling_ratio_and_tail_count_checks": 37422
@@ -256,7 +256,7 @@
         ]
       }
     ],
-    "elapsed_seconds": 9.748,
+    "elapsed_seconds": 7.98,
     "scope": "Finite actual survivor populations; no all-time CST or binary-mixing claim."
   },
   "external_context": {
@@ -267,7 +267,7 @@
     "role": "Context for the extension being ruled out, not a proof input.",
     "research_tools": "Tavily found sources; normal web tool preserved equations."
   },
-  "verified_at_utc": "2026-11-20T23:21:51.956904+00:00",
+  "verified_at_utc": "2026-11-21T13:13:52.185010+00:00",
   "sha256": {
     "lean/ConditionalFourier.lean": "0206ac355a6629d1ebbf6ae25778312edb65d63c53c4f6913e74edd012264905",
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
@@ -275,7 +275,7 @@
     "verify_integer_horizon_transition.py": "7c81971f2b5e20a2225f9d6f5d723849737bd4c6615a5dcf89761d06ea058def",
     "docs/CONDITIONAL-FOURIER-OBSTRUCTION.md": "fcd850d491aade23830043df112e92e1c5fa75860860cd45a92016734fce4236",
     "results/conditional-fourier/axioms.txt": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
-    "results/integer-horizon-transition/verification.json": "3ac99330073a30e17130eeb7e7640b65d95ecf26046245a8adff6fb81e9c1b3a",
+    "results/integer-horizon-transition/verification.json": "d127b48c00ffc2528bec1d79bcd1ad0017852937373eefbc2a536e40592cd506",
     "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
   }
 }

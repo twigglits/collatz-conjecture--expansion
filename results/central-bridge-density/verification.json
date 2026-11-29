@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-11-21T04:07:50.732340+00:00",
+  "verified_at_utc": "2026-11-21T13:15:18.876984+00:00",
   "status": "passed",
   "conjecture_status": "unresolved",
   "kernel": {
@@ -93,16 +93,16 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.893
+    "elapsed_seconds": 1.459
   },
   "authenticated_inputs": {
     "central-moment-barrier": {
       "files": 8,
-      "record_sha256": "ebba54e4c4356f24b7a25df5a021cafbccd5b87c28c591f3a65aae4922bc250b"
+      "record_sha256": "86242f16468cdda34d0bf8a0a41a9c515b9575e8ddd3ffec576ba2a8b8314a96"
     },
     "integer-horizon-transition": {
       "files": 9,
-      "record_sha256": "3ac99330073a30e17130eeb7e7640b65d95ecf26046245a8adff6fb81e9c1b3a"
+      "record_sha256": "d127b48c00ffc2528bec1d79bcd1ad0017852937373eefbc2a536e40592cd506"
     },
     "syracuse-energy": {
       "files": 7,
@@ -159,10 +159,10 @@
     "results/central-bridge-density/finite-checks.json": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
     "docs/CENTRAL-MOMENT-BARRIER.md": "b69c0281991857eeb88d28185193f33255826a44a64448927a1142cf8368636c",
     "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
-    "results/central-moment-barrier/verification.json": "ebba54e4c4356f24b7a25df5a021cafbccd5b87c28c591f3a65aae4922bc250b",
-    "results/integer-horizon-transition/verification.json": "3ac99330073a30e17130eeb7e7640b65d95ecf26046245a8adff6fb81e9c1b3a",
+    "results/central-moment-barrier/verification.json": "86242f16468cdda34d0bf8a0a41a9c515b9575e8ddd3ffec576ba2a8b8314a96",
+    "results/integer-horizon-transition/verification.json": "d127b48c00ffc2528bec1d79bcd1ad0017852937373eefbc2a536e40592cd506",
     "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
   }
 }

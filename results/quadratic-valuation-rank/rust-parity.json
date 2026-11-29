@@ -1,0 +1,161 @@
+{
+  "all_checks_passed": true,
+  "working_directory": "repository root",
+  "toolchain": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "python3": "Python 3.14.4",
+    "strace": "strace -- version 6.19"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--target-dir",
+      "/tmp/collatz-valuation-parity.PB0d9P/target",
+      "--bin",
+      "verify-valuation-graph-rank",
+      "--bin",
+      "verify-quadratic-valuation-rank"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 941,
+      "sha256": "3dc889d21bff9aa254981687d2c1a0534abb04039a1882d44d1b3a639c89d995"
+    }
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "verify_quadratic_valuation_rank.py"
+      ],
+      "environment": {
+        "PYTHONOPTIMIZE": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "file_trace_command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=%file",
+        "-o",
+        "/tmp/collatz-valuation-parity.PB0d9P/quadratic-valuation-rank.python.trace",
+        "--",
+        "python3",
+        "verify_quadratic_valuation_rank.py"
+      ],
+      "file_trace": {
+        "bytes": 38902,
+        "sha256": "4a0a71a6f89b4602b100b8ade4ee53df0f271551d6e22bb963f07e288652b156"
+      },
+      "repo_snapshot_paths_changed": [],
+      "mutating_file_calls": []
+    },
+    "rust": {
+      "command": [
+        "/tmp/collatz-valuation-parity.PB0d9P/target/release/verify-quadratic-valuation-rank"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "file_trace_command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=%file",
+        "-o",
+        "/tmp/collatz-valuation-parity.PB0d9P/quadratic-valuation-rank.rust.trace",
+        "--",
+        "/tmp/collatz-valuation-parity.PB0d9P/target/release/verify-quadratic-valuation-rank"
+      ],
+      "file_trace": {
+        "bytes": 985,
+        "sha256": "df1681b27d12521a2c5c09e845b847db19e7f1c81164041116023066b4b4bc07"
+      },
+      "repo_snapshot_paths_changed": [],
+      "mutating_file_calls": []
+    }
+  },
+  "input_files": [
+    "results/quadratic-valuation-rank/certificates.json"
+  ],
+  "sha256": {
+    "verify_quadratic_valuation_rank.py": "99f0852a3dd3be343d7230c15db3388674ff80022ccdfd85b4f7a0940cdb5638",
+    "src/bin/verify-quadratic-valuation-rank.rs": "3f5c65aa451a216787633951bb5cdd23a959b19728406d0de89563f154017f0d",
+    "src/valuation_graph_rank.rs": "24dc1d5732bd306e391b518dd5b0f2fe4305695ba6eb4daf79203afdc252c28c",
+    "src/lib.rs": "b42096cd3b5f2d1ee6988ff041f9f1b97721e2456a5f31550710920dae675364",
+    "/tmp/collatz-valuation-parity.PB0d9P/target/release/verify-quadratic-valuation-rank": "4631c8df53b0753394fc9dfe071b0f04ee24cb03d5663b80020963ffc7d30928",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "results/quadratic-valuation-rank/certificates.json": "9eca245e2474af8637269c91595807323b803092b2d4541f9f08b47678057c12",
+    "verify_valuation_graph_rank.py": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768"
+  },
+  "compared_streams": {
+    "stdout": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 353,
+        "sha256": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1"
+      },
+      "rust": {
+        "bytes": 353,
+        "sha256": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1"
+      }
+    },
+    "stderr": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rust": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "compared_files": [
+    "results/quadratic-valuation-rank/replay.json"
+  ],
+  "generated_files": {
+    "python": [],
+    "rust": []
+  },
+  "generated_files_note": "Both verifiers are stdout-only. Checked file syscall traces for mutations and compared worktree file snapshots (excluding .git and target) before and after each run. Harness artifacts were written outside the repository.",
+  "archive_comparison": {
+    "file": "results/quadratic-valuation-rank/replay.json",
+    "bytes": 353,
+    "sha256": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1",
+    "comparison": "byte-for-byte",
+    "matches_python_stdout": true,
+    "matches_rust_stdout": true
+  },
+  "archive_manifest_cross_check": {
+    "file": "results/quadratic-valuation-rank/verification.json",
+    "bytes": 5166,
+    "sha256": "8eb447971d72e2f48986a1dbf7ad94025011e59aafe541339b96f37eeea8cf6e",
+    "matching_sha256_entries": {
+      "verify_quadratic_valuation_rank.py": "99f0852a3dd3be343d7230c15db3388674ff80022ccdfd85b4f7a0940cdb5638",
+      "results/quadratic-valuation-rank/replay.json": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1",
+      "results/quadratic-valuation-rank/certificates.json": "9eca245e2474af8637269c91595807323b803092b2d4541f9f08b47678057c12",
+      "verify_valuation_graph_rank.py": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768"
+    },
+    "mismatching_sha256_entries": {},
+    "matching_summary_fields": [
+      "independent_replay"
+    ]
+  },
+  "exclusions": [],
+  "scope": "No stream or verifier-output file exclusions. The archive stores stdout as replay.json and has no designated archived stderr. Lean logs and unrelated historical manifest entries were not replayed."
+}

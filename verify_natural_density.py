@@ -88,25 +88,43 @@ def renewal_recurrence(tau, width=40):
     kstar = tau / (2 - BETA)
     lo = max(1, int(kstar - width * math.sqrt(kstar)))
     hi = int(kstar + width * math.sqrt(kstar)) + 1
-    s = math.ceil(lo * BETA + tau)
-    term = math.exp(math.lgamma(s) - math.lgamma(lo)
-                    - math.lgamma(s - lo + 1)
-                    - (lo * BETA + tau) * math.log(2))
-    total = inside = 0.0
-    for k in range(lo, hi + 1):
-        total += term
-        if abs(k - kstar) <= kstar ** 0.6:
-            inside += term
-        if k == hi:
-            break
-        next_s = math.ceil((k + 1) * BETA + tau)
+
+    def ceil_s(k):
+        return math.ceil(k * BETA + tau)
+
+    def ratio(k, s, next_s):
+        """term(k+1)/term(k), where s=ceil_s(k) and next_s=ceil_s(k+1)."""
         delta = next_s - s
         assert delta in (1, 2), (k, s, next_s)
         if delta == 1:
-            term *= s / (3 * k)
-        else:
-            term *= s * (s + 1) / (3 * k * (s - k + 1))
+            return s / (3 * k)
+        return s * (s + 1) / (3 * k * (s - k + 1))
+
+    # Seed at the peak so that wide windows cannot underflow the seed term;
+    # recurse upward and downward from it.
+    k0 = min(max(lo, round(kstar)), hi)
+    s0 = ceil_s(k0)
+    seed = math.exp(math.lgamma(s0) - math.lgamma(k0)
+                    - math.lgamma(s0 - k0 + 1)
+                    - (k0 * BETA + tau) * math.log(2))
+    terms = {k0: seed}
+    term, s = seed, s0
+    for k in range(k0, hi):
+        next_s = ceil_s(k + 1)
+        term *= ratio(k, s, next_s)
         s = next_s
+        terms[k + 1] = term
+    term, s = seed, s0
+    for k in range(k0, lo, -1):
+        prev_s = ceil_s(k - 1)
+        term /= ratio(k - 1, prev_s, s)
+        s = prev_s
+        terms[k - 1] = term
+    total = inside = 0.0
+    for k in range(lo, hi + 1):
+        total += terms[k]
+        if abs(k - kstar) <= kstar ** 0.6:
+            inside += terms[k]
     return total, inside / total
 
 
@@ -120,10 +138,12 @@ def renewal_calibration(selected):
     assert max(agreement.values()) < 5e-8, agreement
     grids = []
     for base in (20, 1000, 100000):
-        samples = [(base + j / 400, *renewal_recurrence(base + j / 400))
+        # Width 80: at tau=20 the 40-sqrt window omits about 2e-6 of a
+        # slowly decaying large-deviation tail; 80 and 160 agree to ~1e-12.
+        samples = [(base + j / 400, *renewal_recurrence(base + j / 400, width=80))
                    for j in range(400)]
         worst = max(samples, key=lambda row: abs(row[1] - target))
-        widened, _ = renewal_recurrence(worst[0], width=80)
+        widened, _ = renewal_recurrence(worst[0], width=160)
         assert abs(widened - worst[1]) < 5e-8, (base, worst, widened)
         grids.append({'interval': [base, base + 1], 'grid_points': 400,
                       'right_endpoint_included': False,

@@ -1,0 +1,226 @@
+{
+  "status": "passed",
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-inverse-basin-audit",
+      "--bin",
+      "verify-budget-axiom",
+      "--bin",
+      "verify-coalescence-height"
+    ],
+    "cwd": "/home/jeannaude/Documents/collatz-conjecture--expansion",
+    "env": {
+      "CARGO_TARGET_DIR": "/tmp/collatz-three-parity.qjIUguNj/target"
+    },
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 155,
+      "sha256": "5579423e560898512e4780329ed5efc986cd64404893689675c848a651eadccc"
+    }
+  },
+  "tool_versions": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "python3": "Python 3.14.4",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "run_environment_overrides": {
+    "LC_ALL": "C.UTF-8",
+    "TMPDIR": "/tmp/collatz-three-parity.qjIUguNj/lean-tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PATH_prepend": "/home/jeannaude/.elan/toolchains/leanprover--lean4---v4.33.1/bin"
+  },
+  "scratch_setup": {
+    "input_copies_in_each_working_directory": [
+      "verify_budget_axiom.py",
+      "src/bin/verify-budget-axiom.rs",
+      "lean/BudgetAxiomAudit.lean",
+      "docs/BUDGET-AXIOM-AUDIT.md"
+    ],
+    "build_and_run_outputs_outside_repository": true
+  },
+  "source_sha256": {
+    "verify_budget_axiom.py": "f5c6b8b8aca0531fcaf6788271ca84aaf9aea49b025480483b0c681b05a18b63",
+    "src/bin/verify-budget-axiom.rs": "0c6b6ec6f3ac843b146a3f22cbaa4baa46fd03688c4c284f6d2d5b783001e06e",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "lean/BudgetAxiomAudit.lean": "bfc7dd52d4781688bd57d5e4f8a2c65720a8356a3a131cd99f3ecc41365f1424",
+    "docs/BUDGET-AXIOM-AUDIT.md": "4dc62f64de753a7ad5f359fe48b4845197ed9f8c9af81b781e4d03f873b50315"
+  },
+  "rust_executable_sha256": "883db213f80606b35a3d3e407e76deee9145ae17a48bd02213e6004534f5c754",
+  "python": {
+    "command": [
+      "python3",
+      "verify_budget_axiom.py"
+    ],
+    "cwd": "/tmp/collatz-three-parity.qjIUguNj/budget-axiom-audit/python",
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 566,
+      "sha256": "e92818b3497a7b06ea98f6f0b95edd0dee955bc7dbaf7b827132e60468a7b887"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean_command": [
+      "lean",
+      "-o",
+      "/tmp/collatz-three-parity.qjIUguNj/lean-tmp/collatz-budget-axiom-dslozw8f/BudgetAxiomAudit.olean",
+      "lean/BudgetAxiomAudit.lean"
+    ],
+    "lean_path": "/tmp/collatz-three-parity.qjIUguNj/lean-tmp/collatz-budget-axiom-dslozw8f",
+    "lean_version_command": [
+      "lean",
+      "--version"
+    ]
+  },
+  "rust": {
+    "command": [
+      "/tmp/collatz-three-parity.qjIUguNj/target/release/verify-budget-axiom"
+    ],
+    "cwd": "/tmp/collatz-three-parity.qjIUguNj/budget-axiom-audit/rust",
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 566,
+      "sha256": "e92818b3497a7b06ea98f6f0b95edd0dee955bc7dbaf7b827132e60468a7b887"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean_command": [
+      "lean",
+      "-o",
+      "/tmp/collatz-three-parity.qjIUguNj/lean-tmp/collatz-budget-axiom-402721-1795268589887814021-0/BudgetAxiomAudit.olean",
+      "lean/BudgetAxiomAudit.lean"
+    ],
+    "lean_path": "/tmp/collatz-three-parity.qjIUguNj/lean-tmp/collatz-budget-axiom-402721-1795268589887814021-0",
+    "lean_version_command": [
+      "lean",
+      "--version"
+    ]
+  },
+  "compared_streams": {
+    "stdout": {
+      "raw_bytes_identical": true,
+      "python": {
+        "bytes": 566,
+        "sha256": "e92818b3497a7b06ea98f6f0b95edd0dee955bc7dbaf7b827132e60468a7b887"
+      },
+      "rust": {
+        "bytes": 566,
+        "sha256": "e92818b3497a7b06ea98f6f0b95edd0dee955bc7dbaf7b827132e60468a7b887"
+      }
+    },
+    "stderr": {
+      "raw_bytes_identical": true,
+      "python": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rust": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "comparison_method": "Python bytes equality and SHA-256 (no stream normalization). Verification manifests also compared as Python indent=2 JSON bytes after replacing only the listed fields; raw format round-trips and all manifest pins are independently checked first.",
+  "compared_files": {
+    "results/budget-axiom-audit/replay.json": {
+      "raw_bytes_identical": true,
+      "python": {
+        "bytes": 20956,
+        "sha256": "c896c1d89833e8b29954a0bb38cf331cf17de34f91c41d1c453a765f7981d91b"
+      },
+      "rust": {
+        "bytes": 20956,
+        "sha256": "c896c1d89833e8b29954a0bb38cf331cf17de34f91c41d1c453a765f7981d91b"
+      }
+    },
+    "results/budget-axiom-audit/BudgetAxiomAudit.log": {
+      "raw_bytes_identical": true,
+      "python": {
+        "bytes": 429,
+        "sha256": "72f87b2d845766a15e97dc5c6aca8467f6d5da1c906ced4b62e5199de69e63d8"
+      },
+      "rust": {
+        "bytes": 429,
+        "sha256": "72f87b2d845766a15e97dc5c6aca8467f6d5da1c906ced4b62e5199de69e63d8"
+      }
+    },
+    "results/budget-axiom-audit/verification.json": {
+      "raw_bytes_identical": false,
+      "python": {
+        "bytes": 1562,
+        "sha256": "b7b3991dc50cb513908474aae3ae6948675c28b6e8ef5db8f110cb0826f4f879"
+      },
+      "rust": {
+        "bytes": 1590,
+        "sha256": "ac8147b6bdb69f9d5943c2716a25c16a92590dddd725e72c4a046ba6c1eda95c"
+      },
+      "after_listed_exclusions": {
+        "bytes_identical": true,
+        "bytes": 1399,
+        "sha256": "b4e8f286b40cdc1f383be1f51413327af2fc85fe368f789325a114c111730107"
+      }
+    }
+  },
+  "archived_replay": {
+    "path": "results/budget-axiom-audit/replay.json",
+    "bytes": 20956,
+    "sha256": "c896c1d89833e8b29954a0bb38cf331cf17de34f91c41d1c453a765f7981d91b",
+    "raw_bytes_equal_to_python": true,
+    "raw_bytes_equal_to_rust": true
+  },
+  "exclusions": [
+    {
+      "file": "results/budget-axiom-audit/verification.json",
+      "field": "verified_at_utc",
+      "reason": "Run-specific UTC timestamp; both parsed and checked for UTC offset."
+    },
+    {
+      "file": "results/budget-axiom-audit/verification.json",
+      "field": "command[2]",
+      "reason": "Fresh private Lean build path; validated location, directory prefix, olean basename, and cleanup."
+    },
+    {
+      "file": "results/budget-axiom-audit/verification.json",
+      "fields": [
+        "sha256.verify_budget_axiom.py",
+        "sha256.src/bin/verify-budget-axiom.rs"
+      ],
+      "reason": "Each run hashes its own verifier source. Both hashes independently recomputed over the copied files; source slot then replaced for comparison."
+    }
+  ],
+  "verifier_written_files": {
+    "python": [
+      "results/budget-axiom-audit/BudgetAxiomAudit.log",
+      "results/budget-axiom-audit/replay.json",
+      "results/budget-axiom-audit/verification.json"
+    ],
+    "rust": [
+      "results/budget-axiom-audit/BudgetAxiomAudit.log",
+      "results/budget-axiom-audit/replay.json",
+      "results/budget-axiom-audit/verification.json"
+    ]
+  },
+  "archived_lean_log": {
+    "path": "results/budget-axiom-audit/BudgetAxiomAudit.log",
+    "bytes": 429,
+    "sha256": "72f87b2d845766a15e97dc5c6aca8467f6d5da1c906ced4b62e5199de69e63d8",
+    "raw_bytes_equal_to_python": true,
+    "raw_bytes_equal_to_rust": true
+  },
+  "archive_scope_note": "Historical verification.json is provenance for the archive, not a current-run parity target (different timestamp, temporary path, and Lean platform string).",
+  "archived_files_unchanged": true
+}

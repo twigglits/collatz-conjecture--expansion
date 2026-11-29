@@ -1,0 +1,153 @@
+{
+  "all_checks_passed": true,
+  "working_directory": "repository root",
+  "toolchain": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "python3": "Python 3.14.4",
+    "strace": "strace -- version 6.19"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--target-dir",
+      "/tmp/collatz-verifier-parity.wfub9E/target",
+      "--bin",
+      "verify-real-shadow",
+      "--bin",
+      "verify-valuation-graph-rank",
+      "--bin",
+      "verify-quadratic-valuation-rank"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 155,
+      "sha256": "22490f288498f540935d99782be7f9796cc4aa749b54d343c932c6af01544019"
+    }
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "verify_real_shadow.py"
+      ],
+      "environment": {
+        "PYTHONOPTIMIZE": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "file_trace_command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=%file",
+        "-o",
+        "/tmp/collatz-verifier-parity.wfub9E/real-shadow.python.trace",
+        "--",
+        "python3",
+        "verify_real_shadow.py"
+      ],
+      "file_trace": {
+        "bytes": 27628,
+        "sha256": "c92a4bcc0f3aa9e9378cc425c25b3bf558ba95b2397caef6d96b2be3fa7f5839"
+      },
+      "repo_snapshot_paths_changed": [],
+      "mutating_file_calls": []
+    },
+    "rust": {
+      "command": [
+        "/tmp/collatz-verifier-parity.wfub9E/target/release/verify-real-shadow"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "file_trace_command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=%file",
+        "-o",
+        "/tmp/collatz-verifier-parity.wfub9E/real-shadow.rust.trace",
+        "--",
+        "/tmp/collatz-verifier-parity.wfub9E/target/release/verify-real-shadow"
+      ],
+      "file_trace": {
+        "bytes": 644,
+        "sha256": "17ff759f77dc939e4659137b3079ccbc2e50fe2e35c2894da616fba1f39fba87"
+      },
+      "repo_snapshot_paths_changed": [],
+      "mutating_file_calls": []
+    }
+  },
+  "input_files": [],
+  "sha256": {
+    "verify_real_shadow.py": "8e3c0fa799ce0688d1f99411600490388a6a5fdad9e06abfb6f76e8e28fda93a",
+    "src/bin/verify-real-shadow.rs": "6cab3b25dd6a9dd51e3da505b44bf0c289cebb14929c295e957dae115ff15311",
+    "/tmp/collatz-verifier-parity.wfub9E/target/release/verify-real-shadow": "d7e44e61d2a4a8d0cae7b9317be51bcd5c6e04f408f64b500de7fd8106b7e764",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "compared_streams": {
+    "stdout": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 1621,
+        "sha256": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938"
+      },
+      "rust": {
+        "bytes": 1621,
+        "sha256": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938"
+      }
+    },
+    "stderr": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rust": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "compared_files": [
+    "results/real-shadow/replay.json"
+  ],
+  "generated_files": {
+    "python": [],
+    "rust": []
+  },
+  "generated_files_note": "Both verifiers are stdout-only. Checked file syscall traces for mutations and compared worktree file snapshots (excluding .git and target) before and after each run. Harness artifacts were written outside the repository.",
+  "archive_comparison": {
+    "file": "results/real-shadow/replay.json",
+    "bytes": 1621,
+    "sha256": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938",
+    "comparison": "byte-for-byte",
+    "matches_python_stdout": true,
+    "matches_rust_stdout": true
+  },
+  "archive_manifest_cross_check": {
+    "file": "results/real-shadow/verification.json",
+    "bytes": 2602,
+    "sha256": "dee2efee753dbb3f5649e0c7f07d595b025eee6a4c8c7c60fc0d232da5d245a6",
+    "matching_sha256_entries": {
+      "verify_real_shadow.py": "8e3c0fa799ce0688d1f99411600490388a6a5fdad9e06abfb6f76e8e28fda93a",
+      "results/real-shadow/replay.json": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938"
+    },
+    "mismatching_sha256_entries": {},
+    "matching_summary_fields": []
+  },
+  "exclusions": [],
+  "scope": "No stream or verifier-output file exclusions. The archive stores stdout as replay.json and has no designated archived stderr. Lean logs and unrelated historical manifest entries were not replayed. candidate-replay.json is a separate downstream orbit diagnostic, not output of either verifier."
+}

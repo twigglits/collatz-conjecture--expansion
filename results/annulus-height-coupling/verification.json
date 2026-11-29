@@ -1,8 +1,8 @@
 {
-  "verified_at_utc": "2026-10-13T16:27:34.956994+00:00",
+  "verified_at_utc": "2026-11-21T13:12:10.772054+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 12,
   "builds": [
     {
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-annulus-height-dhs3iz0r/CollatzAffine.olean",
+        "/tmp/collatz-annulus-height-dxfdvl4n/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.358,
+      "elapsed_seconds": 0.865,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/annulus-height-coupling/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-annulus-height-dhs3iz0r/CoalescenceTail.olean",
+        "/tmp/collatz-annulus-height-dxfdvl4n/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.443,
+      "elapsed_seconds": 1.041,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/annulus-height-coupling/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-annulus-height-dhs3iz0r/EscapeWeightRefinements.olean",
+        "/tmp/collatz-annulus-height-dxfdvl4n/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.494,
+      "elapsed_seconds": 1.059,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/annulus-height-coupling/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-annulus-height-dhs3iz0r/CountReturnControl.olean",
+        "/tmp/collatz-annulus-height-dxfdvl4n/CountReturnControl.olean",
         "lean/CountReturnControl.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.287,
+      "elapsed_seconds": 0.627,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/annulus-height-coupling/CountReturnControl.log",
@@ -79,11 +79,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-annulus-height-dhs3iz0r/AnnulusHeightCoupling.olean",
+        "/tmp/collatz-annulus-height-dxfdvl4n/AnnulusHeightCoupling.olean",
         "lean/AnnulusHeightCoupling.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.25,
+      "elapsed_seconds": 0.451,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/annulus-height-coupling/AnnulusHeightCoupling.log",
@@ -133,8 +133,8 @@
     "verify_annulus_height_coupling.py": "f107d482513d3cca8a30a1db516d391c35e5dd8a570ea6d599986b5880ac1443",
     "docs/ANNULUS-HEIGHT-COUPLING.md": "4505438ea55b350915e5d12bb7d3b7b884fa876f5998cc5e36924111712b3b77",
     "docs/COUNT-RETURN-CONTROL.md": "44ded2dbc1619cfb872d6463c3c28ad431ca45b2570852ecd26d0fec3584f311",
-    "results/count-return-control/verification.json": "bcebc20234a91272484a5663b6dd8a6b9f7ca589b2d99cac4a3808b454f90c0d",
-    "results/annulus-height-coupling/replay.json": "11ab0648d62b1f76eb25201bd8fc3710ed8d9a40572372770b77a121256d14ac",
+    "results/count-return-control/verification.json": "7e339371e2a387000d40643a056ea5f70ffb7fa53af5777a8e6d46edfe63da30",
+    "results/annulus-height-coupling/replay.json": "6c148f829c8436badd80497c8a6ada77d71bef7917c068358d82af9a874c39f9",
     "results/annulus-height-coupling/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/annulus-height-coupling/CoalescenceTail.log": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
     "results/annulus-height-coupling/EscapeWeightRefinements.log": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",

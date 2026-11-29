@@ -1,16 +1,21 @@
 {
-  "verified_at_utc": "2026-10-12T16:53:27.940017+00:00",
+  "verified_at_utc": "2026-11-21T13:13:27.150872+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "map_scope": "Explicitly altered odd branch; not ordinary Collatz.",
-  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "CollatzContradiction.lean",
       "source_sha256": "b97518b5656115e65688d1cce8e5e331d913c7df7a254bee552c39c36abc704d",
-      "command": null,
+      "command": [
+        "lean",
+        "-o",
+        "/tmp/collatz-density-countermodel-hln83qhi/CollatzContradiction.olean",
+        "CollatzContradiction.lean"
+      ],
       "returncode": 0,
-      "reused_verified_build": true,
+      "reused_verified_build": false,
       "log": "results/density-countermodel/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e",
@@ -22,7 +27,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-density-countermodel-228o0q6a/DensityCountermodel.olean",
+        "/tmp/collatz-density-countermodel-hln83qhi/DensityCountermodel.olean",
         "lean/DensityCountermodel.lean"
       ],
       "returncode": 0,
@@ -34,7 +39,7 @@
     }
   ],
   "kernel_theorems": 14,
-  "reused_build_manifest_sha256": "c316e5a598c79fb2b0a57d090d6f6a909c4224473a72828d289b39996a9432a9",
+  "reused_build_manifest_sha256": null,
   "kernel_scope": [
     "Ordinary even halving and the 1,4,2 cycle for the comparison map.",
     "All iterates of the explicit escaping spine, nonarrival at one, and unboundedness.",
@@ -348,25 +353,9 @@
     "verify_density_countermodel.py": "a053abfb877eb31ea06e4ef1bc43c8691c127c59078c5d059c60b2db83c5ccd3",
     "docs/DENSITY-COUNTERMODEL.md": "a8c6e66e6bd4de48ada4317ac10462d14181afa593ce61af4b0106cac93b5991",
     "docs/DENSITY-BRANCH-LEAKAGE.md": "f88dd940a058d0da1d40f12afe6c94ad507c92e82be6829fa5494cacfde9f40b",
-    "results/density-branch-leakage/verification.json": "ec928c8e6aae6c2a51ca62d43e65091702da982192485094b21a152291f7cf97",
+    "results/density-branch-leakage/verification.json": "13dcd77cb0faeb6c0d77f91dd628217cba8b058c870919091a17d641efda2839",
     "results/density-countermodel/replay.json": "ece2c36fd2571f6fcc55e4838ff6b540d33a4e0b2dab2f9a9d3c61edeee4adb8",
     "results/density-countermodel/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/density-countermodel/DensityCountermodel.log": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83"
-  },
-  "post_run_dependency_review": {
-    "reviewed_at_utc": "2026-10-12T16:55:21.651371+00:00",
-    "scope": "Notation-only correction in the referenced branch note and its provenance record. No countermodel source, proof, formula, or finite check changed.",
-    "updates": [
-      {
-        "source": "docs/DENSITY-BRANCH-LEAKAGE.md",
-        "prior_sha256": "2b65a863e0230288d00f092bbbaf47046d9e35c65bc1327652ef903a2af64219",
-        "new_sha256": "f88dd940a058d0da1d40f12afe6c94ad507c92e82be6829fa5494cacfde9f40b"
-      },
-      {
-        "source": "results/density-branch-leakage/verification.json",
-        "prior_sha256": "490fc0d9160f7bf2b514ae5108653e403fd7ac368b4261f1cbc69d4e97ffd437",
-        "new_sha256": "ec928c8e6aae6c2a51ca62d43e65091702da982192485094b21a152291f7cf97"
-      }
-    ]
   }
 }

@@ -1,9 +1,9 @@
 {
-  "verified_at_utc": "2026-10-12T19:53:36.591815+00:00",
+  "verified_at_utc": "2026-11-21T13:08:04.242648+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "map_scope": "Actual ordinary positive-integer Collatz.",
-  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 18,
   "builds": [
     {
@@ -12,11 +12,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-weighted-dissipation-7y8o_eqj/CollatzContradiction.olean",
+        "/tmp/collatz-weighted-dissipation-cxcti8w7/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.488,
+      "elapsed_seconds": 1.359,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/weighted-dissipation/CollatzContradiction.log",
@@ -29,11 +29,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-weighted-dissipation-7y8o_eqj/WeightedDissipation.olean",
+        "/tmp/collatz-weighted-dissipation-cxcti8w7/WeightedDissipation.olean",
         "lean/WeightedDissipation.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.268,
+      "elapsed_seconds": 0.669,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/weighted-dissipation/WeightedDissipation.log",
@@ -906,8 +906,7 @@
   },
   "external_source_review": {
     "url": "https://raw.githubusercontent.com/x1xhlol/collatz-two-coordinate-obstruction/main/paper/tao-basin-densities.tex",
-    "scope": "Read as related work only. No new external theorem, uniform reciprocal bound, or public Lean audit is adopted.",
-    "downloaded_source_sha256": "fa4e6c790002bdbb32c1679eb0b833574e110f0462f16a0e2303594137822850"
+    "scope": "Read as related work only. No new external theorem, uniform reciprocal bound, or public Lean audit is adopted."
   },
   "not_proved": [
     "d=0 or equality of the finite-target charge series to one.",
@@ -920,20 +919,15 @@
     "verify_weighted_dissipation.py": "3fcca87bb94055b7213e9449f90461e6d2c3b40758b2143db637687f2f26c714",
     "docs/WEIGHTED-DISSIPATION.md": "6e3cba758a6efb7041c55d588fd6500d35afdda1db8fb9f8892da3bf0e8bf837",
     "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
     "docs/CLOCKED-MINIMUM.md": "4abe5ef874afb7fb35bd9c6c5b0b5ea8a3f4fc1936d914d1fd419946a232077b",
     "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
     "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
-    "results/clocked-minimum/verification.json": "1963e5464d44754c23f365c6904bf71eaf67eb5769001b7663c80fcae7932bcc",
-    "results/density-to-pointwise/written-review.json": "cc2f26fbbe80e4cb2de7be68ebd1d27ef4e671da8a4ee1e6a38e3b616620a65d",
+    "results/clocked-minimum/verification.json": "0ddcae29ba7c5f0510fb1699a84ec556d9f8701d67f9d14155a6f9c5e5d00bb7",
+    "results/density-to-pointwise/written-review.json": "f28680d2880afe8d4328824e40d3632c8160751a654685df953626271cb2b59c",
     "results/weighted-dissipation/replay.json": "0c7a865f292a00d547cc920fae64823f5558634c5b14d1dd0f19072212b5461c",
     "results/weighted-dissipation/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/weighted-dissipation/WeightedDissipation.log": "f97b3daa62d63fa1b6a06884ff9701c10c6423883b941c94fa79fab452fac0f6"
-  },
-  "written_scope_review": {
-    "at_utc": "2026-10-12T19:57:55.386310+00:00",
-    "changes": "Added finite scope counts, the consequence d<1, and clarified that the Lean affine theorem uses slope products. Only the companion note changed; the successful builds and exact finite replay were reused.",
-    "unchanged_artifact_hashes_revalidated": 14
   }
 }

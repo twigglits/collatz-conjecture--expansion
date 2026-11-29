@@ -1,16 +1,21 @@
 {
-  "verified_at_utc": "2026-10-12T15:52:39.109292+00:00",
+  "verified_at_utc": "2026-11-21T13:07:29.695191+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "CollatzContradiction.lean",
       "source_sha256": "b97518b5656115e65688d1cce8e5e331d913c7df7a254bee552c39c36abc704d",
-      "command": null,
+      "command": [
+        "lean",
+        "-o",
+        "/tmp/collatz-passage-approximation-j7d0m0sw/CollatzContradiction.olean",
+        "CollatzContradiction.lean"
+      ],
       "returncode": 0,
-      "elapsed_seconds": 0.002,
-      "reused_verified_build": true,
+      "elapsed_seconds": 1.262,
+      "reused_verified_build": false,
       "log": "results/uniform-predecessor-approximation/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e",
@@ -22,11 +27,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-passage-approximation-no3qrff_/PassageApproximation.olean",
+        "/tmp/collatz-passage-approximation-j7d0m0sw/PassageApproximation.olean",
         "lean/PassageApproximation.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.491,
+      "elapsed_seconds": 0.278,
       "reused_verified_build": false,
       "log": "results/uniform-predecessor-approximation/PassageApproximation.log",
       "log_sha256": "afe7cb9f4796fe96d133460797623167bd55b3ac3251943ab255625c18bfbde1",
@@ -34,7 +39,7 @@
       "native_computation_used": false
     }
   ],
-  "reused_build_manifest_sha256": "c316e5a598c79fb2b0a57d090d6f6a909c4224473a72828d289b39996a9432a9",
+  "reused_build_manifest_sha256": null,
   "prior_hashes_validated": {
     "results/predecessor-density-flow/verification.json": 14,
     "results/density-to-pointwise/written-review.json": 12
@@ -509,9 +514,9 @@
     "verify_uniform_predecessor_approximation.py": "5ba75f82d96692ba79605d0dc771a9bcb1cf90660c199f5c280b84126dd2dd42",
     "docs/UNIFORM-PREDECESSOR-APPROXIMATION.md": "4aa7622a10dafd3c47d40f73895acbee7c89a6e582be78ad3f8a9bba04b9a7ac",
     "docs/PREDECESSOR-DENSITY-FLOW.md": "b8857057786ccd98035a3f75402cac7f8e70f6212268b50ce48ec95bb756943a",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
-    "results/predecessor-density-flow/verification.json": "0d0258b8044b8737443d75e8a96c182ebba55f38d44795c1db839c6a26a5b609",
-    "results/density-to-pointwise/written-review.json": "cc2f26fbbe80e4cb2de7be68ebd1d27ef4e671da8a4ee1e6a38e3b616620a65d",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+    "results/predecessor-density-flow/verification.json": "ba1a172965ee50bca162f584791be1c6f672655045f1be299bc49627eb7bc7a5",
+    "results/density-to-pointwise/written-review.json": "f28680d2880afe8d4328824e40d3632c8160751a654685df953626271cb2b59c",
     "results/uniform-predecessor-approximation/replay.json": "9eaf3f5153f16cbba7182844c18d691a3ec84d09b960f09f284bcb9633e3451f",
     "results/uniform-predecessor-approximation/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/uniform-predecessor-approximation/PassageApproximation.log": "afe7cb9f4796fe96d133460797623167bd55b3ac3251943ab255625c18bfbde1"

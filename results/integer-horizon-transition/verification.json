@@ -21,7 +21,7 @@
         "authenticated_hash_entries": 7
       },
       "clocked-progression-mixing": {
-        "verified_at_utc": "2026-10-14T16:04:59.284994+00:00",
+        "verified_at_utc": "2026-11-21T13:12:14.128180+00:00",
         "authenticated_hash_entries": 15
       }
     },
@@ -549,7 +549,7 @@
         }
       }
     ],
-    "elapsed_seconds": 5.072,
+    "elapsed_seconds": 4.306,
     "scope": "Finite exact identities and bounds; Gaussian comparisons do not verify a limit."
   },
   "ascent_support": {
@@ -610,16 +610,16 @@
     "independently_reviewed_this_turn": false,
     "external_basis": "Tao's paired Fourier and collision estimates; the marked extension is local written mathematics."
   },
-  "verified_at_utc": "2026-11-20T22:53:27.500102+00:00",
+  "verified_at_utc": "2026-11-21T13:13:32.131648+00:00",
   "sha256": {
     "verify_integer_horizon_transition.py": "7c81971f2b5e20a2225f9d6f5d723849737bd4c6615a5dcf89761d06ea058def",
     "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "lean/HorizonTransfer.lean": "b7aa86c0737b4fcca8767f74d33c6ce0480d1aa7bdfa17f458c3989b0abb582a",
     "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
     "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
-    "results/clocked-progression-mixing/verification.json": "8dabd67a91233c11be6410c78e88894998a78b45031eafe7b0e263b0540e4040"
+    "results/clocked-progression-mixing/verification.json": "e85431d0f342ab8f2b46c7889f79a607c32c19fd4cfa9d937f6b9f9522a4a0a0"
   }
 }

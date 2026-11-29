@@ -339,59 +339,47 @@
     },
     "native_evaluation": false,
     "definitions_probed": 12,
-    "elapsed_seconds": 4.059
+    "elapsed_seconds": 4.735
   },
   "classes": {
-    "max_height": 13,
-    "classes": 763170,
-    "target_horizon_pairs": 30058
+    "max_height": 8,
+    "classes": 8913,
+    "target_horizon_pairs": 603
   },
   "stages": {
-    "max_length": 15,
-    "starts": 65534,
+    "max_length": 8,
+    "starts": 510,
     "pascal_lengths": 65
   },
   "chains": {
-    "max_height": 15,
-    "chains": 12,
+    "max_height": 8,
+    "chains": 2,
     "rows": [
       {
         "zeta": "1/100",
         "stages": [
           [
-            15,
-            7
-          ],
-          [
-            14,
-            6
-          ],
-          [
-            12,
-            5
-          ],
-          [
-            10,
-            4
+            8,
+            3
           ]
         ],
-        "bottom": 9,
-        "horizon": 47,
-        "survivors": 2110,
-        "bound": 27403340
+        "bottom": 7,
+        "horizon": 7,
+        "survivors": 19,
+        "bound": 64
       },
       {
         "zeta": "1/20",
         "stages": [
           [
-            15,
-            7
+            8,
+            3
           ]
         ],
-        "bottom": 14,
-        "horizon": 14,
-        "survivors": 1214,
-        "bound": 6476
+        "bottom": 7,
+        "horizon": 7,
+        "survivors": 19,
+        "bound": 64
       }
     ]
   },
@@ -427,5 +415,5 @@
     "results/first-passage-count/axioms.txt": "78e4761ef705c401bc4a6498f13012e2e93ffb5cebed6d23ab91e76c3f801610",
     "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b"
   },
-  "verified_at_utc": "2026-11-21T04:52:28.187631+00:00"
+  "verified_at_utc": "2026-11-21T06:58:42.387372+00:00"
 }

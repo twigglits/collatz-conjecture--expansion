@@ -1,0 +1,162 @@
+{
+  "all_checks_passed": true,
+  "working_directory": "repository root",
+  "toolchain": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "python3": "Python 3.14.4",
+    "strace": "strace -- version 6.19"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--target-dir",
+      "/tmp/collatz-valuation-parity.PB0d9P/target",
+      "--bin",
+      "verify-valuation-graph-rank",
+      "--bin",
+      "verify-quadratic-valuation-rank"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 941,
+      "sha256": "3dc889d21bff9aa254981687d2c1a0534abb04039a1882d44d1b3a639c89d995"
+    }
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "verify_valuation_graph_rank.py"
+      ],
+      "environment": {
+        "PYTHONOPTIMIZE": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "file_trace_command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=%file",
+        "-o",
+        "/tmp/collatz-valuation-parity.PB0d9P/valuation-graph-rank.python.trace",
+        "--",
+        "python3",
+        "verify_valuation_graph_rank.py"
+      ],
+      "file_trace": {
+        "bytes": 37516,
+        "sha256": "8aa29b2f6aef196e95b7dd18f3f05d700e912179fb63cea968d190acce05cff9"
+      },
+      "repo_snapshot_paths_changed": [],
+      "mutating_file_calls": []
+    },
+    "rust": {
+      "command": [
+        "/tmp/collatz-valuation-parity.PB0d9P/target/release/verify-valuation-graph-rank"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "file_trace_command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=%file",
+        "-o",
+        "/tmp/collatz-valuation-parity.PB0d9P/valuation-graph-rank.rust.trace",
+        "--",
+        "/tmp/collatz-valuation-parity.PB0d9P/target/release/verify-valuation-graph-rank"
+      ],
+      "file_trace": {
+        "bytes": 1295,
+        "sha256": "e84e6f81bc3363f24cbdf7f0de65cd00457dac7fefb06712b73d236a93d51da9"
+      },
+      "repo_snapshot_paths_changed": [],
+      "mutating_file_calls": []
+    }
+  },
+  "input_files": [
+    "results/valuation-graph-rank/certificates.json",
+    "results/valuation-graph-rank/patterns.json"
+  ],
+  "sha256": {
+    "verify_valuation_graph_rank.py": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768",
+    "src/bin/verify-valuation-graph-rank.rs": "bb2143c98f6b9bf6c7387d6972d8402c2acfb4bfa4c5e1df92c6f155388c0a02",
+    "src/valuation_graph_rank.rs": "24dc1d5732bd306e391b518dd5b0f2fe4305695ba6eb4daf79203afdc252c28c",
+    "src/lib.rs": "b42096cd3b5f2d1ee6988ff041f9f1b97721e2456a5f31550710920dae675364",
+    "/tmp/collatz-valuation-parity.PB0d9P/target/release/verify-valuation-graph-rank": "399a85eb6cc43c2a585273ac77ca11db03dbac75b741240dac932bb4fe20e0f5",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "results/valuation-graph-rank/certificates.json": "8d946f688a211ed3cdd10c6c5db22cb8ef3153de0461310d2e6b26de7c6e84d4",
+    "results/valuation-graph-rank/patterns.json": "4fc02687879ac56a63f4102f33d996effcca3b72d2b9711aec4cfaa6a1e31d19"
+  },
+  "compared_streams": {
+    "stdout": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 280,
+        "sha256": "f2794f11e5ef7562b6ab7901b7ab9f9a4a40db642c604dce05ccdebd20e95fca"
+      },
+      "rust": {
+        "bytes": 280,
+        "sha256": "f2794f11e5ef7562b6ab7901b7ab9f9a4a40db642c604dce05ccdebd20e95fca"
+      }
+    },
+    "stderr": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rust": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "compared_files": [
+    "results/valuation-graph-rank/replay.json"
+  ],
+  "generated_files": {
+    "python": [],
+    "rust": []
+  },
+  "generated_files_note": "Both verifiers are stdout-only. Checked file syscall traces for mutations and compared worktree file snapshots (excluding .git and target) before and after each run. Harness artifacts were written outside the repository.",
+  "archive_comparison": {
+    "file": "results/valuation-graph-rank/replay.json",
+    "bytes": 280,
+    "sha256": "f2794f11e5ef7562b6ab7901b7ab9f9a4a40db642c604dce05ccdebd20e95fca",
+    "comparison": "byte-for-byte",
+    "matches_python_stdout": true,
+    "matches_rust_stdout": true
+  },
+  "archive_manifest_cross_check": {
+    "file": "results/valuation-graph-rank/verification.json",
+    "bytes": 3718,
+    "sha256": "5682501e2b061bc91b9f7d2dd394e222babf63e4902ac0ab23794496a95d41d8",
+    "matching_sha256_entries": {
+      "verify_valuation_graph_rank.py": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768",
+      "results/valuation-graph-rank/replay.json": "f2794f11e5ef7562b6ab7901b7ab9f9a4a40db642c604dce05ccdebd20e95fca",
+      "results/valuation-graph-rank/certificates.json": "8d946f688a211ed3cdd10c6c5db22cb8ef3153de0461310d2e6b26de7c6e84d4",
+      "results/valuation-graph-rank/patterns.json": "4fc02687879ac56a63f4102f33d996effcca3b72d2b9711aec4cfaa6a1e31d19"
+    },
+    "mismatching_sha256_entries": {},
+    "matching_summary_fields": [
+      "independent_replay"
+    ]
+  },
+  "exclusions": [],
+  "scope": "No stream or verifier-output file exclusions. The archive stores stdout as replay.json and has no designated archived stderr. Lean logs and unrelated historical manifest entries were not replayed."
+}

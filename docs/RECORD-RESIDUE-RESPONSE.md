@@ -199,9 +199,69 @@ and then applying the exponential actual-record comparison proves
  \Gamma_m=\frac{B_m-c\sigma^{[m]}}q.}                  \tag{10}
 \]
 The vectors \(\Gamma_m\) have total mass zero and are consistent
-under projection. No uniform bound on their variation as
-\(m\to\infty\), or global signed measure with finite variation,
-is asserted here.
+under projection. Their variation does admit a linear-depth bound,
+which is useful but not enough for an integer-scale restart. Indeed,
+write \(D=A_m-2m\), so \(\mathbf E D=0\) and
+\(\mathbf E D^2=2m\). From
+\[
+ h(m,A_m)=\frac{2m+3D-D^2}{4}
+\]
+and Cauchy--Schwarz,
+\[
+ \mathbf E|h(m,A_m)|
+ \le m+\frac34\sqrt{2m}.
+\]
+The later-exit part of \(B_m\) has \(\ell^1\) norm at most
+\(\sum_{j>m}j^2u_j<13\). Hence
+\[
+ \|B_m\|_1\le m+\frac34\sqrt{2m}+13.
+\]
+Since \(|c|\le\|B_m\|_1\), \(q>1/4\), and \(\sigma^{[m]}\)
+is a probability vector, the definition of \(\Gamma_m\) gives the
+explicit uniform estimate
+\[
+ \|\Gamma_m\|_1\le 8\left(m+\frac34\sqrt{2m}+13\right).
+\]
+This confirms consistency across depths with at most linear growth of
+the first-order signed response. Combining this with (9) also gives a
+uniform first-order expansion on a growing, but still very short,
+depth range. If \(m=m(n)=o(n^{1/4})\), choose
+\(M=\lfloor\sqrt n/4\rfloor\). Then \(M\ge m\) eventually,
+and every term on the right side of (9) is \(o(1/n)\): the
+polynomial term is \(O((m^4+1)/n^2)\), while the remaining terms
+are bounded by polynomials in \(n,m\) times
+\(2^m(3/4)^M+r^M\). The actual-record transfer error is
+exponentially small in \(n\), and normalization is safe since
+\(q>1/4\). Therefore, uniformly along every such depth sequence,
+\[
+ \left\|\nu_n^{[m]}-\sigma^{[m]}-\frac{\Gamma_m}{n}\right\|_1
+       =o(1/n),\qquad m=o(n^{1/4}).
+\]
+A finer cancellation may improve this range. In the base-prefix term,
+the signed likelihood remainder can be averaged before taking absolute
+values. The following exact rational finite checks illustrate this but
+do not prove a uniform estimate: summing the negative-binomial prefix
+weights times \(|\mathcal R_{n;m,s}-1-h(m,s)/n|\) gives
+\[
+\begin{array}{c|r|r}
+(m,n)&\text{mean absolute remainder}&n^2\text{ times remainder}\\\hline
+(1,100)&7.19884572\cdot10^{-5}&0.719885\\
+(2,100)&2.10912663\cdot10^{-4}&2.109127\\
+(4,100)&7.00470183\cdot10^{-4}&7.004702\\
+(8,256)&3.89939446\cdot10^{-4}&25.555072\\
+(16,1024)&9.09591613\cdot10^{-5}&95.377594
+\end{array}
+\]
+These are independent finite checks of the scalar base likelihood only;
+they omit record conditioning and first-exit tails. Their scale is
+consistent with \(O(m^2/n^2)\), rather than the pointwise worst-case
+\(O(m^4/n^2)\). That averaged bound is now proved in
+[RECORD-RESIDUE-SECOND-ORDER.md](RECORD-RESIDUE-SECOND-ORDER.md). It gives
+an \(O((m^2+1)/n^2)\) remainder uniformly for \(m\le n^{1-\delta}\), so the
+remainder is \(o(1/n)\) for every \(m=o(n^{1/2})\).
+The expansion is not a relative-error assertion about \(\Gamma_m\).
+It does not give a finite-variation signed measure on the full
+\(3\)-adic space, nor control the expansion at integer-scale depth.
 
 ## 5. Relation to changing the gap bias
 

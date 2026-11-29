@@ -1,0 +1,100 @@
+{
+  "all_checks_passed": true,
+  "working_directory": "repository root",
+  "toolchain": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "python3": "Python 3.14.4"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-digit-block-rank",
+      "--bin",
+      "verify-inverse-fibre-growth"
+    ],
+    "exit_code": 0
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "verify_digit_block_rank.py"
+      ],
+      "environment": {
+        "PYTHONOPTIMIZE": "0"
+      },
+      "exit_code": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-digit-block-rank"
+      ],
+      "exit_code": 0
+    }
+  },
+  "input_files": [],
+  "sha256": {
+    "verify_digit_block_rank.py": "0dddbaefca8415dfbf1d69621d27c9356c4c5c78cf764e9232e3a524728a87dc",
+    "src/bin/verify-digit-block-rank.rs": "72a6a250ef134ad77d54c524d6662e6ff239f7dba167bcdd3d0f31f8cb27758a",
+    "target/release/verify-digit-block-rank": "b6c597c1d99b7e4cc4e732cb38be98a3347f7814842548c79a198bb975b0d303",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "compared_streams": {
+    "stdout": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 41597,
+        "sha256": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e"
+      },
+      "rust": {
+        "bytes": 41597,
+        "sha256": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e"
+      }
+    },
+    "stderr": {
+      "comparison": "byte-for-byte",
+      "identical": true,
+      "python": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rust": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "generated_files": {
+    "python": [],
+    "rust": []
+  },
+  "generated_files_note": "Both verifiers are stdout-only; no changes under results/digit-block-rank during either run.",
+  "archive_comparison": {
+    "file": "results/digit-block-rank/replay.json",
+    "bytes": 41597,
+    "sha256": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e",
+    "comparison": "byte-for-byte",
+    "matches_python_stdout": true,
+    "matches_rust_stdout": true
+  },
+  "archive_manifest_cross_check": {
+    "file": "results/digit-block-rank/verification.json",
+    "sha256": "43d318b48bd34718aede0621306a933c1013ff0be770d8cc1789a31c9e9c7e2b",
+    "matching_sha256_entries": {
+      "verify_digit_block_rank.py": "0dddbaefca8415dfbf1d69621d27c9356c4c5c78cf764e9232e3a524728a87dc",
+      "results/digit-block-rank/replay.json": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e"
+    },
+    "matching_summary_fields": [
+      "independent_replay"
+    ],
+    "scope": "Archived replay and verifier inputs only; Lean was not rerun and unrelated historical manifest hashes were not checked."
+  },
+  "exclusions": []
+}
