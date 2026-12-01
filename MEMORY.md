@@ -10,7 +10,7 @@ Newer entries, source files and verification records take precedence.
 
 | File | Dates | Contents |
 |---|---|---|
-| [MEMORY.md](MEMORY.md) | 2026-11-21 to 12-01 | Current status; 2026-12-01 Claude lane, two milestones (decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, two milestones (digit-run lineages of h*3^-n with the subspace-theorem bound; survivor count for most lengths: record, referee, docs; new Mac build notes; pair-swap route for every-length decay); 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review); latest Codex milestone (central record residue response); standing context at the end |
+| [MEMORY.md](MEMORY.md) | 2026-11-21 to 12-01 | Current status; 2026-12-01 Claude lane, three milestones (an EFFECTIVE rate at every length from Yu's theorem; decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, two milestones (digit-run lineages of h*3^-n with the subspace-theorem bound; survivor count for most lengths: record, referee, docs; new Mac build notes; pair-swap route for every-length decay); 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review); latest Codex milestone (central record residue response); standing context at the end |
 | [MEMORY_8.md](MEMORY_8.md) | 2026-11-21 | Previous 2026-11-21 milestones: fair record transfer back to first-passage distortion without a time cap |
 | [MEMORY_7.md](MEMORY_7.md) | 2026-11-20 to 11-21 | Superseded headers: central-moment barrier back to profinite ergodicity |
 | [MEMORY_6.md](MEMORY_6.md) | 2026-10-21 to 10-26 | Handoff chain: 10-26 even-exit pause back to the 10-21 negative-cycle handoff |
@@ -28,6 +28,122 @@ verbatim into a new archive with the next number (MEMORY_9.md, then
 MEMORY_10.md, ...), so existing archive numbers never change. Then add a
 row to this table and link the new part from the previous newest part.
 Keep the standing-context section at the end of this file.
+
+
+2026-12-01 CLAUDE LANE, FIFTH MILESTONE (same session, same goal):
+AN EFFECTIVE RATE FOR THE SURVIVOR COEFFICIENTS AT EVERY LENGTH.
+STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
+No Python in the repo for this milestone, no new crate.
+
+Files: docs/SURVIVOR-DECAY-EFFECTIVE.md,
+  src/bin/verify-survivor-decay-effective.rs,
+  results/survivor-decay-effective/{finite-checks.json,verification.json},
+  one README row, ATTEMPT paragraphs, one reproduction line.
+  Run (with the SDKROOT export): cargo run --release --locked --bin
+  verify-survivor-decay-effective (about 1 s, 400 MB).
+  Re-run after ANY edit of the note or the verifier.
+
+WRITTEN (effective; the subspace theorem is NOT used; rests on the decay
+note's Proposition 3 and Lemmas 4, 6, 7, 9-11, on Lemma 1 of the lineage
+note, the ballot bounds, (1.2)/(3.5) of the count note, Robbins,
+Hoeffding, and K. YU'S THEOREM on linear forms in p-adic logarithms):
+- Lemma 4: every run [a,b] of h*3^(-n), n >= 3, has
+  b + 1 < C_1 max(a, log2 h, 1) log n, C_1 = 1.17e11. No exceptional
+  runs, uniform in h. From Yu (Forum Math. 19 (2007), p. 190) as QUOTED
+  by Gherga-Siksek, arXiv:2207.14492, Thm 5.4: for nonzero rationals,
+  v_p(prod alpha_i^b_i - 1) < (16e)^(2m+2) m^(5/2) log(2m) log 2 *
+  p/(log p)^2 * prod max(h(alpha_i), 1/(16e^2)) * log B, B = max|b_i| >= 3;
+  p = 2 allowed, no independence needed. The original was not opened.
+- Lemma 5 (local law, polynomial constant): at a state with H >= eta+2,
+  P(next letter is 0) >= 1/(1 + rho_0(q)), rho_0(q) = 7 j_0(q) + 6q + 25,
+  j_0(q) = least j with (3/2)^j >= (3(1+q))^q. Via the EXACT identity
+  N(s+1,k+1)/N(s+1,k) = sum_j P(a uniform completion from (s+1,k) begins
+  with j ones) = expected number of leading ones. (Lemma 7 of the decay
+  note had a constant exponential in q.)
+- Lemma 6 (bulk on a long range): for n_0 >= 50(R+3), t >= 2 n_0,
+  P(some s in [t/2, t-n_0] has H_s < eta+5 or H_s > (t-s)/2 - 2)
+  <= c_1(R)/sqrt(n_0 - 1) + 21 t e^(-n_0/21),
+  c_1(R) = 57 (R+5.2)(2.71R+12.3)(2R+7) 25^(R+1).
+- Lemma 7 (trials): a deep stretch stays in one lineage (common top), so
+  by Lemma 4 it lowers the depth by at most the factor
+  Lambda = C_1 log(t+2); hence every survivor has
+  J = floor(log((t-1)/(6 n_0)) / log Lambda) close positions between
+  position t/2 and t - n_0 - 3, spaced by >= 3.
+- Theorem 1: for n_0 >= 50(R+3), t >= 8 n_0, odd |h| <= 2^n_0,
+  1 <= L <= n_0, r0 <= R: |F_(t,K)(h;L)|/#G_(t,K) <=
+  c_1(R)/sqrt(n_0-1) + 21 t e^(-n_0/21) + lambda_R^J. (Also a second
+  proof of decay at every length without the subspace theorem.)
+- Theorem 2: E_t(h;L) <= eps_t = 40 (R_t+1)(beta-1)^(R_t+1) for
+  |h| <= 2^sqrt(t), L <= sqrt(t), where J_t =
+  floor(log(sqrt(t)/7)/log(C_1 log(t+2))) and R_t is the largest R with
+  1e4 (R+1)^3 log^2(6R+9) <= J_t. R_t ~ 0.0766 (log t)^(1/3)/log log t.
+- Corollary 3: if eps_t <= 2^-10 then |M(t,L)/P(t,L) - 1| <=
+  6 eps_t^(1/10) for 1 <= L <= (1/10) log2(1/eps_t).
+
+CERTIFIED (exact integers): rho_0 table; Lemma 5 at 218,336 states of 22
+classes (identity, 10,694,560 tail inequalities, rho <= rho_0; largest
+rho 2.863, so P(zero) >= 0.258 in truth); Lemma 6's counting
+inequalities on six ranges (t = 1200..2400): largest n^(3/2) mu at a low
+state 310..650 against bounds 6e4..8.5e7; exact P(leave bulk) 0.49, 0.31,
+0.20 for n_0 = 150, 300, 600 (about 5.5/sqrt(n_0)). Floating point: the
+numeric inequalities between constants; runs data (largest
+(b+1)/(max(a,log2 h,1) log n) on the grid is 2.885, so C_1 = 3 would do
+there); the sizes table.
+
+REFEREE (independent model agent, own exact Python, 30 tool runs; not a
+human): NO ERROR, NO SUBSTANTIVE GAP; judged Theorems 1, 2 and
+Corollary 3 proved given the cited results and the quoted form of Yu's
+theorem. It confirmed the quotation against the LaTeX source of
+arXiv:2207.14492 (no hypothesis on p, none on independence; Yu's original
+is paywalled and was not read). It checked Lemma 5 on 33 classes outside
+the grid (56,930 states; largest rho 3.219 at t = 160), Lemma 6 on six
+other ranges, and simulated Lemma 7 on real digits (empirical Lambda
+2.0). Ten MINOR findings, all fixed (wording of two summary bullets;
+dependency list; "at least j ones"; the high states use ONE Hoeffding
+bound per s; the O(1) in the lineage theorem; one unjustified trivial
+step in Corollary 3; the label of the last sizes column; numeric
+inequalities that the note called checked are now asserted by the
+verifier, as is the first inequality of (4.1); which t the products
+belong to). Fixes not re-read.
+
+SIZES (do not oversell): J_t >= 48278 needs log t >= 3.93e6; eps_t < 1
+needs log t >= 3.2e10 (t has 1.4e10 decimal digits); Corollary 3 needs
+log t >= 4.7e11. No power saving. Depth at most about (log t)^(1/3).
+
+DO NOT CLAIM OR RETRY:
+- Not testable by any computation; the verifier checks counting lemmas.
+- The value of C_1 rests on a secondary quotation of Yu's theorem.
+- Nothing at depth proportional to t; verbatim for 3x-1; no orbit.
+
+THE "LEVELS" PICTURE (heuristic, worked out this session; explains why
+the rate is stuck at the Diophantine input):
+Along a lineage, r = (depth of the scan point) - (bottom of its run)
+equals H_p - H_* + O(1), where H_p is the walk's height and H_* a
+constant of the lineage. So in height coordinates every lineage is a
+horizontal LEVEL H_*, alive for a range of columns; its top rises with
+slope beta per column, so the walk can enter a lineage only through its
+top and leave only through its bottom or when the lineage dies (then the
+next column alternates and gives a bottom point). Each run is born as a
+run of length 1-2 at its top and grows by beta per column while 3 | q.
+The walk is silenced exactly while it is >= 2 above the nearest level
+below it. Heuristically levels are dense (every O(1) heights) and the
+gains happen every few steps (rate 2^(-0.07 t) observed). The only
+proved facts about the sparsity of levels are: subspace theorem (a
+lineage's height extent is <= eps*t; ineffective) and Yu (extent
+<= C_1 * depth * log t; only useful near the end of the corridor, one
+trial per multiplicative scale). A power saving would need: no run of
+length > t^(1/2 - delta) along the corridor, i.e.
+v_2(3^n q - h) <= a + t^(1/2-delta) for |q| ~ 2^a: far beyond known
+results. A purely probabilistic bound on stretch lengths does NOT work:
+after a bottom position the scan can land arbitrarily deep in a long
+run, and a random walk's longest excursion above a level is of order t.
+
+NEXT IDEAS:
+(a) Lean proofs of the ballot bounds and of the identity of Lemma 5
+    (short, elementary; Lean is not installed on this Mac).
+(b) A referee pass by a human on the five notes.
+(c) Any improvement of the rate needs new Diophantine input on runs of
+    h*3^(-n) (see the levels picture); do not look for it in the walk.
 
 
 2026-12-01 CLAUDE LANE, FOURTH MILESTONE (same session, same goal):
@@ -115,14 +231,9 @@ re-run did not finish: run verify-survivor-binary-continuation again
 (about 15 minutes on this Mac).
 
 NEXT IDEAS:
-(a) EFFECTIVE slow rate: replace Theorem 5 of the lineage note by Yu's
-    bound for linear forms in 2-adic logarithms (a run with bottom a has
-    top b <= C(h) a log n). Then a deep stretch covers depths within a
-    factor C log t, so the corridor between depths t^(1/2) and t needs
-    >= c log t / log log t stretches; with the bulk bound on
-    [S0, t-S0] (failure O(1/sqrt S0)) this should give an explicit
-    |F|/#G <= exp(-c log t / log log t) at every t. Not written; Yu's
-    constants are enormous.
+(a) EFFECTIVE slow rate from Yu's theorem: DONE, see the fifth
+    milestone above (the rate is exp(-(log t)^(1/3)/(30 log log t)), and
+    the argument had to be rearranged).
 (b) Uniformity in L up to L <= t looks available in Theorem 1 (the walk
     does not depend on L); Corollary 2 would still need rates.
 (c) A referee pass on the fixes; Lean proofs of the ballot bounds (the

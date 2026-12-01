@@ -3996,6 +3996,45 @@ found no error and no substantive gap. The depth is fixed, not proportional to `
 exponent of the survivor count is unchanged; the statements hold verbatim
 for `3x-1`; and no individual orbit is controlled.
 
+The same argument can be made
+[effective](docs/SURVIVOR-DECAY-EFFECTIVE.md). The subspace theorem was
+used for one thing, to bound the digit runs of `h*3^(-n)` along the
+corridor, and it gives no threshold. Yu's theorem on linear forms in
+p-adic logarithms bounds the same runs with explicit constants: the run
+with bottom `a` in column `n` is the statement that `3^n*q - h` is
+divisible by a high power of two for an integer `|q| <= 2^a`, and Yu's
+bound says that its top is below `C_1 * max(a, log2 h, 1) * log n`, with
+`C_1 = 1.17e11`, for every run and uniformly in `h`. This is weaker than
+the subspace bound when the bottom is large, so the argument has to be
+rearranged: a stretch of deep positions stays in one chain of runs with a
+common top, so it cannot lower the depth of the scan by more than the
+factor `C_1 * log t`; between depth `t/2` and depth `sqrt(t)` every
+survivor therefore has at least `log t / (3 log(C_1 log t))` positions
+that are a run bottom or next to one. The trials at those positions need
+a local law whose constant does not blow up with the class, and the
+count of completions gives one: the ratio of the two counts after a zero
+equals the expected number of leading ones of a uniform completion, and
+the ballot bounds make that at most a polynomial in the class offset.
+With an explicit bound for the walk leaving the bulk on the long range,
+the coefficients of the main classes are bounded explicitly, uniformly
+over odd frequencies up to `2^sqrt(t)` and depths up to `sqrt(t)`;
+`E_t(h;L)` is at most `exp(-(log t)^(1/3)/(30 log log t))` for large
+`t`; and the count of starts that survive `L` steps past the horizon
+matches the density prediction at every length for depths up to about
+`(log t)^(1/3)/(210 log log t)`.
+
+These are effective statements and nothing more. The first length at
+which the bound for `E_t` is below one has about `1.4e10` decimal
+digits, there is no power saving, and no computation can test the
+theorems; the native verifier checks the new counting lemmas on finite
+ranges only, where the true constants are small (a zero has probability
+at least 0.258 where the lemma proves 1/67). The value of `C_1` rests on
+Yu's theorem as quoted by Gherga and Siksek; the original was not
+consulted. An independent model referee checked every step and found no
+error and no substantive gap. The depth is still far from proportional to `t`, the
+statements hold verbatim for `3x-1`, and no individual orbit is
+controlled.
+
 ## Reproduction
 
 ```sh
@@ -4169,6 +4208,7 @@ cargo run --release --locked --bin verify-survivor-count-most-lengths
 cargo run --release --locked --bin verify-digit-run-lineages
 cargo run --release --locked --bin verify-survivor-ballot-bounds
 cargo run --release --locked --bin verify-survivor-decay-every-length
+cargo run --release --locked --bin verify-survivor-decay-effective
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

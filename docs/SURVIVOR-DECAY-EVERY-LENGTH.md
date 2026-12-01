@@ -506,6 +506,11 @@ The proof gives no rate: \(t\) must exceed the threshold of Lemma 12,
 which comes from the subspace theorem. Everything else is explicit. With
 an effective bound for the length of the runs of \(h3^{-n}\) along the
 corridor, the same argument would give an explicit rate.
+(**Update, 2026-12-01:** [the effective note](SURVIVOR-DECAY-EFFECTIVE.md)
+does this with Yu's theorem on linear forms in p-adic logarithms. The
+bound on runs it gives is weaker, so the argument is rearranged, and
+Lemma 7 is replaced by a local law with a polynomial constant. The
+resulting bounds are explicit and astronomically weak.)
 
 ## 6. Certified data
 
@@ -594,7 +599,8 @@ Probabilities are rounded down to three decimals.
 
 - Theorem 1 and Corollary 2 are ineffective. The threshold of Lemma 12
   comes from the p-adic subspace theorem, so no length is known from which
-  any stated accuracy holds, and no rate.
+  any stated accuracy holds, and no rate. (The effective note cited at
+  the end of Section 5 gives explicit bounds by another input.)
 - The proof is qualitative, and its constants are far from practical:
   for \(R=0\) the trial probability \(p_*\) of Section 5 is about
   \(10^{-9}\). Its regime is far beyond computation: at length 300 the

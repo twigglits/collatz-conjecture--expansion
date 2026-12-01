@@ -165,12 +165,12 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "fa2ed5fe4e407b0a14ea9044c2515db931345e483b905046de0918026ac5cc49",
+    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "b7e3e69f677c2e02ed67a527790551690a70885b4fa41091afd714502f0789e3",
     "results/survivor-decay-every-length/finite-checks.json": "d9146111801fc0ac2288c25f62365e3ccdd2cc7c78097f367a22e031551a62f4",
     "src/bin/verify-survivor-decay-every-length.rs": "bcc01b7f66845db1e9346fc9afe67e2e2e5c5b90f4023f1664fd1e621bb2149c"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T06:14:35.637777+00:00",
+  "verified_at_utc": "2026-12-01T08:28:26.730230+00:00",
   "written_claims": [
     "Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"
   ]
