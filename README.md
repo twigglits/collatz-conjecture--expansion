@@ -203,17 +203,17 @@ Performance timings are explicitly identified as empirical measurements.
 | `lean/BoundedStandardCycle.lean` | Direct convergence certificate through one million, kernel checker soundness, and triviality of any cycle with a checked small state |
 | `CollatzCycleSeparation.lean` | Kernel-checked local replacement cancellation, numerator injectivity, and repeated-block edit exclusions |
 | `src/` / `CollatzSearchCertsRust.lean` | Rust structured large-integer search, parallel workers, and independent Lean replay |
-| `search_counterexample.py` / `CollatzSearchCerts.lean` | Python reference implementation and baseline certificates retained for independent comparison |
-| `bench/compare.py` | Reproducible output comparison and Python/Rust timing, with raw results in `results/rust_benchmark.json` |
+| `CollatzSearchCerts.lean` / `results/counterexample_search.json` | Baseline certificates and results written by the Python reference implementation `search_counterexample.py`, kept for comparison. The Python program was removed on 2026-12-01 after the Rust search was shown once more to give the same values (`results/rust-port-validation/value-parity-2026-12-01.json`) |
+| `results/rust_benchmark.json` | Raw results of the Python/Rust output comparison and timing. The driver `bench/compare.py` was removed together with the Python reference |
 | `COLLATZ-EXPANSION.md` / `.pdf` | Working paper (typeset via pandoc → pdflatex): machine-verified structure of f(x)=ax+c — theorems, certificates, drift law, cycle-equation mechanism |
 | `collatz.cu` | CUDA sweep engine: cycle inventory (Brent) + mass orbit classification for `f(x)=ax+c` variants |
 | `universal.cu` | CUDA verifier for the sharpened universal-cycle laws: rigidity grid (2.7e11 pairs), fixed-point census vs. the divisor law, universal-family catalog (all odd a < 2^24), scaling-identity fuzz |
 | `CollatzTheory.lean` | General theorems, kernel-only proofs (parity reduction, scaling conjugacy, gcd absorption, universal cycle for a = 2^k−1 **and its converse**: master formula F(c) = odd(a+1)·c, one-step cycle law, orbit transport) |
 | `CollatzCerts.lean` | Generated certificates: 89 cycle proofs (`decide`) + 38 range-classification proofs (`native_decide`) |
 | `CollatzFrontier.lean` | Frontier theorems, kernel-only: Böhm–Sontacchi cycle equation proved for **all** parameters (was: verified on 89 instances) + the forced drift bound 2^H > a^k for every cycle; repulsion (dual of absorption); coset confinement of orbits in c·⟨2⟩ mod a; finite Terras descent with certified good-residue densities (86.84% of classes mod 2^20) |
-| `src/bin/analyze.rs` / `analyze.py` | Rust GPU-output analysis and retained Python reference; exact signed cycle equations and Lean certificate generation |
-| `src/bin/verify-universal.rs` / `verify_universal.py` | Rust universal-family verifier and Python reference: catalog re-iteration, law set-equality, 350-digit stress instances |
-| `src/bin/verify-frontier.rs` / `verify_frontier.py` | Rust frontier verifier and Python reference: formula fuzz, cycle equations, and direct good-residue counts |
+| `src/bin/analyze.rs` | Rust GPU-output analysis (it replaced `analyze.py`, with the same results; reference outputs of the Python program are kept in `tests/fixtures/analyze-python-reference/`); exact signed cycle equations and Lean certificate generation |
+| `src/bin/verify-universal.rs` | Rust universal-family verifier (it replaced `verify_universal.py`, with the same results): catalog re-iteration, law set-equality, 350-digit stress instances |
+| `src/bin/verify-frontier.rs` | Rust frontier verifier (it replaced `verify_frontier.py`, with the same results): formula fuzz, cycle equations, and direct good-residue counts |
 | `src/residue.rs` / `src/bin/residue-sieve.rs` | Adaptive whole-class descent search with checked arithmetic, work limits, and independent Lean count verification |
 | `results/` | Raw sweep JSON, summary tables, logs |
 

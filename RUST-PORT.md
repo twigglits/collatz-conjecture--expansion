@@ -4,10 +4,14 @@ The current counterexample search is implemented in Rust. It generates the same
 1,257 starts as the Python reference, traces them with arbitrary-precision
 integers, writes the same result fields, and generates independent Lean
 certificates. Rust replacements also cover the three generalized-family Python
-analysis scripts. Python sources remain independent references and benchmark
-inputs; the Rust executables do not invoke Python.
+analysis scripts. The four Python sources and the comparison driver
+`bench/compare.py` were removed on 2026-12-01, on the owner's decision that
+equal result values are enough for these four; the last comparison is recorded in
+[`results/rust-port-validation/value-parity-2026-12-01.json`](results/rust-port-validation/value-parity-2026-12-01.json),
+and the sources remain in the git history. The Rust executables do not invoke
+Python, and the text below describes the comparisons as they were made.
 
-| Python reference | Rust executable | Purpose |
+| Python reference (removed) | Rust executable | Purpose |
 |---|---|---|
 | `search_counterexample.py` | `collatz-search` | Structured arbitrary-precision counterexample search and Lean replay |
 | `analyze.py` | `analyze` | CUDA sample rechecks, cycle identities, inventory tables, and Lean generation |
@@ -64,10 +68,11 @@ target/release/collatz-search --threads 8 --verify-lean
 
 # Search timing only; leaves result artifacts untouched.
 target/release/collatz-search --bench 5
-
-# Reproduce the Python/Rust comparison (one warmup, five retained samples).
-python3 bench/compare.py --repeats 5 --threads 8
 ```
+
+The Python/Rust comparison was made with `python3 bench/compare.py --repeats 5
+--threads 8` (one warmup, five retained samples). That driver was removed with
+the Python reference; its results are in `results/rust_benchmark.json`.
 
 Use a release build for speed. The default search outputs, under the project directory,
 are `CollatzSearchCertsRust.lean`, `results/counterexample_search_rust.json`, and,
@@ -76,8 +81,9 @@ paths with `--certificate FILE` and `--output-dir DIR`; relative paths are
 resolved from the invocation directory. `--fuel N` sets the ordinary-step limit
 per start, with 300,000 as the default. An exhausted limit remains unresolved.
 
-The Python baseline is retained for independent comparisons and for the benchmark
-driver. A Rust search can run without Lean installed; `--verify-lean` requires
+The outputs of the Python baseline (`results/counterexample_search.json`,
+`CollatzSearchCerts.lean`) are retained for comparison; the Python program is
+not. A Rust search can run without Lean installed; `--verify-lean` requires
 the pinned Lean toolchain. The project now pins Lean 4.33.1; the original
 benchmark and verification records retain their historical versions. The Rust
 verifiers embed `lean-toolchain` when built, so rebuilding after a pin change
@@ -174,7 +180,8 @@ of the repeated search benchmark above.
 - The complete suite passes 45 tests. The separate Lean integration test also
   passes at depths 0, 1, and 8; it is opt-in because it requires Lean.
   Formatting and Clippy with warnings denied pass. The analysis parity test
-  requires Python; the production executables do not.
+  required Python at that time; it now compares with outputs of the Python
+  program that are recorded in `tests/fixtures/analyze-python-reference/`.
 - CLI regression checks reject an unsuccessful Lean run and unfinished proofs,
   including a successful exit that reports `sorryAx` or a `sorry` warning.
   These checks inspect Lean's output, so certificate filenames do not cause
@@ -195,7 +202,6 @@ cargo test --locked
 cargo test --locked --test residue_cli -- --ignored
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
-python3 bench/compare.py --check-only
 ```
 
 The source is organized into [`src/search.rs`](src/search.rs) for exact arithmetic,

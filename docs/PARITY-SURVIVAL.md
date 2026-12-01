@@ -143,7 +143,7 @@ and does not itself supply these quantitative constants.
 
 ## 5. Verification and the remaining target
 
-Run `python3 verify_parity_survival.py`. It performs fresh sequential
+Run `cargo run --release --locked --bin verify-parity-survival`. It performs fresh sequential
 Lean builds, replays complete finite residue windows, checks both
 integer growth envelopes and their parity bounds on surviving prefixes,
 and tests the endpoint certificate separately from all-prefix credit.

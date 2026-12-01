@@ -126,10 +126,21 @@ left (122 without a Rust file, 6 with one but blocked).
   and push the work" (done, see the top of this block); "same values is
   enough" (for the four original ports analyze.py, verify_universal.py,
   verify_frontier.py, search_counterexample.py: they may be removed on
-  equality of the result values, without byte-identical output; NOT YET
-  DONE when this was written, and bench/compare.py and the unit test in
-  src/bin/analyze.rs that runs analyze.py have to be dealt with); "Only
+  equality of the result values, without byte-identical output); "Only
   the Python files are meant to go" (.cu, .sh and logs stay).
+- BATCH 5, AFTER THE PUSH, UNCOMMITTED (…-batch-5.json): the four
+  original ports and bench/compare.py are removed (123 Python files
+  left: 121 without a Rust file, and verify_uniform_inverse_branching.py
+  and verify_record_residue_second_order.py with one). Value comparison
+  made fresh in a private copy and recorded in
+  results/rust-port-validation/value-parity-2026-12-01.json. The test in
+  src/bin/analyze.rs that ran analyze.py now reads reference outputs of
+  that program in tests/fixtures/analyze-python-reference/. README,
+  RUST-PORT.md, REPORT.md and COLLATZ-EXPANSION.md give the Rust
+  commands. CLAUDE.md and AGENTS.md still list the four pairs as examples
+  of the rule; they are Jean's files and were left alone.
+- numpy is not installed on this Mac, so verify_profinite_ergodicity.py
+  cannot run here (ask Jean before installing anything).
 - STILL OPEN, FOR JEAN: whether to fan out the remaining ports to
   parallel agents (cost, rough: 70k to 150k tokens per file) or continue
   a few per session (the default until Jean says); the stale-pin lane

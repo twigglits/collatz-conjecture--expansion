@@ -1,0 +1,62 @@
+{
+ "date_utc": "2026-12-01T22:31:57.395398+00:00",
+ "what": "Fifth batch: the four original Python programs that the Rust port of 2026 replaced, and the driver that compared them with the Rust search. Removed on the owner's decision of 2026-12-01, \"same values is enough\": for these four, equality of the result values is accepted in place of identical output.",
+ "git": {
+  "head_at_removal": "69a77b36ba6f3c7a2d736f747b45d751d65449be",
+  "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+  "recover_with": "git show 69a77b36ba6f3c7a2d736f747b45d751d65449be:<file>",
+  "removal_is_from_the_working_tree_only": true
+ },
+ "checks_before_removal": "A fresh comparison of the result values in a private copy of the repository (results/rust-port-validation/value-parity-2026-12-01.json). No remaining Python file imports any of the five (bench/compare.py loaded search_counterexample.py and is removed with it). The one Rust test that ran analyze.py now reads recorded outputs of that program. The documents that gave python3 commands for them give the Rust commands.",
+ "removed": [
+  {
+   "python": "search_counterexample.py",
+   "python_bytes": 14856,
+   "python_sha256": "ab453f04c2d82063df96f16bc91d3f09298e3c82d965757f86023579f003c129",
+   "rust_pair": "src/main.rs"
+  },
+  {
+   "python": "analyze.py",
+   "python_bytes": 7888,
+   "python_sha256": "711fc32ecb918c5d9b52d3b2eeaa2fc9ce56c5cae711280b9952e290bfece693",
+   "rust_pair": "src/bin/analyze.rs"
+  },
+  {
+   "python": "verify_universal.py",
+   "python_bytes": 7704,
+   "python_sha256": "584e2beaedb514364e5b21bf50ef8fa046264a5eaa092405c792253bcec0e4fb",
+   "rust_pair": "src/bin/verify-universal.rs"
+  },
+  {
+   "python": "verify_frontier.py",
+   "python_bytes": 7316,
+   "python_sha256": "62b6266f68a398af679573fa6bad651bce0939fa12afd46e4faca6f9821f513f",
+   "rust_pair": "src/bin/verify-frontier.rs"
+  },
+  {
+   "python": "bench/compare.py",
+   "python_bytes": 17443,
+   "python_sha256": "71c21aa7ce807059b17fc30cdc9b615bc496cffd165944d5ba0e682bc8c8b451",
+   "rust_pair": null
+  }
+ ],
+ "bench_compare_py": "It had no Rust pair and gets none: its work was to compare the Python search with the Rust search and to time both, which has no meaning without the Python search. Its last run is part of the comparison record, and its earlier results stay in results/rust_benchmark.json.",
+ "value_comparison_record": "results/rust-port-validation/value-parity-2026-12-01.json",
+ "value_comparison_record_sha256": "8b46778a06082374bb9ff356e8f793dd9e772970301a6c00af1d6630842f3c1b",
+ "references_switched": [
+  "README.md",
+  "RUST-PORT.md",
+  "REPORT.md",
+  "COLLATZ-EXPANSION.md",
+  "src/bin/analyze.rs (the test)",
+  "tests/fixtures/analyze-python-reference/ (new)"
+ ],
+ "mentions_left_as_history": [
+  "results/rust-port-validation/validation.json, results/rust-port-validation/final/validation.json, results/rust_benchmark.json, results/rust_worker_scaling.json and results/rust-port-validation/python-search-parity.log: records of the comparisons of 2026-11; they pin the digests of the removed Python sources",
+  "CollatzCerts.lean, CollatzSearchCerts.lean and results/frontier_summary.md: files that the Python programs wrote; their header lines name the scripts",
+  "doc comments in src/ that say which Python script a Rust program replaced",
+  "CLAUDE.md and AGENTS.md: the pairing rule lists the four pairs as examples; these are the owner's instruction files and were not changed",
+  "COLLATZ-EXPANSION.pdf: not regenerated",
+  "MEMORY*.md and the session transcript"
+ ]
+}

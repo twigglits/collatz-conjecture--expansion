@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-01T22:43:40.481171+00:00",
+  "pair": {
+    "python": "verify_mask_rank_arithmetic.py",
+    "rust": "src/bin/verify-mask-rank-arithmetic.rs",
+    "rust_binary": "verify-mask-rank-arithmetic",
+    "shared_rust_module": "src/mask_replay.rs"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_mask_rank_arithmetic.py": "869eaa652bbedf0ebe108b4ed6823ad7af75f3933d252ec7b19a6f67d5d92b82",
+    "src/bin/verify-mask-rank-arithmetic.rs": "1520811b24c1af6a22de79b8f18ae026726be9466616cff05facbc6043348d72",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_mask_rank_arithmetic.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.322,
+      "stdout_bytes": 2140,
+      "stdout_sha256": "cb681616ee08da937e05a24e76397a18cf2655376bbb3a619bf871fc1ee61b78",
+      "stdout_sha256_with_seconds_masked": "70a376310574ffc02887a368affdac06dafe026c11e88a471bb76ded11d276ac",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-mask-rank-arithmetic"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.881,
+      "stdout_bytes": 2133,
+      "stdout_sha256": "85b9d55d7c8bf2d002323c20286c88d4b2169bb711d7d887541dd72bb0580806",
+      "stdout_sha256_with_seconds_masked": "70a376310574ffc02887a368affdac06dafe026c11e88a471bb76ded11d276ac",
+      "stderr_bytes": 0
+    },
+    "rust_through_cargo": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-rank-arithmetic"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.893,
+      "stdout_bytes": 2133,
+      "stdout_sha256": "c97d391c378635aefacd366d7a5e1cedfebb631d7d6da3173ae87dad5e0dd417",
+      "stdout_sha256_with_seconds_masked": "70a376310574ffc02887a368affdac06dafe026c11e88a471bb76ded11d276ac",
+      "stderr_bytes": "the messages of cargo only"
+    }
+  },
+  "comparison": "The three outputs and the archived output of the original Python run (results/mask-rank-arithmetic/python-replay.json) are equal byte for byte after the value of the one field seconds is replaced by the token <EXCLUDED>.",
+  "excluded_fields": [
+    {
+      "stream": "stdout",
+      "field": "seconds",
+      "reason": "Elapsed wall-clock time of the run. It differs on every run, occurs exactly once, at top level, and is the only difference."
+    }
+  ],
+  "files_written_by_either_program": [],
+  "prepared_by": "The Rust file was written and first compared in a private copy of the repository by a separate model agent; this record is from the repetition in the repository."
+}

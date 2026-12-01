@@ -4232,7 +4232,7 @@ mkdir -p /tmp/collatz-mask-rank
 lean -o /tmp/collatz-mask-rank/CollatzCycleCriterion.olean CollatzCycleCriterion.lean
 LEAN_PATH=/tmp/collatz-mask-rank lean -o /tmp/collatz-mask-rank/CycleLocalLifts.olean lean/CycleLocalLifts.lean
 LEAN_PATH=/tmp/collatz-mask-rank lean lean/MaskRankArithmetic.lean
-python3 verify_mask_rank_arithmetic.py
+cargo run --release --locked --bin verify-mask-rank-arithmetic
 # Exact first-passage comparisons and finite predecessor checks:
 python3 verify_predecessor_flow.py
 python3 verify_uniform_predecessor_approximation.py

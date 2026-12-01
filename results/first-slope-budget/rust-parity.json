@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-01T22:39:37.293294+00:00",
+  "pair": {
+    "python": "verify_first_slope_budget.py",
+    "rust": "src/bin/verify-first-slope-budget.rs",
+    "rust_binary": "verify-first-slope-budget"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_first_slope_budget.py": "4fc579b6b0862ae46441699431d73c97142875c55a34c27431de5006d8c15fc2",
+    "src/bin/verify-first-slope-budget.rs": "56b7cdf8479258832669a534f00768e3d572acc6e14ff5ac1f6393f8a77859ca",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_first_slope_budget.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 14.5,
+      "stdout_bytes": 717,
+      "stdout_sha256": "b60022b34f6924267f94afbb8666cef23e55e3cda5f69017c9d2cc4db82b373e",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-first-slope-budget"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 27.6,
+      "stdout_bytes": 717,
+      "stdout_sha256": "b60022b34f6924267f94afbb8666cef23e55e3cda5f69017c9d2cc4db82b373e",
+      "stderr": "the messages of cargo only"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "files_written_by_both": {
+    "CoalescenceDescent.log": {
+      "python_sha256": "4051d1afe7cb472f05a44e57eaa994bb6e98d577cce9a135a44068ecce0c6b71",
+      "rust_sha256": "4051d1afe7cb472f05a44e57eaa994bb6e98d577cce9a135a44068ecce0c6b71",
+      "equal_byte_for_byte": true
+    },
+    "CoalescenceEnvelope.log": {
+      "python_sha256": "916a42f72fc7161bbe0dd8717a91c55ac9f63058dc367b180d59aca3f79bfd2a",
+      "rust_sha256": "916a42f72fc7161bbe0dd8717a91c55ac9f63058dc367b180d59aca3f79bfd2a",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CollatzGrowth.log": {
+      "python_sha256": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",
+      "rust_sha256": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",
+      "equal_byte_for_byte": true
+    },
+    "FirstSlopeBudget.log": {
+      "python_sha256": "b7bc14047bdd867748c842230fc8f293ce29bfdc088bf8b1d1b47cd0c54e39ec",
+      "rust_sha256": "b7bc14047bdd867748c842230fc8f293ce29bfdc088bf8b1d1b47cd0c54e39ec",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "fe39474a08b94f9c9e494a5bf09a65c654ff021e5e6b9a15344b4d0ea262ebca",
+      "rust_sha256": "fe39474a08b94f9c9e494a5bf09a65c654ff021e5e6b9a15344b4d0ea262ebca",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "257c37815d72c6b24256cbb8243d243ce8cffb1b7256e8cd9fbaa7122a8d7f39",
+      "rust_sha256": "86f9d6c275dc6a722b3dc8266fda61468bbb8f1bb23000abab95ed5d7a482fe6",
+      "equal_byte_for_byte": false
+    }
+  },
+  "verification_json": "The two files have the same number of lines and differ only in the lines counted below.",
+  "excluded_lines_in_verification_json": {
+    "timestamp": 1,
+    "temp_path": 6,
+    "own_source": 1
+  },
+  "excluded_fields": [
+    {
+      "field": "verified_at_utc",
+      "reason": "time of the run"
+    },
+    {
+      "field": "the path of the temporary directory inside commands[].command",
+      "reason": "a temporary path, different in every run (prefix collatz-first-slope-budget-)"
+    },
+    {
+      "field": "the entry for the program's own source under sha256",
+      "reason": "the key verify_first_slope_budget.py with its digest is replaced, in the same position, by the key src/bin/verify-first-slope-budget.rs with its digest"
+    }
+  ],
+  "run_order": "Both programs were run in the repository, the Python first and the Rust second; the files of the Rust run are the ones left in results/first-slope-budget.",
+  "prepared_by": "The Rust file was written and first compared in a private copy of the repository by a separate model agent; this record is from the repetition in the repository."
+}

@@ -12,7 +12,8 @@
     "CollatzCycleCriterion.lean": "88f9f7ef4177107e560d859524fa28c40c8289aa7b5cff39c1b647dbbe3351e6",
     "lean/CycleLocalLifts.lean": "c6191b9a3098b1fe3813d987cd60a3f09519582dd91476b17bc8339451e0605f",
     "lean/MaskRankArithmetic.lean": "6e7964ce35876fc2630ecc9542de245b76bb745aca4d35d0240bd338f72a91c1",
-    "verify_mask_rank_arithmetic.py": "869eaa652bbedf0ebe108b4ed6823ad7af75f3933d252ec7b19a6f67d5d92b82"
+    "src/bin/verify-mask-rank-arithmetic.rs": "1520811b24c1af6a22de79b8f18ae026726be9466616cff05facbc6043348d72",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
   },
   "written_document_sha256": {
     "docs/MASK-RANK-ARITHMETIC.md": "0ab91af4792b4ad08b3e49a296aaf6a3bdecb057fc639c99b22a3bed0a1fd451",
@@ -67,13 +68,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_mask_rank_arithmetic.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-rank-arithmetic"
       ],
       "exit_code": 0,
-      "seconds": 1.503676717999042,
-      "log": "results/mask-rank-arithmetic/python-replay.json",
-      "log_sha256": "fc201af9ad24cecdcd24290a5bea2d8a077b2837b38a1af3d06ee70e0225f2e5",
+      "seconds": 0.455752084,
+      "log": "results/mask-rank-arithmetic/rust-replay.json",
+      "log_sha256": "c97d391c378635aefacd366d7a5e1cedfebb631d7d6da3173ae87dad5e0dd417",
       "all_exact_checks_passed": true
     }
   ],
@@ -86,8 +91,9 @@
     "results/mask-rank-arithmetic/CollatzCycleCriterion.log": "88bbade2faeb94f73d3e50b2104d2db23b694f3135224279d17faa723fd7b484",
     "results/mask-rank-arithmetic/CycleLocalLifts.log": "0683228247a99a1e57430cd4d4131c6403cc547416c4e8ee394b38e807dbb51f",
     "results/mask-rank-arithmetic/MaskRankArithmetic.log": "1a96568bc1690264a085e5191adf9d1fc32ff07cbd834c94e39056149fea5a16",
-    "results/mask-rank-arithmetic/commands.json": "c0bcd0ada8cc6fe224e0a6748e2159a8ccbf6c50d9bd4584ae1f0772b380b122",
-    "results/mask-rank-arithmetic/python-replay.json": "fc201af9ad24cecdcd24290a5bea2d8a077b2837b38a1af3d06ee70e0225f2e5"
+    "results/mask-rank-arithmetic/commands.json": "0eee24afb1efed64db00450d2d344a5d504950e1c997eb9ff27785b3980ce2b2",
+    "results/mask-rank-arithmetic/python-replay.json": "fc201af9ad24cecdcd24290a5bea2d8a077b2837b38a1af3d06ee70e0225f2e5",
+    "results/mask-rank-arithmetic/rust-replay.json": "c97d391c378635aefacd366d7a5e1cedfebb631d7d6da3173ae87dad5e0dd417"
   },
   "independent_python_replay": {
     "all_exact_checks_passed": true,
@@ -266,5 +272,33 @@
       "Aperiodic divergence and the full positive-integer Collatz conjecture."
     ]
   },
-  "all_checks_passed": true
+  "all_checks_passed": true,
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T22:43:40.481171+00:00",
+    "what": "The Python program of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record and in commands.json now name the Rust sources, the Rust command and the output of the Rust run of this date; the digest of commands.json, which was changed for this, is updated; the other entries are the record of the original date. The digests under written_document_sha256 are those of the original date and are not re-pinned.",
+    "removed_python_sha256": {
+      "verify_mask_rank_arithmetic.py": "869eaa652bbedf0ebe108b4ed6823ad7af75f3933d252ec7b19a6f67d5d92b82"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-mask-rank-arithmetic.rs": "1520811b24c1af6a22de79b8f18ae026726be9466616cff05facbc6043348d72",
+      "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-mask-rank-arithmetic"
+    ],
+    "rust_output": "results/mask-rank-arithmetic/rust-replay.json",
+    "rust_output_sha256": "c97d391c378635aefacd366d7a5e1cedfebb631d7d6da3173ae87dad5e0dd417",
+    "archived_python_output": "results/mask-rank-arithmetic/python-replay.json",
+    "archived_python_output_sha256": "fc201af9ad24cecdcd24290a5bea2d8a077b2837b38a1af3d06ee70e0225f2e5",
+    "comparison": "The output of the Python program, the output of the Rust program and the archived Python output are equal byte for byte after the value of the one field \"seconds\" (elapsed time) is replaced by a fixed token.",
+    "the_section_independent_python_replay": "It is kept as written: it repeats values of the archived Python output, which the Rust output has too.",
+    "parity_record": "results/mask-rank-arithmetic/rust-parity.json",
+    "parity_record_sha256": "4a3d55493df7e7db2b50868979e181dd152b1d47afe84e1bd83c170f984224bb",
+    "digest_of_this_record_before_the_change": "82ac0fca2e930d3a99da2be2e3f25c1376d4ee58e8d62cbde2ecb9744d14634d"
+  }
 }

@@ -46,13 +46,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_mask_rank_arithmetic.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-rank-arithmetic"
       ],
       "exit_code": 0,
-      "seconds": 1.503676717999042,
-      "log": "results/mask-rank-arithmetic/python-replay.json",
-      "log_sha256": "fc201af9ad24cecdcd24290a5bea2d8a077b2837b38a1af3d06ee70e0225f2e5",
+      "seconds": 0.455752084,
+      "log": "results/mask-rank-arithmetic/rust-replay.json",
+      "log_sha256": "c97d391c378635aefacd366d7a5e1cedfebb631d7d6da3173ae87dad5e0dd417",
       "all_exact_checks_passed": true
     }
   ]

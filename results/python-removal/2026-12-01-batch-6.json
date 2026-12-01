@@ -1,0 +1,199 @@
+{
+ "date_utc": "2026-12-01T22:44:06.967392+00:00",
+ "what": "Sixth batch: Rust pairs for three more verifiers whose records no other record depends on, written by separate model agents in private copies of the repository and compared again in the repository.",
+ "git": {
+  "head_at_removal": "69a77b36ba6f3c7a2d736f747b45d751d65449be",
+  "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+  "recover_with": "git show 69a77b36ba6f3c7a2d736f747b45d751d65449be:<file>",
+  "removal_is_from_the_working_tree_only": true
+ },
+ "checks_before_removal": "Each file tracked and unmodified at HEAD; no remaining Python file imports it; fresh comparison in the repository (Python first, then Rust). For the two verifiers that write records: stdout equal byte for byte, every written file equal byte for byte except verification.json, which has the same number of lines and differs only in the time, in the path of the temporary directory and in the entry for the program's own source; the record left in the repository is the one of the Rust run. For verify_mask_rank_arithmetic.py, which only prints: stdout equal byte for byte apart from the value of the field seconds, and equal in the same sense to the archived output of the original run; its hand-written record and commands.json name the Rust program. No other record names the record of any of the three lanes (cargo run --release --locked --bin record-dependencies).",
+ "removed": [
+  {
+   "python": "verify_first_slope_budget.py",
+   "python_bytes": 7227,
+   "python_sha256": "4fc579b6b0862ae46441699431d73c97142875c55a34c27431de5006d8c15fc2",
+   "rust_pair": "src/bin/verify-first-slope-budget.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-first-slope-budget.rs": "56b7cdf8479258832669a534f00768e3d572acc6e14ff5ac1f6393f8a77859ca"
+   },
+   "parity_record": "results/first-slope-budget/rust-parity.json",
+   "parity_record_sha256": "0d1551d5fae9c34bdff6ba868e3ecb4a2ed043ccf71bbff83a85b44ac31bf3d6",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_first_slope_budget.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-first-slope-budget"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 717,
+    "stdout_equal_byte_for_byte": true,
+    "files_written": [
+     "CoalescenceDescent.log",
+     "CoalescenceEnvelope.log",
+     "CollatzAffine.log",
+     "CollatzContradiction.log",
+     "CollatzGrowth.log",
+     "FirstSlopeBudget.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "CoalescenceDescent.log",
+     "CoalescenceEnvelope.log",
+     "CollatzAffine.log",
+     "CollatzContradiction.log",
+     "CollatzGrowth.log",
+     "FirstSlopeBudget.log",
+     "replay.json"
+    ],
+    "verification_json_lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 6,
+     "own_source": 1
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/first-slope-budget/verification.json",
+   "manifest_sha256": "86f9d6c275dc6a722b3dc8266fda61468bbb8f1bb23000abab95ed5d7a482fe6",
+   "rust_program_run_again_after_the_documents_were_switched": false,
+   "references_switched": [
+    "APERIODIC-ATTEMPT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md"
+   ],
+   "other_mentions": []
+  },
+  {
+   "python": "verify_parity_survival.py",
+   "python_bytes": 11698,
+   "python_sha256": "82a2e8e68b9a85cf00fc25ba7ebeefe9891f296eb544c411b17f648a8a823c1c",
+   "rust_pair": "src/bin/verify-parity-survival.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-parity-survival.rs": "cfa5e925b8a43dfbad42fd6ebfddaeea5c2ba5bf7c9fa21d7217b582e1bdcc57"
+   },
+   "parity_record": "results/parity-survival/rust-parity.json",
+   "parity_record_sha256": "8f2a2ca4536bbfa213ca8aaf0b1e4da193a329aa21049679bcfb3541acbff3e5",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_parity_survival.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-parity-survival"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 520,
+    "stdout_equal_byte_for_byte": true,
+    "files_written": [
+     "CoalescenceGrades.log",
+     "CollatzContradiction.log",
+     "CollatzPacking.log",
+     "EqualWeightFibres.log",
+     "FinitePathPacking.log",
+     "FirstPassagePacking.log",
+     "ParitySurvival.log",
+     "WeightedSurvivors.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "CoalescenceGrades.log",
+     "CollatzContradiction.log",
+     "CollatzPacking.log",
+     "EqualWeightFibres.log",
+     "FinitePathPacking.log",
+     "FirstPassagePacking.log",
+     "ParitySurvival.log",
+     "WeightedSurvivors.log",
+     "replay.json"
+    ],
+    "verification_json_lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 8,
+     "own_source": 1
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/parity-survival/verification.json",
+   "manifest_sha256": "ed2246e167c8d60908b6c109552b4a270146693788084af213afbd6cec69b7a8",
+   "rust_program_run_again_after_the_documents_were_switched": true,
+   "references_switched": [
+    "docs/PARITY-SURVIVAL.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md"
+   ],
+   "other_mentions": []
+  },
+  {
+   "python": "verify_mask_rank_arithmetic.py",
+   "python_bytes": 10173,
+   "python_sha256": "869eaa652bbedf0ebe108b4ed6823ad7af75f3933d252ec7b19a6f67d5d92b82",
+   "rust_pair": "src/bin/verify-mask-rank-arithmetic.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-mask-rank-arithmetic.rs": "1520811b24c1af6a22de79b8f18ae026726be9466616cff05facbc6043348d72",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+   },
+   "parity_record": "results/mask-rank-arithmetic/rust-parity.json",
+   "parity_record_sha256": "4a3d55493df7e7db2b50868979e181dd152b1d47afe84e1bd83c170f984224bb",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_mask_rank_arithmetic.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-mask-rank-arithmetic"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes_python": 2140,
+    "stdout_bytes_rust": 2133,
+    "files_written": [],
+    "excluded_fields": [
+     "seconds (elapsed time; one top-level line)"
+    ],
+    "stdout_equal_after_the_exclusion": true,
+    "equal_to_archived_replay_after_the_exclusion": "results/mask-rank-arithmetic/python-replay.json"
+   },
+   "references_switched": [
+    "results/mask-rank-arithmetic/verification.json",
+    "results/mask-rank-arithmetic/commands.json",
+    "ATTEMPT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md",
+    "the note python_verifier_replaced inside the record"
+   ],
+   "other_mentions": []
+  }
+ ],
+ "excluded_from_every_comparison": "In verification.json: the value of verified_at_utc; the path of the temporary directory in the Lean commands; the entry for the program's own source under sha256 (key and digest). In the output of the print-only program: the value of seconds. Nothing else."
+}

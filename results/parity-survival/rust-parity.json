@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-01T22:40:50.090521+00:00",
+  "pair": {
+    "python": "verify_parity_survival.py",
+    "rust": "src/bin/verify-parity-survival.rs",
+    "rust_binary": "verify-parity-survival"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_parity_survival.py": "82a2e8e68b9a85cf00fc25ba7ebeefe9891f296eb544c411b17f648a8a823c1c",
+    "src/bin/verify-parity-survival.rs": "cfa5e925b8a43dfbad42fd6ebfddaeea5c2ba5bf7c9fa21d7217b582e1bdcc57",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_parity_survival.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 29.4,
+      "stdout_bytes": 520,
+      "stdout_sha256": "967edfa6a1f60f07751e80e95fa602c053ed6f37faa303708e2969e7f26050a9",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-parity-survival"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 27.1,
+      "stdout_bytes": 520,
+      "stdout_sha256": "967edfa6a1f60f07751e80e95fa602c053ed6f37faa303708e2969e7f26050a9",
+      "stderr": "the messages of cargo only"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "files_written_by_both": {
+    "CoalescenceGrades.log": {
+      "python_sha256": "292f8e2c885a1dc5412b947320b3dad0216fe1d646bc936dc021dd00a084bc88",
+      "rust_sha256": "292f8e2c885a1dc5412b947320b3dad0216fe1d646bc936dc021dd00a084bc88",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "EqualWeightFibres.log": {
+      "python_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "rust_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "equal_byte_for_byte": true
+    },
+    "FinitePathPacking.log": {
+      "python_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "rust_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "equal_byte_for_byte": true
+    },
+    "FirstPassagePacking.log": {
+      "python_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "rust_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "equal_byte_for_byte": true
+    },
+    "ParitySurvival.log": {
+      "python_sha256": "79d01e9b077c61fc64d6546a340a2654fb2ae5afae54980153a5b3a25c4d849f",
+      "rust_sha256": "79d01e9b077c61fc64d6546a340a2654fb2ae5afae54980153a5b3a25c4d849f",
+      "equal_byte_for_byte": true
+    },
+    "WeightedSurvivors.log": {
+      "python_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "rust_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "667ad1506363fb94c82c46ec8c56b1ae9c184e3d222b5af45f7c7980ed61c942",
+      "rust_sha256": "667ad1506363fb94c82c46ec8c56b1ae9c184e3d222b5af45f7c7980ed61c942",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "fbc1f4c727a97f6d0209efbce631d6679cb9784c021ecd25a93f460fdc60aa97",
+      "rust_sha256": "b7a604907702ee16e19033159bb626d42cc176aac6401395af6d6c6e0ed3097b",
+      "equal_byte_for_byte": false
+    }
+  },
+  "verification_json": "The two files have the same number of lines and differ only in the lines counted below.",
+  "excluded_lines_in_verification_json": {
+    "timestamp": 1,
+    "temp_path": 8,
+    "own_source": 1
+  },
+  "excluded_fields": [
+    {
+      "field": "verified_at_utc",
+      "reason": "time of the run"
+    },
+    {
+      "field": "the path of the temporary directory inside commands[].command",
+      "reason": "a temporary path, different in every run (prefix collatz-parity-survival-)"
+    },
+    {
+      "field": "the entry for the program's own source under sha256",
+      "reason": "the key verify_parity_survival.py with its digest is replaced, in the same position, by the key src/bin/verify-parity-survival.rs with its digest"
+    }
+  ],
+  "run_order": "Both programs were run in the repository, the Python first and the Rust second; the files of the Rust run are the ones left in results/parity-survival.",
+  "prepared_by": "The Rust file was written and first compared in a private copy of the repository by a separate model agent; this record is from the repetition in the repository."
+}

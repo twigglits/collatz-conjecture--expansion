@@ -2331,7 +2331,7 @@ the descent theorem is applied to them. This verifies descent before
 any half crossing. In contrast, n=27 really descends at k=59 but
 fails (24.2)'s sufficient budget; that example is also kernel checked.
 
-[The independent replay](verify_first_slope_budget.py) checks the prefix
+[The independent replay](src/bin/verify-first-slope-budget.rs) checks the prefix
 inequality at every tested time for starts 1..32768 and for 969 prescribed
 first-drop instances through k=512. The latter use prefix counts
 `ceil(t log_3 2)` followed by a final even crossing, construct the unique

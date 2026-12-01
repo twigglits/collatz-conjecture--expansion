@@ -138,11 +138,11 @@ A second engine, [`universal.cu`](universal.cu), verifies the §4.1 theorems at 
 - **S3 — universal-family catalog.** Every odd $a<2^{24}$: is $1$ periodic under $F_{a,1}$? (§6.1.)
 - **S4 — identity fuzz.** $2^{33}$ pseudorandom instances of $F_{a,\,de}(du)=d\,F_{a,e}(u)$ ($d,e$ odd, $a,u$ arbitrary): zero violations.
 
-[`verify_universal.py`](verify_universal.py) then re-derives every S1–S4 claim in exact big-integer arithmetic (V1–V8): set-level equality of the census with the law, exact re-iteration of the whole catalog with the $n_0=1$ cycle equation, and stress instances of the formula, rigidity, transport, and one-step law at $80$–$350$-digit parameters. All pass (`results/universal_verify.log`).
+`verify_universal.py` (since replaced by [`src/bin/verify-universal.rs`](src/bin/verify-universal.rs), with the same results) then re-derives every S1–S4 claim in exact big-integer arithmetic (V1–V8): set-level equality of the census with the law, exact re-iteration of the whole catalog with the $n_0=1$ cycle equation, and stress instances of the formula, rigidity, transport, and one-step law at $80$–$350$-digit parameters. All pass (`results/universal_verify.log`).
 
 ### 5.2 Exact-arithmetic cross-checks
 
-`analyze.py` re-runs, in Python big-integer arithmetic (no windows, no overflow), every sampled orbit that left the u64 window or exhausted fuel. Fuel-outs: zero across all variants. **Every sampled window-escapee of the $a\le3$ systems reconverges** — e.g. $n=3{,}735{,}036{,}913$ under $3x+15$ exits the $2^{62}$ window and returns to the cycle with minimum $57$. The script further asserts the literature anchors ($3x+1\Rightarrow\{1\}$; $3x-1\Rightarrow\{1,5,17\}$; $5x+1\Rightarrow\{1,13,17\}$; $3x+5\supseteq\{1,5,19,23\}$), the scaling identities of Theorem 2 on the data ($\mathrm{mins}(3,15)=3\cdot\mathrm{mins}(3,5)$ elementwise, etc.), and the cycle equation of §7 exactly on all $89$ cycles.
+`analyze.py` (since replaced by [`src/bin/analyze.rs`](src/bin/analyze.rs), with the same results) re-runs, in big-integer arithmetic (no windows, no overflow), every sampled orbit that left the u64 window or exhausted fuel. Fuel-outs: zero across all variants. **Every sampled window-escapee of the $a\le3$ systems reconverges** — e.g. $n=3{,}735{,}036{,}913$ under $3x+15$ exits the $2^{62}$ window and returns to the cycle with minimum $57$. The script further asserts the literature anchors ($3x+1\Rightarrow\{1\}$; $3x-1\Rightarrow\{1,5,17\}$; $5x+1\Rightarrow\{1,13,17\}$; $3x+5\supseteq\{1,5,19,23\}$), the scaling identities of Theorem 2 on the data ($\mathrm{mins}(3,15)=3\cdot\mathrm{mins}(3,5)$ elementwise, etc.), and the cycle equation of §7 exactly on all $89$ cycles.
 
 ### 5.3 Lean certificates
 
@@ -289,13 +289,13 @@ The conjecture therefore remains unresolved by this study. The structural theore
 ```text
 nvcc -O3 -gencode arch=compute_90,code=compute_90 collatz.cu -o collatz_gpu
 ./collatz_gpu > results/raw.jsonl        # ~10 s on an RTX 5090
-python3 analyze.py                       # exact rechecks + asserts + generates CollatzCerts.lean
+cargo run --release --locked --bin analyze   # exact rechecks + asserts; certificates under results/analyze-rust/ (was: python3 analyze.py)
 lean CollatzTheory.lean                  # general theorems incl. §4.1 (Lean 4.31.0, no dependencies)
 lean CollatzCerts.lean                   # 127 certificates (~6 min, native_decide)
 
 nvcc -O3 -gencode arch=compute_90,code=compute_90 universal.cu -o universal_gpu
 ./universal_gpu > results/universal.jsonl   # S1-S4 theorem verification, ~2 s
-python3 verify_universal.py                 # exact-arithmetic layer V1-V8 + catalog summary
+cargo run --release --locked --bin verify-universal   # exact-arithmetic layer V1-V8 + catalog summary (was: python3 verify_universal.py)
 ```
 
 Hardware: NVIDIA RTX 5090 (32 GB), driver 595.71.05 (CUDA 13.2), `nvcc` 12.0 via PTX JIT. All raw output, logs, and the generated certificate file are committed alongside this paper.
