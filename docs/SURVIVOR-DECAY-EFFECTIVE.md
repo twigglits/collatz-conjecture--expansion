@@ -32,8 +32,16 @@ Corollary 4 were added after that review and checked by a second
 independent model referee with its own exact computation. It found both
 proved, one false sentence in the limits section and four minor points;
 all are corrected here.
-Nothing here is kernel checked. The positive-integer Collatz conjecture
-remains unresolved.
+One step is kernel checked: an integer form of Lemma 5 is proved in
+Lean 4 (`zero_law` in
+[`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean),
+core Lean only; see the end of Section 3). That file is checked by the
+verifier of the ballot note, not by the verifier of this note. A further
+independent model referee compared the Lean statements with this section
+and with its own exact count, and found that the file proves Lemma 5 in
+the integer form described here; its count confirmed the lemma at every
+state with \(a\ge1\) and \(H\ge\eta+2\) of every class of length at
+most 90. The positive-integer Collatz conjecture remains unresolved.
 
 The decay note proved that the Fourier coefficients of the binary
 continuation of coefficient survivors tend to zero at every length, for a
@@ -288,6 +296,49 @@ otherwise. Since \(\sum_{i\ge1}(2/3)^i=2\) and \(\sum_{i\ge1}i(2/3)^i=6\),
  \rho\le j_0+1+3\sum_{i\ge1}(1+q+j_0+i)(2/3)^i=j_0+1+6(1+q+j_0)+18
  =\rho_0(q).\qquad\square
 \]
+
+*Lemma 5 in Lean.* [`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean)
+proves the lemma in integers, by the argument above. Write \(S=s+1\) for
+the length after the first letter, and let the state \((S,k)\) have
+\(a'+1\) ones and \(z'\) zeros left, so that \(a=a'+1\), \(z=z'+1\) and
+\(n'=a'+1+z'\). With `NC S k n a` the number of completions from
+\((S,k)\) with \(n\) letters, \(a\) of them ones, the theorem `zero_law`
+says: if
+\[
+ 2^{S+n'}<3^{k+a}<2^{S+n'+q},\qquad 2\cdot3^{a}<2^{n'},\qquad
+ (3(1+q))^q\,2^{j_0}\le3^{j_0},
+\]
+then
+\[
+ \texttt{NC}\ S\ (k+1)\ n'\ a'\ \le\ (7j_0+6q+25)\cdot\texttt{NC}\ S\ k\ n'\ (a'+1).
+\]
+The two numbers are \(N(s+1,k+1)\) and \(N(s+1,k)\), so this is
+\(\rho\le7j_0+6q+25\). The first two inequalities say that the end
+height \(\eta\) is positive and less than \(q\); the third says
+\(\theta'>1\), that is \(H>\eta+2\), which is \(H\ge\eta+2\) because
+\(\theta'\) is irrational for \(a\ge1\); the fourth says
+\((3(1+q))^q\le(3/2)^{j_0}\). With \(q=\lceil\eta\rceil\) and
+\(j_0=j_0(q)\) the bound is \(\rho_0(q)\). The Lean statement holds for
+every \(q\) and \(j_0\) that satisfy the inequalities. It has no
+hypothesis saying that \((s,k)\) is a state: for \(S\ge1\) that follows
+from the other hypotheses, and for \(S=0\), which corresponds to no
+\(s\), the statement holds as well but is not a case of the lemma. It is
+the inequality between the two counts, without a division: it does not
+say that \(N(s+1,k)>0\), which the written proof takes from Lemma D6
+before it forms \(\rho\). The steps are the same: the recursion by the first letter (`NC_succ_zero`,
+`NC_succ_succ`); the identity behind (3.1), which sorts the completions
+from a state by their number of leading ones (`leading_ones`), and
+\(\pi_j\le1\) (`NC_ones_le`); the two bounds of Lemma D6
+(`completions_lower`, `completions_upper`); the two estimates for
+binomial coefficients (`choose_up_pow`, `choose_ratio_pow`); inequality
+(3.2) in the form \(3^jN(s+1+j,k+j)\le3(1+j+q)(3(1+q))^q\,2^jN(s+1,k)\)
+(`tail_bound`); and the sum. Two differences: Lean proves (3.2) for
+every \(j\le a\), since its form of Lemma D6 does not need a one to be
+left, so it does not treat \(j=a\) separately and obtains
+\(7j_0+6q+24\), which it weakens to the constant of the lemma; and the
+reading of \(\rho\le\rho_0\) as a probability, the description of
+\(\rho\) as an expected number of leading ones, and the translation of
+the hypotheses into heights are not formalised.
 
 Lemma D7 had the constant \(14(4+q)(1+\eta)(3(1+q))^q\) in place of
 \(\rho_0(q)\), which is exponential in \(q\); here
@@ -740,6 +791,9 @@ as floating point.
   possible arrangement of runs. On the grid of Section 7 runs are far
   shorter than Lemma 4 allows, and the walk meets a bottom point every
   few steps; no proof of that is known.
+- Only Lemma 5 has a kernel proof, in an integer form. Lemma 4, which
+  is the application of Yu's theorem, Lemmas 6 to 8, the pairing
+  inequality and the proofs of the theorems are written mathematics.
 - The value of \(C_1\) depends on a theorem quoted from a secondary
   source. With a different admissible constant in Lemma 4, every
   statement holds with that constant in place of \(C_1\).
@@ -774,4 +828,7 @@ It writes `results/survivor-decay-effective/finite-checks.json` and
 `verification.json`, which pins the SHA-256 digests of this note, of the
 verifier and of the finite checks. `--checks-only PATH` writes the finite
 checks only, and `--quick PATH` does the same on a small grid. There is no
-Python in this milestone.
+Python in this milestone. The Lean proof of Lemma 5 is checked by
+`cargo run --release --locked --bin verify-survivor-ballot-bounds`; see
+Section 6 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md) for what that
+check is.

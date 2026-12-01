@@ -729,7 +729,7 @@ fn main() {
             "The illustration of sizes"],
         "written_claims": ["Theorems 1 and 2, Corollaries 3 and 4 and Lemmas 4 to 8 of the note in general"],
         "external_dependencies": ["K. Yu's theorem on linear forms in p-adic logarithms, as quoted in the note from Gherga and Siksek", "Robbins' bounds for binomial coefficients", "Hoeffding's inequality for sampling without replacement", "docs/SURVIVOR-DECAY-EVERY-LENGTH.md, docs/DIGIT-RUN-LINEAGES.md, docs/SURVIVOR-BALLOT-BOUNDS.md, docs/SURVIVOR-COUNT-MOST-LENGTHS.md, docs/SURVIVOR-BINARY-CONTINUATION.md"],
-        "not_kernel_formalized": ["All of the above"],
+        "not_kernel_formalized": ["All of the above, with one exception that this program does not check: an integer form of Lemma 5 is the theorem zero_law of lean/SurvivorBallotBounds.lean, which is checked by the verifier of the ballot note"],
         "not_checked_by_this_computation": ["Lemma 4 (it is an application of Yu's theorem)", "Lemma 7 and Theorems 1 and 2 at any length: their first nontrivial lengths are far beyond computation"],
         "not_proved": ["Any power saving", "Any statement at a depth proportional to t", "Any statement about individual Collatz trajectories, cycles or divergence"],
         "commands": ["cargo run --release --locked --bin verify-survivor-decay-effective"],

@@ -325,7 +325,7 @@
     "Lemma 7 and Theorems 1 and 2 at any length: their first nontrivial lengths are far beyond computation"
   ],
   "not_kernel_formalized": [
-    "All of the above"
+    "All of the above, with one exception that this program does not check: an integer form of Lemma 5 is the theorem zero_law of lean/SurvivorBallotBounds.lean, which is checked by the verifier of the ballot note"
   ],
   "not_proved": [
     "Any power saving",
@@ -333,12 +333,12 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EFFECTIVE.md": "849c8a6476b80d0e27fbe60a196ad6d7a52cec2eff6b45b4963fecfb67178ded",
+    "docs/SURVIVOR-DECAY-EFFECTIVE.md": "db5f5a0a68546a883081e38a681e35317962ced0f4fedeba29f643e3c4db6034",
     "results/survivor-decay-effective/finite-checks.json": "88bd7f1320c3f3fb87d38bdef014cfad1214cda560f08aa4dadc28caed0d3b47",
-    "src/bin/verify-survivor-decay-effective.rs": "c871a8741bf9a1748a636adc71b52cc08171ab182a40d45da9ef056380fdf5c4"
+    "src/bin/verify-survivor-decay-effective.rs": "9fcb433bbd8fb29f809e76a0756d4728807523bf4273c8d1d894d7b4e141f43f"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T10:45:05.840471+00:00",
+  "verified_at_utc": "2026-12-01T12:31:18.889447+00:00",
   "written_claims": [
     "Theorems 1 and 2, Corollaries 3 and 4 and Lemmas 4 to 8 of the note in general"
   ]

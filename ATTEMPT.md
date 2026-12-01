@@ -3977,19 +3977,38 @@ then reorganised around one general statement, the cycle lemma for a
 periodic walk in natural-number weights with one up-step ratio `p/q` and
 period ratio `Q/P`, and the same bounds now also hold in Lean for the
 walk read backwards, which is the case of the general-step theorem that
-the decay argument uses. The corollaries and the version for arbitrary
-real steps are not formalised.
+the decay argument uses. A further referee read that version and found
+the general lemma and the backwards-walk bounds correctly described. On
+top of them the file now proves the two-sided bounds for the completions
+of a survivor path (Lemma 6 of the decay note): reading a completion
+from its end with the letters exchanged places the number of completions
+between two counts for the walk read backwards. A fourth referee found
+that this part proves Lemma 6 as described. Finally the file proves the
+zero law of the effective note (Lemma 5 there) in integers: the state
+with one more one has at most `7 j0 + 6 q + 25` times as many completions
+as its neighbour, by sorting completions by their number of leading
+ones, bounding the tail with Lemma 6 and two estimates for binomial
+coefficients, and summing a geometric series. A fifth referee found
+that this part proves Lemma 5 as described, with its own exact count at
+every qualifying state of every class of length at most 90. Last, the
+file proves the survivor count of every length within a constant factor:
+with `K` the least integer with `2^s < 3^K`,
+`C(s,K) <= s*#G_s <= 30*C(s,K)` for all `s >= 1`. That is Corollary 4 of
+the ballot note with 30 in place of the 97 of the written proof; it has
+not been read by a referee. Corollaries 2 and 3 and the version for
+arbitrary real steps are not formalised.
 
-The Rust verifier runs Lean on the file. Two referees each built hostile
-Lean files that an earlier version of that check accepted, so the check
-is now tied to one file and is described as such: it accepts only the
-version whose digest is written in the verifier, applies static checks
-to the source, compiles a copy followed by its own commands, compares
-each statement (also printed with every implicit argument) with the one
-on record, allows only the three standard axioms, and has the kernel
-evaluate small counts against its own. It is not a defence against an
-arbitrary hostile Lean file, and what the formal statements mean rests
-on reading the definitions.
+The Rust verifier runs Lean on the file. Five referees each built
+hostile Lean files that passed the checks of the time, so the check is
+tied to one file and is described as such: it accepts only the version
+whose digest is written in the verifier, applies checks to the text of
+the source, compiles a copy followed by its own commands, compares each
+statement (also printed with every implicit argument) with the one on
+record, allows only the three standard axioms, and has the kernel
+evaluate small counts against its own. The referees' hostile files are
+kept in `tests/lean-hostile`, and the tests check that each is rejected.
+It is not a defence against an arbitrary hostile Lean file, and what the
+formal statements mean rests on reading the definitions.
 
 A second, smaller kernel proof covers the first local law of the survivor
 walk used in the decay argument below:
@@ -4265,6 +4284,7 @@ cargo run --release --locked --bin verify-digit-run-lineages
 cargo run --release --locked --bin verify-survivor-ballot-bounds
 lean lean/SurvivorBallotBounds.lean
 lean lean/SurvivorLocalLaw.lean
+cargo test --release --locked --lib lean_kernel
 cargo run --release --locked --bin verify-survivor-decay-every-length
 cargo run --release --locked --bin verify-survivor-decay-effective
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse

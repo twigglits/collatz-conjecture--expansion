@@ -22,21 +22,25 @@ recomputed the lemmas and tables with its own code. It found no error and
 no substantive gap, and judged Theorem 1 and Corollary 2 proved by the
 text given the cited results; its seven minor findings are fixed in this
 version, which it has not re-read.
-Two steps are kernel checked, both added after that referee's reading.
+Three steps are kernel checked, all added after that referee's reading.
 Part 1 of Lemma 7 is proved in Lean 4 for all states
-([`lean/SurvivorLocalLaw.lean`](../lean/SurvivorLocalLaw.lean)), and
-Theorem 5 is proved for the two walks that are used, the survivor walk
-and the walk read backwards
-([`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean));
-both files use core Lean only, no `sorry`, no native evaluation, and the
-axioms `propext`, `Classical.choice` and `Quot.sound`. A further
-independent model referee compared the definitions and statements of the
-first file with this note and with its own brute force and found that it
-proves part 1 of Lemma 7 as described. The same referee constructed
-hostile Lean files that the program checking Lean's output accepted; the
-check is now stricter and is described in Section 8 as what it is, a
-check of one recorded file. Nothing else in this note is kernel checked.
-The positive-integer Collatz conjecture remains unresolved.
+([`lean/SurvivorLocalLaw.lean`](../lean/SurvivorLocalLaw.lean)); Theorem 5
+is proved for the two walks that are used, the survivor walk and the
+walk read backwards; and Lemma 6 is proved from it
+([`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean)).
+Part 2 of Lemma 7 is kernel checked only in the form of the effective
+note, with the constant of that note (`zero_law` in the second file).
+Both files use core Lean only, no `sorry`, no native evaluation, and no
+axioms other than `propext`, `Classical.choice` and `Quot.sound`. Four
+further independent model referees compared the definitions and
+statements of these Lean proofs with the notes and with their own brute
+force, one part each, and found that they prove part 1 of Lemma 7, the
+two cases of Theorem 5, Lemma 6 and the zero law of the effective note
+as described. The referees also constructed hostile Lean files that
+passed the checks which the program reading Lean's output then had; that
+program is described in Section 8 as what it is, a check of one recorded
+file. Nothing else in this note is kernel checked. The positive-integer
+Collatz conjecture remains unresolved.
 
 The continuation note and the survivor-count note proved that the Fourier
 coefficients of the binary continuation of coefficient survivors are
@@ -244,7 +248,9 @@ integers: the heights are replaced by natural-number weights, and for the
 walk read backwards the condition on a prefix with \(a'\) letters U and
 \(b'\) letters D is \(3^{b'}<2^{a'+b'}\) and \(m\) is given by
 \(2^{m-1}3^B<2^{A+B}<2^m3^B\). In that file a one is the letter U and a
-zero the letter D.
+zero the letter D. The Lean statements hold for every \(m\) with these
+inequalities; that such an \(m\) exists, is unique and equals
+\(\lceil A-B(\beta-1)\rceil\) is not formalised.
 
 **States.** Fix a class \((t,K)\) with end height
 \(\eta=K\beta-t>0\), and put \(q=\lceil\eta\rceil\). A *state* is a pair
@@ -280,6 +286,49 @@ and \(a\) letters D all of whose prefix heights are positive: the first
 \(q+\theta=(q-\eta)+H>0\), because \(H\ge0\) and \(q>\eta\), \(\eta\)
 being irrational. Theorem 5 bounds their number, and
 \(\lceil\theta+q\rceil=\lceil\theta\rceil+q\). \(\square\)
+
+*Lemma 6 in Lean.* [`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean)
+proves the two bounds in integers, by the argument above. `Comp s k c`
+is the description of a completion by prefixes, `NC s k n a` is the
+number of completions from \((s,k)\) with \(n\) letters, \(a\) of them
+ones, and `GR A B` is the number of words with \(A\) ones and \(B\) zeros
+all of whose nonempty prefixes, of length \(i\) with \(b\) zeros, have
+\(3^b<2^i\); in that file a one is the letter U. With \(n=a+z\) it proves
+\[
+ \texttt{GR}\ z\ a\le\texttt{NC}\ s\ k\ n\ a\ \text{ if }2^{s+n}<3^{k+a},
+ \qquad
+ \texttt{NC}\ s\ k\ n\ a\le\texttt{GR}\ (z+q)\ a\ \text{ if }2^s\le3^k
+ \text{ and }3^{k+a}<2^{s+n+q}
+\]
+(`GR_le_NC`, `NC_le_GR`): the words with all prefix heights positive are
+among the reversed completions, and putting \(q\) letters U in front is
+an injection. With the two cases of Theorem 5 this gives
+\[
+ m\tbinom na\le n\,\texttt{NC}\ s\ k\ n\ a\quad
+ \text{if }n>0,\ 2^{s+n}<3^{k+a},\ m\ge1,\ 2^{m-1}3^a<2^n,
+\]
+\[
+ (z+q+1)\,\texttt{NC}\ s\ k\ n\ a\le m\tbinom{n+q}a\quad
+ \text{if }2^s\le3^k,\ 3^{k+a}<2^{s+n+q},\ 2^{n+q}<2^m3^a
+\]
+(`completions_lower`, `completions_upper`). Here \(2^{s+n}<3^{k+a}\) says
+that the end height \(\eta\) is positive, \(2^s\le3^k\) that \(H\ge0\),
+\(3^{k+a}<2^{s+n+q}\) that \(q>\eta\), \(2^{m-1}3^a<2^n\) that
+\(m-1<\theta\), and \(2^{n+q}<2^m3^a\) that \(\theta+q<m\). So the first
+line with \(m=\lceil\theta\rceil\) is the lower bound of the lemma and the
+second with \(q=\lceil\eta\rceil\) and \(m=\lceil\theta\rceil+q\) is the
+upper bound; that these ceilings satisfy the inequalities is not
+formalised. They do under the hypotheses of the lemma. The Lean
+statements do not assume \(a\ge1\); for \(a=0\) the number \(\theta\) is
+an integer, \(m=\lceil\theta\rceil+q\) does not satisfy
+\(2^{n+q}<2^m3^a\), and the upper bound of the lemma would be false, so
+the hypothesis \(a\ge1\) of the lemma is needed for its formula. The
+numbers `NC s k n a` and the numbers `N s k n a` of the other Lean file
+count the same words, by `comp_iff` of that file. This comparison across
+two files is not kernel checked. Each of the two is evaluated by the
+kernel on small states and compared with a native count, by the verifier
+that checks its file: two programs and two sets of states, described in
+Section 6.
 
 **Lemma 7 (local laws).** Let \((s,k)\) be a state with \(N(s,k)>0\),
 \(a\ge1\), and take a uniformly distributed completion.
@@ -336,6 +385,14 @@ Applied to the two states reached from \((s,k)\) by a zero and by a one,
 this gives \(aN_0\le zN_1\) for the numbers \(N_0,N_1\) of completions
 that begin with a zero and with a one, hence
 \(a\,N(s,k)\le n\,N_1\) (`one_probability`), which is part 1.
+
+*Part 2 in Lean.* Part 2 is not formalised with the constant
+\(C(\eta)\). Lemma 5 of [the effective note](SURVIVOR-DECAY-EFFECTIVE.md)
+has the hypotheses \(a\ge1\) and \(H\ge\eta+2\) of part 2, without
+\(N(s,k)>0\), which follows from them, and has the constant
+\(\rho_0(q)\) of that note in place of \(C(\eta)\); it is proved in Lean
+in integer form (`zero_law` in `lean/SurvivorBallotBounds.lean`), as
+described there.
 
 **Lemma 8 (the walk stays in the bulk).** Fix \(R\ge0\) and
 \(H_0\ge1\). Let \(\mu\) be the uniform measure on \(G_{t,K}\) with
@@ -613,9 +670,24 @@ Probabilities are rounded down to three decimals.
   `lean/SurvivorLocalLaw.lean` as described in Section 8: the statements
   of its seven root theorems are the recorded ones, they depend on no
   axiom other than `propext`, `Classical.choice` and `Quot.sound`, and
-  the Lean kernel evaluates the completion counts at the 82 states
-  \((s,k)\), \(k\le K\), of the classes \((t,K)=(8,6)\) and \((9,7)\) to
-  the values that the verifier computes itself.
+  the Lean kernel evaluates 82 completion counts `N s k (t-s) (K-k)` to
+  the values that the verifier computes itself: one for each of the two
+  classes \((t,K)=(8,6)\) and \((9,7)\) and each state \((s,k)\) of that
+  class in the sense of Section 3, that is \(0\le s\le t\) and
+  \((s,k)=(0,0)\) or \(3^k>2^s\), with \(0\le k\le K\) and
+  \(K-k\le t-s\); 36 for the first class and 46 for the second. Such a
+  pair may have \(k>s\), and then no survivor path passes through it.
+  (The state \((9,6)\) of the class \((9,7)\) is left out by the last
+  condition: it has one more one to place and no letter left.)
+- **Theorem 5 for the two walks, and Lemma 6, kernel proofs.** These are
+  in `lean/SurvivorBallotBounds.lean`, which is checked by the verifier
+  of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md) and pinned in
+  [its record](../results/survivor-ballot-bounds/verification.json), not
+  by the verifier of this note. There the Lean kernel evaluates 383
+  completion counts `NC s k (t-s) (K-k)`, one for each class \((t,K)\)
+  with \(1\le t\le8\), \(0\le K\le t\) and \(2^t<3^K\) and each pair
+  \((s,k)\) given by the same conditions, against a native count of that
+  verifier.
 - **Lemma 9.** For the sixteen odd \(h\le31\), \(n\le512\) and 1024
   digits: the digits of \(Y_{n+1}\) alternate on the whole range of each of
   the 2,799,031 runs of \(Y_n\) whose number is not divisible by three.
@@ -656,8 +728,11 @@ Probabilities are rounded down to three decimals.
   directly, not from the proof.
 - The depth \(L\) is fixed. The collision criterion needs a depth
   proportional to \(t\), and the survivor exponent is not improved.
-- Only part 1 of Lemma 7 and the two cases of Theorem 5 that are used
-  have kernel proofs. The pairing inequality, the other counting lemmas,
+- Only part 1 of Lemma 7, the two cases of Theorem 5 that are used, and
+  Lemma 6 have kernel proofs, in integer forms whose translation into the
+  statements with logarithms is not formalised. Part 2 of Lemma 7 has a
+  kernel proof only in the form of the effective note, with another
+  constant. The pairing inequality, the other counting lemmas,
   the lemmas on digits and the probabilistic argument are written
   mathematics.
 - The verifier's check of a Lean file is a check of one recorded file. It
@@ -676,9 +751,9 @@ cargo run --release --locked --bin verify-survivor-decay-every-length
 lean lean/SurvivorLocalLaw.lean
 ```
 
-The first command takes about seven seconds on ten cores and about
-240 MB of memory: two seconds for the finite checks and the rest for
-Lean. It writes `results/survivor-decay-every-length/finite-checks.json`,
+The first command takes between three and seven seconds on ten cores
+and about 240 MB of memory: about two seconds for the finite checks and
+the rest for Lean. It writes `results/survivor-decay-every-length/finite-checks.json`,
 `axioms.txt` (the output of Lean) and `verification.json`, which pins the
 SHA-256 digests of this note, of the verifier, of the Lean file, of the
 shared program `src/lean_kernel.rs` that checks it, of `axioms.txt` and
@@ -691,23 +766,25 @@ milestone.
 **What the check of the Lean file is.** It is the check described in
 Section 6 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md), by the same
 program. Lean lets a file change notation, instances, printing and the
-meaning of commands, so no inspection of the compiler's output is a
-defence against an arbitrary hostile file; a referee constructed four
-such files that an earlier version of this check accepted. The check is
-therefore tied to one file: the verifier accepts only the version of
+meaning of commands, so no inspection of the text or of the compiler's
+output is a defence against an arbitrary hostile file; five referees
+constructed such files, each passing the checks of the time. The check
+is therefore tied to one file: the verifier accepts only the version of
 `lean/SurvivorLocalLaw.lean` whose SHA-256 digest is written in its
 source. For that file it confirms that `lean` is the version named in
-`lean-toolchain`; that the source passes the static checks (no string,
-quoted name, `#` command, attribute or forbidden word outside comments,
-`Decidable` instances only, one namespace block); that a temporary copy
-followed by the verifier's own `#check`, `#check` with `pp.all` and
-`#print axioms` commands compiles and prints nothing else; that each
-statement, and the digest of each statement printed with `pp.all`, is
-the recorded one; that no root theorem depends on an axiom other than
-`propext`, `Classical.choice` and `Quot.sound`; and that the Lean kernel
-evaluates the 82 completion counts to the verifier's own values. A
-changed Lean file is refused until its digest and statements are updated
-in the verifier; the option `--lean-constants` prints them for the file
-as it is. What the statements mean rests on the definitions
-`lones`, `Comp`, `wordsK` and `N` in the Lean file, which are short and
-are meant to be read.
+`lean-toolchain`; that the text passes the syntactic checks listed in
+that section (outside comments no string, quoted name, `#` command,
+attribute or forbidden word; the rule on the header of every
+`instance`; the word `Decidable` only applied to an argument; one
+namespace block); that a temporary copy followed by the verifier's own
+`#check`, `#check` with `pp.all` and `#print axioms` commands compiles
+and prints nothing else; that each statement, and the digest of each
+statement printed with `pp.all`, is the recorded one; that no root
+theorem depends on an axiom other than `propext`, `Classical.choice` and
+`Quot.sound`; and that the Lean kernel evaluates the 82 completion
+counts to the verifier's own values. A changed Lean file is refused
+until its digest and statements are updated in the verifier; the option
+`--lean-constants` prints them for the file as it is. What the
+statements mean rests on the definitions `lones`, `Comp`, `wordsK` and
+`N` in the Lean file and on its one instance declaration, which says
+that `Comp` is decidable; they are short and are meant to be read.

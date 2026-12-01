@@ -231,7 +231,8 @@
       "«",
       "»",
       "#",
-      "@["
+      "@[",
+      "native"
     ],
     "toolchain": "leanprover/lean4:v4.33.1",
     "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -279,7 +280,8 @@
       "irreducible",
       "private",
       "protected",
-      "noncomputable"
+      "noncomputable",
+      "abbrev"
     ]
   },
   "kernel_checked_claims": [
@@ -288,7 +290,9 @@
     "The completion counts at every state of the listed small classes, evaluated by the Lean kernel and equal to the values computed natively"
   ],
   "not_kernel_formalized": [
-    "Theorem 1, Corollary 2, Proposition 3, Lemma 4, Lemma 6, part 2 of Lemma 7, Lemmas 8 to 12 and Section 5; Theorem 5 only for the two walks used (in lean/SurvivorBallotBounds.lean)",
+    "Theorem 1, Corollary 2, Proposition 3, Lemma 4, part 2 of Lemma 7 with its constant C(eta), Lemmas 8 to 12 and Section 5",
+    "Theorem 5 for arbitrary real steps: only the two walks that are used are formalised, in lean/SurvivorBallotBounds.lean, which is checked by the verifier of the ballot note and not by this program; the same file has Lemma 6 in integer form",
+    "The translation of the integer statements of the Lean files into the statements of the note with logarithms and ceilings",
     "The correspondence between the Lean definitions and the note, which rests on reading the definitions",
     "The finite checks of this computation, which are native"
   ],
@@ -298,15 +302,15 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "03d0febc959ec0479e60d286d71f1a18f1b04aec741cac8c88d87550c79dfc15",
+    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "62bfb7e828665a30f39c10dc29dd6293fa67ece988508b0a81d86e6cf4a8d97d",
     "lean/SurvivorLocalLaw.lean": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
     "results/survivor-decay-every-length/axioms.txt": "37c4441cfe816e89e16bfceb445ae1db77208c90f5fe9a74383d739a64aaedd8",
     "results/survivor-decay-every-length/finite-checks.json": "d9146111801fc0ac2288c25f62365e3ccdd2cc7c78097f367a22e031551a62f4",
-    "src/bin/verify-survivor-decay-every-length.rs": "0253e4d8b09e3d6f271abd7cfce3cbde7dcc8410441d3e11ec1493cf9998c1fa",
-    "src/lean_kernel.rs": "048b77424e26676cbcc80642e6a79334ea234cf678ba4c946cde81775f54d8fd"
+    "src/bin/verify-survivor-decay-every-length.rs": "db7454b63852c61738891e53cefa4d9c694de7bd0ff96de91097b9028edde6c4",
+    "src/lean_kernel.rs": "5bfed7e9ba9ba408de1785c18ae64706ea8e01789803d3aebcf3ada70f2aee71"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T10:44:49.156597+00:00",
+  "verified_at_utc": "2026-12-01T12:31:23.827016+00:00",
   "written_claims": [
     "Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"
   ]

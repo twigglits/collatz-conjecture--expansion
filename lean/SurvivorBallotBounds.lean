@@ -1,8 +1,13 @@
 /-
   Two-sided ballot bounds for coefficient survivors: Theorem 1 of
-  docs/SURVIVOR-BALLOT-BOUNDS.md, in integers, and the same bounds for the
+  docs/SURVIVOR-BALLOT-BOUNDS.md, in integers; the same bounds for the
   walk read backwards (Theorem 5 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md for
-  the steps 1 and log2(3) - 1).
+  the steps 1 and log2(3) - 1); the bounds for the completions of a
+  survivor path that follow from them (Lemma 6 of that note); the zero
+  law for two neighbouring states (Lemma 5 of
+  docs/SURVIVOR-DECAY-EFFECTIVE.md); and the number of survivors of every
+  length up to the factor 30 (Corollary 4 of the first note, with a smaller
+  constant).
 
   A word is a list of bits. It is a coefficient survivor if every nonempty
   prefix, of length i with a ones, has 2^i < 3^a. `G s j` is the number of
@@ -31,9 +36,10 @@
   and the number of those whose rotation ends in a one is at most the
   corresponding bound (`goodRot1_upper`, `goodRot1_le`).
 
-  For the walk read backwards a one raises the height by one and a zero
-  lowers it by log2(3) - 1; a word is positive (`RSurv`) if every nonempty
-  prefix, of length i with b zeros, has 3^b < 2^i. The weight is
+  The walk read backwards is the survivor walk read from its end, with ones
+  and zeros exchanged: a one raises the height by one and a zero lowers it
+  by log2(3) - 1; a word is positive (`RSurv`) if every nonempty prefix, of
+  length i with b zeros, has 3^b < 2^i. The weight is
   2^i * 3^(N - b), p/q = 2 and Q/P = 2^(A+B) / 3^B. With `GR A B` the
   number of positive words with A ones and B zeros, and m such that
   2^(m-1) * 3^B < 2^(A+B) < 2^m * 3^B,
@@ -42,6 +48,50 @@
 
   (`rballot_lower`, `rballot_upper'`; for single words `goodRotR_lower`,
   `goodRotR1_upper`, `goodRotR_ge`, `goodRotR1_le`).
+
+  A completion from the state (s, k) is a word c such that, when a path of
+  length s with k ones is continued by c, the length s' and the number of
+  ones k' reached after each letter of c satisfy 2^s' < 3^k' (`Comp`; the
+  survivors are the completions from (0, 0), `comp_zero`). `NC s k n a` is
+  the number of completions from (s, k) with n letters, a of them ones.
+  Reading a completion backwards with the letters exchanged (`flipRev`)
+  gives, for completions with a ones and z zeros that end in a state
+  (s + a + z, k + a) with 2^(s+a+z) < 3^(k+a),
+
+      GR z a <= NC s k (a + z) a                       (`GR_le_NC`)
+
+  and, if 2^s <= 3^k and q is such that 3^(k+a) < 2^(s+a+z+q),
+
+      NC s k (a + z) a <= GR (z + q) a                 (`NC_le_GR`).
+
+  With the bounds for the walk read backwards these give
+  `completions_lower` and `completions_upper`.
+
+  The numbers NC satisfy the recursion by the first letter (`comp_cons`,
+  `NC_succ_zero`, `NC_succ_succ`). From a state from which a zero is
+  allowed, the completions are sorted by their number of leading ones
+  (`leading_ones`), and the completions from the state reached by j ones are
+  among the completions from the state itself (`NC_ones_le`). With the two
+  bounds for completions and two estimates for binomial coefficients
+  (`choose_up_pow`, `choose_ratio_pow`) the completions that begin with j
+  ones are at most 3 (1 + j + q) (3 (1 + q))^q (2/3)^j times all
+  completions (`tail_bound`), and summing over j gives the zero law
+  (`zero_law`): if the state (S, k) has a + 1 ones and z zeros left with
+  2 * 3^(a+1) < 2^(a+1+z), its class ends at a positive height below q, and
+  (3 (1 + q))^q <= (3/2)^j0, then
+
+      NC S (k + 1) (a + 1 + z) a <= (7 j0 + 6 q + 25) * NC S k (a + 1 + z) (a + 1).
+
+  `GT s` is the number of survivors of length s, summed over the number of
+  ones; it is the number of survivors among all words of length s
+  (`allWords`, `mem_allWords`, `nodup_allWords`, `GT_eq`). Let K be the least
+  K with 2^s < 3^K. The classes below K are empty (`G_eq_zero`). For the
+  class K + i the integer m of the upper ballot bound is at most 3 i + 3
+  (`m_le`), s is less than 8/5 of the number of ones (`five_lt_eight`) and
+  the binomial coefficient is at most (3/5)^i C(s, K) (`choose_decay`), which
+  gives `class_bound`; summing over i gives, for every s >= 1,
+
+      C(s, K) <= s * GT s <= 30 * C(s, K)              (`survivor_count`).
 
   Everything is kernel proved: no `sorry`, no native evaluation. The small
   numerical examples at the end are evaluated by the kernel (`decide`). The
@@ -1820,6 +1870,1277 @@ theorem rballot_upper' (A B m : Nat) (hpos : 3 ^ B < 2 ^ (A + B))
   rw [e3] at a1
   exact Nat.le_of_mul_le_mul_left a1 (by omega)
 
+/-! ## Completions of a survivor path, between two counts for the walk read backwards -/
+
+/-- `c` is a completion from the state `(s, k)`: when a path of length `s`
+    with `k` ones is continued by `c`, then after each letter of `c` the
+    length `s'` and the number of ones `k'` reached satisfy `2^s' < 3^k'`. -/
+def Comp (s k : Nat) (c : List Bool) : Prop :=
+  ∀ i, i < c.length → 2 ^ (s + i + 1) < 3 ^ (k + lones (c.take (i + 1)))
+
+instance (s k : Nat) (c : List Bool) : Decidable (Comp s k c) := by
+  unfold Comp; exact Nat.decidableBallLT _ _
+
+/-- The number of completions from `(s, k)` with `n` letters, `a` of them ones. -/
+def NC (s k n a : Nat) : Nat := (wordsK n a).countP (fun c => decide (Comp s k c))
+
+/-- The survivors are the completions from the empty path. -/
+theorem comp_zero (w : List Bool) : Comp 0 0 w ↔ Surv w := by
+  simp [Comp, Surv]
+
+/-- A word read backwards, with ones and zeros exchanged. -/
+def flipRev (c : List Bool) : List Bool := c.reverse.map (fun b => !b)
+
+theorem lones_reverse (l : List Bool) : lones l.reverse = lones l := by
+  induction l with
+  | nil => rfl
+  | cons x t ih =>
+    rw [List.reverse_cons, lones_append, ih]
+    simp only [lones]
+    omega
+
+theorem lzeros_reverse (l : List Bool) : lzeros l.reverse = lzeros l := by
+  induction l with
+  | nil => rfl
+  | cons x t ih =>
+    rw [List.reverse_cons, lzeros_append, ih]
+    simp only [lzeros]
+    omega
+
+theorem lzeros_map_not (l : List Bool) : lzeros (l.map (fun b => !b)) = lones l := by
+  induction l with
+  | nil => rfl
+  | cons x t ih =>
+    simp only [List.map_cons, lzeros, lones, ih]
+    cases x <;> simp
+
+theorem lones_map_not (l : List Bool) : lones (l.map (fun b => !b)) = lzeros l := by
+  induction l with
+  | nil => rfl
+  | cons x t ih =>
+    simp only [List.map_cons, lzeros, lones, ih]
+    cases x <;> simp
+
+theorem length_flipRev (c : List Bool) : (flipRev c).length = c.length := by
+  simp [flipRev]
+
+theorem flipRev_flipRev (c : List Bool) : flipRev (flipRev c) = c := by
+  simp [flipRev, List.map_reverse, Function.comp_def]
+
+theorem lones_flipRev (c : List Bool) : lones (flipRev c) = lzeros c := by
+  unfold flipRev
+  rw [lones_map_not, lzeros_reverse]
+
+/-- The zeros among the first `j` letters of `flipRev c` are the ones among
+    the last `j` letters of `c`. -/
+theorem lzeros_take_flipRev (c : List Bool) (j : Nat) :
+    lzeros ((flipRev c).take j) + lones (c.take (c.length - j)) = lones c := by
+  unfold flipRev
+  rw [← List.map_take, List.take_reverse, lzeros_map_not, lones_reverse]
+  have h := congrArg lones (List.take_append_drop (c.length - j) c)
+  rw [lones_append] at h
+  omega
+
+theorem flipRev_mem (n x y : Nat) (hxy : x + y = n) (c : List Bool) (h : c ∈ wordsK n x) :
+    flipRev c ∈ wordsK n y := by
+  obtain ⟨hl, hj⟩ := (mem_wordsK n x c).mp h
+  refine (mem_wordsK n y (flipRev c)).mpr ⟨by rw [length_flipRev, hl], ?_⟩
+  rw [lones_flipRev]
+  have := lzeros_add_lones c
+  omega
+
+/-- Reading backwards with the letters exchanged maps the words with `x` ones
+    and `y` zeros onto the words with `y` ones and `x` zeros. -/
+theorem perm_flipRev (n x y : Nat) (hxy : x + y = n) :
+    ((wordsK n x).map flipRev).Perm (wordsK n y) := by
+  have hnd := nodup_wordsK n x
+  have hnd' : ((wordsK n x).map flipRev).Nodup := by
+    unfold List.Nodup at *
+    rw [List.pairwise_map]
+    refine hnd.imp ?_
+    intro a b hab heq
+    apply hab
+    calc a = flipRev (flipRev a) := (flipRev_flipRev a).symm
+      _ = flipRev (flipRev b) := by rw [heq]
+      _ = b := flipRev_flipRev b
+  rw [List.perm_ext_iff_of_nodup hnd' (nodup_wordsK n y)]
+  intro u
+  constructor
+  · intro hu
+    obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hu
+    exact flipRev_mem n x y hxy c hc
+  · intro hu
+    exact List.mem_map.mpr ⟨flipRev u, flipRev_mem n y x (by omega) u hu, flipRev_flipRev u⟩
+
+theorem choose_symm (x y : Nat) : choose (x + y) x = choose (x + y) y := by
+  have h := (perm_flipRev (x + y) x y rfl).length_eq
+  rw [List.length_map, length_wordsK, length_wordsK] at h
+  exact h
+
+theorem cancel_lt (X Y U V : Nat) (h : X * V < Y * U) (hUV : U ≤ V) : X < Y := by
+  apply Nat.lt_of_not_le
+  intro hYX
+  have := Nat.mul_le_mul hYX hUV
+  omega
+
+/-- If the reversed word is positive for the walk read backwards and the end
+    state is positive, then the word is a completion. -/
+theorem comp_of_rsurv (s k a z : Nat) (c : List Bool) (hl : c.length = a + z) (ha : lones c = a)
+    (hend : 2 ^ (s + (a + z)) < 3 ^ (k + a)) (h : RSurv (flipRev c)) : Comp s k c := by
+  intro i hi
+  have hb := lzeros_take_flipRev c (c.length - (i + 1))
+  have e : c.length - (c.length - (i + 1)) = i + 1 := by omega
+  rw [e, ha] at hb
+  by_cases hj : c.length - (i + 1) = 0
+  · rw [hj, List.take_zero] at hb
+    simp only [lzeros] at hb
+    have e1 : s + i + 1 = s + (a + z) := by omega
+    have e2 : lones (c.take (i + 1)) = a := by omega
+    rw [e1, e2]
+    exact hend
+  · have hr := h (c.length - (i + 1) - 1) (by rw [length_flipRev]; omega)
+    have e3 : c.length - (i + 1) - 1 + 1 = c.length - (i + 1) := by omega
+    rw [e3] at hr
+    generalize lzeros ((flipRev c).take (c.length - (i + 1))) = D at hb hr
+    generalize lones (c.take (i + 1)) = L at hb ⊢
+    apply cancel_lt _ _ (3 ^ D) (2 ^ (c.length - (i + 1))) _ (Nat.le_of_lt hr)
+    rw [← Nat.pow_add, ← Nat.pow_add]
+    have e4 : s + i + 1 + (c.length - (i + 1)) = s + (a + z) := by omega
+    have e5 : k + L + D = k + a := by omega
+    rw [e4, e5]
+    exact hend
+
+theorem lzeros_replicate_true (q : Nat) : lzeros (List.replicate q true) = 0 := by
+  induction q with
+  | zero => rfl
+  | succ q ih => rw [List.replicate_succ]; simp [lzeros, ih]
+
+/-- A completion from a state that is not below zero, read backwards behind
+    `q` ones, is positive for the walk read backwards, if `q` exceeds the end
+    height. -/
+theorem rsurv_of_comp (s k a z q : Nat) (c : List Bool) (hl : c.length = a + z)
+    (ha : lones c = a) (hstate : 2 ^ s ≤ 3 ^ k) (hq : 3 ^ (k + a) < 2 ^ (s + (a + z) + q))
+    (h : Comp s k c) : RSurv (List.replicate q true ++ flipRev c) := by
+  intro i hi
+  rw [List.length_append, List.length_replicate, length_flipRev] at hi
+  by_cases hiq : i + 1 ≤ q
+  · rw [List.take_append_of_le_length (by rw [List.length_replicate]; exact hiq),
+      List.take_replicate, lzeros_replicate_true, Nat.pow_zero]
+    exact Nat.one_lt_two_pow (by omega)
+  · obtain ⟨j, hj⟩ : ∃ j, i + 1 = q + j := ⟨i + 1 - q, by omega⟩
+    have et : (List.replicate q true ++ flipRev c).take (q + j) =
+        List.replicate q true ++ (flipRev c).take j := by
+      have := @List.take_length_add_append _ (List.replicate q true) (flipRev c) j
+      rwa [List.length_replicate] at this
+    rw [hj, et, lzeros_append, lzeros_replicate_true, Nat.zero_add]
+    have hb := lzeros_take_flipRev c j
+    rw [ha] at hb
+    by_cases hjn : j = c.length
+    · have e0 : c.length - j = 0 := by omega
+      rw [e0, List.take_zero] at hb
+      simp only [lones] at hb
+      have eD : lzeros ((flipRev c).take j) = a := by omega
+      rw [eD]
+      apply cancel_lt _ _ (2 ^ s) (3 ^ k) _ hstate
+      rw [← Nat.pow_add, ← Nat.pow_add]
+      have e1 : a + k = k + a := by omega
+      have e2 : q + j + s = s + (a + z) + q := by omega
+      rw [e1, e2]
+      exact hq
+    · have hc := h (c.length - j - 1) (by omega)
+      have e3 : c.length - j - 1 + 1 = c.length - j := by omega
+      have e4 : s + (c.length - j - 1) + 1 = s + (c.length - j) := by omega
+      rw [e4, e3] at hc
+      generalize lzeros ((flipRev c).take j) = D at hb ⊢
+      generalize lones (c.take (c.length - j)) = L at hb hc
+      apply cancel_lt _ _ (2 ^ (s + (c.length - j))) (3 ^ (k + L)) _ (Nat.le_of_lt hc)
+      rw [← Nat.pow_add, ← Nat.pow_add]
+      have e5 : D + (k + L) = k + a := by omega
+      have e6 : q + j + (s + (c.length - j)) = s + (a + z) + q := by omega
+      rw [e5, e6]
+      exact hq
+
+/-- Putting `q` ones in front of the words with `A` ones is an injection into
+    the words with `A + q` ones. -/
+theorem countP_prepend (p : List Bool → Bool) (q n A : Nat) :
+    (wordsK n A).countP (fun w => p (List.replicate q true ++ w)) ≤
+      (wordsK (n + q) (A + q)).countP p := by
+  induction q generalizing p with
+  | zero => simp
+  | succ q ih =>
+    have h1 := ih (fun w => p (true :: w))
+    have h2 : (wordsK (n + q) (A + q)).countP (fun w => p (true :: w)) ≤
+        (wordsK (n + q + 1) (A + q + 1)).countP p := by
+      simp only [wordsK, List.countP_append, List.countP_map]
+      exact Nat.le_add_right _ _
+    exact Nat.le_trans h1 h2
+
+/-- Every word that is positive for the walk read backwards gives a
+    completion, if the end state is positive. -/
+theorem GR_le_NC (s k a z : Nat) (hend : 2 ^ (s + (a + z)) < 3 ^ (k + a)) :
+    GR z a ≤ NC s k (a + z) a := by
+  unfold GR NC
+  have hp := perm_flipRev (a + z) a z rfl
+  have hc := List.Perm.countP_eq (fun w => decide (RSurv w)) hp
+  rw [List.countP_map] at hc
+  have e : z + a = a + z := by omega
+  rw [e, ← hc]
+  apply List.countP_mono_left
+  intro c hc' hr
+  obtain ⟨hl, ha⟩ := (mem_wordsK (a + z) a c).mp hc'
+  simp only [Function.comp, decide_eq_true_eq] at hr ⊢
+  exact comp_of_rsurv s k a z c hl ha hend hr
+
+/-- Every completion from a state that is not below zero gives a word that is
+    positive for the walk read backwards, with `q` more ones. -/
+theorem NC_le_GR (s k a z q : Nat) (hstate : 2 ^ s ≤ 3 ^ k)
+    (hq : 3 ^ (k + a) < 2 ^ (s + (a + z) + q)) : NC s k (a + z) a ≤ GR (z + q) a := by
+  unfold GR NC
+  have hp := perm_flipRev (a + z) a z rfl
+  have hc := List.Perm.countP_eq (fun w => decide (RSurv (List.replicate q true ++ w))) hp
+  rw [List.countP_map] at hc
+  have hpre := countP_prepend (fun w => decide (RSurv w)) q (a + z) z
+  have e : z + q + a = a + z + q := by omega
+  rw [e]
+  refine Nat.le_trans ?_ hpre
+  rw [← hc]
+  apply List.countP_mono_left
+  intro c hc' hcomp
+  obtain ⟨hl, ha⟩ := (mem_wordsK (a + z) a c).mp hc'
+  simp only [Function.comp, decide_eq_true_eq] at hcomp ⊢
+  exact rsurv_of_comp s k a z q c hl ha hstate hq hcomp
+
+/-- **The completions from a state, from below.** -/
+theorem completions_lower (s k a z m : Nat) (hn : 0 < a + z)
+    (hend : 2 ^ (s + (a + z)) < 3 ^ (k + a)) (hm1 : 1 ≤ m)
+    (hm : 2 ^ (m - 1) * 3 ^ a < 2 ^ (a + z)) :
+    m * choose (a + z) a ≤ (a + z) * NC s k (a + z) a := by
+  have e : z + a = a + z := by omega
+  have hpos : 3 ^ a < 2 ^ (z + a) := by
+    rw [e]
+    have h1 : 1 ≤ 2 ^ (m - 1) := Nat.one_le_two_pow
+    calc 3 ^ a = 1 * 3 ^ a := (Nat.one_mul _).symm
+      _ ≤ 2 ^ (m - 1) * 3 ^ a := Nat.mul_le_mul_right _ h1
+      _ < 2 ^ (a + z) := hm
+  have hb := rballot_lower z a m (by omega) hpos hm1 (by rw [e]; exact hm)
+  have hg := GR_le_NC s k a z hend
+  rw [e, ← choose_symm a z] at hb
+  exact Nat.le_trans hb (Nat.mul_le_mul_left _ hg)
+
+/-- **The completions from a state, from above.** -/
+theorem completions_upper (s k a z q m : Nat) (hstate : 2 ^ s ≤ 3 ^ k)
+    (hq : 3 ^ (k + a) < 2 ^ (s + (a + z) + q)) (hm : 2 ^ (a + z + q) < 2 ^ m * 3 ^ a) :
+    (z + q + 1) * NC s k (a + z) a ≤ m * choose (a + z + q) a := by
+  have e : z + q + a = a + z + q := by omega
+  have hpos : 3 ^ a < 2 ^ (z + q + a) := by
+    rw [e]
+    apply cancel_lt _ _ (2 ^ s) (3 ^ k) _ hstate
+    rw [← Nat.pow_add, ← Nat.pow_add]
+    have e1 : a + k = k + a := by omega
+    have e2 : a + z + q + s = s + (a + z) + q := by omega
+    rw [e1, e2]
+    exact hq
+  have hb := rballot_upper' (z + q) a m hpos (by rw [e]; exact hm)
+  have hg := NC_le_GR s k a z q hstate hq
+  have hs : choose (z + q + a) (z + q) = choose (a + z + q) a := by
+    rw [choose_symm (z + q) a, e]
+  rw [hs] at hb
+  exact Nat.le_trans (Nat.mul_le_mul_left _ hg) hb
+
+/-! ## The zero law: two neighbouring states at the same time -/
+
+/-- A completion, letter by letter. -/
+theorem comp_cons (s k : Nat) (b : Bool) (t : List Bool) :
+    Comp s k (b :: t) ↔
+      2 ^ (s + 1) < 3 ^ (k + (if b then 1 else 0)) ∧
+        Comp (s + 1) (k + (if b then 1 else 0)) t := by
+  unfold Comp
+  constructor
+  · intro h
+    constructor
+    · have h0 := h 0 (by simp)
+      simpa [lones] using h0
+    · intro i hi
+      have h1 := h (i + 1) (by simp; omega)
+      simp only [List.take_succ_cons, lones] at h1
+      have e1 : s + (i + 1) + 1 = s + 1 + i + 1 := by omega
+      have e2 : k + ((if b then 1 else 0) + lones (List.take (i + 1) t)) =
+          k + (if b then 1 else 0) + lones (List.take (i + 1) t) := by omega
+      rw [e1, e2] at h1
+      exact h1
+  · rintro ⟨h0, h⟩ i hi
+    cases i with
+    | zero => simpa [lones] using h0
+    | succ i =>
+      have h' := h i (by simp at hi; omega)
+      simp only [List.take_succ_cons, lones]
+      have e1 : s + (i + 1) + 1 = s + 1 + i + 1 := by omega
+      have e2 : k + ((if b then 1 else 0) + lones (List.take (i + 1) t)) =
+          k + (if b then 1 else 0) + lones (List.take (i + 1) t) := by omega
+      rw [e1, e2]
+      exact h'
+
+theorem countP_and (P : Prop) [Decidable P] (Q : List Bool → Prop) [DecidablePred Q]
+    (L : List (List Bool)) :
+    L.countP (fun c => decide (P ∧ Q c)) = if P then L.countP (fun c => decide (Q c)) else 0 := by
+  by_cases h : P
+  · simp [h]
+  · simp [h]
+
+/-- The recursion for the numbers of completions, by the first letter. -/
+theorem NC_succ_zero (s k n : Nat) :
+    NC s k (n + 1) 0 = if 2 ^ (s + 1) < 3 ^ k then NC (s + 1) k n 0 else 0 := by
+  unfold NC
+  simp only [wordsK, List.countP_map]
+  have e : ((fun c => decide (Comp s k c)) ∘ fun t => false :: t) =
+      fun c => decide (2 ^ (s + 1) < 3 ^ k ∧ Comp (s + 1) k c) := by
+    funext c
+    simp [comp_cons]
+  rw [e, countP_and]
+
+theorem NC_succ_succ (s k n a : Nat) :
+    NC s k (n + 1) (a + 1) =
+      (if 2 ^ (s + 1) < 3 ^ (k + 1) then NC (s + 1) (k + 1) n a else 0) +
+        (if 2 ^ (s + 1) < 3 ^ k then NC (s + 1) k n (a + 1) else 0) := by
+  unfold NC
+  simp only [wordsK, List.countP_append, List.countP_map]
+  have e1 : ((fun c => decide (Comp s k c)) ∘ fun t => true :: t) =
+      fun c => decide (2 ^ (s + 1) < 3 ^ (k + 1) ∧ Comp (s + 1) (k + 1) c) := by
+    funext c
+    simp [comp_cons]
+  have e0 : ((fun c => decide (Comp s k c)) ∘ fun t => false :: t) =
+      fun c => decide (2 ^ (s + 1) < 3 ^ k ∧ Comp (s + 1) k c) := by
+    funext c
+    simp [comp_cons]
+  rw [e1, e0, countP_and, countP_and]
+
+theorem NC_congr {s s' k k' n n' a a' : Nat} (hs : s = s') (hk : k = k') (hn : n = n')
+    (ha : a = a') : NC s k n a = NC s' k' n' a' := by
+  subst hs hk hn ha
+  rfl
+
+theorem pow_step (x y : Nat) (h : 2 ^ x < 3 ^ y) : 2 ^ (x + 1) < 3 ^ (y + 1) := by
+  have p1 : 2 ^ (x + 1) = 2 ^ x * 2 := Nat.pow_succ 2 x
+  have p2 : 3 ^ (y + 1) = 3 ^ y * 3 := Nat.pow_succ 3 y
+  rw [p1, p2]
+  omega
+
+theorem pow_step_le (x y : Nat) (h : 2 ^ x ≤ 3 ^ y) : 2 ^ (x + 1) ≤ 3 ^ (y + 1) := by
+  have p1 : 2 ^ (x + 1) = 2 ^ x * 2 := Nat.pow_succ 2 x
+  have p2 : 3 ^ (y + 1) = 3 ^ y * 3 := Nat.pow_succ 3 y
+  rw [p1, p2]
+  omega
+
+theorem pow_lt_three_succ (x y : Nat) (h : x < 3 ^ y) : x < 3 ^ (y + 1) := by
+  have p2 : 3 ^ (y + 1) = 3 ^ y * 3 := Nat.pow_succ 3 y
+  rw [p2]
+  omega
+
+theorem gsum_congr (f g : Nat → Nat) (n : Nat) (h : ∀ i, i < n → f i = g i) :
+    gsum f n = gsum g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [gsum]
+    rw [ih (fun i hi => h i (by omega)), h n (by omega)]
+
+theorem gsum_shift (f : Nat → Nat) (n : Nat) :
+    gsum f (n + 1) = f 0 + gsum (fun i => f (i + 1)) n := by
+  induction n with
+  | zero => simp [gsum]
+  | succ n ih =>
+    have e : gsum f (n + 1 + 1) = gsum f (n + 1) + f (n + 1) := rfl
+    rw [e, ih]
+    simp only [gsum]
+    omega
+
+/-- **Completions by their number of leading ones.** From a state from which
+    a zero is allowed, a completion with `a` ones and `z + 1` zeros consists
+    of `i` ones, a zero, and a completion from the state reached, for exactly
+    one `i` from `0` to `a`. -/
+theorem leading_ones (a : Nat) : ∀ (z s k : Nat), 2 ^ (s + 1) < 3 ^ k →
+    NC s k (a + z + 1) a =
+      gsum (fun i => NC (s + i + 1) (k + i) (a - i + z) (a - i)) (a + 1) := by
+  induction a with
+  | zero =>
+    intro z s k h
+    have e : 0 + z + 1 = z + 1 := by omega
+    rw [e, NC_succ_zero, if_pos h]
+    simp [gsum]
+  | succ a ih =>
+    intro z s k h
+    have h1 : 2 ^ (s + 1) < 3 ^ (k + 1) := pow_lt_three_succ _ _ h
+    have h2 : 2 ^ (s + 1 + 1) < 3 ^ (k + 1) := pow_step _ _ h
+    have e : a + 1 + z + 1 = (a + z + 1) + 1 := by omega
+    rw [e, NC_succ_succ, if_pos h1, if_pos h, ih z (s + 1) (k + 1) h2,
+      gsum_shift (fun i => NC (s + i + 1) (k + i) (a + 1 - i + z) (a + 1 - i)) (a + 1)]
+    have e0 : NC (s + 0 + 1) (k + 0) (a + 1 - 0 + z) (a + 1 - 0) =
+        NC (s + 1) k (a + z + 1) (a + 1) :=
+      NC_congr (by omega) (by omega) (by omega) (by omega)
+    have es : gsum (fun i => NC (s + 1 + i + 1) (k + 1 + i) (a - i + z) (a - i)) (a + 1) =
+        gsum (fun i => NC (s + (i + 1) + 1) (k + (i + 1)) (a + 1 - (i + 1) + z) (a + 1 - (i + 1)))
+          (a + 1) := by
+      apply gsum_congr
+      intro i _
+      exact NC_congr (by omega) (by omega) (by omega) (by omega)
+    rw [e0, es]
+    omega
+
+/-- The completions from the state reached by `j` ones are among the
+    completions from the state itself, if a one is allowed from it. -/
+theorem NC_ones_le (j : Nat) : ∀ (s k n a : Nat), 2 ^ (s + 1) < 3 ^ (k + 1) →
+    NC (s + j) (k + j) n a ≤ NC s k (n + j) (a + j) := by
+  induction j with
+  | zero => intro s k n a _; exact Nat.le_refl _
+  | succ j ih =>
+    intro s k n a h
+    have h2 : 2 ^ (s + 1 + 1) < 3 ^ (k + 1 + 1) := pow_step _ _ h
+    have e1 : NC (s + (j + 1)) (k + (j + 1)) n a = NC (s + 1 + j) (k + 1 + j) n a :=
+      NC_congr (by omega) (by omega) rfl rfl
+    have h3 := ih (s + 1) (k + 1) n a h2
+    have h4 : NC (s + 1) (k + 1) (n + j) (a + j) ≤ NC s k (n + j + 1) (a + j + 1) := by
+      rw [NC_succ_succ, if_pos h]
+      exact Nat.le_add_right _ _
+    rw [e1]
+    exact Nat.le_trans h3 h4
+
+/-- `(b + 1) * C(b + 1 + z, z) = (b + 1 + z) * C(b + z, z)`. -/
+theorem choose_down (b z : Nat) :
+    (b + 1) * choose (b + 1 + z) z = (b + 1 + z) * choose (b + z) z := by
+  have h := succ_mul_choose (b + z) b
+  have s1 := choose_symm b z
+  have s2 := choose_symm (b + 1) z
+  have e : b + z + 1 = b + 1 + z := by omega
+  rw [s1, e, s2] at h
+  exact h.symm
+
+/-- `C(N + q, Z + q) / C(N, Z) ≤ ((N + q) / (Z + 1))^q`. -/
+theorem choose_up_pow (q : Nat) : ∀ (N Z : Nat),
+    (Z + 1) ^ q * choose (N + q) (Z + q) ≤ (N + q) ^ q * choose N Z := by
+  induction q with
+  | zero => intro N Z; simp
+  | succ q ih =>
+    intro N Z
+    have h := succ_mul_choose (N + q) (Z + q)
+    have ih' := ih N Z
+    have mono : (N + q) ^ q ≤ (N + q + 1) ^ q := Nat.pow_le_pow_left (by omega) q
+    show (Z + 1) ^ (q + 1) * choose (N + q + 1) (Z + q + 1) ≤
+      (N + q + 1) ^ (q + 1) * choose N Z
+    calc (Z + 1) ^ (q + 1) * choose (N + q + 1) (Z + q + 1)
+        = (Z + 1) ^ q * ((Z + 1) * choose (N + q + 1) (Z + q + 1)) := by
+          rw [Nat.pow_succ]; ac_rfl
+      _ ≤ (Z + 1) ^ q * ((Z + q + 1) * choose (N + q + 1) (Z + q + 1)) :=
+          Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
+      _ = (Z + 1) ^ q * ((N + q + 1) * choose (N + q) (Z + q)) := by rw [h]
+      _ = (N + q + 1) * ((Z + 1) ^ q * choose (N + q) (Z + q)) := by ac_rfl
+      _ ≤ (N + q + 1) * ((N + q) ^ q * choose N Z) := Nat.mul_le_mul_left _ ih'
+      _ ≤ (N + q + 1) * ((N + q + 1) ^ q * choose N Z) :=
+          Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ mono)
+      _ = (N + q + 1) ^ (q + 1) * choose N Z := by rw [Nat.pow_succ]; ac_rfl
+
+/-- `C(b + z, z) / C(j + b + z, z) ≤ ((j + b) / (j + b + z))^j`. -/
+theorem choose_ratio_pow (j : Nat) : ∀ (b z : Nat),
+    (j + b + z) ^ j * choose (b + z) z ≤ (j + b) ^ j * choose (j + b + z) z := by
+  induction j with
+  | zero => intro b z; simp
+  | succ j ih =>
+    intro b z
+    have h := ih (b + 1) z
+    have d := choose_down b z
+    have e1 : j + (b + 1) + z = j + 1 + b + z := by omega
+    have e2 : j + (b + 1) = j + 1 + b := by omega
+    rw [e1, e2] at h
+    have key : (j + 1 + b + z) * (b + 1) ≤ (j + 1 + b) * (b + 1 + z) := by
+      have k1 : z * (b + 1) ≤ z * (j + 1 + b) := Nat.mul_le_mul_left z (by omega)
+      have k2 : (j + 1 + b + z) * (b + 1) = (j + 1 + b) * (b + 1) + z * (b + 1) :=
+        Nat.add_mul _ _ _
+      have k3 : (j + 1 + b) * (b + 1 + z) = (j + 1 + b) * (b + 1) + (j + 1 + b) * z :=
+        Nat.mul_add _ _ _
+      have k4 : (j + 1 + b) * z = z * (j + 1 + b) := Nat.mul_comm _ _
+      omega
+    apply Nat.le_of_mul_le_mul_left (c := b + 1 + z) _ (by omega)
+    calc (b + 1 + z) * ((j + 1 + b + z) ^ (j + 1) * choose (b + z) z)
+        = (j + 1 + b + z) ^ (j + 1) * ((b + 1 + z) * choose (b + z) z) := by ac_rfl
+      _ = (j + 1 + b + z) ^ (j + 1) * ((b + 1) * choose (b + 1 + z) z) := by rw [d]
+      _ = ((j + 1 + b + z) * (b + 1)) * ((j + 1 + b + z) ^ j * choose (b + 1 + z) z) := by
+          rw [Nat.pow_succ]; ac_rfl
+      _ ≤ ((j + 1 + b + z) * (b + 1)) * ((j + 1 + b) ^ j * choose (j + 1 + b + z) z) :=
+          Nat.mul_le_mul_left _ h
+      _ ≤ ((j + 1 + b) * (b + 1 + z)) * ((j + 1 + b) ^ j * choose (j + 1 + b + z) z) :=
+          Nat.mul_le_mul_right _ key
+      _ = (b + 1 + z) * ((j + 1 + b) ^ (j + 1) * choose (j + 1 + b + z) z) := by
+          rw [Nat.pow_succ]; ac_rfl
+
+theorem eight_le_nine_pow (z : Nat) : 2 ^ (3 * z) ≤ 3 ^ (2 * z) := by
+  induction z with
+  | zero => simp
+  | succ z ih =>
+    have p1 := Nat.pow_add 2 (3 * z) 3
+    have p2 := Nat.pow_add 3 (2 * z) 2
+    have e1 : 3 * (z + 1) = 3 * z + 3 := by omega
+    have e2 : 2 * (z + 1) = 2 * z + 2 := by omega
+    rw [e1, e2, p1, p2]
+    omega
+
+/-- If `3^a < 2^(a + z)` then `a ≤ 2 z`. -/
+theorem ones_le_twice_zeros (a z : Nat) (h : 3 ^ a < 2 ^ (a + z)) : a ≤ 2 * z := by
+  apply Nat.le_of_not_lt
+  intro hlt
+  have h1 := eight_le_nine_pow z
+  have h2 : 2 ^ (a - 2 * z) ≤ 3 ^ (a - 2 * z) := Nat.pow_le_pow_left (by omega) _
+  have h3 := Nat.mul_le_mul h1 h2
+  rw [← Nat.pow_add, ← Nat.pow_add] at h3
+  have e1 : 3 * z + (a - 2 * z) = a + z := by omega
+  have e2 : 2 * z + (a - 2 * z) = a := by omega
+  rw [e1, e2] at h3
+  omega
+
+theorem three_le_four_pow (j : Nat) : 3 ^ j ≤ 2 ^ j * 2 ^ j := by
+  rw [← Nat.mul_pow]
+  exact Nat.pow_le_pow_left (by omega) j
+
+theorem pow_steps_le (j : Nat) : ∀ (x y : Nat), 2 ^ x ≤ 3 ^ y → 2 ^ (x + j) ≤ 3 ^ (y + j) := by
+  induction j with
+  | zero => intro x y h; exact h
+  | succ j ih =>
+    intro x y h
+    exact pow_step_le _ _ (ih x y h)
+
+theorem tail_chain (Nj N0 C1 C2 C3 u v w m M c r X aj t3 t2 e : Nat)
+    (h1 : u * Nj ≤ M * C1) (h2 : v * C1 ≤ r * C2) (h3 : w * C2 ≤ aj * C3)
+    (h4 : m * C3 ≤ e * N0) (h5 : M ≤ c * m) (h6 : r ≤ X * v) (h7 : t3 * aj ≤ t2 * w)
+    (h8 : e ≤ 3 * u) :
+    (u * v * w * m) * (t3 * Nj) ≤ (u * v * w * m) * (3 * c * X * t2 * N0) :=
+  calc (u * v * w * m) * (t3 * Nj) = (v * w * m * t3) * (u * Nj) := by ac_rfl
+    _ ≤ (v * w * m * t3) * (M * C1) := Nat.mul_le_mul_left _ h1
+    _ = (w * m * t3 * M) * (v * C1) := by ac_rfl
+    _ ≤ (w * m * t3 * M) * (r * C2) := Nat.mul_le_mul_left _ h2
+    _ = (m * t3 * M * r) * (w * C2) := by ac_rfl
+    _ ≤ (m * t3 * M * r) * (aj * C3) := Nat.mul_le_mul_left _ h3
+    _ = (t3 * M * r * aj) * (m * C3) := by ac_rfl
+    _ ≤ (t3 * M * r * aj) * (e * N0) := Nat.mul_le_mul_left _ h4
+    _ = (r * e * N0 * (t3 * aj)) * M := by ac_rfl
+    _ ≤ (r * e * N0 * (t3 * aj)) * (c * m) := Nat.mul_le_mul_left _ h5
+    _ = (e * N0 * (t3 * aj) * c * m) * r := by ac_rfl
+    _ ≤ (e * N0 * (t3 * aj) * c * m) * (X * v) := Nat.mul_le_mul_left _ h6
+    _ = (e * N0 * c * m * X * v) * (t3 * aj) := by ac_rfl
+    _ ≤ (e * N0 * c * m * X * v) * (t2 * w) := Nat.mul_le_mul_left _ h7
+    _ = (N0 * c * m * X * v * t2 * w) * e := by ac_rfl
+    _ ≤ (N0 * c * m * X * v * t2 * w) * (3 * u) := Nat.mul_le_mul_left _ h8
+    _ = (u * v * w * m) * (3 * c * X * t2 * N0) := by ac_rfl
+
+/-- **The tail of the leading ones.** From a state `(S, k)` with `j + b` ones
+    and `z` zeros left, whose height exceeds the end height by `theta` with
+    `m - 1 < theta < m`, `m ≥ 1`, and with `q` above the end height: the
+    completions that begin with `j` ones are at most
+    `3 (1 + j + q) (3 (1 + q))^q (2/3)^j` times all completions. -/
+theorem tail_bound (S k j b z q m : Nat) (hn : 0 < j + b + z)
+    (hend : 2 ^ (S + (j + b + z)) < 3 ^ (k + (j + b)))
+    (hq : 3 ^ (k + (j + b)) < 2 ^ (S + (j + b + z) + q))
+    (hm1 : 1 ≤ m) (hlo : 2 ^ (m - 1) * 3 ^ (j + b) < 2 ^ (j + b + z))
+    (hhi : 2 ^ (j + b + z) < 2 ^ m * 3 ^ (j + b)) :
+    3 ^ j * NC (S + j) (k + j) (b + z) b ≤
+      3 * (1 + j + q) * (3 * (1 + q)) ^ q * 2 ^ j * NC S k (j + b + z) (j + b) := by
+  -- `3^a < 2^(a+z)`, hence `a ≤ 2z` and the state is not below zero
+  have hpos : 3 ^ (j + b) < 2 ^ (j + b + z) := by
+    have h1 : 1 ≤ 2 ^ (m - 1) := Nat.one_le_two_pow
+    calc 3 ^ (j + b) = 1 * 3 ^ (j + b) := (Nat.one_mul _).symm
+      _ ≤ 2 ^ (m - 1) * 3 ^ (j + b) := Nat.mul_le_mul_right _ h1
+      _ < 2 ^ (j + b + z) := hlo
+  have ha2 : j + b ≤ 2 * z := ones_le_twice_zeros (j + b) z hpos
+  have hS : 2 ^ S < 3 ^ k := by
+    apply cancel_lt _ _ (3 ^ (j + b)) (2 ^ (j + b + z)) _ (Nat.le_of_lt hpos)
+    rw [← Nat.pow_add, ← Nat.pow_add]
+    exact hend
+  -- the upper bound for the completions after `j` ones
+  have hstate' : 2 ^ (S + j) ≤ 3 ^ (k + j) := pow_steps_le j S k (Nat.le_of_lt hS)
+  have hq' : 3 ^ (k + j + b) < 2 ^ (S + j + (b + z) + q) := by
+    have e1 : k + j + b = k + (j + b) := by omega
+    have e2 : S + j + (b + z) + q = S + (j + b + z) + q := by omega
+    rw [e1, e2]
+    exact hq
+  have hm' : 2 ^ (b + z + q) < 2 ^ (m + j + q) * 3 ^ b := by
+    have t := three_le_four_pow j
+    have a1 : 2 ^ (b + z) * 2 ^ j < 2 ^ m * 2 ^ j * 3 ^ b * 2 ^ j := by
+      have e1 : 2 ^ (b + z) * 2 ^ j = 2 ^ (j + b + z) := by
+        rw [← Nat.pow_add]
+        congr 1
+        omega
+      have e2 : 2 ^ m * 3 ^ (j + b) = 2 ^ m * 3 ^ b * 3 ^ j := by
+        rw [Nat.pow_add 3 j b]
+        ac_rfl
+      have e3 : 2 ^ m * 2 ^ j * 3 ^ b * 2 ^ j = 2 ^ m * 3 ^ b * (2 ^ j * 2 ^ j) := by ac_rfl
+      rw [e1, e3]
+      calc 2 ^ (j + b + z) < 2 ^ m * 3 ^ (j + b) := hhi
+        _ = 2 ^ m * 3 ^ b * 3 ^ j := e2
+        _ ≤ 2 ^ m * 3 ^ b * (2 ^ j * 2 ^ j) := Nat.mul_le_mul_left _ t
+    have a2 : 2 ^ (b + z) < 2 ^ m * 2 ^ j * 3 ^ b := Nat.lt_of_mul_lt_mul_right a1
+    have e4 : 2 ^ (b + z + q) = 2 ^ (b + z) * 2 ^ q := Nat.pow_add 2 (b + z) q
+    have e5 : 2 ^ (m + j + q) * 3 ^ b = (2 ^ m * 2 ^ j * 3 ^ b) * 2 ^ q := by
+      rw [Nat.pow_add 2 (m + j) q, Nat.pow_add 2 m j]
+      ac_rfl
+    rw [e4, e5]
+    exact (Nat.mul_lt_mul_right (Nat.pow_pos (by omega))).mpr a2
+  have U := completions_upper (S + j) (k + j) b z q (m + j + q) hstate' hq' hm'
+  -- the lower bound for all completions
+  have L := completions_lower S k (j + b) z m hn hend hm1 hlo
+  -- binomial coefficients
+  have A := choose_up_pow q (b + z) z
+  have sA : choose (b + z + q) b = choose (b + z + q) (z + q) := by
+    have s := choose_symm b (z + q)
+    have e : b + (z + q) = b + z + q := by omega
+    rw [e] at s
+    exact s
+  have B := choose_ratio_pow j b z
+  have sB : choose (j + b + z) z = choose (j + b + z) (j + b) := (choose_symm (j + b) z).symm
+  rw [sA] at U
+  rw [sB] at B
+  -- the elementary inequalities
+  have h5 : m + j + q ≤ (1 + j + q) * m := by
+    have k1 : (j + q) * 1 ≤ (j + q) * m := Nat.mul_le_mul_left _ hm1
+    have k2 : (1 + j + q) * m = 1 * m + (j + q) * m := by
+      rw [← Nat.add_mul]
+      congr 1
+      omega
+    omega
+  have h6 : (b + z + q) ^ q ≤ (3 * (1 + q)) ^ q * (z + 1) ^ q := by
+    rw [← Nat.mul_pow]
+    apply Nat.pow_le_pow_left
+    have k1 : (1 + q) * (z + 1) = 1 * (z + 1) + q * (z + 1) := Nat.add_mul _ _ _
+    have k2 : q * 1 ≤ q * (z + 1) := Nat.mul_le_mul_left _ (by omega)
+    have k3 : 3 * (1 + q) * (z + 1) = 3 * ((1 + q) * (z + 1)) := Nat.mul_assoc _ _ _
+    omega
+  have h7 : 3 ^ j * (j + b) ^ j ≤ 2 ^ j * (j + b + z) ^ j := by
+    rw [← Nat.mul_pow, ← Nat.mul_pow]
+    apply Nat.pow_le_pow_left
+    omega
+  have h8 : j + b + z ≤ 3 * (z + q + 1) := by omega
+  have chain := tail_chain (NC (S + j) (k + j) (b + z) b) (NC S k (j + b + z) (j + b))
+    (choose (b + z + q) (z + q)) (choose (b + z) z) (choose (j + b + z) (j + b))
+    (z + q + 1) ((z + 1) ^ q) ((j + b + z) ^ j) m (m + j + q) (1 + j + q) ((b + z + q) ^ q)
+    ((3 * (1 + q)) ^ q) ((j + b) ^ j) (3 ^ j) (2 ^ j) (j + b + z) U A B L h5 h6 h7 h8
+  have hP : 0 < (z + q + 1) * (z + 1) ^ q * (j + b + z) ^ j * m :=
+    Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by omega) (Nat.pow_pos (by omega)))
+      (Nat.pow_pos hn)) hm1
+  exact Nat.le_of_mul_le_mul_left chain hP
+
+theorem two_three_ne (x y n : Nat) : 2 ^ x * 3 ^ (y + 1) ≠ 2 ^ n := by
+  intro h
+  by_cases hx : x ≤ n
+  · obtain ⟨e, he⟩ : ∃ e, n = x + e := ⟨n - x, by omega⟩
+    rw [he, Nat.pow_add 2 x e] at h
+    have h' := Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide) : 0 < 2 ^ x) h
+    have o := three_pow_odd (y + 1)
+    cases e with
+    | zero =>
+      have p3 : 3 ^ (y + 1) = 3 ^ y * 3 := Nat.pow_succ 3 y
+      have p : 0 < 3 ^ y := Nat.pow_pos (by decide)
+      rw [p3] at h'
+      omega
+    | succ e =>
+      rw [h', two_pow_even (e + 1) (by omega)] at o
+      omega
+  · have lt : 2 ^ n < 2 ^ x := Nat.pow_lt_pow_right (by decide) (by omega)
+    have p : 1 ≤ 3 ^ (y + 1) := Nat.pow_pos (by decide)
+    have h2 : 2 ^ x * 1 ≤ 2 ^ x * 3 ^ (y + 1) := Nat.mul_le_mul_left _ p
+    omega
+
+/-- For `3^(A+1) < 2^n` there is `m ≥ 1` with `2^(m-1) 3^(A+1) < 2^n < 2^m 3^(A+1)`. -/
+theorem exists_m (A n : Nat) (hpos : 3 ^ (A + 1) < 2 ^ n) :
+    ∃ m, 1 ≤ m ∧ 2 ^ (m - 1) * 3 ^ (A + 1) < 2 ^ n ∧ 2 ^ n < 2 ^ m * 3 ^ (A + 1) := by
+  have hP : 2 ^ n < 2 ^ n * 3 ^ (A + 1) := by
+    have p3 : 3 ^ (A + 1) = 3 ^ A * 3 := Nat.pow_succ 3 A
+    have pA : 0 < 3 ^ A := Nat.pow_pos (by decide)
+    have p2 : 0 < 2 ^ n := Nat.pow_pos (by decide)
+    have h1 : 2 ^ n * 1 < 2 ^ n * 3 ^ (A + 1) := (Nat.mul_lt_mul_left p2).mpr (by omega)
+    omega
+  obtain ⟨m, hm, hmin⟩ := exists_least (fun m => 2 ^ n < 2 ^ m * 3 ^ (A + 1)) n hP
+  cases m with
+  | zero =>
+    exfalso
+    have hm' : 2 ^ n < 2 ^ 0 * 3 ^ (A + 1) := hm
+    have h0 : 2 ^ 0 * 3 ^ (A + 1) = 3 ^ (A + 1) := by simp
+    rw [h0] at hm'
+    omega
+  | succ m =>
+    have hm' : 2 ^ n < 2 ^ (m + 1) * 3 ^ (A + 1) := hm
+    have hle : 2 ^ m * 3 ^ (A + 1) ≤ 2 ^ n := Nat.le_of_not_lt (hmin m (by omega))
+    have hne := two_three_ne m A n
+    refine ⟨m + 1, by omega, ?_, hm'⟩
+    have e : m + 1 - 1 = m := by omega
+    rw [e]
+    omega
+
+theorem gsum_le_const (f : Nat → Nat) (B n : Nat) (h : ∀ i, i < n → f i ≤ B) :
+    gsum f n ≤ n * B := by
+  induction n with
+  | zero => simp [gsum]
+  | succ n ih =>
+    have h1 := ih (fun i hi => h i (by omega))
+    have h2 := h n (by omega)
+    simp only [gsum, Nat.succ_mul]
+    omega
+
+theorem gsum_split (f : Nat → Nat) (p r : Nat) :
+    gsum f (p + r) = gsum f p + gsum (fun i => f (p + i)) r := by
+  induction r with
+  | zero => simp [gsum]
+  | succ r ih =>
+    show gsum f (p + r + 1) = _
+    simp only [gsum]
+    rw [ih]
+    omega
+
+theorem geo_step (T G xm r rc rM R : Nat)
+    (inv : T * G + 6 * rc + 6 * rM + 18 * r ≤ R)
+    (hx : 3 * T * xm ≤ 6 * rc + 6 * rM + 6 * r) :
+    3 * T * (G + xm) + 6 * (2 * rc) + 6 * (2 * rM + 2 * r) + 18 * (2 * r) ≤ 3 * R := by
+  have e : 3 * T * (G + xm) = 3 * (T * G) + 3 * T * xm := by
+    rw [Nat.mul_add, Nat.mul_assoc]
+  omega
+
+theorem geo_inv (x : Nat → Nat) (B c : Nat) : ∀ (M : Nat),
+    (∀ i, i < M →
+      3 ^ (i + 1) * x i ≤ 6 * (2 ^ i * B * c) + 6 * (2 ^ i * B * i) + 6 * (2 ^ i * B)) →
+    3 ^ M * gsum x M + 6 * (2 ^ M * B * c) + 6 * (2 ^ M * B * M) + 18 * (2 ^ M * B) ≤
+      3 ^ (M + 1) * ((2 * c + 6) * B) := by
+  intro M
+  induction M with
+  | zero =>
+    intro _
+    have e : 3 ^ (0 + 1) * ((2 * c + 6) * B) = 6 * (B * c) + 18 * B := by
+      have e1 : (2 * c + 6) * B = 2 * c * B + 6 * B := Nat.add_mul _ _ _
+      have e2 : 2 * c * B = 2 * (B * c) := by ac_rfl
+      rw [e1, e2]
+      omega
+    rw [e]
+    simp [gsum]
+  | succ M ih =>
+    intro h
+    have inv := ih (fun i hi => h i (by omega))
+    have hx := h M (by omega)
+    have p3 : 3 ^ (M + 1) = 3 * 3 ^ M := by rw [Nat.pow_succ, Nat.mul_comm]
+    have p3' : 3 ^ (M + 1 + 1) * ((2 * c + 6) * B) = 3 * (3 ^ (M + 1) * ((2 * c + 6) * B)) := by
+      rw [Nat.pow_succ 3 (M + 1)]
+      ac_rfl
+    have q1 : 2 ^ (M + 1) * B * c = 2 * (2 ^ M * B * c) := by
+      rw [Nat.pow_succ]
+      ac_rfl
+    have q2 : 2 ^ (M + 1) * B * (M + 1) = 2 * (2 ^ M * B * M) + 2 * (2 ^ M * B) := by
+      rw [Nat.pow_succ, Nat.mul_add, Nat.mul_one]
+      have a1 : 2 ^ M * 2 * B * M = 2 * (2 ^ M * B * M) := by ac_rfl
+      have a2 : 2 ^ M * 2 * B = 2 * (2 ^ M * B) := by ac_rfl
+      rw [a1, a2]
+    have q3 : 2 ^ (M + 1) * B = 2 * (2 ^ M * B) := by
+      rw [Nat.pow_succ]
+      ac_rfl
+    have g : gsum x (M + 1) = gsum x M + x M := rfl
+    rw [p3] at hx
+    have key := geo_step (3 ^ M) (gsum x M) (x M) (2 ^ M * B) (2 ^ M * B * c) (2 ^ M * B * M)
+      (3 ^ (M + 1) * ((2 * c + 6) * B)) inv hx
+    have p3e : 3 ^ (M + 1) * (gsum x M + x M) = 3 * 3 ^ M * (gsum x M + x M) := by rw [p3]
+    rw [g, p3', q1, q2, q3, p3e]
+    exact key
+
+/-- A sum whose terms decay like `(c + i) (2/3)^i`. -/
+theorem geo_sum (x : Nat → Nat) (B c M : Nat)
+    (h : ∀ i, i < M →
+      3 ^ (i + 1) * x i ≤ 6 * (2 ^ i * B * c) + 6 * (2 ^ i * B * i) + 6 * (2 ^ i * B)) :
+    gsum x M ≤ (6 * c + 18) * B := by
+  have inv := geo_inv x B c M h
+  have h1 : 3 ^ M * gsum x M ≤ 3 ^ (M + 1) * ((2 * c + 6) * B) := by omega
+  have e : 3 ^ (M + 1) * ((2 * c + 6) * B) = 3 ^ M * ((6 * c + 18) * B) := by
+    have e1 : (6 * c + 18) * B = 3 * ((2 * c + 6) * B) := by
+      rw [← Nat.mul_assoc]
+      congr 1
+      omega
+    rw [e1, Nat.pow_succ]
+    ac_rfl
+  rw [e] at h1
+  exact Nat.le_of_mul_le_mul_left h1 (Nat.pow_pos (by decide))
+
+/-- **The zero law.** Take a state `(S, k)` with `a + 1` ones and `z` zeros
+    left whose class ends at a positive height, below `q`, and whose own
+    height exceeds the end height by more than one (`2 * 3^(a+1) < 2^(a+1+z)`).
+    Let `j0` be such that `(3 (1 + q))^q ≤ (3/2)^j0`. Then the state with one
+    more one, `(S, k + 1)`, has at most `7 j0 + 6 q + 25` times as many
+    completions as `(S, k)`. -/
+theorem zero_law (S k a z q j0 : Nat)
+    (hend : 2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)))
+    (hq : 3 ^ (k + (a + 1)) < 2 ^ (S + (a + 1 + z) + q))
+    (hth : 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z))
+    (hj0 : (3 * (1 + q)) ^ q * 2 ^ j0 ≤ 3 ^ j0) :
+    NC S (k + 1) (a + 1 + z) a ≤ (7 * j0 + 6 * q + 25) * NC S k (a + 1 + z) (a + 1) := by
+  have hpos : 3 ^ (a + 1) < 2 ^ (a + 1 + z) := by omega
+  obtain ⟨m, hm1, hlo, hhi⟩ := exists_m a (a + 1 + z) hpos
+  -- a zero is allowed from `(S, k)`
+  have hS1 : 2 ^ (S + 1) < 3 ^ k := by
+    apply cancel_lt _ _ (2 * 3 ^ (a + 1)) (2 ^ (a + 1 + z)) _ (Nat.le_of_lt hth)
+    have e1 : 2 ^ (S + 1) * 2 ^ (a + 1 + z) = 2 * 2 ^ (S + (a + 1 + z)) := by
+      have p1 : 2 ^ (S + 1) = 2 ^ S * 2 := Nat.pow_succ 2 S
+      have p2 : 2 ^ (S + (a + 1 + z)) = 2 ^ S * 2 ^ (a + 1 + z) := Nat.pow_add 2 S (a + 1 + z)
+      rw [p1, p2]
+      ac_rfl
+    have e2 : 3 ^ k * (2 * 3 ^ (a + 1)) = 2 * 3 ^ (k + (a + 1)) := by
+      rw [Nat.pow_add 3 k (a + 1)]
+      ac_rfl
+    rw [e1, e2]
+    omega
+  have hS2 : 2 ^ (S + 1) < 3 ^ (k + 1) := pow_lt_three_succ _ _ hS1
+  have id := leading_ones a z S (k + 1) hS2
+  have e0 : NC S (k + 1) (a + 1 + z) a = NC S (k + 1) (a + z + 1) a :=
+    NC_congr rfl rfl (by omega) rfl
+  rw [e0, id]
+  -- each term is at most the number of completions from `(S, k)`
+  have triv : ∀ i, i < a + 1 →
+      NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i) ≤ NC S k (a + 1 + z) (a + 1) := by
+    intro i hi
+    have h := NC_ones_le (i + 1) S k (a - i + z) (a - i) hS2
+    have e1 : NC (S + (i + 1)) (k + (i + 1)) (a - i + z) (a - i) =
+        NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i) := NC_congr (by omega) (by omega) rfl rfl
+    have e2 : NC S k (a - i + z + (i + 1)) (a - i + (i + 1)) = NC S k (a + 1 + z) (a + 1) :=
+      NC_congr rfl rfl (by omega) (by omega)
+    rw [e1, e2] at h
+    exact h
+  -- and decays geometrically
+  have tail : ∀ i, i < a + 1 →
+      3 ^ (i + 1) * NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i) ≤
+        3 * (1 + (i + 1) + q) * (3 * (1 + q)) ^ q * 2 ^ (i + 1) * NC S k (a + 1 + z) (a + 1) := by
+    intro i hi
+    have e : i + 1 + (a - i) = a + 1 := by omega
+    have h := tail_bound S k (i + 1) (a - i) z q m (by omega)
+      (by rw [e]; exact hend) (by rw [e]; exact hq) hm1 (by rw [e]; exact hlo)
+      (by rw [e]; exact hhi)
+    have e1 : NC (S + (i + 1)) (k + (i + 1)) (a - i + z) (a - i) =
+        NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i) := NC_congr (by omega) (by omega) rfl rfl
+    rw [e, e1] at h
+    exact h
+  by_cases hc : a + 1 ≤ j0
+  · have h1 := gsum_le_const (fun i => NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i))
+      (NC S k (a + 1 + z) (a + 1)) (a + 1) triv
+    have h2 : (a + 1) * NC S k (a + 1 + z) (a + 1) ≤
+        (7 * j0 + 6 * q + 25) * NC S k (a + 1 + z) (a + 1) := Nat.mul_le_mul_right _ (by omega)
+    exact Nat.le_trans h1 h2
+  · obtain ⟨M, hM⟩ : ∃ M, a + 1 = j0 + M := ⟨a + 1 - j0, by omega⟩
+    have split : gsum (fun i => NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i)) (a + 1) =
+        gsum (fun i => NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i)) j0 +
+          gsum (fun i => NC (S + (j0 + i) + 1) (k + 1 + (j0 + i)) (a - (j0 + i) + z)
+            (a - (j0 + i))) M := by
+      rw [hM]
+      exact gsum_split _ j0 M
+    rw [split]
+    have h1 := gsum_le_const (fun i => NC (S + i + 1) (k + 1 + i) (a - i + z) (a - i))
+      (NC S k (a + 1 + z) (a + 1)) j0 (fun i hi => triv i (by omega))
+    have h2 : gsum (fun i => NC (S + (j0 + i) + 1) (k + 1 + (j0 + i)) (a - (j0 + i) + z)
+        (a - (j0 + i))) M ≤ (6 * (1 + q + j0) + 18) * NC S k (a + 1 + z) (a + 1) := by
+      apply geo_sum
+      intro i hi
+      have t := tail (j0 + i) (by omega)
+      generalize NC (S + (j0 + i) + 1) (k + 1 + (j0 + i)) (a - (j0 + i) + z) (a - (j0 + i)) = xi
+        at t ⊢
+      generalize NC S k (a + 1 + z) (a + 1) = N0 at t ⊢
+      -- cancel `3^j0`
+      have s1 : 3 ^ j0 * (3 ^ (i + 1) * xi) ≤ 3 ^ j0 * (3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0) := by
+        have l : 3 ^ j0 * (3 ^ (i + 1) * xi) = 3 ^ (j0 + i + 1) * xi := by
+          have p : 3 ^ (j0 + i + 1) = 3 ^ j0 * 3 ^ (i + 1) := Nat.pow_add 3 j0 (i + 1)
+          rw [p]
+          ac_rfl
+        have r1 : 3 * (1 + (j0 + i + 1) + q) * (3 * (1 + q)) ^ q * 2 ^ (j0 + i + 1) * N0 =
+            (3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0) * ((3 * (1 + q)) ^ q * 2 ^ j0) := by
+          have p : 2 ^ (j0 + i + 1) = 2 ^ j0 * 2 ^ (i + 1) := Nat.pow_add 2 j0 (i + 1)
+          have c : 1 + (j0 + i + 1) + q = 1 + q + j0 + i + 1 := by omega
+          rw [p, c]
+          ac_rfl
+        have r2 : (3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0) * ((3 * (1 + q)) ^ q * 2 ^ j0) ≤
+            (3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0) * 3 ^ j0 := Nat.mul_le_mul_left _ hj0
+        rw [l, Nat.mul_comm (3 ^ j0) (3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0)]
+        rw [r1] at t
+        exact Nat.le_trans t r2
+      have s2 := Nat.le_of_mul_le_mul_left s1 (Nat.pow_pos (by decide))
+      -- rewrite the bound
+      have f : 3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0 =
+          6 * (2 ^ i * N0 * (1 + q + j0)) + 6 * (2 ^ i * N0 * i) + 6 * (2 ^ i * N0) := by
+        have f1 : 3 * (1 + q + j0 + i + 1) * 2 ^ (i + 1) * N0 =
+            3 * 2 * ((1 + q + j0 + i + 1) * (2 ^ i * N0)) := by
+          rw [Nat.pow_succ]
+          ac_rfl
+        have f2 : (1 + q + j0 + i + 1) * (2 ^ i * N0) =
+            (1 + q + j0) * (2 ^ i * N0) + i * (2 ^ i * N0) + 2 ^ i * N0 := by
+          rw [Nat.add_mul, Nat.add_mul, Nat.one_mul]
+        have f3 : 2 ^ i * N0 * (1 + q + j0) = (1 + q + j0) * (2 ^ i * N0) := Nat.mul_comm _ _
+        have f4 : 2 ^ i * N0 * i = i * (2 ^ i * N0) := Nat.mul_comm _ _
+        rw [f1, f2, f3, f4]
+        omega
+      rw [f] at s2
+      exact s2
+    have h3 : j0 * NC S k (a + 1 + z) (a + 1) +
+        (6 * (1 + q + j0) + 18) * NC S k (a + 1 + z) (a + 1) ≤
+        (7 * j0 + 6 * q + 25) * NC S k (a + 1 + z) (a + 1) := by
+      rw [← Nat.add_mul]
+      exact Nat.mul_le_mul_right _ (by omega)
+    omega
+
+/-! ## The number of survivors of a length -/
+
+/-- All words of length `n`. -/
+def allWords : Nat → List (List Bool)
+  | 0 => [[]]
+  | n + 1 => (allWords n).map (fun t => true :: t) ++ (allWords n).map (fun t => false :: t)
+
+theorem mem_allWords (n : Nat) : ∀ (w : List Bool), w ∈ allWords n ↔ w.length = n := by
+  induction n with
+  | zero =>
+    intro w
+    simp only [allWords, List.mem_singleton]
+    constructor
+    · intro h; rw [h]; rfl
+    · intro h; exact List.eq_nil_of_length_eq_zero h
+  | succ n ih =>
+    intro w
+    simp only [allWords, List.mem_append, List.mem_map]
+    constructor
+    · rintro (⟨t, ht, rfl⟩ | ⟨t, ht, rfl⟩)
+      · simp [(ih t).mp ht]
+      · simp [(ih t).mp ht]
+    · intro h
+      cases w with
+      | nil => simp at h
+      | cons b t =>
+        have ht : t ∈ allWords n := (ih t).mpr (by simpa using h)
+        cases b with
+        | true => exact Or.inl ⟨t, ht, rfl⟩
+        | false => exact Or.inr ⟨t, ht, rfl⟩
+
+theorem nodup_allWords (n : Nat) : (allWords n).Nodup := by
+  induction n with
+  | zero => simp [allWords]
+  | succ n ih =>
+    simp only [allWords]
+    rw [List.nodup_append]
+    refine ⟨nodup_map_cons true _ ih, nodup_map_cons false _ ih, ?_⟩
+    intro a ha b hb
+    obtain ⟨t, _, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨u, _, rfl⟩ := List.mem_map.mp hb
+    simp
+
+/-- The number of coefficient survivors of length `s`, summed over the number of ones. -/
+def GT (s : Nat) : Nat := gsum (fun j => G s j) (s + 1)
+
+theorem gsum_add (f g : Nat → Nat) (n : Nat) :
+    gsum (fun i => f i + g i) n = gsum f n + gsum g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [gsum, ih]; omega
+
+theorem gsum_mul (c : Nat) (f : Nat → Nat) (n : Nat) :
+    gsum (fun i => c * f i) n = c * gsum f n := by
+  induction n with
+  | zero => simp [gsum]
+  | succ n ih => simp only [gsum, ih, Nat.mul_add]
+
+theorem gsum_term_le (f : Nat → Nat) (n i : Nat) (h : i < n) : f i ≤ gsum f n := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    simp only [gsum]
+    by_cases hi : i < n
+    · have := ih hi
+      omega
+    · have e : i = n := by omega
+      rw [e]
+      omega
+
+theorem gsum_eq_zero (f : Nat → Nat) (n : Nat) (h : ∀ i, i < n → f i = 0) : gsum f n = 0 := by
+  have h1 := gsum_le_const f 0 n (fun i hi => by rw [h i hi]; exact Nat.le_refl 0)
+  simpa using h1
+
+theorem wordsK_nil_of_lt : ∀ (n a : Nat), n < a → wordsK n a = []
+  | 0, 0, h => by omega
+  | 0, _ + 1, _ => rfl
+  | n + 1, 0, h => by omega
+  | n + 1, a + 1, h => by
+    simp only [wordsK]
+    rw [wordsK_nil_of_lt n a (by omega), wordsK_nil_of_lt n (a + 1) (by omega)]
+    rfl
+
+/-- A count over all words of a length is the sum of the counts over its classes. -/
+theorem countP_allWords (n : Nat) : ∀ (p : List Bool → Bool),
+    (allWords n).countP p = gsum (fun j => (wordsK n j).countP p) (n + 1) := by
+  induction n with
+  | zero => intro p; simp [allWords, wordsK, gsum]
+  | succ n ih =>
+    intro p
+    simp only [allWords, List.countP_append, List.countP_map]
+    rw [ih (p ∘ fun t => true :: t), ih (p ∘ fun t => false :: t),
+      gsum_shift (fun j => (wordsK (n + 1) j).countP p) (n + 1)]
+    have e0 : (wordsK (n + 1) 0).countP p = (wordsK n 0).countP (p ∘ fun t => false :: t) := by
+      simp only [wordsK, List.countP_map]
+    have es : gsum (fun i => (wordsK (n + 1) (i + 1)).countP p) (n + 1) =
+        gsum (fun i => (wordsK n i).countP (p ∘ fun t => true :: t) +
+          (wordsK n (i + 1)).countP (p ∘ fun t => false :: t)) (n + 1) := by
+      apply gsum_congr
+      intro i _
+      simp only [wordsK, List.countP_append, List.countP_map]
+    rw [e0, es, gsum_add]
+    have fs := gsum_shift (fun j => (wordsK n j).countP (p ∘ fun t => false :: t)) (n + 1)
+    have fl : gsum (fun j => (wordsK n j).countP (p ∘ fun t => false :: t)) (n + 1 + 1) =
+        gsum (fun j => (wordsK n j).countP (p ∘ fun t => false :: t)) (n + 1) +
+          (wordsK n (n + 1)).countP (p ∘ fun t => false :: t) := rfl
+    rw [wordsK_nil_of_lt n (n + 1) (by omega)] at fl
+    simp only [List.countP_nil, Nat.add_zero] at fl
+    omega
+
+/-- `GT s` is the number of words of length `s` that are coefficient survivors. -/
+theorem GT_eq (s : Nat) : GT s = (allWords s).countP (fun w => decide (Surv w)) := by
+  unfold GT G
+  rw [countP_allWords]
+
+/-- A class that is not positive has no survivor. -/
+theorem G_eq_zero (s j : Nat) (hs : 0 < s) (h : ¬ 2 ^ s < 3 ^ j) : G s j = 0 := by
+  unfold G
+  rw [List.countP_eq_zero]
+  intro w hw hd
+  obtain ⟨hl, hj⟩ := (mem_wordsK s j w).mp hw
+  have hsurv : Surv w := of_decide_eq_true hd
+  have h1 := hsurv (s - 1) (by omega)
+  have e : s - 1 + 1 = s := by omega
+  rw [e, List.take_of_length_le (by omega), hj] at h1
+  exact h h1
+
+/-- `2^s < 3^j` implies `5 s < 8 j`, because `3^5 < 2^8`. -/
+theorem five_lt_eight (s j : Nat) (h : 2 ^ s < 3 ^ j) : 5 * s < 8 * j := by
+  have h1 : (2 ^ s) ^ 5 < (3 ^ j) ^ 5 := Nat.pow_lt_pow_left h (by decide)
+  rw [← Nat.pow_mul, ← Nat.pow_mul] at h1
+  have h2 : 3 ^ (j * 5) ≤ 2 ^ (j * 8) := by
+    have e1 : 3 ^ (j * 5) = (3 ^ 5) ^ j := by rw [Nat.mul_comm, Nat.pow_mul]
+    have e2 : 2 ^ (j * 8) = (2 ^ 8) ^ j := by rw [Nat.mul_comm, Nat.pow_mul]
+    rw [e1, e2]
+    exact Nat.pow_le_pow_left (by decide) j
+  have h3 : 2 ^ (s * 5) < 2 ^ (j * 8) := Nat.lt_of_lt_of_le h1 h2
+  have h4 := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp h3
+  omega
+
+theorem three_halves_mono (y d : Nat) : 3 ^ y * 2 ^ (y + d) ≤ 3 ^ (y + d) * 2 ^ y := by
+  rw [Nat.pow_add 2 y d, Nat.pow_add 3 y d]
+  have h : 2 ^ d ≤ 3 ^ d := Nat.pow_le_pow_left (by decide) d
+  calc 3 ^ y * (2 ^ y * 2 ^ d) = (3 ^ y * 2 ^ y) * 2 ^ d := by ac_rfl
+    _ ≤ (3 ^ y * 2 ^ y) * 3 ^ d := Nat.mul_le_mul_left _ h
+    _ = 3 ^ y * 3 ^ d * 2 ^ y := by ac_rfl
+
+/-- The integer `m` of the class `K + i`, where `K` is the lowest positive
+    class, is at most `3 i + 3`. -/
+theorem m_le (s K i m : Nat) (hK : 3 ^ K ≤ 3 * 2 ^ s)
+    (hm : 3 ^ (m - 1) * 2 ^ s ≤ 3 ^ (K + i) * 2 ^ (m - 1)) : m ≤ 3 * i + 3 := by
+  apply Nat.le_of_not_lt
+  intro hlt
+  obtain ⟨d, hd⟩ : ∃ d, m - 1 = 3 * (i + 1) + d := ⟨m - 1 - 3 * (i + 1), by omega⟩
+  rw [hd] at hm
+  have p2 : 0 < 2 ^ s := Nat.pow_pos (by decide)
+  have s1 : 3 ^ (3 * (i + 1) + d) * 2 ^ s ≤ (3 ^ (i + 1) * 2 ^ (3 * (i + 1) + d)) * 2 ^ s := by
+    calc 3 ^ (3 * (i + 1) + d) * 2 ^ s ≤ 3 ^ (K + i) * 2 ^ (3 * (i + 1) + d) := hm
+      _ = (3 ^ i * 2 ^ (3 * (i + 1) + d)) * 3 ^ K := by rw [Nat.pow_add 3 K i]; ac_rfl
+      _ ≤ (3 ^ i * 2 ^ (3 * (i + 1) + d)) * (3 * 2 ^ s) := Nat.mul_le_mul_left _ hK
+      _ = (3 ^ (i + 1) * 2 ^ (3 * (i + 1) + d)) * 2 ^ s := by rw [Nat.pow_succ 3 i]; ac_rfl
+  have s2 := Nat.le_of_mul_le_mul_right s1 p2
+  have mono := three_halves_mono (3 * (i + 1)) d
+  have s3 : 3 ^ (3 * (i + 1)) * 2 ^ (3 * (i + 1) + d) ≤
+      (3 ^ (i + 1) * 2 ^ (3 * (i + 1))) * 2 ^ (3 * (i + 1) + d) := by
+    calc 3 ^ (3 * (i + 1)) * 2 ^ (3 * (i + 1) + d)
+        ≤ 3 ^ (3 * (i + 1) + d) * 2 ^ (3 * (i + 1)) := mono
+      _ ≤ (3 ^ (i + 1) * 2 ^ (3 * (i + 1) + d)) * 2 ^ (3 * (i + 1)) := Nat.mul_le_mul_right _ s2
+      _ = (3 ^ (i + 1) * 2 ^ (3 * (i + 1))) * 2 ^ (3 * (i + 1) + d) := by ac_rfl
+  have s4 := Nat.le_of_mul_le_mul_right s3 (Nat.pow_pos (by decide))
+  have e27 : 3 ^ (3 * (i + 1)) = 27 ^ (i + 1) := Nat.pow_mul 3 3 (i + 1)
+  have e8 : 2 ^ (3 * (i + 1)) = 8 ^ (i + 1) := Nat.pow_mul 2 3 (i + 1)
+  rw [e27, e8, ← Nat.mul_pow] at s4
+  have lt : (3 * 8) ^ (i + 1) < 27 ^ (i + 1) := Nat.pow_lt_pow_left (by decide) (by omega)
+  omega
+
+/-- The lowest positive class. -/
+theorem exists_kmin (s : Nat) (hs : 0 < s) :
+    ∃ K, 2 ^ s < 3 ^ K ∧ (∀ k, k < K → ¬ 2 ^ s < 3 ^ k) ∧ K ≤ s ∧ 3 ^ K ≤ 3 * 2 ^ s := by
+  have hss : 2 ^ s < 3 ^ s := Nat.pow_lt_pow_left (by decide) (by omega)
+  obtain ⟨K, hK, hmin⟩ := exists_least (fun k => 2 ^ s < 3 ^ k) s hss
+  have hK' : 2 ^ s < 3 ^ K := hK
+  have Ks : K ≤ s := by
+    apply Nat.le_of_not_lt
+    intro hlt
+    exact hmin s hlt hss
+  refine ⟨K, hK', hmin, Ks, ?_⟩
+  cases K with
+  | zero =>
+    have h1 : 1 ≤ 2 ^ s := Nat.one_le_two_pow
+    omega
+  | succ K' =>
+    have hprev : ¬ 2 ^ s < 3 ^ K' := hmin K' (by omega)
+    have p3 : 3 ^ (K' + 1) = 3 ^ K' * 3 := Nat.pow_succ 3 K'
+    omega
+
+theorem choose_eq_zero_of_lt : ∀ (n k : Nat), n < k → choose n k = 0
+  | 0, 0, h => by omega
+  | 0, _ + 1, _ => rfl
+  | n + 1, 0, h => by omega
+  | n + 1, k + 1, h => by
+    show choose n k + choose n (k + 1) = 0
+    rw [choose_eq_zero_of_lt n k (by omega), choose_eq_zero_of_lt n (k + 1) (by omega)]
+
+/-- `(j + 1) * C(s, j + 1) = (s - j) * C(s, j)`, with `s = j + 1 + d`. -/
+theorem choose_succ_mul (j d : Nat) :
+    (j + 1) * choose (j + 1 + d) (j + 1) = (d + 1) * choose (j + 1 + d) j := by
+  have s1 := choose_symm (j + 1) d
+  have s2 := choose_symm j (d + 1)
+  have e : j + (d + 1) = j + 1 + d := by omega
+  rw [e] at s2
+  have c1 := choose_down j d
+  have c2 := succ_mul_choose (j + d) d
+  have e2 : j + d + 1 = j + 1 + d := by omega
+  rw [e2] at c2
+  rw [s1, s2, c1, c2]
+
+/-- Above the lowest positive class the binomial coefficients decrease by
+    the factor `3/5` at least. -/
+theorem choose_step (s j : Nat) (h : 5 * s < 8 * j) : 5 * choose s (j + 1) ≤ 3 * choose s j := by
+  by_cases hj : j < s
+  · obtain ⟨d, hd⟩ : ∃ d, s = j + 1 + d := ⟨s - j - 1, by omega⟩
+    have k : 5 * (d + 1) ≤ 3 * (j + 1) := by omega
+    rw [hd]
+    have id := choose_succ_mul j d
+    apply Nat.le_of_mul_le_mul_left (c := j + 1) _ (by omega)
+    calc (j + 1) * (5 * choose (j + 1 + d) (j + 1))
+        = 5 * ((j + 1) * choose (j + 1 + d) (j + 1)) := by ac_rfl
+      _ = 5 * ((d + 1) * choose (j + 1 + d) j) := by rw [id]
+      _ = (5 * (d + 1)) * choose (j + 1 + d) j := by ac_rfl
+      _ ≤ (3 * (j + 1)) * choose (j + 1 + d) j := Nat.mul_le_mul_right _ k
+      _ = (j + 1) * (3 * choose (j + 1 + d) j) := by ac_rfl
+  · rw [choose_eq_zero_of_lt s (j + 1) (by omega)]
+    omega
+
+theorem choose_decay (s K : Nat) (h : 5 * s < 8 * K) :
+    ∀ i, 5 ^ i * choose s (K + i) ≤ 3 ^ i * choose s K := by
+  intro i
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    have st := choose_step s (K + i) (by omega)
+    show 5 ^ (i + 1) * choose s (K + i + 1) ≤ 3 ^ (i + 1) * choose s K
+    calc 5 ^ (i + 1) * choose s (K + i + 1) = 5 ^ i * (5 * choose s (K + i + 1)) := by
+          rw [Nat.pow_succ 5 i]; ac_rfl
+      _ ≤ 5 ^ i * (3 * choose s (K + i)) := Nat.mul_le_mul_left _ st
+      _ = 3 * (5 ^ i * choose s (K + i)) := by ac_rfl
+      _ ≤ 3 * (3 ^ i * choose s K) := Nat.mul_le_mul_left _ ih
+      _ = 3 ^ (i + 1) * choose s K := by rw [Nat.pow_succ 3 i]; ac_rfl
+
+/-- The class `K + i` above the lowest positive class `K`. -/
+theorem class_bound (s K i : Nat) (hK : 2 ^ s < 3 ^ K) (hK3 : 3 ^ K ≤ 3 * 2 ^ s)
+    (hi : K + i ≤ s) :
+    5 ^ i * (5 * s * G s (K + i)) ≤ 24 * (3 ^ i * choose s K * i) + 24 * (3 ^ i * choose s K) := by
+  have hpos : 2 ^ s < 3 ^ (K + i) :=
+    Nat.lt_of_lt_of_le hK (Nat.pow_le_pow_right (by decide) (by omega))
+  have hend : 3 ^ (K + i) * 2 ^ (K + i + 1) < 3 ^ (K + i + 1) * 2 ^ s := by
+    have h1 : 2 ^ (K + i + 1) ≤ 2 ^ (s + 1) := Nat.pow_le_pow_right (by decide) (by omega)
+    have p : 0 < 3 ^ (K + i) * 2 ^ s :=
+      Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide))
+    have a1 : 3 ^ (K + i) * 2 ^ (K + i + 1) ≤ 3 ^ (K + i) * 2 ^ (s + 1) := Nat.mul_le_mul_left _ h1
+    have e1 : 3 ^ (K + i) * 2 ^ (s + 1) = 2 * (3 ^ (K + i) * 2 ^ s) := by
+      rw [Nat.pow_succ 2 s]; ac_rfl
+    have e2 : 3 ^ (K + i + 1) * 2 ^ s = 3 * (3 ^ (K + i) * 2 ^ s) := by
+      rw [Nat.pow_succ 3 (K + i)]; ac_rfl
+    omega
+  obtain ⟨m, hm, hmin⟩ :=
+    exists_least (fun m => 3 ^ (K + i) * 2 ^ m < 3 ^ m * 2 ^ s) (K + i + 1) hend
+  have hm' : 3 ^ (K + i) * 2 ^ m < 3 ^ m * 2 ^ s := hm
+  have up := ballot_upper' s (K + i) m hpos hm'
+  have mle : m ≤ 3 * i + 3 := by
+    cases m with
+    | zero => omega
+    | succ m' =>
+      have hle : 3 ^ m' * 2 ^ s ≤ 3 ^ (K + i) * 2 ^ m' := Nat.le_of_not_lt (hmin m' (by omega))
+      exact m_le s K i (m' + 1) hK3 hle
+  have f58 := five_lt_eight s (K + i) hpos
+  have dec := choose_decay s K (five_lt_eight s K hK) i
+  -- 5 s G ≤ 8 (j + 1) G ≤ 8 m C(s, j) ≤ 24 (i + 1) C(s, j)
+  have a1 : 5 * s * G s (K + i) ≤ 8 * (K + i + 1) * G s (K + i) := Nat.mul_le_mul_right _ (by omega)
+  have a2 : 8 * (K + i + 1) * G s (K + i) = 8 * ((K + i + 1) * G s (K + i)) := Nat.mul_assoc _ _ _
+  have a3 : 8 * ((K + i + 1) * G s (K + i)) ≤ 8 * (m * choose s (K + i)) := Nat.mul_le_mul_left _ up
+  have a4 : m * choose s (K + i) ≤ (3 * i + 3) * choose s (K + i) := Nat.mul_le_mul_right _ mle
+  have a5 : (3 * i + 3) * choose s (K + i) = 3 * ((i + 1) * choose s (K + i)) := by
+    have e : 3 * i + 3 = 3 * (i + 1) := by omega
+    rw [e, Nat.mul_assoc]
+  have b : 5 * s * G s (K + i) ≤ 24 * ((i + 1) * choose s (K + i)) := by omega
+  have e2 : (i + 1) * (3 ^ i * choose s K) = 3 ^ i * choose s K * i + 3 ^ i * choose s K := by
+    rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm i]
+  calc 5 ^ i * (5 * s * G s (K + i)) ≤ 5 ^ i * (24 * ((i + 1) * choose s (K + i))) :=
+        Nat.mul_le_mul_left _ b
+    _ = (24 * (i + 1)) * (5 ^ i * choose s (K + i)) := by ac_rfl
+    _ ≤ (24 * (i + 1)) * (3 ^ i * choose s K) := Nat.mul_le_mul_left _ dec
+    _ = 24 * ((i + 1) * (3 ^ i * choose s K)) := Nat.mul_assoc _ _ _
+    _ = 24 * (3 ^ i * choose s K * i) + 24 * (3 ^ i * choose s K) := by rw [e2, Nat.mul_add]
+
+theorem geo35_inv (x : Nat → Nat) (B : Nat) : ∀ (M : Nat),
+    (∀ i, i < M → 5 ^ i * x i ≤ 24 * (3 ^ i * B * i) + 24 * (3 ^ i * B)) →
+    4 * (5 ^ M * gsum x M) + 240 * (3 ^ M * B * M) + 600 * (3 ^ M * B) ≤ 600 * (5 ^ M * B) := by
+  intro M
+  induction M with
+  | zero => intro _; simp [gsum]
+  | succ M ih =>
+    intro h
+    have inv := ih (fun i hi => h i (by omega))
+    have hx := h M (by omega)
+    have g : gsum x (M + 1) = gsum x M + x M := rfl
+    have p1 : 5 ^ (M + 1) * (gsum x M + x M) = 5 * (5 ^ M * gsum x M) + 5 * (5 ^ M * x M) := by
+      rw [Nat.pow_succ 5 M, Nat.mul_add]
+      have a1 : 5 ^ M * 5 * gsum x M = 5 * (5 ^ M * gsum x M) := by ac_rfl
+      have a2 : 5 ^ M * 5 * x M = 5 * (5 ^ M * x M) := by ac_rfl
+      rw [a1, a2]
+    have p2 : 3 ^ (M + 1) * B * (M + 1) = 3 * (3 ^ M * B * M) + 3 * (3 ^ M * B) := by
+      rw [Nat.pow_succ 3 M, Nat.mul_add, Nat.mul_one]
+      have a1 : 3 ^ M * 3 * B * M = 3 * (3 ^ M * B * M) := by ac_rfl
+      have a2 : 3 ^ M * 3 * B = 3 * (3 ^ M * B) := by ac_rfl
+      rw [a1, a2]
+    have p3 : 3 ^ (M + 1) * B = 3 * (3 ^ M * B) := by rw [Nat.pow_succ 3 M]; ac_rfl
+    have p4 : 5 ^ (M + 1) * B = 5 * (5 ^ M * B) := by rw [Nat.pow_succ 5 M]; ac_rfl
+    rw [g, p1, p2, p3, p4]
+    omega
+
+/-- A sum whose terms decay like `(i + 1) (3/5)^i`. -/
+theorem geo35 (x : Nat → Nat) (B M : Nat)
+    (h : ∀ i, i < M → 5 ^ i * x i ≤ 24 * (3 ^ i * B * i) + 24 * (3 ^ i * B)) :
+    gsum x M ≤ 150 * B := by
+  have inv := geo35_inv x B M h
+  have h1 : 4 * (5 ^ M * gsum x M) ≤ 600 * (5 ^ M * B) := by omega
+  have e1 : 4 * (5 ^ M * gsum x M) = 5 ^ M * (4 * gsum x M) := by ac_rfl
+  have e2 : 600 * (5 ^ M * B) = 5 ^ M * (600 * B) := by ac_rfl
+  rw [e1, e2] at h1
+  have h2 := Nat.le_of_mul_le_mul_left h1 (Nat.pow_pos (by decide))
+  omega
+
+/-- **The number of survivors of a length.** Let `K` be the lowest positive
+    class of the length `s ≥ 1`, that is the least `K` with `2^s < 3^K`. Then
+    `C(s, K) ≤ s * #G_s ≤ 30 * C(s, K)`. -/
+theorem survivor_count (s : Nat) (hs : 0 < s) :
+    ∃ K, 2 ^ s < 3 ^ K ∧ (∀ k, k < K → ¬ 2 ^ s < 3 ^ k) ∧
+      choose s K ≤ s * GT s ∧ s * GT s ≤ 30 * choose s K := by
+  obtain ⟨K, hK, hmin, Ks, hK3⟩ := exists_kmin s hs
+  refine ⟨K, hK, hmin, ?_, ?_⟩
+  · have lb := ballot_lower s K 1 hs hK (by omega) (by simpa using hK)
+    have t := gsum_term_le (fun j => G s j) (s + 1) K (by omega)
+    have h2 : s * G s K ≤ s * GT s := Nat.mul_le_mul_left _ t
+    omega
+  · obtain ⟨M, hM⟩ : ∃ M, s + 1 = K + M := ⟨s + 1 - K, by omega⟩
+    have split : GT s = gsum (fun j => G s j) K + gsum (fun i => G s (K + i)) M := by
+      unfold GT
+      rw [hM]
+      exact gsum_split _ K M
+    have low : gsum (fun j => G s j) K = 0 :=
+      gsum_eq_zero _ K (fun j hj => G_eq_zero s j hs (hmin j hj))
+    have geo := geo35 (fun i => 5 * s * G s (K + i)) (choose s K) M
+      (fun i hi => class_bound s K i hK hK3 (by omega))
+    rw [gsum_mul] at geo
+    rw [split, low, Nat.zero_add]
+    have e : 5 * s * gsum (fun i => G s (K + i)) M = 5 * (s * gsum (fun i => G s (K + i)) M) :=
+      Nat.mul_assoc _ _ _
+    omega
+
 /-! ## Small cases, evaluated by the kernel -/
 
 example : G 3 2 = 1 := by decide
@@ -1836,6 +3157,19 @@ example : GR 4 2 = 9 := by decide
 example : 2 * choose 5 3 ≤ 5 * GR 3 2 :=
   rballot_lower 3 2 2 (by decide) (by decide) (by decide) (by decide)
 example : (3 + 1) * GR 3 2 ≤ 2 * choose 5 3 := rballot_upper' 3 2 2 (by decide) (by decide)
+example : NC 2 2 4 2 = 3 := by decide
+example : NC 0 0 5 4 = G 5 4 := by decide
+example : 1 * choose (2 + 2) 2 ≤ (2 + 2) * NC 2 2 (2 + 2) 2 :=
+  completions_lower 2 2 2 2 1 (by decide) (by decide) (by decide) (by decide)
+example : (2 + 1 + 1) * NC 2 2 (2 + 2) 2 ≤ 2 * choose (2 + 2 + 1) 2 :=
+  completions_upper 2 2 2 2 1 2 (by decide) (by decide) (by decide)
+example : NC 0 3 3 0 = 1 := by decide
+example : NC 0 2 3 1 = 3 := by decide
+example : NC 0 (2 + 1) (0 + 1 + 2) 0 ≤ (7 * 11 + 6 * 2 + 25) * NC 0 2 (0 + 1 + 2) (0 + 1) :=
+  zero_law 0 2 0 2 2 11 (by decide) (by decide) (by decide) (by decide)
+example : GT 6 = 8 := by decide
+example : (allWords 6).countP (fun w => decide (Surv w)) = 8 := by decide
+example : choose 6 4 ≤ 6 * GT 6 ∧ 6 * GT 6 ≤ 30 * choose 6 4 := by decide
 
 end SurvivorBallot
 
@@ -1859,3 +3193,26 @@ end SurvivorBallot
 #print axioms SurvivorBallot.rballot_lower
 #print axioms SurvivorBallot.rballot_upper
 #print axioms SurvivorBallot.rballot_upper'
+#print axioms SurvivorBallot.choose_symm
+#print axioms SurvivorBallot.comp_zero
+#print axioms SurvivorBallot.GR_le_NC
+#print axioms SurvivorBallot.NC_le_GR
+#print axioms SurvivorBallot.completions_lower
+#print axioms SurvivorBallot.completions_upper
+#print axioms SurvivorBallot.comp_cons
+#print axioms SurvivorBallot.NC_succ_zero
+#print axioms SurvivorBallot.NC_succ_succ
+#print axioms SurvivorBallot.leading_ones
+#print axioms SurvivorBallot.NC_ones_le
+#print axioms SurvivorBallot.choose_up_pow
+#print axioms SurvivorBallot.choose_ratio_pow
+#print axioms SurvivorBallot.tail_bound
+#print axioms SurvivorBallot.zero_law
+#print axioms SurvivorBallot.mem_allWords
+#print axioms SurvivorBallot.nodup_allWords
+#print axioms SurvivorBallot.GT_eq
+#print axioms SurvivorBallot.G_eq_zero
+#print axioms SurvivorBallot.five_lt_eight
+#print axioms SurvivorBallot.choose_decay
+#print axioms SurvivorBallot.class_bound
+#print axioms SurvivorBallot.survivor_count

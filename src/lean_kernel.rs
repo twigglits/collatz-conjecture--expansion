@@ -3,16 +3,21 @@
 //! `kernel_check` is used by verifiers whose note has a kernel proof. It is
 //! NOT a defence against an arbitrary hostile Lean file: Lean lets a file
 //! change notation, instances, printing and commands, and no check of the
-//! compiler's output can be complete. It accepts exactly one file, the one
-//! whose SHA-256 digest the calling verifier has on record, and for that
-//! file it confirms that
+//! text or of the compiler's output can be complete. It accepts exactly one
+//! file, the one whose SHA-256 digest the calling verifier has on record,
+//! and for that file it confirms that
 //! - `lean` is the version named in `lean-toolchain`;
-//! - the file passes the static checks of `source_problem`: outside
-//!   comments it contains none of the words and characters listed below
-//!   (they could hide an unproved step, change the meaning of a statement
-//!   or of a command, or forge output), every `instance` is a `Decidable`
-//!   instance, the code is one namespace block, and after the namespace
-//!   there are only `#print axioms` lines for the root theorems;
+//! - the file passes the static checks of `static_problem`, which are
+//!   checks of its text: outside comments it contains none of the words
+//!   and characters listed below (they could hide an unproved step, change
+//!   the meaning of a statement or of a command, or forge output); the
+//!   header of every `instance` (see `instance_header_end`) passes
+//!   `instance_header_problem` (no bracket, brace or `|`, none of the
+//!   words `let`, `have`, `fun` and the like, balanced parentheses, and
+//!   `Decidable (...)` at its end); the word `Decidable` occurs only
+//!   applied to an argument; the code is one namespace block; and after
+//!   the namespace there are only `#print axioms` lines for the root
+//!   theorems;
 //! - a temporary copy of the file body followed by this program's own
 //!   commands compiles, and Lean prints nothing but the answers to those
 //!   commands; the commands are, for every root theorem, `#check`, `#check`
@@ -23,11 +28,20 @@
 //!   statement is the recorded one, and the axioms are among
 //!   `ALLOWED_AXIOMS`.
 //!
-//! The meaning of the statements rests on the definitions in the Lean file;
-//! they are short and are meant to be read. A changed file is rejected
-//! until it has been read again and its digest, statements and statement
-//! digests have been updated in the calling verifier; `constants` prints
-//! them for the file as it is.
+//! The meaning of the statements rests on the definitions and the instance
+//! declarations in the Lean file; they are short and are meant to be read.
+//! The static checks are checks of the text and prove nothing about what
+//! Lean makes of it. The rule on instances is meant to let a file declare
+//! instances of `Decidable` only. Referees passed each earlier form of it
+//! with instances of other classes, and the present form may be passed
+//! too. The static checks reject the hostile files that referees of this
+//! check have written (they are kept in tests/lean-hostile and tested),
+//! but a definition can still be written to mean something other than it
+//! seems to, for example with a local instance inside its body, and only
+//! reading finds that. A changed file is rejected until it has
+//! been read again and its digest, statements and statement digests have
+//! been updated in the calling verifier; `constants` prints them for the
+//! file as it is.
 
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
@@ -37,17 +51,19 @@ use std::path::Path;
 pub const ALLOWED_AXIOMS: [&str; 3] = ["Classical.choice", "Quot.sound", "propext"];
 
 /// Words that must not occur in the Lean file outside comments.
-pub const FORBIDDEN_WORDS: [&str; 44] = [
+pub const FORBIDDEN_WORDS: [&str; 45] = [
     "sorry", "admit", "native_decide", "axiom", "unsafe", "partial", "opaque", "implemented_by", "extern",
     "set_option", "import", "notation", "macro", "macro_rules", "syntax", "elab", "elab_rules", "run_cmd",
     "attribute", "local", "scoped", "open", "export", "universe", "mutual", "class", "inductive", "infix",
     "infixl", "infixr", "prefix", "postfix", "declare_syntax_cat", "initialize", "builtin_initialize",
     "deriving", "_root_", "type_of", "csimp", "reducible", "irreducible", "private", "protected", "noncomputable",
+    "abbrev",
 ];
 
 /// Pieces of text that must not occur in the Lean file outside comments: string and quoted-name
-/// delimiters (comment markers can hide in them), every `#` command, and attribute brackets.
-pub const FORBIDDEN_TEXT: [&str; 5] = ["\"", "«", "»", "#", "@["];
+/// delimiters (comment markers can hide in them), every `#` command, attribute brackets, and the
+/// letters `native` (as in `native_decide`, `decide +native` and `decide (native := true)`).
+pub const FORBIDDEN_TEXT: [&str; 6] = ["\"", "«", "»", "#", "@[", "native"];
 
 /// A root theorem: its name inside the namespace, the statement that `#check` must print (white
 /// space normalised) and the SHA-256 digest of the statement that `#check` prints with `pp.all`.
@@ -118,6 +134,120 @@ fn token_positions<'a>(text: &'a str, word: &'a str) -> impl Iterator<Item = usi
     })
 }
 
+/// Words that must not occur in the header of an `instance`: with them a type can contain a
+/// `:=` of its own, or a term in place of a type.
+pub const FORBIDDEN_IN_INSTANCE_HEADER: [&str; 17] =
+    ["let", "have", "fun", "match", "show", "by", "if", "then", "else", "do", "from", "with", "in", "where", "at", "calc", "suffices"];
+
+/// Where the header of an `instance` ends in `rest`, the text after the word `instance`: at the
+/// first `:=`, or before it at the first `|` that begins a line and is not followed by `>` (the
+/// first case of a definition by cases).
+pub fn instance_header_end(rest: &str) -> usize {
+    let assign = rest.find(":=").unwrap_or(rest.len());
+    let mut offset = 0;
+    for line in rest.split_inclusive('\n') {
+        if offset >= assign {
+            break;
+        }
+        let trimmed = line.trim_start();
+        if offset > 0 && trimmed.starts_with('|') && !trimmed.starts_with("|>") {
+            return offset + (line.len() - trimmed.len());
+        }
+        offset += line.len();
+    }
+    assign
+}
+
+/// The first reason to reject the header of an `instance` (the text after the word `instance`
+/// up to `instance_header_end`), or `None`. These are checks of the text: the header must
+/// contain no bracket, brace, `|`, semicolon or lambda sign and none of the words of
+/// `FORBIDDEN_IN_INSTANCE_HEADER`; the word `Decidable` must occur once, after `:` or an arrow
+/// and after balanced parentheses, and must be followed by a single parenthesised group that
+/// runs to the end of the header. The checks are meant to ensure that the header is the whole
+/// type of the instance and that this type ends in `Decidable (...)`; they do not prove it.
+pub fn instance_header_problem(header: &str) -> Option<String> {
+    for c in ['[', ']', '{', '}', '⦃', '⦄', '|', ';', 'λ', '↦'] {
+        if header.contains(c) {
+            return Some(format!("an instance whose header contains `{c}`"));
+        }
+    }
+    for word in FORBIDDEN_IN_INSTANCE_HEADER {
+        if has_token(header, word) {
+            return Some(format!("an instance whose header contains the word `{word}`"));
+        }
+    }
+    if header.matches("Decidable").count() != 1 {
+        return Some("an instance whose header does not contain `Decidable` exactly once".to_string());
+    }
+    let pos = header.find("Decidable").unwrap();
+    let before = header[..pos].trim_end();
+    if !(before.ends_with(':') || before.ends_with('→') || before.ends_with("->")) {
+        return Some("an instance in which `Decidable` does not follow `:` or an arrow".to_string());
+    }
+    let mut depth = 0i64;
+    for c in before.chars() {
+        if c == '(' {
+            depth += 1;
+        } else if c == ')' {
+            depth -= 1;
+        }
+        if depth < 0 {
+            break;
+        }
+    }
+    if depth != 0 {
+        return Some("an instance header with unbalanced parentheses before `Decidable`".to_string());
+    }
+    let after = header[pos + "Decidable".len()..].trim();
+    if !after.starts_with('(') {
+        return Some("an instance in which `Decidable` is not followed by a parenthesis".to_string());
+    }
+    let mut depth = 0usize;
+    for (i, c) in after.char_indices() {
+        if c == '(' {
+            depth += 1;
+        } else if c == ')' {
+            if depth == 0 {
+                return Some("an instance header with unbalanced parentheses".to_string());
+            }
+            depth -= 1;
+            if depth == 0 && i + c.len_utf8() != after.len() {
+                return Some("an instance whose type does not end with the argument of `Decidable`".to_string());
+            }
+        }
+    }
+    if depth != 0 {
+        return Some("an instance header with unbalanced parentheses".to_string());
+    }
+    None
+}
+
+/// The first reason to reject a Lean file on its text alone, or `None`. The file must contain a
+/// line `end <namespace>`; after the last one there may only be `#print axioms` lines, for the
+/// names in `roots` (for any names if `roots` is `None`); and the part up to that line must pass
+/// `source_problem`.
+pub fn static_problem(src: &str, namespace: &str, roots: Option<&[&str]>) -> Option<String> {
+    let marker = format!("end {namespace}\n");
+    let Some(pos) = src.rfind(&marker) else {
+        return Some(format!("the file has no line `end {namespace}`"));
+    };
+    let (body, footer) = src.split_at(pos + marker.len());
+    let print_prefix = format!("#print axioms {namespace}.");
+    for line in footer.lines().filter(|l| !l.trim().is_empty()) {
+        let Some(name) = line.strip_prefix(&print_prefix) else {
+            return Some(format!("unexpected line after the namespace: {line}"));
+        };
+        let listed = match roots {
+            Some(names) => names.contains(&name),
+            None => !name.is_empty() && name.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '.' || c == '\''),
+        };
+        if !listed {
+            return Some(format!("unexpected line after the namespace: {line}"));
+        }
+    }
+    source_problem(body, namespace)
+}
+
 /// The first reason to reject the body of a Lean file (everything up to and including the last
 /// `end <namespace>`), or `None`.
 pub fn source_problem(body: &str, namespace: &str) -> Option<String> {
@@ -135,12 +265,24 @@ pub fn source_problem(body: &str, namespace: &str) -> Option<String> {
             return Some(format!("the code contains the word `{word}`"));
         }
     }
-    // Every instance is a Decidable instance: its type, up to the definition, names `Decidable`.
+    // The header of every instance has no bracket or brace and ends in `Decidable (...)`.
     for start in token_positions(&code, "instance") {
-        let rest = &code[start..];
-        let end = [rest.find(":="), rest.find('|')].into_iter().flatten().min().unwrap_or(rest.len());
-        if !has_token(&rest[..end], "Decidable") {
-            return Some("an instance that is not a `Decidable` instance".to_string());
+        let rest = &code[start + "instance".len()..];
+        if let Some(problem) = instance_header_problem(&rest[..instance_header_end(rest)]) {
+            return Some(problem);
+        }
+    }
+    // The word `Decidable` is only used applied to an argument: either it follows `:`, an arrow,
+    // `(`, `[` or `,` and is followed by `(`, or it follows `[` and is followed by a name. So it
+    // is never the name being declared or bound, and it is not qualified by a namespace.
+    for start in token_positions(&code, "Decidable") {
+        let before = code[..start].trim_end();
+        let after = code[start + "Decidable".len()..].trim_start();
+        let follows = [":", "→", "->", "(", "[", ","].iter().any(|x| before.ends_with(x));
+        let group = after.starts_with('(');
+        let name = before.ends_with('[') && after.chars().next().is_some_and(|c| c.is_alphabetic() || c == '_');
+        if !(follows && group) && !name {
+            return Some("the word `Decidable` is used otherwise than applied to an argument".to_string());
         }
     }
     // The code is one block `namespace <namespace> ... end <namespace>`, with sections inside.
@@ -252,17 +394,11 @@ fn inspect(root: &Path, lean_file: &str, namespace: &str, names: &[&str], extra:
     let bytes = std::fs::read(root.join(lean_file)).expect("read the Lean file");
     let digest = sha256_hex(&bytes);
     let src = String::from_utf8(bytes).expect("the Lean file is UTF-8");
-    let marker = format!("end {namespace}\n");
-    let cut = src.rfind(&marker).expect("the Lean file ends its namespace") + marker.len();
-    let (body, footer) = src.split_at(cut);
-    let print_prefix = format!("#print axioms {namespace}.");
-    for line in footer.lines().filter(|l| !l.trim().is_empty()) {
-        let name = line.strip_prefix(&print_prefix).unwrap_or_else(|| panic!("unexpected line after the namespace: {line}"));
-        assert!(names.contains(&name), "unexpected line after the namespace: {line}");
-    }
-    if let Some(problem) = source_problem(body, namespace) {
+    if let Some(problem) = static_problem(&src, namespace, Some(names)) {
         panic!("{lean_file} is rejected: {problem}");
     }
+    let marker = format!("end {namespace}\n");
+    let body = &src[..src.rfind(&marker).unwrap() + marker.len()];
     let mut text = String::from(body);
     text.push('\n');
     for name in names {
@@ -408,32 +544,122 @@ mod tests {
         }
     }
 
-    /// Optional: with LEAN_HOSTILE_DIR set to a directory of hostile Lean files and
-    /// LEAN_HOSTILE_NAMESPACE to their namespace, every file must be rejected by the static checks.
+    /// The hostile Lean files that the referees of this check wrote, unchanged, with the
+    /// namespace of the file each one imitates and the reason for which its body (the text up
+    /// to the last `end <namespace>`) must be rejected.
+    const HOSTILE: [(&str, &str, &str); 11] = [
+        ("silenced-sorry-forged-output.lean", "SurvivorBallot", "the code contains `#`"),
+        ("rogue-order-instance.lean", "SurvivorLocalLaw", "the word `local`"),
+        ("outer-namespace-decoys.lean", "SurvivorLocalLaw", "the word `_root_`"),
+        ("outer-namespace-decoys-2.lean", "SurvivorLocalLaw", "the word `_root_`"),
+        ("strings-hide-comment-markers.lean", "SurvivorLocalLaw", "the code contains `\"`"),
+        ("printing-rule.lean", "SurvivorLocalLaw", "the code contains `@[`"),
+        ("instance-with-decidable-binder.lean", "SurvivorLocalLaw", "an instance whose header contains `[`"),
+        ("instance-with-decidable-binder-2.lean", "SurvivorLocalLaw", "an instance whose header contains `[`"),
+        ("instance-with-let-in-type.lean", "SurvivorBallot", "an instance whose header contains the word `let`"),
+        ("instance-with-pipe-in-type.lean", "SurvivorBallot", "an instance whose header contains `|`"),
+        ("instance-with-pipe-in-type-2.lean", "SurvivorBallot", "an instance whose header contains `|`"),
+    ];
+
     #[test]
-    fn hostile_files_from_the_environment_are_rejected() {
-        let (Ok(dir), Ok(namespace)) = (std::env::var("LEAN_HOSTILE_DIR"), std::env::var("LEAN_HOSTILE_NAMESPACE")) else {
-            return;
-        };
-        let mut seen = 0;
-        for entry in std::fs::read_dir(dir).unwrap() {
-            let path = entry.unwrap().path();
-            let name = path.file_name().unwrap().to_string_lossy().to_string();
-            if !name.starts_with("attack") || !name.ends_with(".lean") {
-                continue;
-            }
-            let src = std::fs::read_to_string(&path).unwrap();
+    fn the_hostile_files_of_the_referees_are_rejected() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/lean-hostile");
+        let mut on_disk: Vec<String> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().to_string_lossy().to_string())
+            .filter(|n| n.ends_with(".lean"))
+            .collect();
+        on_disk.sort();
+        let mut listed: Vec<String> = HOSTILE.iter().map(|(f, _, _)| f.to_string()).collect();
+        listed.sort();
+        assert_eq!(on_disk, listed, "the Lean files of tests/lean-hostile and the list in this test differ");
+        for (file, namespace, reason) in HOSTILE {
+            let src = std::fs::read_to_string(dir.join(file)).unwrap();
+            // the file as it is
+            assert!(static_problem(&src, namespace, None).is_some(), "{file} is accepted by the static checks");
+            // its body alone, whatever follows the namespace
             let marker = format!("end {namespace}\n");
             let body = match src.rfind(&marker) {
                 Some(pos) => &src[..pos + marker.len()],
                 None => &src[..],
             };
-            let problem = source_problem(body, &namespace);
-            assert!(problem.is_some(), "{name} is accepted by the static checks");
-            println!("{name}: {}", problem.unwrap());
-            seen += 1;
+            let problem = source_problem(body, namespace).unwrap_or_else(|| panic!("the body of {file} is accepted by the static checks"));
+            assert!(problem.contains(reason), "the body of {file} is rejected, but for another reason: {problem}");
         }
-        assert!(seen > 0, "no attack*.lean file found");
+    }
+
+    #[test]
+    fn the_lean_files_on_record_pass_the_static_checks() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        for (file, namespace) in [("lean/SurvivorBallotBounds.lean", "SurvivorBallot"), ("lean/SurvivorLocalLaw.lean", "SurvivorLocalLaw")] {
+            let src = std::fs::read_to_string(root.join(file)).unwrap();
+            assert_eq!(static_problem(&src, namespace, None), None, "{file}");
+        }
+    }
+
+    #[test]
+    fn instance_headers_are_checked() {
+        for good in [
+            " (w : List Bool) : Decidable (Surv w) ",
+            " (W : Nat → Nat) (up : Nat → Bool) (s g : Nat) : Decidable (Good1 W up s g) ",
+            " decComp : (s k : Nat) → (c : List Bool) → Decidable (Comp s k c)\n  ",
+            " (s k : Nat) (c : List Bool) : Decidable (2 ^ (s + 1) < 3 ^ k ∧ Comp s k c) ",
+        ] {
+            assert_eq!(instance_header_problem(good), None, "{good}");
+        }
+        for bad in [
+            " rogueLE [Decidable True] : LE Nat ",
+            " rogueApp [Decidable True] : Append (List Nat) ",
+            " rogue (h : Decidable (True)) : LE Nat ",
+            " rogue : Decidable (True) → LE Nat ",
+            " rogue : LE Nat ",
+            " : LE Nat where le ",
+            " {p : Prop} : Decidable (p) ",
+            " : Foo.Decidable (x) ",
+            " : DecidablePred (x) ",
+            " : DecidableEq Nat ",
+            " : Decidable (x) ∧ Decidable (y) ",
+            " : Decidable (x) (y) ",
+            " : Decidable x ",
+            " : @Decidable (x) ",
+            " : Decidable ((x) ",
+            " rogue : let _ : Decidable (True) ",
+            " rogue : have _ : Decidable (True) ",
+            " rogue (x : Decidable (True) ",
+            " rogue : (fun _ => LE Nat) (0 : Nat) → Decidable (True) ",
+            " rogue : (show Type from LE Nat) → Decidable (True) ",
+            " rogue : Decidable (True) |> fun _ => LE Nat ",
+            " rogue : Decidable (True)\n  |> id ",
+            " rogue : id <| Decidable (True) ",
+        ] {
+            assert!(instance_header_problem(bad).is_some(), "{bad}");
+        }
+        // where the header ends
+        for (rest, header) in [
+            (" a : Decidable (x) := by\n  exact y", " a : Decidable (x) "),
+            (" d : (s : Nat) → Decidable (C s)\n  | 0 => a\n  | _ + 1 => b := c", " d : (s : Nat) → Decidable (C s)\n  "),
+            (" r : Decidable (True) |> fun _ => LE Nat := x", " r : Decidable (True) |> fun _ => LE Nat "),
+            (" r : Decidable (True)\n  |> fun _ => LE Nat := x", " r : Decidable (True)\n  |> fun _ => LE Nat "),
+            (" e : Decidable (x) | a => b := c", " e : Decidable (x) | a => b "),
+        ] {
+            assert_eq!(&rest[..instance_header_end(rest)], header, "{rest}");
+        }
+        // in a file: a name `Decidable` of the file's own, and instances behind it
+        for bad in [
+            "def Decidable (p : Prop) : Type := LE Nat\ninstance : Decidable (True) := ⟨fun _ _ => True⟩",
+            "structure Decidable (p : Prop) where\n  x : Nat",
+            "theorem t5 (Decidable : Prop → Type) : True := trivial",
+            "abbrev D (p : Prop) : Type := LE Nat",
+            "instance rogue [Decidable True] : LE Nat := ⟨fun _ _ => True⟩",
+            "instance rogue : let _ : Decidable (True) := isTrue trivial; LE Nat := ⟨fun _ _ => True⟩",
+            "instance rogue : Decidable (True) |> fun _ => LE Nat := ⟨fun a b => a ≤ b + 1000⟩",
+            "instance rogue : Decidable (True)\n  |> fun _ => LE Nat := ⟨fun a b => a ≤ b + 1000⟩",
+            "structure S where\n  (Decidable foo : Nat)",
+            "theorem t6 : 1 = 1 := by decide (native := true)",
+            "theorem t7 : 1 = 1 := by decide +native",
+        ] {
+            assert!(source_problem(&with(bad), "N").is_some(), "{bad}");
+        }
     }
 
     #[test]
