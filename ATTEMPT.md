@@ -3958,6 +3958,49 @@ to length 2000 and the statements about rotations for every word up to
 length 22, and an independent model referee found no error. This is
 counting; it controls no orbit.
 
+The ballot theorem is the first result of this lane with a kernel proof.
+[`lean/SurvivorBallotBounds.lean`](lean/SurvivorBallotBounds.lean) proves
+it for every length in core Lean 4, without logarithms: the height
+`k*log2(3) - i` of a prefix is replaced by the natural number
+`3^k * 2^(N-i)`, so that comparing heights is comparing natural numbers
+and an up-step is multiplication by `3/2`. The file proves the cycle
+lemma for every word (at least `m` rotations are survivors, and the
+number `n` of those ending in a one has `(3/2)^n <= 3^j/2^s`), the double
+counting through the fact that a rotation permutes the words of a class,
+the bijection "append a one", and the binomial identity, and concludes
+`m*C(s,j) <= s*#G(s,j)` and `(j+1)*#G(s,j) <= m*C(s,j)` for the unique
+`m` with `(3/2)^(m-1) < 3^j/2^s < (3/2)^m`. It uses no `sorry` and no
+native evaluation. An independent model referee compared the Lean
+definitions and statements with the note and with its own brute force
+and found that the file proves the bounds as described. The file was
+then reorganised around one general statement, the cycle lemma for a
+periodic walk in natural-number weights with one up-step ratio `p/q` and
+period ratio `Q/P`, and the same bounds now also hold in Lean for the
+walk read backwards, which is the case of the general-step theorem that
+the decay argument uses. The corollaries and the version for arbitrary
+real steps are not formalised.
+
+The Rust verifier runs Lean on the file. Two referees each built hostile
+Lean files that an earlier version of that check accepted, so the check
+is now tied to one file and is described as such: it accepts only the
+version whose digest is written in the verifier, applies static checks
+to the source, compiles a copy followed by its own commands, compares
+each statement (also printed with every implicit argument) with the one
+on record, allows only the three standard axioms, and has the kernel
+evaluate small counts against its own. It is not a defence against an
+arbitrary hostile Lean file, and what the formal statements mean rests
+on reading the definitions.
+
+A second, smaller kernel proof covers the first local law of the survivor
+walk used in the decay argument below:
+[`lean/SurvivorLocalLaw.lean`](lean/SurvivorLocalLaw.lean) proves that
+from any state with `n` letters left, `a` of them ones, at least the
+proportion `a/n` of the completions begin with a one. The Lean proof is
+an induction on the number of letters for two states at the same time,
+`a*N(s,k) <= (z+1)*N(s,k+1)`, in place of the injection of the written
+proof. Both Lean files are checked through one shared routine,
+`src/lean_kernel.rs`.
+
 With those counts the probabilistic half closes, and
 [the survivor coefficients tend to zero at every length](docs/SURVIVOR-DECAY-EVERY-LENGTH.md).
 The splitting is new: scan a word from the left, and at each position
@@ -4034,6 +4077,19 @@ consulted. An independent model referee checked every step and found no
 error and no substantive gap. The depth is still far from proportional to `t`, the
 statements hold verbatim for `3x-1`, and no individual orbit is
 controlled.
+
+One consequence can be stated in the classical counting language. The
+number of starts below `2^t` whose coefficient has not dropped by time
+`t+L` can only fall as `L` grows, so the asymptotic at the small depth
+`L_t` bounds it at every larger depth, including the starts whose
+coefficient never drops: it is at most
+`760 * 2^(-(1-gamma) min(L, L_t))` times the residue-sieve count `#G_t`,
+and `#G_t` is between `0.4266` and `80.3` times `2^(gamma t)/t^(3/2)`.
+So beyond the horizon the sieve count is not attained at any large
+length. The factor tends to zero more slowly than any power of `t`, the
+exponent `gamma` is unchanged, and the bound first falls below the sieve
+count when `log t` is about `2e18`. A second independent model referee
+checked this addition and found it proved.
 
 ## Reproduction
 
@@ -4207,6 +4263,8 @@ cargo run --release --locked --bin verify-survivor-collision-criterion
 cargo run --release --locked --bin verify-survivor-count-most-lengths
 cargo run --release --locked --bin verify-digit-run-lineages
 cargo run --release --locked --bin verify-survivor-ballot-bounds
+lean lean/SurvivorBallotBounds.lean
+lean lean/SurvivorLocalLaw.lean
 cargo run --release --locked --bin verify-survivor-decay-every-length
 cargo run --release --locked --bin verify-survivor-decay-effective
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse

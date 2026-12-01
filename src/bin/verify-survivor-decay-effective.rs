@@ -11,6 +11,8 @@
 //!   conditions, inequality (4.1), the per-state bound (4.2) with the
 //!   constants of the lemma, a bound for the high states, and the exact
 //!   probability of leaving the bulk;
+//! - Lemma 8: the survivor counts #G_s against 2^(gamma s) / s^(3/2), and
+//!   #G_(t+L) <= 190 * 2^(gamma L) * #G_t in bit lengths;
 //! - data on the runs of h 3^(-n): the largest value of
 //!   (b + 1) / (max(a, log2 h, 1) log n) on a grid (floating point);
 //! - an illustration of the sizes in Theorems 1 and 2 (floating point).
@@ -48,6 +50,9 @@ const GRID_M: usize = 1024;
 const QUICK_GRID_H: [u64; 2] = [1, 5];
 const QUICK_GRID_N: usize = 64;
 const QUICK_GRID_M: usize = 160;
+/// Lemma 8: the survivor counts #G_s are compared for 500 <= t <= t + L <= COUNT_MAX.
+const COUNT_MAX: usize = 2000;
+const QUICK_COUNT_MAX: usize = 700;
 /// The table of rho_0(q), and the range of R for the inequality used in the proof of Theorem 2.
 const Q_TABLE: usize = 24;
 const R_BOUND: usize = 200;
@@ -453,6 +458,81 @@ fn check_bulk(t: usize, r0: usize, big_r: usize, n0: usize, len3: &[usize]) -> V
 }
 
 // ---------------------------------------------------------------------------
+// Lemma 8: the survivor counts against 2^(gamma s) / s^(3/2)
+// ---------------------------------------------------------------------------
+
+/// log2 of a positive integer, to double precision.
+fn log2_big(x: &BigUint) -> f64 {
+    let bits = x.bits();
+    if bits <= 64 {
+        return (x.to_u64().unwrap() as f64).log2();
+    }
+    let top = (x >> (bits - 64)).to_u64().unwrap();
+    (bits - 64) as f64 + (top as f64).log2()
+}
+
+fn check_counts(s_max: usize, len3: &[usize]) -> Value {
+    // #G_s for s <= s_max, by classes.
+    let mut totals: Vec<BigUint> = Vec::with_capacity(s_max + 1);
+    let mut row: Vec<BigUint> = vec![BigUint::one()];
+    totals.push(BigUint::one());
+    for s in 1..=s_max {
+        let mut next = vec![BigUint::zero(); s + 1];
+        for k in 1..=s {
+            if len3[k] > s {
+                let mut x = row[k - 1].clone();
+                if k < row.len() {
+                    x += &row[k];
+                }
+                next[k] = x;
+            }
+        }
+        row = next;
+        totals.push(row.iter().sum());
+    }
+    assert_eq!(totals[3], BigUint::from(2u32));
+    // values confirmed by enumerating all words of these lengths
+    assert_eq!(totals[16], BigUint::from(2114u32));
+    assert_eq!(totals[18], BigUint::from(7495u32));
+    assert_eq!(totals[20], BigUint::from(27328u32));
+    let beta = 3f64.log2();
+    let gamma = -(1.0 / beta) * (1.0 / beta).log2() - (1.0 - 1.0 / beta) * (1.0 - 1.0 / beta).log2();
+    // Exact, in bit lengths: #G_(t+L) <= 190 * 2^(gamma L) * #G_t follows from
+    // bits(#G_(t+L)) <= bits(#G_t) + 6 + floor(9499 L / 10000), since 2^6 < 190 / 2 and 0.9499 < gamma.
+    assert!(gamma > 0.9499 && 190.0f64.log2() > 7.0);
+    let (mut pairs, mut worst_bits) = (0u64, i64::MIN);
+    for t in 500..=s_max {
+        for l in 0..=s_max - t {
+            let slack = totals[t].bits() as i64 + 6 + (9499 * l / 10_000) as i64 - totals[t + l].bits() as i64;
+            assert!(slack >= 0, "Lemma 8, in bit lengths");
+            worst_bits = worst_bits.max(-slack);
+            pairs += 1;
+        }
+    }
+    // Floating point: the constants of Lemma 8 and the observed range of #G_s s^(3/2) / 2^(gamma s).
+    let x0 = 1.0 / beta;
+    assert!((beta - 1.0).log2() > -0.7736 && (beta - 1.0).log2() < -0.7735);
+    assert!(x0 * (1.0 - x0) <= 0.23286 && (x0 + 0.002) * (1.0 - x0 - 0.002) >= 0.2323);
+    assert!(1.0 / (0.2323 * 2f64.ln()) <= 6.22 && 0.7736 + 3.11 / 500.0 <= 0.78);
+    assert!(2f64.powf(-0.78) / (8.0f64 * 0.23286).sqrt() > 0.4266);
+    assert!(1.0 / (2.0 * std::f64::consts::PI * 0.2323).sqrt() < 0.8278);
+    assert!(97.0 * 0.8278 < 80.3 && 80.3 / 0.4266 < 190.0);
+    assert!((1.0 - gamma) / 10.0 > 1.0 / 200.0 && 2f64.powf(1.0 - gamma) < 1.04 && 760.0 * 1.04 < 800.0);
+    assert!((1.0 - gamma) / 10.0 < 1.0 / 199.0 && 0.4266 / 80.3 > 0.005 && 760f64.log2() / (1.0 - gamma) > 191.0 && 760f64.log2() / (1.0 - gamma) < 192.0);
+    let (mut lo, mut hi) = (f64::INFINITY, 0f64);
+    for (s, total) in totals.iter().enumerate().skip(500) {
+        let c = (log2_big(total) + 1.5 * (s as f64).log2() - gamma * s as f64).exp2();
+        assert!(c > 0.4266 && c < 80.3, "Lemma 8, in floating point");
+        lo = lo.min(c);
+        hi = hi.max(c);
+    }
+    json!({"lengths_up_to": s_max, "pairs_(t,L)_checked_in_bit_lengths": pairs,
+        "least_slack_in_bits": -worst_bits,
+        "floating_point": {"least_value_of_#G_s_s^(3/2)/2^(gamma_s)_for_s_from_500": format!("{lo:.4}"),
+            "largest_value": format!("{hi:.4}")}})
+}
+
+// ---------------------------------------------------------------------------
 // Runs of h 3^(-n): data for Lemma 4 (floating point)
 // ---------------------------------------------------------------------------
 
@@ -554,6 +634,15 @@ fn illustration() -> Value {
     let t_half = least_tau(|tau| (j_of_tau(tau) * (-one_minus_lambda0).ln_1p()).exp() <= 0.5);
     let t_below_one = least_tau(|tau| r_of_j(j_of_tau(tau)).is_some_and(|r| log10_epsilon(r) < 0.0));
     let t_corollary = least_tau(|tau| r_of_j(j_of_tau(tau)).is_some_and(|r| log10_epsilon(r) <= -10.0 * 2f64.log10()));
+    // Corollary 4 is below the sieve count when 760 * 2^(-(1 - gamma) L_t) < 1, L_t = floor(log2(1/epsilon_t) / 10).
+    let beta = 3f64.log2();
+    let gamma = -(1.0 / beta) * (1.0 / beta).log2() - (1.0 - 1.0 / beta) * (1.0 - 1.0 / beta).log2();
+    let t_sieve = least_tau(|tau| {
+        r_of_j(j_of_tau(tau)).is_some_and(|r| {
+            let l_t = (-log10_epsilon(r) * 10f64.log2() / 10.0).floor();
+            l_t >= 1.0 && 760f64.log2() - (1.0 - gamma) * l_t < 0.0
+        })
+    });
     json!({
         "note": "floating point; tau = log t, and log(t + 2) is replaced by tau",
         "columns": ["tau", "J_t", "R_t", "log10 of epsilon_t of Theorem 2", "log10 of lambda_0^(J_t), an upper bound for the last term of Theorem 1 for R = 0 and n_0 = ceil(sqrt t), where J >= J_t"],
@@ -561,7 +650,8 @@ fn illustration() -> Value {
         "least_tau_with_J_t_at_least_48278": three_digits(t_defined),
         "least_tau_with_lambda_0^(J_t)_at_most_one_half": three_digits(t_half),
         "least_tau_with_epsilon_t_below_one": three_digits(t_below_one),
-        "least_tau_with_epsilon_t_at_most_2^(-10)": three_digits(t_corollary)})
+        "least_tau_with_epsilon_t_at_most_2^(-10)": three_digits(t_corollary),
+        "least_tau_with_the_bound_of_Corollary_4_below_the_sieve_count": three_digits(t_sieve)})
 }
 
 fn utc_now() -> String {
@@ -602,8 +692,10 @@ fn main() {
     let bulk = parallel_indexed(bulk_jobs.len(), |i| check_bulk(bulk_jobs[i].0, bulk_jobs[i].1, bulk_jobs[i].2, bulk_jobs[i].3, &len3));
     let (grid_h, grid_n, grid_m): (&[u64], usize, usize) = if quick { (&QUICK_GRID_H, QUICK_GRID_N, QUICK_GRID_M) } else { (&GRID_H, GRID_N, GRID_M) };
     let runs = parallel_indexed(grid_h.len(), |i| check_runs(grid_h[i], grid_n, grid_m));
+    let counts = check_counts(if quick { QUICK_COUNT_MAX } else { COUNT_MAX }, &len3);
     let checks = json!({
         "constants": constants,
+        "lemma_8": counts,
         "lemma_5": {"columns": ["t", "r0", "q", "j_0(q)", "rho_0(q)", "states_with_height_at_least_eta_plus_2", "tail_inequalities_(3.2)_checked", "largest_rho_in_millionths"], "rows": law},
         "lemma_6": {"columns": ["t", "r0", "R", "n_0", "low_states", "largest_n_(C(s,k)C(n,a)/C(t,K))^2_in_millionths", "largest_n^3_mu^2_at_a_low_state_rounded_down", "union_bound_over_low_states_in_millionths", "union_bound_over_high_states_at_most_2^(-x)", "probability_of_leaving_the_bulk_in_millionths"], "rows": bulk},
         "runs_floating_point": {"columns": ["h", "runs", "largest_(b+1)/(max(a,log2 h,1) log n)", "at_n", "a", "b", "the_same_over_columns_n_at_least_64", "at_n", "a", "b"], "columns_n_from_3_up_to": grid_n, "digits": grid_m, "rows": runs},
@@ -628,12 +720,14 @@ fn main() {
         "certified_finite_claims": [
             "The values of j_0(q) and rho_0(q) in the table, and that rho_0 is nondecreasing on the listed range",
             "Lemma 5 at every state of height at least eta + 2 of the listed classes: z > n/3, a/n' < 2/3, the identity (3.1), inequality (3.2) for every 1 <= j <= a - 1, and rho <= rho_0(q)",
+            "Lemma 8 in the form bits(#G_(t+L)) <= bits(#G_t) + 6 + floor(0.9499 L), which implies #G_(t+L) <= 190 * 2^(gamma L) * #G_t, for all 500 <= t <= t + L <= the listed length",
             "Lemma 6 on the listed ranges: #G_(t,K) >= C(t,K)/t; at every low state the size conditions, both inequalities of (4.1) (the first with 1013/5000 in place of 2/pi^2) and inequality (4.2) with the constants of the lemma; at every s the high states have probability at most t 2^(-ceil(n/13)); and the exact probability of leaving the bulk"],
         "floating_point_checks": [
             "The inequalities between constants used in the proofs of Lemma 4, Lemma 6, Theorem 2 and Corollary 3, for R up to the listed bound",
+            "The numerical constants in the proofs of Lemma 8 and Corollary 4, and the range of #G_s s^(3/2) / 2^(gamma s) for 500 <= s <= the listed length",
             "The largest value of (b+1)/(max(a, log2 h, 1) log n) over the runs of the digit grid",
             "The illustration of sizes"],
-        "written_claims": ["Theorems 1 and 2, Corollary 3 and Lemmas 4 to 7 of the note in general"],
+        "written_claims": ["Theorems 1 and 2, Corollaries 3 and 4 and Lemmas 4 to 8 of the note in general"],
         "external_dependencies": ["K. Yu's theorem on linear forms in p-adic logarithms, as quoted in the note from Gherga and Siksek", "Robbins' bounds for binomial coefficients", "Hoeffding's inequality for sampling without replacement", "docs/SURVIVOR-DECAY-EVERY-LENGTH.md, docs/DIGIT-RUN-LINEAGES.md, docs/SURVIVOR-BALLOT-BOUNDS.md, docs/SURVIVOR-COUNT-MOST-LENGTHS.md, docs/SURVIVOR-BINARY-CONTINUATION.md"],
         "not_kernel_formalized": ["All of the above"],
         "not_checked_by_this_computation": ["Lemma 4 (it is an application of Yu's theorem)", "Lemma 7 and Theorems 1 and 2 at any length: their first nontrivial lengths are far beyond computation"],

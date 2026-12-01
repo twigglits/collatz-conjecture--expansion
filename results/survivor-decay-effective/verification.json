@@ -2,6 +2,7 @@
   "certified_finite_claims": [
     "The values of j_0(q) and rho_0(q) in the table, and that rho_0 is nondecreasing on the listed range",
     "Lemma 5 at every state of height at least eta + 2 of the listed classes: z > n/3, a/n' < 2/3, the identity (3.1), inequality (3.2) for every 1 <= j <= a - 1, and rho <= rho_0(q)",
+    "Lemma 8 in the form bits(#G_(t+L)) <= bits(#G_t) + 6 + floor(0.9499 L), which implies #G_(t+L) <= 190 * 2^(gamma L) * #G_t, for all 500 <= t <= t + L <= the listed length",
     "Lemma 6 on the listed ranges: #G_(t,K) >= C(t,K)/t; at every low state the size conditions, both inequalities of (4.1) (the first with 1013/5000 in place of 2/pi^2) and inequality (4.2) with the constants of the lemma; at every s the high states have probability at most t 2^(-ceil(n/13)); and the exact probability of leaving the bulk"
   ],
   "commands": [
@@ -314,6 +315,7 @@
   },
   "floating_point_checks": [
     "The inequalities between constants used in the proofs of Lemma 4, Lemma 6, Theorem 2 and Corollary 3, for R up to the listed bound",
+    "The numerical constants in the proofs of Lemma 8 and Corollary 4, and the range of #G_s s^(3/2) / 2^(gamma s) for 500 <= s <= the listed length",
     "The largest value of (b+1)/(max(a, log2 h, 1) log n) over the runs of the digit grid",
     "The illustration of sizes"
   ],
@@ -331,13 +333,13 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EFFECTIVE.md": "639288d403f521defa89c1697b77474b356526ada8cb6ed78efed105c1104a5a",
-    "results/survivor-decay-effective/finite-checks.json": "241882a07106f2eceafd8035767b3ef563f7cfdb9be2e71b49c5fe77d92a89a5",
-    "src/bin/verify-survivor-decay-effective.rs": "620affbbb895f66045d20e252f12160ce272c61151e0cb6545706b863113ab5d"
+    "docs/SURVIVOR-DECAY-EFFECTIVE.md": "849c8a6476b80d0e27fbe60a196ad6d7a52cec2eff6b45b4963fecfb67178ded",
+    "results/survivor-decay-effective/finite-checks.json": "88bd7f1320c3f3fb87d38bdef014cfad1214cda560f08aa4dadc28caed0d3b47",
+    "src/bin/verify-survivor-decay-effective.rs": "c871a8741bf9a1748a636adc71b52cc08171ab182a40d45da9ef056380fdf5c4"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T08:28:26.159556+00:00",
+  "verified_at_utc": "2026-12-01T10:45:05.840471+00:00",
   "written_claims": [
-    "Theorems 1 and 2, Corollary 3 and Lemmas 4 to 7 of the note in general"
+    "Theorems 1 and 2, Corollaries 3 and 4 and Lemmas 4 to 8 of the note in general"
   ]
 }

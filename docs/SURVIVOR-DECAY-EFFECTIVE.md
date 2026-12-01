@@ -3,12 +3,12 @@
 **Status, 2026-12-01: written theorems with explicit constants, resting on
 Yu's theorem on linear forms in p-adic logarithms, with exact finite
 support for the new counting steps. Not a Collatz proof.** Theorems 1 and
-2 and Corollary 3 are written mathematics without independent human
-review. They rest on [the decay note](SURVIVOR-DECAY-EVERY-LENGTH.md)
+2 and Corollaries 3 and 4 are written mathematics without independent
+human review. They rest on [the decay note](SURVIVOR-DECAY-EVERY-LENGTH.md)
 (Proposition 3, Theorem 5 and Lemmas 4, 6, 7, 9, 10 and 11 there, cited
 below with a D), on Lemmas 1, 2 and 3 of
-[the lineage note](DIGIT-RUN-LINEAGES.md), on Theorem 1 and Corollary 3 of
-[the ballot note](SURVIVOR-BALLOT-BOUNDS.md), on (1.2), (3.2) and (3.5) of
+[the lineage note](DIGIT-RUN-LINEAGES.md), on Theorem 1 and Corollaries 3
+and 4 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md), on (1.2), (3.2) and (3.5) of
 [the survivor-count note](SURVIVOR-COUNT-MOST-LENGTHS.md), on part 4 of
 Lemma 9 of [the continuation note](SURVIVOR-BINARY-CONTINUATION.md), on
 Robbins' bounds for binomial coefficients and Hoeffding's inequality, and
@@ -27,7 +27,11 @@ ranges outside the verifier's grid, and simulated the mechanism of
 Lemma 7 on actual digits. It found no error and no substantive gap, and
 judged Theorems 1 and 2 and Corollary 3 proved by the text given the
 cited results and the quoted form of Yu's theorem; its ten minor
-findings are fixed in this version, which it has not re-read.
+findings are fixed in this version, which it has not re-read. Lemma 8 and
+Corollary 4 were added after that review and checked by a second
+independent model referee with its own exact computation. It found both
+proved, one false sentence in the limits section and four minor points;
+all are corrected here.
 Nothing here is kernel checked. The positive-integer Collatz conjecture
 remains unresolved.
 
@@ -46,7 +50,13 @@ uniform in \(h\), and it gives explicit inequalities.
   \(|h|\le2^{\sqrt t}\) and \(L\le\sqrt t\) (Theorem 2); and hence
   \(M(t,L)/P(t,L)\to1\) at every length with an explicit rate, uniformly
   for depths \(L\) up to a constant times
-  \((\log t)^{1/3}/\log\log t\) (Corollary 3).
+  \((\log t)^{1/3}/\log\log t\) (Corollary 3). Since the count can only
+  fall as the depth grows, this bounds it at every larger depth as well:
+  at every large length the number of starts below \(2^t\) with no
+  coefficient drop through time \(t+L\), for any \(L\) beyond that small
+  depth and also for \(L=\infty\), is smaller than the residue-sieve
+  count \(\#G_t\) by a factor that tends to zero (Corollary 4). The
+  exponent of the count is not improved.
 - **How.** Yu's theorem bounds the top of every run of \(h3^{-n}\) by
   \(C_1\log n\) times the largest of its bottom, \(\log_2h\) and one
   (Lemma 4). So, at depths above \(\log_2h\), a stretch of deep positions
@@ -135,13 +145,30 @@ asymptotic to the density prediction at every length, uniformly for
 with relative error at most
 \(6\exp\bigl(-(\log t)^{1/3}/(300\log\log t)\bigr)\).
 
+**Corollary 4 (below the sieve count at every larger depth).** Let
+\(M(t,\infty)\) be the number of \(0\le N<2^t\) all of whose parity words
+are coefficient survivors, and let \(\gamma=H_2(1/\beta)=0.94995\ldots\)
+Let \(t\) be such that \(R_t\) is defined and \(\varepsilon_t\le2^{-10}\),
+and put \(L_t=\lfloor\tfrac1{10}\log_2(1/\varepsilon_t)\rfloor\). Then for
+every \(1\le L\le\infty\),
+\[
+ M(t,L)\le760\cdot2^{-(1-\gamma)\min(L,L_t)}\,\#G_t .
+\]
+In particular \(M(t,L)\le800\,\varepsilon_t^{1/200}\,\#G_t\) for every
+\(L\ge L_t\), and \(M(t,L)/\#G_t\to0\) as \(t\) and \(L\) tend to
+infinity in any way. The residue sieve gives \(M(t,L)\le\#G_t\) for every
+\(L\) and nothing more, and \(\#G_t\) is of the order
+\(2^{\gamma t}t^{-3/2}\) (Lemma 8).
+
 **Sizes.** These are effective statements with constants far outside any
 computation. \(J_t\ge48278\) needs \(\log t\ge3.9\times10^6\). For
 \(R=0\), the last term of Theorem 1 is below one half once \(J\) is about
 \(10^5\), which needs \(\log t\) about \(8\times10^6\). The bound
 \(\varepsilon_t\) of Theorem 2 is below one only when \(R_t\ge11\), which
-needs \(\log t\) about \(3\times10^{10}\); and Corollary 3 applies from
-\(\log t\) about \(5\times10^{11}\). Section 7 has a table.
+needs \(\log t\) about \(3\times10^{10}\); Corollary 3 applies from
+\(\log t\) about \(5\times10^{11}\); and the bound of Corollary 4 is
+below the sieve count, for \(L\ge192\), from \(\log t\) about
+\(2\times10^{18}\). Section 7 has a table.
 
 ## 2. Runs of \(h3^{-n}\): the effective bound
 
@@ -542,11 +569,57 @@ corollary follows from the last sentence of Theorem 2, since
 when \(\varepsilon_t\le\exp(-(\log t)^{1/3}/(30\log\log t))\).
 \(\square\)
 
+**Lemma 8 (the prediction against the sieve count).** For \(s\ge500\),
+\[
+ 0.4266\,\frac{2^{\gamma s}}{s^{3/2}}\le\#G_s\le80.3\,\frac{2^{\gamma s}}{s^{3/2}},
+\]
+and hence, for \(t\ge500\) and \(L\ge0\),
+\(P(t,L)=\#G_{t+L}/2^L\le190\cdot2^{-(1-\gamma)L}\,\#G_t\).
+
+*Proof.* Let \(k=k_{\min}(s)\) and \(x=k/s\), so
+\(1/\beta<x\le1/\beta+1/s\). By Corollary 4 of the ballot note,
+\(\binom sk/s\le\#G_s<97\binom sk/s\). By Robbins' bounds,
+\(2^{sH_2(x)}/\sqrt{8sx(1-x)}\le\binom sk\le2^{sH_2(x)}/\sqrt{2\pi sx(1-x)}\).
+The entropy is concave with \(H_2(1/\beta)=\gamma\) and
+\(H_2'(1/\beta)=\log_2(\beta-1)=-0.7735\ldots\), so \(sH_2(x)\le\gamma s\).
+For \(s\ge500\) the point \(x\) lies in \([1/\beta,1/\beta+0.002]\), where
+\(0.2323\le x(1-x)\le0.23286\) and
+\(|H_2''|=1/(x(1-x)\log2)\le6.22\); so by Taylor's formula
+\(sH_2(x)\ge\gamma s-0.7736\,s(x-1/\beta)-3.11\,s(x-1/\beta)^2
+\ge\gamma s-0.78\), because \(0<s(x-1/\beta)\le1\) and
+\(s(x-1/\beta)^2\le1/s\le1/500\). Hence
+\(0.4266\cdot2^{\gamma s}/\sqrt s\le\binom sk\le0.8278\cdot2^{\gamma s}/\sqrt s\),
+because \(2^{-0.78}/\sqrt{8\cdot0.23286}>0.4266\) and
+\(1/\sqrt{2\pi\cdot0.2323}<0.8278\). This gives the two bounds for
+\(\#G_s\), with \(97\cdot0.8278<80.3\). Their quotient gives
+\(\#G_{t+L}/\#G_t\le(80.3/0.4266)\,(t/(t+L))^{3/2}\,2^{\gamma L}
+<190\cdot2^{\gamma L}\). \(\square\)
+
+*Proof of Corollary 4.* A start whose parity word of length \(t+L\) is a
+survivor has a survivor word of every smaller length, so \(M(t,L)\) is
+nonincreasing in \(L\), and \(M(t,\infty)\le M(t,L)\) for every finite
+\(L\). Here \(L_t\ge1\), and \(t\ge500\) because \(R_t\) is defined. For
+\(1\le L\le L_t\), Corollary 3 and \(\varepsilon_t^{1/10}\le\tfrac12\)
+give \(M(t,L)\le4\,P(t,L)\), and Lemma 8 gives
+\(P(t,L)\le190\cdot2^{-(1-\gamma)L}\,\#G_t\). For \(L>L_t\) use
+\(M(t,L)\le M(t,L_t)\). This is the displayed bound. For \(L\ge L_t\),
+\(L_t>\tfrac1{10}\log_2(1/\varepsilon_t)-1\) gives
+\(2^{-(1-\gamma)L_t}<2^{1-\gamma}\varepsilon_t^{(1-\gamma)/10}
+\le1.04\,\varepsilon_t^{1/200}\), because \((1-\gamma)/10>1/200\) and
+\(\varepsilon_t<1\); and \(760\cdot1.04<800\). Finally
+\(\varepsilon_t\to0\) and \(L_t\to\infty\) as \(t\to\infty\), so the bound
+tends to zero when \(t\) and \(L\) both tend to infinity. \(\square\)
+
+The corollary uses the first \(t+L_t\) steps only. For \(L\) beyond
+\(L_t\) it is far from the density prediction \(\#G_{t+L}/2^L\), which by
+Lemma 8 lies between \(0.005\,(t/(t+L))^{3/2}\,2^{-(1-\gamma)L}\,\#G_t\)
+and \(190\cdot2^{-(1-\gamma)L}\,\#G_t\) for every \(L\).
+
 ## 7. Certified data
 
 Every number in this section is in
 [the finite checks](../results/survivor-decay-effective/finite-checks.json).
-The arithmetic is exact, in integers, except in the three places marked
+The arithmetic is exact, in integers, except in the four places marked
 as floating point.
 
 - **Constants.** The values of \(j_0(q)\) and \(\rho_0(q)\) for
@@ -609,6 +682,17 @@ as floating point.
   and 5.43 for \(t=1200\) and \(n_0=150\), 300, and 5.95 and 4.95 for
   \(t=2400\) and \(n_0=150\), 600. The high states have total
   probability at most \(2^{-38}\) on every range.
+- **Lemma 8.** From the exact survivor counts \(\#G_s\) for
+  \(s\le2000\), which are not recorded one by one: in bit lengths,
+  \(\operatorname{bits}(\#G_{t+L})\le\operatorname{bits}(\#G_t)
+  +6+\lfloor0.9499L\rfloor\) for all \(500\le t\le t+L\le2000\)
+  (1,127,251 pairs, with at least 4 bits to spare). Since \(2^7<190\) and
+  \(0.9499<\gamma\), this implies \(\#G_{t+L}\le190\cdot2^{\gamma L}\#G_t\)
+  on that range. In floating point, \(\#G_s\,s^{3/2}/2^{\gamma s}\) lies
+  between 9.66 and 10.97 for \(500\le s\le2000\), where the lemma proves
+  0.4266 to 80.3; on this range the constant 190 could be 1.14. The
+  numerical constants in the proofs of Lemma 8 and Corollary 4 are also
+  checked in floating point.
 - **Runs (floating point; data, not a check of Lemma 4).** For the
   sixteen odd \(h\le31\), columns \(3\le n\le512\) and 1024 digits there
   are 4,176,593 runs whose top lies inside the window. The largest value
@@ -635,8 +719,11 @@ as floating point.
   \(\log t\) with
   \(J_t\ge48278\) is \(3.93\times10^6\); with
   \(\lambda_0^{J_t}\le\tfrac12\), \(8.22\times10^6\); with
-  \(\varepsilon_t<1\), \(3.20\times10^{10}\); and with
-  \(\varepsilon_t\le2^{-10}\), \(4.73\times10^{11}\).
+  \(\varepsilon_t<1\), \(3.20\times10^{10}\); with
+  \(\varepsilon_t\le2^{-10}\), \(4.73\times10^{11}\); and with
+  \(760\cdot2^{-(1-\gamma)L_t}<1\), where Corollary 4 is below the sieve
+  count for every \(L\ge L_t\), \(1.96\times10^{18}\); there
+  \(L_t=192\).
 
 ## 8. Limits, stated plainly
 
@@ -658,6 +745,18 @@ as floating point.
   statement holds with that constant in place of \(C_1\).
 - The depth in Corollary 3 is at most about \((\log t)^{1/3}\). The
   collision criterion needs a depth proportional to \(t\).
+- Corollary 4 improves the residue-sieve count by a factor that tends to
+  zero, and by nothing more: for every depth beyond \(L_t\) it uses only
+  the first \(t+L_t\) steps. The factor is
+  \(760\cdot2^{-(1-\gamma)L_t}\le800\,\varepsilon_t^{1/200}\), which is at
+  most \(800\exp(-(\log t)^{1/3}/(6000\log\log t))\) for all sufficiently
+  large \(t\) and never below \(760\exp(-(\log t)^{1/3}/199)\), because
+  \(\varepsilon_t\ge\exp(-(\log t)^{1/3})\); so it is larger than every
+  negative power of \(t\). The exponent \(\gamma\) of the count is
+  unchanged. The statement is about
+  coefficient survivors; it is a statement about actual stopping times
+  only where the coefficient-stopping correspondence is known. No
+  comparison with the literature is claimed.
 - The statements hold verbatim for \(3x-1\), whose coefficients are
   complex conjugates and whose survivor words are the same.
 - The results concern counts of exponentially many starts. They say

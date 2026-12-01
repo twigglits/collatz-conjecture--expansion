@@ -22,8 +22,21 @@ recomputed the lemmas and tables with its own code. It found no error and
 no substantive gap, and judged Theorem 1 and Corollary 2 proved by the
 text given the cited results; its seven minor findings are fixed in this
 version, which it has not re-read.
-Nothing here is kernel checked. The positive-integer Collatz conjecture
-remains unresolved.
+Two steps are kernel checked, both added after that referee's reading.
+Part 1 of Lemma 7 is proved in Lean 4 for all states
+([`lean/SurvivorLocalLaw.lean`](../lean/SurvivorLocalLaw.lean)), and
+Theorem 5 is proved for the two walks that are used, the survivor walk
+and the walk read backwards
+([`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean));
+both files use core Lean only, no `sorry`, no native evaluation, and the
+axioms `propext`, `Classical.choice` and `Quot.sound`. A further
+independent model referee compared the definitions and statements of the
+first file with this note and with its own brute force and found that it
+proves part 1 of Lemma 7 as described. The same referee constructed
+hostile Lean files that the program checking Lean's output accepted; the
+check is now stricter and is described in Section 8 as what it is, a
+check of one recorded file. Nothing else in this note is kernel checked.
+The positive-integer Collatz conjecture remains unresolved.
 
 The continuation note and the survivor-count note proved that the Fourier
 coefficients of the binary continuation of coefficient survivors are
@@ -224,7 +237,14 @@ class \((A+1,B)\), whose words ending in U are the words counted by
 
 For \(u=\beta-1\), \(d=1\) this is Theorem 1 of the ballot note. We use it
 for the survivor walk read backwards, \(u=1\) and \(d=\beta-1\), where the
-letters U are the zeros and \(m=\lceil A-B(\beta-1)\rceil\).
+letters U are the zeros and \(m=\lceil A-B(\beta-1)\rceil\). These two
+cases, and no others, are kernel checked in
+[`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean), in
+integers: the heights are replaced by natural-number weights, and for the
+walk read backwards the condition on a prefix with \(a'\) letters U and
+\(b'\) letters D is \(3^{b'}<2^{a'+b'}\) and \(m\) is given by
+\(2^{m-1}3^B<2^{A+B}<2^m3^B\). In that file a one is the letter U and a
+zero the letter D.
 
 **States.** Fix a class \((t,K)\) with end height
 \(\eta=K\beta-t>0\), and put \(q=\lceil\eta\rceil\). A *state* is a pair
@@ -296,6 +316,26 @@ because \(\binom{n'+q}{a-1}/\binom{n'}{a-1}\le((n'+q)/(n'-a+2))^q\) and
 \(a\le n(1+\eta)/\beta\). So the four factors are at most \(3+q\),
 \((3(1+q))^q\), \(3(1+\eta)/\beta\) and \(3\), and
 \(9(3+q)/\beta<14(4+q)\). \(\square\)
+
+*Part 1 in Lean.* [`lean/SurvivorLocalLaw.lean`](../lean/SurvivorLocalLaw.lean)
+proves part 1 for every state, with a different argument. It defines the
+completions from \((s,k)\) letter by letter, proves that this is the
+description by prefixes used above (`comp_iff`), and lets `N s k n a` be
+the number of completions from \((s,k)\) with \(n\) letters, \(a\) of
+them ones; so \(N(s,k)\) is `N s k (t-s) (K-k)` for \(k\le K\). It proves
+the recursion by the first letter (`N_succ_zero`, `N_succ_succ`), that
+the first term of that recursion counts the completions that begin with
+a one (`N_begin_one`), and, by induction on
+the number of letters, a comparison of two states at the same time
+(`ratio_adjacent`): if \((s,k)\) has \(a\ge1\) ones and \(z\) zeros left,
+so that \((s,k+1)\) has \(a-1\) ones and \(z+1\) zeros left, then
+\[
+ a\,N(s,k)\le(z+1)\,N(s,k+1).
+\]
+Applied to the two states reached from \((s,k)\) by a zero and by a one,
+this gives \(aN_0\le zN_1\) for the numbers \(N_0,N_1\) of completions
+that begin with a zero and with a one, hence
+\(a\,N(s,k)\le n\,N_1\) (`one_probability`), which is part 1.
 
 **Lemma 8 (the walk stays in the bulk).** Fix \(R\ge0\) and
 \(H_0\ge1\). Let \(\mu\) be the uniform measure on \(G_{t,K}\) with
@@ -569,6 +609,13 @@ Probabilities are rounded down to three decimals.
   longest sequence of deep positions has length 7. The inequality of
   Proposition 3 itself is not evaluated here; the referee checked it from
   the definition for lengths up to 14.
+- **Lemma 7, part 1, kernel proof.** The verifier checks
+  `lean/SurvivorLocalLaw.lean` as described in Section 8: the statements
+  of its seven root theorems are the recorded ones, they depend on no
+  axiom other than `propext`, `Classical.choice` and `Quot.sound`, and
+  the Lean kernel evaluates the completion counts at the 82 states
+  \((s,k)\), \(k\le K\), of the classes \((t,K)=(8,6)\) and \((9,7)\) to
+  the values that the verifier computes itself.
 - **Lemma 9.** For the sixteen odd \(h\le31\), \(n\le512\) and 1024
   digits: the digits of \(Y_{n+1}\) alternate on the whole range of each of
   the 2,799,031 runs of \(Y_n\) whose number is not divisible by three.
@@ -609,6 +656,13 @@ Probabilities are rounded down to three decimals.
   directly, not from the proof.
 - The depth \(L\) is fixed. The collision criterion needs a depth
   proportional to \(t\), and the survivor exponent is not improved.
+- Only part 1 of Lemma 7 and the two cases of Theorem 5 that are used
+  have kernel proofs. The pairing inequality, the other counting lemmas,
+  the lemmas on digits and the probabilistic argument are written
+  mathematics.
+- The verifier's check of a Lean file is a check of one recorded file. It
+  is not a defence against a hostile Lean file, and the meaning of the
+  formal statements rests on reading the definitions.
 - The statements hold verbatim for \(3x-1\): its coefficients are complex
   conjugates, and its survivor words are the same.
 - The results concern counts of exponentially many starts. They cannot
@@ -619,11 +673,41 @@ Probabilities are rounded down to three decimals.
 
 ```
 cargo run --release --locked --bin verify-survivor-decay-every-length
+lean lean/SurvivorLocalLaw.lean
 ```
 
-The run takes about two seconds on ten cores and about 240 MB of memory.
-It writes `results/survivor-decay-every-length/finite-checks.json` and
-`verification.json`, which pins the SHA-256 digests of this note, of the
-verifier and of the finite checks. `--checks-only PATH` writes the finite
-checks only, and `--quick PATH` does the same on a small grid. There is no
-Python in this milestone.
+The first command takes about seven seconds on ten cores and about
+240 MB of memory: two seconds for the finite checks and the rest for
+Lean. It writes `results/survivor-decay-every-length/finite-checks.json`,
+`axioms.txt` (the output of Lean) and `verification.json`, which pins the
+SHA-256 digests of this note, of the verifier, of the Lean file, of the
+shared program `src/lean_kernel.rs` that checks it, of `axioms.txt` and
+of the finite checks, and records the statements and axioms of the seven
+root theorems. `--checks-only PATH` writes the finite checks only,
+without Lean, and `--quick PATH` does the same on a small grid. The
+second command runs Lean on the file alone. There is no Python in this
+milestone.
+
+**What the check of the Lean file is.** It is the check described in
+Section 6 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md), by the same
+program. Lean lets a file change notation, instances, printing and the
+meaning of commands, so no inspection of the compiler's output is a
+defence against an arbitrary hostile file; a referee constructed four
+such files that an earlier version of this check accepted. The check is
+therefore tied to one file: the verifier accepts only the version of
+`lean/SurvivorLocalLaw.lean` whose SHA-256 digest is written in its
+source. For that file it confirms that `lean` is the version named in
+`lean-toolchain`; that the source passes the static checks (no string,
+quoted name, `#` command, attribute or forbidden word outside comments,
+`Decidable` instances only, one namespace block); that a temporary copy
+followed by the verifier's own `#check`, `#check` with `pp.all` and
+`#print axioms` commands compiles and prints nothing else; that each
+statement, and the digest of each statement printed with `pp.all`, is
+the recorded one; that no root theorem depends on an axiom other than
+`propext`, `Classical.choice` and `Quot.sound`; and that the Lean kernel
+evaluates the 82 completion counts to the verifier's own values. A
+changed Lean file is refused until its digest and statements are updated
+in the verifier; the option `--lean-constants` prints them for the file
+as it is. What the statements mean rests on the definitions
+`lones`, `Comp`, `wordsK` and `N` in the Lean file, which are short and
+are meant to be read.

@@ -1,18 +1,37 @@
 # Two-sided ballot bounds for coefficient survivors
 
-**Status, 2026-12-01: one elementary theorem with exhaustive finite
-certification, and corollaries. Not a Collatz proof.** Theorem 1 and
-Corollaries 2 to 4 are written mathematics; the theorem, and the
-statements about the good rotations of single words that its proof uses,
-are checked by a native Rust computation in exact integer arithmetic on a
-finite range; see
-[the verification record](../results/survivor-ballot-bounds/verification.json).
-An independent model referee (not a human) re-derived the proofs and
-recomputed every number with its own code; it found no error, three gaps
-of wording or scope and minor issues, all fixed in this version, which it
-has not re-read.
-Nothing here is kernel checked. The positive-integer Collatz conjecture
-remains unresolved.
+**Status, 2026-12-01: one elementary theorem, kernel checked for all
+lengths, with exhaustive finite certification, and corollaries. Not a
+Collatz proof.** The bounds of Theorem 1 are proved in Lean 4 for all
+\(1\le j<s\), in the integer form given at the end of Section 2,
+together with the statements about the rotations of single words that
+the proof uses, the cycle lemma in a general form, and the same bounds
+for the walk read backwards
+([`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean):
+core Lean only, no `sorry`, no native evaluation, the axioms `propext`,
+`Classical.choice` and `Quot.sound`). Corollaries 2 to 4 are written
+mathematics and are not formalised. The theorem and the statements about
+single words are also checked by a native Rust computation in exact
+integer arithmetic on a finite range; see
+[the verification record](../results/survivor-ballot-bounds/verification.json),
+which pins the Lean file and what Lean reports about it.
+
+Review, by independent model referees, not by a human. The first
+re-derived the written proofs and recomputed every number with its own
+code; it found no error, three gaps of wording or scope and minor
+issues, all fixed. The second compared the definitions and statements of
+the first version of the Lean file with this note, evaluated the
+definitions against its own brute force for every word of length at most
+10, and found that the file proves the bounds of Theorem 1 as described
+and that no statement is vacuous. The Lean file was then reorganised
+around a general cycle lemma and extended to the walk read backwards;
+the statements of the eleven theorems that the second referee read are
+unchanged, word for word, and the new ones have not been read by a
+referee. The second and a third referee also examined the program that
+checks Lean's output, and each time constructed hostile Lean files that
+it accepted. The check is now stricter, and it is described in Section 6
+as what it is: a check of one recorded file, not a defence against a
+hostile one. The positive-integer Collatz conjecture remains unresolved.
 
 The coefficient survivors of length \(s\) with \(j\) ones, \(G_{s,j}\),
 are the words with \(j\) ones whose prefixes all satisfy
@@ -38,6 +57,10 @@ factor \(\log_23\).
   length (Corollary 3), and
   \(\binom s{k_{\min}(s)}/s\le\#G_s<97\binom s{k_{\min}(s)}/s\)
   (Corollary 4).
+- **Kernel checked.** The bounds of Theorem 1 for all \(1\le j<s\), the
+  two statements about the good rotations of a single word, a general
+  form of the cycle lemma, and the same bounds for the walk read
+  backwards, in Lean 4.
 - **Certified, finite.** Theorem 1 for all 737,511 classes with
   \(j<s\le2000\); the statements about good rotations behind the proof
   for every word of length 2 to 22 with \(3^j>2^s\).
@@ -153,6 +176,106 @@ whose prefixes have positive height lies between
 states this as its Theorem 5 and uses it with \(u=1\) and
 \(d=\beta-1\), for survivor paths read from their end.
 
+### The kernel proof
+
+[`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean)
+proves the bounds of Theorem 1 for all \(1\le j<s\) in core Lean 4. Its
+statements use natural numbers only. The sentence of Theorem 1 about the
+class \(j=s\) is not in the file.
+
+- **Definitions.** A word is a list of Booleans. `Surv w` says that every
+  nonempty prefix of `w`, of length \(i\) with \(a\) ones, has
+  \(2^i<3^a\). `wordsK s j` is the list of all words of length \(s\) with
+  \(j\) ones; the file proves that it has no repetitions, that it
+  contains exactly those words, and that its length is `choose s j`, the
+  binomial coefficient defined by Pascal's rule. `G s j` is the number of
+  its members that satisfy `Surv`, so it is \(\#G_{s,j}\). `rot g w` is the
+  rotation of `w` that starts at its letter \(g\), or at the letter
+  \(g\bmod s\) if \(g\ge s\); only \(g<s\) is used.
+- **The number \(m\).** The file does not use logarithms. For \(j<s\) with
+  \(2^s<3^j\) it proves that there is exactly one \(m\ge1\) with
+  \[
+   3^{m-1}2^s<3^j2^{m-1}\qquad\text{and}\qquad3^j2^m<3^m2^s,
+  \]
+  that is, with \((3/2)^{m-1}<3^j/2^s<(3/2)^m\) (`ballot_bounds`,
+  `m_unique`). It also proves that this \(m\) is the largest \(n\ge1\)
+  with \(3^{n-1}2^s<3^j2^{n-1}\) (`m_is_largest`), and that for
+  \(1\le n\le j+1\) and \(n\le s+1\) this inequality is
+  \(2^{s+1-n}<3^{j+1-n}\), the condition of Theorem 1 (`m_note_form`).
+  Taking logarithms to base two, the two displayed inequalities say
+  \((m-1)(\beta-1)<\eta<m(\beta-1)\), that is
+  \(m=\lfloor\eta/(\beta-1)\rfloor+1\). This last sentence is not
+  formalised, and neither is the statement that no integer outside
+  \(1\le n\le j+1\) satisfies the condition of Theorem 1.
+- **The theorem.** `ballot_bounds`: for \(j<s\) with \(2^s<3^j\) and this
+  \(m\),
+  \[
+   m\cdot\texttt{choose}\ s\ j\le s\cdot\texttt{G}\ s\ j
+   \qquad\text{and}\qquad(j+1)\cdot\texttt{G}\ s\ j\le m\cdot\texttt{choose}\ s\ j .
+  \]
+- **Single words.** For every word `w` of length \(s>0\) with \(j\) ones
+  and \(2^s<3^j\): if \(\Gamma\) of the \(s\) rotation positions of `w`
+  give a survivor, then \(3^j2^\Gamma\le3^\Gamma2^s\) (`goodRot_lower`),
+  and if \(\Gamma_1\) of those rotations end in a one, then
+  \(3^{\Gamma_1}2^s\le3^j2^{\Gamma_1}\) (`goodRot1_upper`). Positions are
+  counted, as in Lemma B, not distinct rotated words. These are the two
+  inequalities of Lemma B. The computation of Section 4 checks them for
+  words of length at most 22; the kernel proof covers every length.
+- **The cycle lemma in general.** The file proves Lemmas A and B once,
+  for a sequence of positive natural numbers \(W_0,\dots,W_N\) with
+  \(N\ge3s\) in which an up-step multiplies the weight by a fixed
+  \(p/q>1\), a down-step decreases it, and \(s\) consecutive steps
+  multiply it by a fixed \(Q/P>1\) (`Walk`). If \(\Gamma\) indices of a
+  period are good, then \(Q\,q^\Gamma\le p^\Gamma P\)
+  (`Walk.good_count_lower`); if \(\Gamma_1\) of them are entered by an
+  up-step, then \(p^{\Gamma_1}P\le Q\,q^{\Gamma_1}\)
+  (`Walk.good1_count_upper`). For the survivor walk the weight of the
+  prefix of length \(i\) with \(k_i\) ones is \(3^{k_i}2^{N-i}\), which
+  orders the prefixes as the heights \(S_i=k_i\beta-i\) do; then
+  \(p/q=3/2\) and \(Q/P=3^j/2^s\).
+- **The walk read backwards.** In the same way the file treats the walk
+  in which a one raises the height by one and a zero lowers it by
+  \(\beta-1\), with weights \(2^i3^{N-b_i}\) for a prefix of length \(i\)
+  with \(b_i\) zeros, \(p/q=2\) and \(Q/P=2^{A+B}/3^B\). `RSurv w` says
+  that every nonempty prefix of `w`, of length \(i\) with \(b\) zeros, has
+  \(3^b<2^i\), and `GR A B` is the number of such words with \(A\) ones
+  and \(B\) zeros. For \(3^B<2^{A+B}\) and \(m\) with
+  \(2^{m-1}3^B<2^{A+B}<2^m3^B\) the file proves
+  \[
+   m\cdot\texttt{choose}\ (A+B)\ A\le(A+B)\cdot\texttt{GR}\ A\ B
+   \qquad\text{and}\qquad(A+1)\cdot\texttt{GR}\ A\ B\le m\cdot\texttt{choose}\ (A+B)\ A
+  \]
+  (`rballot_lower`, `rballot_upper'`), and the two statements for single
+  words (`goodRotR_lower`, `goodRotR1_upper`). This is the theorem for
+  general steps stated before this subsection, and as Theorem 5 of the
+  decay note, in the case \(u=1\), \(d=\beta-1\) that the decay note
+  uses, with \(m=\lceil A-B(\beta-1)\rceil\). The existence and
+  uniqueness of this \(m\), and the case of arbitrary real steps, are not
+  formalised.
+- **How it differs from the text.** Heights are replaced by natural
+  numbers as above, so that comparing heights is comparing natural
+  numbers. The next good index after a good index is found as the last
+  minimiser of the weights on an interval, and Lemma B is obtained by
+  multiplying the inequalities \(qW_{g'}\le pW_g\) along the good indices
+  of one period. The double counting (2.1) is proved by showing that a
+  rotation permutes the list of words of a class, and the passage to the
+  class with one more one by showing that appending a one is a bijection
+  onto the words of that class that have the property and end in a one.
+  The identity \((s+1)\binom sj=(j+1)\binom{s+1}{j+1}\) is proved from
+  Pascal's rule.
+- **What it rests on.** The twenty root theorems depend on the axioms
+  `propext`, `Classical.choice` and `Quot.sound` and on nothing else. What
+  the statements mean rests on the definitions in the file (`lones`,
+  `lzeros`, `Surv`, `RSurv`, `ext`, `rot`, `cnt`, `goodRot`, `goodRot1`,
+  `goodRotR`, `goodRotR1`, `wordsK`, `choose`, `G`, `GR`, `Walk`, `Good`,
+  `Good1`); they are short and are meant to be read. As a check of the
+  definitions against an independent computation, the verifier has the
+  Lean kernel evaluate `G s j` and `choose s j` for all \(j\le s\le9\) and
+  `GR A B` for all \(A+B\le9\) and compares them with its own exact
+  counts. The file itself evaluates a few small values in the kernel.
+  Section 6 says what the verifier checks about the file and what it
+  does not.
+
 ## 3. Consequences
 
 **Corollary 2 (survival probability).** For \(1\le j<s\) with
@@ -258,6 +381,13 @@ Every number in this section is in
 
 - Theorem 1 counts words. It does not locate the least starts of the
   survivor classes, so it does not touch the binary horizon.
+- The kernel proof covers the bounds of Theorem 1, the two statements
+  about single words, and the same for the walk read backwards.
+  Corollaries 2 to 4, the description of \(m\) by logarithms and the
+  version for arbitrary real steps are not formalised.
+- The verifier's check of the Lean file is a check of one recorded file.
+  It is not a defence against a hostile Lean file, and the meaning of the
+  formal statements rests on reading the definitions.
 - The constant 97 of Corollary 4 is crude; the observed ratio stays below
   22 on the range computed.
 - The use for the survivor walk sketched at the end of Section 3 is a
@@ -269,11 +399,58 @@ Every number in this section is in
 
 ```
 cargo run --release --locked --bin verify-survivor-ballot-bounds
+lean lean/SurvivorBallotBounds.lean
 ```
 
-The run takes about one second on ten cores. It writes
-`results/survivor-ballot-bounds/finite-checks.json` and
-`verification.json`, which pins the SHA-256 digests of this note, of the
-verifier and of the finite checks. `--checks-only PATH` writes the finite
-checks only, and `--quick PATH` does the same on a smaller range. There is
-no Python in this milestone.
+The first command takes about eleven seconds on ten cores: one second for
+the finite checks and the rest for Lean. It writes
+`results/survivor-ballot-bounds/finite-checks.json`, `axioms.txt` (the
+output of Lean) and `verification.json`, which pins the SHA-256 digests
+of this note, of the verifier, of the Lean file, of the shared program
+`src/lean_kernel.rs` that checks it, of `axioms.txt` and of the finite
+checks, and records the statements and the axioms of the twenty root
+theorems. `--checks-only PATH` writes the finite checks only, without
+Lean, and `--quick PATH` does the same on a smaller range. The second
+command runs Lean on the file alone and prints the axioms of the root
+theorems. There is no Python in this milestone.
+
+**What the check of the Lean file is.** Lean lets a file change notation,
+instances, printing and the meaning of commands, so no inspection of the
+compiler's output is a defence against an arbitrary hostile file. Two
+referees showed this in practice: each constructed hostile files that an
+earlier version of the check accepted (a silenced warning with forged
+output; comment markers hidden in strings; an instance that redefines
+\(\le\) on the natural numbers; a printing rule that makes a trivial
+predicate look like \(\le\); a namespace left open). The check is
+therefore tied to one file. The verifier accepts only the version of the
+Lean file whose SHA-256 digest is written in its source, and for that
+file it confirms the following.
+
+- `lean` is the version named in `lean-toolchain`.
+- Outside comments the file contains no string, no quoted name, no `#`
+  command, no attribute, and none of the words `sorry`, `admit`,
+  `native_decide`, `axiom`, `unsafe`, `partial`, `opaque`, `set_option`,
+  `import`, `open`, `local`, `notation`, `macro`, `syntax`, `elab`,
+  `class`, `inductive`, `_root_` and the others listed in
+  `src/lean_kernel.rs`; every `instance` is a `Decidable` instance; the
+  code is one namespace block; and after it there are only
+  `#print axioms` lines for the root theorems.
+- A temporary copy followed by the verifier's own commands compiles, and
+  Lean prints nothing but the answers to those commands. For each root
+  theorem the commands are `#check`, `#check` with `pp.all`, which shows
+  every instance and implicit argument and uses no notation, and
+  `#print axioms`.
+- Each statement is the one recorded in the verifier, the digest of each
+  statement printed with `pp.all` is the recorded one, and each root
+  theorem depends on no axiom other than `propext`, `Classical.choice`
+  and `Quot.sound`.
+- The Lean kernel evaluates `G s j`, `choose s j` and `GR A B` at the
+  162 small arguments named in Section 2 to the values that the verifier
+  computes itself.
+
+A changed Lean file is refused until its digest, statements and
+statement digests are updated in the verifier, which is the moment to
+read it again; the option `--lean-constants` prints them for the file as
+it is. The hostile files of both referees are rejected by the
+static checks alone; this is tested, and it is not a claim that no other
+hostile file exists.

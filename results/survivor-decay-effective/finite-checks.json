@@ -461,6 +461,15 @@
       ]
     ]
   },
+  "lemma_8": {
+    "floating_point": {
+      "largest_value": "10.9626",
+      "least_value_of_#G_s_s^(3/2)/2^(gamma_s)_for_s_from_500": "9.6648"
+    },
+    "least_slack_in_bits": 4,
+    "lengths_up_to": 2000,
+    "pairs_(t,L)_checked_in_bit_lengths": 1127251
+  },
   "runs_floating_point": {
     "columns": [
       "h",
@@ -683,6 +692,7 @@
     "least_tau_with_epsilon_t_at_most_2^(-10)": "4.73e11",
     "least_tau_with_epsilon_t_below_one": "3.20e10",
     "least_tau_with_lambda_0^(J_t)_at_most_one_half": "8.22e6",
+    "least_tau_with_the_bound_of_Corollary_4_below_the_sieve_count": "1.96e18",
     "note": "floating point; tau = log t, and log(t + 2) is replaced by tau",
     "rows": [
       [

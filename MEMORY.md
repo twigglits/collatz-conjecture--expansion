@@ -10,7 +10,7 @@ Newer entries, source files and verification records take precedence.
 
 | File | Dates | Contents |
 |---|---|---|
-| [MEMORY.md](MEMORY.md) | 2026-11-21 to 12-01 | Current status; 2026-12-01 Claude lane, three milestones (an EFFECTIVE rate at every length from Yu's theorem; decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, two milestones (digit-run lineages of h*3^-n with the subspace-theorem bound; survivor count for most lengths: record, referee, docs; new Mac build notes; pair-swap route for every-length decay); 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review); latest Codex milestone (central record residue response); standing context at the end |
+| [MEMORY.md](MEMORY.md) | 2026-11-21 to 12-01 | Current status; 2026-12-01 Claude lane (Lean KERNEL PROOF of the two-sided ballot bounds; an EFFECTIVE rate at every length from Yu's theorem, with a bound below the sieve count; decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, two milestones (digit-run lineages of h*3^-n with the subspace-theorem bound; survivor count for most lengths: record, referee, docs; new Mac build notes; pair-swap route for every-length decay); 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review); latest Codex milestone (central record residue response); standing context at the end |
 | [MEMORY_8.md](MEMORY_8.md) | 2026-11-21 | Previous 2026-11-21 milestones: fair record transfer back to first-passage distortion without a time cap |
 | [MEMORY_7.md](MEMORY_7.md) | 2026-11-20 to 11-21 | Superseded headers: central-moment barrier back to profinite ergodicity |
 | [MEMORY_6.md](MEMORY_6.md) | 2026-10-21 to 10-26 | Handoff chain: 10-26 even-exit pause back to the 10-21 negative-cycle handoff |
@@ -28,6 +28,126 @@ verbatim into a new archive with the next number (MEMORY_9.md, then
 MEMORY_10.md, ...), so existing archive numbers never change. Then add a
 row to this table and link the new part from the previous newest part.
 Keep the standing-context section at the end of this file.
+
+
+2026-12-01 CLAUDE LANE, SIXTH ITEM (same session, same goal):
+LEAN KERNEL PROOF OF THE TWO-SIDED BALLOT BOUNDS.
+STATUS: THE CONJECTURE REMAINS UNRESOLVED.
+
+Jean installed Lean on this Mac on 2026-12-01 (Homebrew elan-init,
+elan 4.5.0; toolchain leanprover/lean4:v4.33.1, the one in
+lean-toolchain). There is NO default toolchain: `lean` works only with
+the repo as working directory. To compile a scratch file, run
+`cd <repo> && lean /absolute/path/File.lean` (never `-o` into the repo).
+All 186 Lean files of the repo are core Lean, no Mathlib, no lakefile.
+
+Files: lean/SurvivorBallotBounds.lean (about 1860 lines, compiles in a
+few seconds), lean/SurvivorLocalLaw.lean (about 250 lines),
+src/lean_kernel.rs (shared checker, six unit tests),
+results/survivor-ballot-bounds/axioms.txt and
+results/survivor-decay-every-length/axioms.txt (Lean's output).
+Run: cargo run --release --locked --bin verify-survivor-ballot-bounds
+(about 11 s) and ... --bin verify-survivor-decay-every-length (7 s), or
+`lean lean/SurvivorBallotBounds.lean`, `lean lean/SurvivorLocalLaw.lean`.
+
+THE CHECKER, AND WHAT NOT TO CLAIM ABOUT IT. Two referees each built
+hostile Lean files that an earlier version of the check accepted (forged
+output behind a silenced warning; comment markers hidden in strings; a
+rogue `LE Nat` instance; an unexpander; an open outer namespace with
+`_root_` decoys). DO NOT describe the check as a defence against hostile
+Lean files or as "not trusting what the file prints". It is a check of
+ONE file: src/lean_kernel.rs accepts only the Lean file whose SHA-256 is
+the constant LEAN_SHA256 in the calling verifier, then (i) checks the
+Lean version against lean-toolchain, (ii) static checks: outside
+comments no `"`, no «», no `#`, no `@[`, none of 44 words (sorry, axiom,
+native_decide, set_option, import, open, local, notation, macro, syntax,
+elab, class, inductive, _root_, ...), every `instance` is Decidable, one
+namespace block, (iii) compiles a temp copy + its own `#check`,
+`set_option pp.all true in #check`, `#print axioms` per root, (iv)
+compares each statement with LEAN_ROOTS and the SHA-256 of each pp.all
+statement, (v) allows only propext / Classical.choice / Quot.sound,
+(vi) kernel-evaluated spot values (`by decide +kernel`) against native
+counts. TO CHANGE A LEAN FILE: edit it, re-read it, then run the
+verifier with --lean-constants (for example
+./target/release/verify-survivor-ballot-bounds --lean-constants); it
+prints LEAN_SHA256 and LEAN_ROOTS for the file as it is; paste them over
+the constants in that verifier, rebuild and run. New root theorems must
+first be added by name to LEAN_ROOTS (any statement) and to the
+`#print axioms` footer of the Lean file. The meaning of the statements
+rests on reading the definitions.
+
+REFEREES of the Lean work (independent model agents, own code):
+(1) first version of the ballot file (11 roots): proves the bounds of
+Theorem 1 as described; no statement vacuous; Lean m = note's m for all
+classes with s <= 60. (2) the local-law file: sound, one_probability is
+part 1 of Lemma 7. Both found checker weaknesses (above), now fixed and
+the notes corrected. NOT YET READ by a referee: the generalised core
+`Walk`, the walk read backwards (rballot_*, goodRotR*), N_begin_one, and
+the final version of the checker.
+
+KERNEL PROVED (all lengths, natural numbers only):
+- ballot_bounds / m_unique: for j < s with 2^s < 3^j there is exactly one
+  m >= 1 with 3^(m-1) 2^s < 3^j 2^(m-1) and 3^j 2^m < 3^m 2^s, and
+  m * choose s j <= s * G s j and (j+1) * G s j <= m * choose s j.
+  m_is_largest / m_note_form: this m is the largest n >= 1 with
+  2^(s+1-n) < 3^(j+1-n) (for n <= j+1, n <= s+1), the note's definition.
+  (G s j = number of Boolean lists of length s with j trues all of whose
+  nonempty prefixes have 2^len < 3^ones; choose by Pascal's rule.)
+- goodRot_lower, goodRot1_upper (every word, every length): with Gamma
+  survivor rotations, 3^j 2^Gamma <= 3^Gamma 2^s; with Gamma_1 of them
+  ending in a one, 3^Gamma_1 2^s <= 3^j 2^Gamma_1.
+- Walk.good_count_lower / Walk.good1_count_upper: the cycle lemma for
+  ANY periodic sequence of positive naturals W with up-step ratio p/q > 1
+  (q W(i+1) = p W(i)), decreasing down-steps and period ratio Q/P > 1:
+  Q q^Gamma <= p^Gamma P and p^Gamma_1 P <= Q q^Gamma_1.
+- rballot_lower / rballot_upper' (the walk read backwards = Theorem 5 of
+  the decay note for u = 1, d = beta - 1; one = U, zero = D): with
+  GR A B = number of words with A ones, B zeros, every prefix
+  3^(zeros) < 2^(length), and 2^(m-1) 3^B < 2^(A+B) < 2^m 3^B:
+  m choose(A+B, A) <= (A+B) GR A B and (A+1) GR A B <= m choose(A+B, A).
+NOT formalised: Corollaries 2-4, m = floor(eta/(beta-1)) + 1 with reals,
+arbitrary real steps, existence/uniqueness of m for the backwards walk,
+Lemma 6 (completions), anything else.
+
+HOW (useful for the next formalisation):
+- Heights k*log2(3) - i are modelled by W i = 3^(ones i) * 2^(N - i) for
+  a fixed N >= 3s: plain Nat order, an up-step is 2*W(i+1) = 3*W(i), a
+  down-step 2*W(i+1) = W(i), a period 2^s * W(i+s) = 3^j * W(i). `omega`
+  then does all order reasoning, treating products of powers as atoms.
+- Next good index = last minimiser of W on an interval (no need for
+  distinct heights). Lemma B by multiplying 2 W(g') <= 3 W(g) along the
+  good indices with an invariant "2^c * W(L) <= 3^c * W(g0)".
+- Rotation defined as (List.range n).map (fun i => ext w (g + i)) with
+  ext w i = w.getD (i % n) false: all index reasoning is mod arithmetic.
+- Double counting via List.perm_ext_iff_of_nodup + Perm.countP_eq; sums
+  as hand-rolled lsum / gsum.
+- Core Lean 4.33 facts: hypotheses declared with `variable` are NOT
+  included unless used in the statement (pass them as explicit
+  arguments); `ac_rfl` proves product rearrangements; `rw [Nat.pow_add]`
+  rewrites too much, state the instance first; List.take_add_one,
+  getElem?_append, perm_ext_iff_of_nodup, Pairwise.filter exist;
+  List.Nodup.filter and List.Nodup.map_on do not.
+
+SECOND LEAN FILE (same day): lean/SurvivorLocalLaw.lean (about 240
+lines), part 1 of Lemma 7 of the decay note for ALL states:
+one_probability: (a'+1) * N s k (a'+1+z) (a'+1) <= (a'+1+z) * [count of
+completions that begin with a one]; via ratio_adjacent:
+(a'+1) * N s k n (a'+1) <= (z+1) * N s (k+1) n a' for a'+1+z = n, proved
+by induction on n with the first-letter recursion (N_succ_zero,
+N_succ_succ). This inductive proof is shorter than the note's injection.
+comp_iff links the letter-by-letter definition of completions to the
+prefix description. The decay verifier now runs Lean too (6 roots, 82
+completion counts of the classes (8,6), (9,7) evaluated by the kernel).
+SHARED CHECKER: src/lean_kernel.rs (new module of the lib crate, two
+unit tests) holds the hardened check; both verifiers call it and pin its
+hash. Spot values use `by decide +kernel` (plain `decide` hits
+maxRecDepth for the custom Decidable instance and is 10x slower).
+
+THE GENERAL CORE IS DONE (structure `Walk`, see above). NEXT IDEAS:
+Lemma 6 of the decay note (completions between the two ballot bounds):
+needs list reversal to map completions to backwards-positive words, the
+injection "put q ones in front", and binomial comparisons; then Lemma 5
+of the effective note. A referee pass on the unread Lean parts.
 
 
 2026-12-01 CLAUDE LANE, FIFTH MILESTONE (same session, same goal):
@@ -79,6 +199,18 @@ Hoeffding, and K. YU'S THEOREM on linear forms in p-adic logarithms):
   1e4 (R+1)^3 log^2(6R+9) <= J_t. R_t ~ 0.0766 (log t)^(1/3)/log log t.
 - Corollary 3: if eps_t <= 2^-10 then |M(t,L)/P(t,L) - 1| <=
   6 eps_t^(1/10) for 1 <= L <= (1/10) log2(1/eps_t).
+- Lemma 8 (added later): for s >= 500,
+  0.4266 * 2^(gamma s)/s^(3/2) <= #G_s <= 80.3 * 2^(gamma s)/s^(3/2), so
+  P(t,L) <= 190 * 2^(-(1-gamma)L) #G_t. In truth #G_s s^(3/2)/2^(gamma s)
+  is between 9.66 and 10.97 for 500 <= s <= 2000.
+- Corollary 4 (added later; BELOW THE SIEVE COUNT): M(t,L) is
+  nonincreasing in L, so for L_t = floor(log2(1/eps_t)/10) and EVERY
+  1 <= L <= infinity: M(t,L) <= 760 * 2^(-(1-gamma) min(L, L_t)) #G_t.
+  The sieve gives only M(t,L) <= #G_t. The factor tends to zero, slower
+  than any power of t; the exponent gamma is NOT improved; first below
+  the sieve count at log t = 1.96e18 (L_t = 192). Checked by a second
+  independent model referee (own exact code): proved; it corrected one
+  false sentence about the rate and four minor points.
 
 CERTIFIED (exact integers): rho_0 table; Lemma 5 at 218,336 states of 22
 classes (identity, 10,694,560 tail inequalities, rho <= rho_0; largest
@@ -139,8 +271,8 @@ after a bottom position the scan can land arbitrarily deep in a long
 run, and a random walk's longest excursion above a level is of order t.
 
 NEXT IDEAS:
-(a) Lean proofs of the ballot bounds and of the identity of Lemma 5
-    (short, elementary; Lean is not installed on this Mac).
+(a) Lean proof of the ballot bounds: DONE, see the sixth item above.
+    Still open: the identity of Lemma 5 and the general-step version.
 (b) A referee pass by a human on the five notes.
 (c) Any improvement of the rate needs new Diophantine input on runs of
     h*3^(-n) (see the levels picture); do not look for it in the walk.

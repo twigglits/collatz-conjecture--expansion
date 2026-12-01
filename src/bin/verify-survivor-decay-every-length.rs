@@ -20,8 +20,17 @@
 //! - Lemma 9 on a grid of digits of h 3^(-n);
 //! - an upper bound for |F_(t,k)(h;L)| / #G_(t,k) from Proposition 3 with
 //!   the rule of Section 4, by fixed-point arithmetic rounded upwards.
+//!
+//! The full run also checks lean/SurvivorLocalLaw.lean, the kernel proof of
+//! part 1 of Lemma 7 for all states, with the shared check of
+//! src/lean_kernel.rs (which accepts only the version of the file whose
+//! digest is recorded here, and is not a defence against an arbitrary
+//! hostile Lean file; see the module), and has the Lean kernel evaluate
+//! the completion counts of two small classes against the values computed
+//! here. `--checks-only` and `--quick` do not run Lean.
 //! No Collatz proof.
 
+use collatz_search::lean_kernel::Root;
 use num_bigint::{BigInt, BigUint};
 use num_traits::{One, Zero};
 use serde_json::{Map, Value, json};
@@ -35,6 +44,54 @@ use std::time::{SystemTime, UNIX_EPOCH};
 const SELF: &str = "src/bin/verify-survivor-decay-every-length.rs";
 const DOC: &str = "docs/SURVIVOR-DECAY-EVERY-LENGTH.md";
 const OUT: &str = "results/survivor-decay-every-length";
+/// The Lean file with the kernel proof of part 1 of Lemma 7; the shared program that checks
+/// it; the SHA-256 digest of the one version of the file that this program accepts; and its
+/// root theorems with the statements that Lean must report for them and the digests of the
+/// statements printed with `pp.all`. A changed Lean file must be read again before these
+/// constants are updated.
+const LEAN: &str = "lean/SurvivorLocalLaw.lean";
+const LEAN_CHECK: &str = "src/lean_kernel.rs";
+const LEAN_SHA256: &str = "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485";
+const LEAN_ROOTS: [Root; 7] = [
+    Root {
+        name: "comp_iff",
+        statement: "∀ (c : List Bool) (s k : Nat), SurvivorLocalLaw.Comp s k c ↔ ∀ (i : Nat), i < c.length → 2 ^ (s + i + 1) < 3 ^ (k + SurvivorLocalLaw.lones (List.take (i + 1) c))",
+        explicit_sha256: "41dea9b149c8ee9eacac44202b164752ced6840610604195b50efc6f531c1dfb",
+    },
+    Root {
+        name: "N_base",
+        statement: "∀ (s k : Nat), SurvivorLocalLaw.N s k 0 0 = 1",
+        explicit_sha256: "18505d36fecfc4c24240824b8f5ba7e096f25c50d885c7bfdc87ef8db5ee29e6",
+    },
+    Root {
+        name: "N_succ_zero",
+        statement: "∀ (s k n : Nat), SurvivorLocalLaw.N s k (n + 1) 0 = if 2 ^ (s + 1) < 3 ^ k then SurvivorLocalLaw.N (s + 1) k n 0 else 0",
+        explicit_sha256: "0f4ee5f268a879720995fd7ac39264248fd3b0be28bc4d95112a82a42f0c3a69",
+    },
+    Root {
+        name: "N_succ_succ",
+        statement: "∀ (s k n a : Nat), SurvivorLocalLaw.N s k (n + 1) (a + 1) = (if 2 ^ (s + 1) < 3 ^ (k + 1) then SurvivorLocalLaw.N (s + 1) (k + 1) n a else 0) + if 2 ^ (s + 1) < 3 ^ k then SurvivorLocalLaw.N (s + 1) k n (a + 1) else 0",
+        explicit_sha256: "5bcf393f870847b80676c5015635c968153060225e0522d399829c0a249276a5",
+    },
+    Root {
+        name: "ratio_adjacent",
+        statement: "∀ (n a' z s k : Nat), a' + 1 + z = n → (a' + 1) * SurvivorLocalLaw.N s k n (a' + 1) ≤ (z + 1) * SurvivorLocalLaw.N s (k + 1) n a'",
+        explicit_sha256: "b6e827f490a689d286ccbaa7258272b2fc65f05a7598f2cf1ade011b0c4da8aa",
+    },
+    Root {
+        name: "N_begin_one",
+        statement: "∀ (s k n a : Nat), List.countP (fun c => decide (SurvivorLocalLaw.Comp s k c ∧ c.head? = some true)) (SurvivorLocalLaw.wordsK (n + 1) (a + 1)) = if 2 ^ (s + 1) < 3 ^ (k + 1) then SurvivorLocalLaw.N (s + 1) (k + 1) n a else 0",
+        explicit_sha256: "1449490203041e23efac3d146af6877dcc4a8e8df601fc1e27bd9150a8e6661e",
+    },
+    Root {
+        name: "one_probability",
+        statement: "∀ (s k a' z : Nat), (a' + 1) * SurvivorLocalLaw.N s k (a' + 1 + z) (a' + 1) ≤ (a' + 1 + z) * if 2 ^ (s + 1) < 3 ^ (k + 1) then SurvivorLocalLaw.N (s + 1) (k + 1) (a' + z) a' else 0",
+        explicit_sha256: "5d1a95453004485ff53a49d52928878c24b3111a6a8af83183da74405b7a7469",
+    },
+];
+/// The completion counts of these classes (t, K) are evaluated by the Lean kernel at every
+/// state and compared with the values computed here.
+const LEAN_SPOT_CLASSES: [(usize, usize); 2] = [(8, 6), (9, 7)];
 
 /// Classes (A ups, B downs) of the reversed walk are checked for A + B <= REV_MAX.
 const REV_MAX: usize = 600;
@@ -678,6 +735,30 @@ fn pairing_bound(t: usize, h: u64, l: usize, len3: &[usize]) -> Value {
     json!([t, big_k, h, l, size.bits(), x, gain_states])
 }
 
+/// The kernel proof is checked by `collatz_search::lean_kernel::kernel_check`; see that module
+/// for what the check does and does not establish. In addition the Lean kernel evaluates the
+/// completion counts `N s k (t - s) (K - k)` at every state of the classes LEAN_SPOT_CLASSES,
+/// and the values must be the ones computed here.
+fn kernel_check(root: &Path, out: &Path, len3: &[usize]) -> Value {
+    let mut extra = String::new();
+    let mut spots = 0u64;
+    for (t, big_k) in LEAN_SPOT_CLASSES {
+        let n = completions(t, big_k, len3);
+        for s in 0..=t {
+            for k in 0..=big_k {
+                if is_state(len3, s, k) && big_k - k <= t - s {
+                    extra.push_str(&format!("example : SurvivorLocalLaw.N {s} {k} {} {} = {} := by decide +kernel\n", t - s, big_k - k, n[s][k]));
+                    spots += 1;
+                }
+            }
+        }
+    }
+    let mut kernel = collatz_search::lean_kernel::kernel_check(root, LEAN, LEAN_SHA256, "SurvivorLocalLaw", &LEAN_ROOTS, &extra, &out.join("axioms.txt"));
+    kernel["completion_counts_evaluated_by_the_kernel"] = json!(spots);
+    kernel["for_the_classes_(t,K)"] = json!(LEAN_SPOT_CLASSES.iter().map(|(t, k)| vec![*t, *k]).collect::<Vec<_>>());
+    kernel
+}
+
 fn utc_now() -> String {
     let t = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let secs = t.as_secs() as i64;
@@ -702,6 +783,12 @@ fn pretty(v: &Value) -> String {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() == 2 && args[1] == "--lean-constants" {
+        // After a changed Lean file has been read again: print the constants to paste above.
+        let names: Vec<&str> = LEAN_ROOTS.iter().map(|r| r.name).collect();
+        print!("{}", collatz_search::lean_kernel::constants(&root(), LEAN, "SurvivorLocalLaw", &names));
+        return;
+    }
     if args.len() == 3 && args[1] == "--quick" {
         QUICK.store(true, Ordering::Relaxed);
     }
@@ -742,15 +829,20 @@ fn main() {
     let out = root.join(OUT);
     std::fs::create_dir_all(&out).unwrap();
     std::fs::write(out.join("finite-checks.json"), pretty(&checks)).unwrap();
+    let kernel = kernel_check(&root, &out, &len3);
     let mut hashes = Map::new();
-    for f in [DOC, SELF, &format!("{OUT}/finite-checks.json")] {
+    for f in [DOC, SELF, LEAN, LEAN_CHECK, &format!("{OUT}/axioms.txt"), &format!("{OUT}/finite-checks.json")] {
         hashes.insert(f.to_string(), Value::from(sha(&root.join(f))));
     }
     let summary = json!({"pairing_bound": checks["pairing_bound"]["rows"]});
     let rec = json!({
         "status": "passed", "verified_at_utc": utc_now(),
-        "conjecture_status": "unresolved", "kernel": null,
+        "conjecture_status": "unresolved", "kernel": kernel,
         "finite_summary": summary,
+        "kernel_checked_claims": [
+            "Part 1 of Lemma 7, for all states (one_probability): from a state with n = a + z letters left, a >= 1 of them ones, the completions that begin with a one number at least a/n of all",
+            "The recursion for the completion counts by the first letter (N_base, N_succ_zero, N_succ_succ), the count of the completions that begin with a one (N_begin_one), the description of completions by prefixes (comp_iff), and the comparison of two states at the same time (ratio_adjacent)",
+            "The completion counts at every state of the listed small classes, evaluated by the Lean kernel and equal to the values computed natively"],
         "certified_finite_claims": [
             "Theorem 5 for the reversed walk: both bounds for every class with A + B <= REV_MAX, and the counts of good rotations for every word up to the listed length",
             "Lemma 6 at every state with at least one remaining one, and Lemma 7 (part 1 at every such state; part 2 at every state of height at least eta + 2, with eta replaced by its ceiling in the constant) for the listed classes; the recorded least probabilities, taken over the states of height between eta + 2 and half the remaining length; the exact probability of leaving the bulk in the middle range",
@@ -759,9 +851,9 @@ fn main() {
             "The listed upper bounds 2^(-x) for |F_(t,k)(h;1)| / #G_(t,k), k = kmin(t), obtained from Proposition 3 with the rule of Section 4 by fixed-point arithmetic rounded upwards"],
         "written_claims": ["Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"],
         "external_dependencies": ["Theorem 5 of docs/DIGIT-RUN-LINEAGES.md (p-adic subspace theorem)", "Robbins' bounds for binomial coefficients", "Hoeffding's inequality for sampling without replacement", "docs/SURVIVOR-BALLOT-BOUNDS.md, docs/SURVIVOR-BINARY-CONTINUATION.md, docs/SURVIVOR-COUNT-MOST-LENGTHS.md"],
-        "not_kernel_formalized": ["All of the above"],
+        "not_kernel_formalized": ["Theorem 1, Corollary 2, Proposition 3, Lemma 4, Lemma 6, part 2 of Lemma 7, Lemmas 8 to 12 and Section 5; Theorem 5 only for the two walks used (in lean/SurvivorBallotBounds.lean)", "The correspondence between the Lean definitions and the note, which rests on reading the definitions", "The finite checks of this computation, which are native"],
         "not_proved": ["Any rate or explicit threshold for Theorem 1", "Any statement at a depth proportional to t", "Any statement about individual Collatz trajectories, cycles or divergence"],
-        "commands": ["cargo run --release --locked --bin verify-survivor-decay-every-length"],
+        "commands": ["cargo run --release --locked --bin verify-survivor-decay-every-length", "lean lean/SurvivorLocalLaw.lean"],
         "sha256": Value::Object(hashes)});
     std::fs::write(out.join("verification.json"), pretty(&rec)).unwrap();
     print!("{}", pretty(&json!({"status": "passed", "finite_summary": summary, "conjecture_status": "unresolved"})));

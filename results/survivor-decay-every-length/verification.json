@@ -7,7 +7,8 @@
     "The listed upper bounds 2^(-x) for |F_(t,k)(h;1)| / #G_(t,k), k = kmin(t), obtained from Proposition 3 with the rule of Section 4 by fixed-point arithmetic rounded upwards"
   ],
   "commands": [
-    "cargo run --release --locked --bin verify-survivor-decay-every-length"
+    "cargo run --release --locked --bin verify-survivor-decay-every-length",
+    "lean lean/SurvivorLocalLaw.lean"
   ],
   "conjecture_status": "unresolved",
   "external_dependencies": [
@@ -155,9 +156,141 @@
       ]
     ]
   },
-  "kernel": null,
+  "kernel": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms": {
+      "N_base": [],
+      "N_begin_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "N_succ_succ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "N_succ_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comp_iff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "one_probability": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ratio_adjacent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "completion_counts_evaluated_by_the_kernel": 82,
+    "file": "lean/SurvivorLocalLaw.lean",
+    "file_sha256": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
+    "for_the_classes_(t,K)": [
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        7
+      ]
+    ],
+    "roots": 7,
+    "sha256_of_statements_printed_with_pp.all": {
+      "N_base": "18505d36fecfc4c24240824b8f5ba7e096f25c50d885c7bfdc87ef8db5ee29e6",
+      "N_begin_one": "1449490203041e23efac3d146af6877dcc4a8e8df601fc1e27bd9150a8e6661e",
+      "N_succ_succ": "5bcf393f870847b80676c5015635c968153060225e0522d399829c0a249276a5",
+      "N_succ_zero": "0f4ee5f268a879720995fd7ac39264248fd3b0be28bc4d95112a82a42f0c3a69",
+      "comp_iff": "41dea9b149c8ee9eacac44202b164752ced6840610604195b50efc6f531c1dfb",
+      "one_probability": "5d1a95453004485ff53a49d52928878c24b3111a6a8af83183da74405b7a7469",
+      "ratio_adjacent": "b6e827f490a689d286ccbaa7258272b2fc65f05a7598f2cf1ade011b0c4da8aa"
+    },
+    "statements": {
+      "N_base": "∀ (s k : Nat), SurvivorLocalLaw.N s k 0 0 = 1",
+      "N_begin_one": "∀ (s k n a : Nat), List.countP (fun c => decide (SurvivorLocalLaw.Comp s k c ∧ c.head? = some true)) (SurvivorLocalLaw.wordsK (n + 1) (a + 1)) = if 2 ^ (s + 1) < 3 ^ (k + 1) then SurvivorLocalLaw.N (s + 1) (k + 1) n a else 0",
+      "N_succ_succ": "∀ (s k n a : Nat), SurvivorLocalLaw.N s k (n + 1) (a + 1) = (if 2 ^ (s + 1) < 3 ^ (k + 1) then SurvivorLocalLaw.N (s + 1) (k + 1) n a else 0) + if 2 ^ (s + 1) < 3 ^ k then SurvivorLocalLaw.N (s + 1) k n (a + 1) else 0",
+      "N_succ_zero": "∀ (s k n : Nat), SurvivorLocalLaw.N s k (n + 1) 0 = if 2 ^ (s + 1) < 3 ^ k then SurvivorLocalLaw.N (s + 1) k n 0 else 0",
+      "comp_iff": "∀ (c : List Bool) (s k : Nat), SurvivorLocalLaw.Comp s k c ↔ ∀ (i : Nat), i < c.length → 2 ^ (s + i + 1) < 3 ^ (k + SurvivorLocalLaw.lones (List.take (i + 1) c))",
+      "one_probability": "∀ (s k a' z : Nat), (a' + 1) * SurvivorLocalLaw.N s k (a' + 1 + z) (a' + 1) ≤ (a' + 1 + z) * if 2 ^ (s + 1) < 3 ^ (k + 1) then SurvivorLocalLaw.N (s + 1) (k + 1) (a' + z) a' else 0",
+      "ratio_adjacent": "∀ (n a' z s k : Nat), a' + 1 + z = n → (a' + 1) * SurvivorLocalLaw.N s k n (a' + 1) ≤ (z + 1) * SurvivorLocalLaw.N s (k + 1) n a'"
+    },
+    "text_rejected_outside_comments": [
+      "\"",
+      "«",
+      "»",
+      "#",
+      "@["
+    ],
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "words_rejected_outside_comments": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "axiom",
+      "unsafe",
+      "partial",
+      "opaque",
+      "implemented_by",
+      "extern",
+      "set_option",
+      "import",
+      "notation",
+      "macro",
+      "macro_rules",
+      "syntax",
+      "elab",
+      "elab_rules",
+      "run_cmd",
+      "attribute",
+      "local",
+      "scoped",
+      "open",
+      "export",
+      "universe",
+      "mutual",
+      "class",
+      "inductive",
+      "infix",
+      "infixl",
+      "infixr",
+      "prefix",
+      "postfix",
+      "declare_syntax_cat",
+      "initialize",
+      "builtin_initialize",
+      "deriving",
+      "_root_",
+      "type_of",
+      "csimp",
+      "reducible",
+      "irreducible",
+      "private",
+      "protected",
+      "noncomputable"
+    ]
+  },
+  "kernel_checked_claims": [
+    "Part 1 of Lemma 7, for all states (one_probability): from a state with n = a + z letters left, a >= 1 of them ones, the completions that begin with a one number at least a/n of all",
+    "The recursion for the completion counts by the first letter (N_base, N_succ_zero, N_succ_succ), the count of the completions that begin with a one (N_begin_one), the description of completions by prefixes (comp_iff), and the comparison of two states at the same time (ratio_adjacent)",
+    "The completion counts at every state of the listed small classes, evaluated by the Lean kernel and equal to the values computed natively"
+  ],
   "not_kernel_formalized": [
-    "All of the above"
+    "Theorem 1, Corollary 2, Proposition 3, Lemma 4, Lemma 6, part 2 of Lemma 7, Lemmas 8 to 12 and Section 5; Theorem 5 only for the two walks used (in lean/SurvivorBallotBounds.lean)",
+    "The correspondence between the Lean definitions and the note, which rests on reading the definitions",
+    "The finite checks of this computation, which are native"
   ],
   "not_proved": [
     "Any rate or explicit threshold for Theorem 1",
@@ -165,12 +298,15 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "b7e3e69f677c2e02ed67a527790551690a70885b4fa41091afd714502f0789e3",
+    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "03d0febc959ec0479e60d286d71f1a18f1b04aec741cac8c88d87550c79dfc15",
+    "lean/SurvivorLocalLaw.lean": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
+    "results/survivor-decay-every-length/axioms.txt": "37c4441cfe816e89e16bfceb445ae1db77208c90f5fe9a74383d739a64aaedd8",
     "results/survivor-decay-every-length/finite-checks.json": "d9146111801fc0ac2288c25f62365e3ccdd2cc7c78097f367a22e031551a62f4",
-    "src/bin/verify-survivor-decay-every-length.rs": "bcc01b7f66845db1e9346fc9afe67e2e2e5c5b90f4023f1664fd1e621bb2149c"
+    "src/bin/verify-survivor-decay-every-length.rs": "0253e4d8b09e3d6f271abd7cfce3cbde7dcc8410441d3e11ec1493cf9998c1fa",
+    "src/lean_kernel.rs": "048b77424e26676cbcc80642e6a79334ea234cf678ba4c946cde81775f54d8fd"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T08:28:26.730230+00:00",
+  "verified_at_utc": "2026-12-01T10:44:49.156597+00:00",
   "written_claims": [
     "Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"
   ]

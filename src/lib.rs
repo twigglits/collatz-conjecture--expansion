@@ -2,6 +2,7 @@ use num_bigint::BigUint;
 use serde::{Serialize, Serializer};
 
 pub mod certificates;
+pub mod lean_kernel;
 pub mod residue;
 pub mod search;
 pub mod seeds;

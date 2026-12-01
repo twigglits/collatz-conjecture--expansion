@@ -17,8 +17,21 @@
 //! and it records the largest ratios of consecutive class sizes and the
 //! extremes of s #G_s / C(s, kmin(s)) over all s <= S_MAX (illustrations of
 //! the corollaries, which are written mathematics).
+//!
+//! The full run also checks lean/SurvivorBallotBounds.lean, the kernel
+//! proof of Theorem 1 for all lengths and of the same bounds for the walk
+//! read backwards, with the shared check of src/lean_kernel.rs. That check
+//! accepts only the version of the file whose digest is recorded here,
+//! applies static checks to its source, compiles a temporary copy followed
+//! by its own commands, and requires the recorded statements, the axioms
+//! propext, Classical.choice and Quot.sound at most, and no other output.
+//! It is not a defence against an arbitrary hostile Lean file; see the
+//! module. The Lean kernel also evaluates `G`, `choose` and `GR` at small
+//! arguments against the values computed here. `--checks-only` and
+//! `--quick` do not run Lean.
 //! No Collatz proof.
 
+use collatz_search::lean_kernel::Root;
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
 use serde_json::{Map, Value, json};
@@ -31,6 +44,119 @@ use std::time::{SystemTime, UNIX_EPOCH};
 const SELF: &str = "src/bin/verify-survivor-ballot-bounds.rs";
 const DOC: &str = "docs/SURVIVOR-BALLOT-BOUNDS.md";
 const OUT: &str = "results/survivor-ballot-bounds";
+/// The Lean file with the kernel proof of Theorem 1; the SHA-256 digest of the one version of
+/// it that this program accepts; and its root theorems with the statements that Lean must
+/// report for them (`#check`, white space normalised) and the digests of the statements printed
+/// with `pp.all`. A changed Lean file must be read again before these constants are updated.
+const LEAN: &str = "lean/SurvivorBallotBounds.lean";
+/// The shared program that checks the Lean file.
+const LEAN_CHECK: &str = "src/lean_kernel.rs";
+const LEAN_SHA256: &str = "ec325a08a3bf1af08baec760a628071acb741f97c07ffa107027e22740a5157e";
+const LEAN_ROOTS: [Root; 20] = [
+    Root {
+        name: "Walk.good_count_lower",
+        statement: "∀ {W : Nat → Nat} {up : Nat → Bool} {N s p q P Q : Nat}, SurvivorBallot.Walk W up N s p q P Q → 0 < s → 3 * s ≤ N → Q * q ^ SurvivorBallot.cnt (SurvivorBallot.Good W s) 0 s ≤ p ^ SurvivorBallot.cnt (SurvivorBallot.Good W s) 0 s * P",
+        explicit_sha256: "0f147f7f763f3ce0d915a41243397d4ecc7ded2d8baf665a31dab6615fff8d5c",
+    },
+    Root {
+        name: "Walk.good1_count_upper",
+        statement: "∀ {W : Nat → Nat} {up : Nat → Bool} {N s p q P Q : Nat}, SurvivorBallot.Walk W up N s p q P Q → 0 < s → 3 * s ≤ N → p ^ SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) 0 s * P ≤ Q * q ^ SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) 0 s",
+        explicit_sha256: "3ccebc96aef4fa7dbe9de587d2d5bd22139c0d8693796179539a748b4e8f1c1d",
+    },
+    Root {
+        name: "goodRot_lower",
+        statement: "∀ (w : List Bool), 0 < w.length → 2 ^ w.length < 3 ^ SurvivorBallot.lones w → 3 ^ SurvivorBallot.lones w * 2 ^ SurvivorBallot.goodRot w ≤ 3 ^ SurvivorBallot.goodRot w * 2 ^ w.length",
+        explicit_sha256: "05a0535ad2eee3d242771d2bbba69619ff2b8c19f35d1900b2db7581135208d1",
+    },
+    Root {
+        name: "goodRot1_upper",
+        statement: "∀ (w : List Bool), 0 < w.length → 2 ^ w.length < 3 ^ SurvivorBallot.lones w → 3 ^ SurvivorBallot.goodRot1 w * 2 ^ w.length ≤ 3 ^ SurvivorBallot.lones w * 2 ^ SurvivorBallot.goodRot1 w",
+        explicit_sha256: "0ebd7327bb8cf68ac8ae766e5ab2885ed4c2cd6d9a6feeb3819c267ed85aa217",
+    },
+    Root {
+        name: "goodRot_ge",
+        statement: "∀ (w : List Bool) (m : Nat), 0 < w.length → 2 ^ w.length < 3 ^ SurvivorBallot.lones w → 1 ≤ m → 3 ^ (m - 1) * 2 ^ w.length < 3 ^ SurvivorBallot.lones w * 2 ^ (m - 1) → m ≤ SurvivorBallot.goodRot w",
+        explicit_sha256: "f6f20e7a8064fa28f9b0c6b74cacf64729e43572ef5298a87eb9e5460f496a00",
+    },
+    Root {
+        name: "goodRot1_le",
+        statement: "∀ (w : List Bool) (m s j : Nat), w.length = s + 1 → SurvivorBallot.lones w = j + 1 → 2 ^ s < 3 ^ j → 3 ^ j * 2 ^ m < 3 ^ m * 2 ^ s → SurvivorBallot.goodRot1 w ≤ m",
+        explicit_sha256: "91b8c4b5c67aed05f3ecd72cec321b93cb044767066f3bfec0f8172903301945",
+    },
+    Root {
+        name: "ballot_lower",
+        statement: "∀ (s j m : Nat), 0 < s → 2 ^ s < 3 ^ j → 1 ≤ m → 3 ^ (m - 1) * 2 ^ s < 3 ^ j * 2 ^ (m - 1) → m * SurvivorBallot.choose s j ≤ s * SurvivorBallot.G s j",
+        explicit_sha256: "855b20f82d5cf16799f24fc37dd2d2d9952ff909bb89d7fb247400f901658d1c",
+    },
+    Root {
+        name: "ballot_upper",
+        statement: "∀ (s j m : Nat), 2 ^ s < 3 ^ j → 3 ^ j * 2 ^ m < 3 ^ m * 2 ^ s → (s + 1) * SurvivorBallot.G s j ≤ m * SurvivorBallot.choose (s + 1) (j + 1)",
+        explicit_sha256: "622942e61130834cf6efe270b9c72f2b8e6465d9ec79494a2e012de8910f9a24",
+    },
+    Root {
+        name: "ballot_upper'",
+        statement: "∀ (s j m : Nat), 2 ^ s < 3 ^ j → 3 ^ j * 2 ^ m < 3 ^ m * 2 ^ s → (j + 1) * SurvivorBallot.G s j ≤ m * SurvivorBallot.choose s j",
+        explicit_sha256: "9d6365efefcb81840aeefadf2614b0b77cdb7c0994a41e11da2a22cf39999adb",
+    },
+    Root {
+        name: "ballot_bounds",
+        statement: "∀ (s j : Nat), j < s → 2 ^ s < 3 ^ j → ∃ m, 1 ≤ m ∧ 3 ^ (m - 1) * 2 ^ s < 3 ^ j * 2 ^ (m - 1) ∧ 3 ^ j * 2 ^ m < 3 ^ m * 2 ^ s ∧ m * SurvivorBallot.choose s j ≤ s * SurvivorBallot.G s j ∧ (j + 1) * SurvivorBallot.G s j ≤ m * SurvivorBallot.choose s j",
+        explicit_sha256: "2f28476539b39517b16ac9bbdc76eb84988cdbeb50e1bc0c5fcb7716770f5dc1",
+    },
+    Root {
+        name: "m_unique",
+        statement: "∀ (s j m m' : Nat), 1 ≤ m → 1 ≤ m' → 3 ^ (m - 1) * 2 ^ s < 3 ^ j * 2 ^ (m - 1) → 3 ^ j * 2 ^ m < 3 ^ m * 2 ^ s → 3 ^ (m' - 1) * 2 ^ s < 3 ^ j * 2 ^ (m' - 1) → 3 ^ j * 2 ^ m' < 3 ^ m' * 2 ^ s → m = m'",
+        explicit_sha256: "f5c419e25999e66acc210a1fd94a54c77a577332e7af13655aba4362da565266",
+    },
+    Root {
+        name: "m_is_largest",
+        statement: "∀ (s j m n : Nat), 3 ^ j * 2 ^ m < 3 ^ m * 2 ^ s → 1 ≤ n → 3 ^ (n - 1) * 2 ^ s < 3 ^ j * 2 ^ (n - 1) → n ≤ m",
+        explicit_sha256: "fa34b725a37f9f694007d1839978c717f0e849a6dac3c33aecdf3f4e4644264a",
+    },
+    Root {
+        name: "m_note_form",
+        statement: "∀ (s j n : Nat), 1 ≤ n → n ≤ j + 1 → n ≤ s + 1 → (3 ^ (n - 1) * 2 ^ s < 3 ^ j * 2 ^ (n - 1) ↔ 2 ^ (s + 1 - n) < 3 ^ (j + 1 - n))",
+        explicit_sha256: "60bd194c828b5a0aa1be27da57690a34c2094f12b56684771cd82db6eb8c1fd5",
+    },
+    Root {
+        name: "goodRotR_lower",
+        statement: "∀ (w : List Bool), 0 < w.length → 3 ^ SurvivorBallot.lzeros w < 2 ^ w.length → 2 ^ w.length ≤ 2 ^ SurvivorBallot.goodRotR w * 3 ^ SurvivorBallot.lzeros w",
+        explicit_sha256: "fb8c234307451fb76b334837a2c3ff28afebc9040510b812816e4a4ed973a7ab",
+    },
+    Root {
+        name: "goodRotR1_upper",
+        statement: "∀ (w : List Bool), 0 < w.length → 3 ^ SurvivorBallot.lzeros w < 2 ^ w.length → 2 ^ SurvivorBallot.goodRotR1 w * 3 ^ SurvivorBallot.lzeros w ≤ 2 ^ w.length",
+        explicit_sha256: "a689cef6a919dbe266fc18530ba1d82cfbe59b2c85a863a886821fcd3c2e2e3a",
+    },
+    Root {
+        name: "goodRotR_ge",
+        statement: "∀ (w : List Bool) (m : Nat), 0 < w.length → 3 ^ SurvivorBallot.lzeros w < 2 ^ w.length → 1 ≤ m → 2 ^ (m - 1) * 3 ^ SurvivorBallot.lzeros w < 2 ^ w.length → m ≤ SurvivorBallot.goodRotR w",
+        explicit_sha256: "96c3b2bf75d1f988c3d666f9cbf49f80502eba9e73fcfcef998f65f43b235072",
+    },
+    Root {
+        name: "goodRotR1_le",
+        statement: "∀ (w : List Bool) (m n B : Nat), w.length = n + 1 → SurvivorBallot.lzeros w = B → 3 ^ B < 2 ^ n → 2 ^ n < 2 ^ m * 3 ^ B → SurvivorBallot.goodRotR1 w ≤ m",
+        explicit_sha256: "dea3c9277b0e2005c9c5805125e08de219a1e701f8a778764c6e5936a5c9ade3",
+    },
+    Root {
+        name: "rballot_lower",
+        statement: "∀ (A B m : Nat), 0 < A + B → 3 ^ B < 2 ^ (A + B) → 1 ≤ m → 2 ^ (m - 1) * 3 ^ B < 2 ^ (A + B) → m * SurvivorBallot.choose (A + B) A ≤ (A + B) * SurvivorBallot.GR A B",
+        explicit_sha256: "39dab540ffabd250e5509c6af80b16a40bf4de795ab7bf067e1da2446b30681e",
+    },
+    Root {
+        name: "rballot_upper",
+        statement: "∀ (A B m : Nat), 3 ^ B < 2 ^ (A + B) → 2 ^ (A + B) < 2 ^ m * 3 ^ B → (A + B + 1) * SurvivorBallot.GR A B ≤ m * SurvivorBallot.choose (A + B + 1) (A + 1)",
+        explicit_sha256: "cab2b5560ddb7def5a201904459d49aca78b931dca32a0d80995c29cc9037307",
+    },
+    Root {
+        name: "rballot_upper'",
+        statement: "∀ (A B m : Nat), 3 ^ B < 2 ^ (A + B) → 2 ^ (A + B) < 2 ^ m * 3 ^ B → (A + 1) * SurvivorBallot.GR A B ≤ m * SurvivorBallot.choose (A + B) A",
+        explicit_sha256: "3d2f8fe23216f57dbbe94431ebeb6fa11f8fddf6f77a40f0b89568ca95a96b20",
+    },
+];
+/// `G s j`, `choose s j` and `GR A B` are evaluated by the Lean kernel for all j <= s <=
+/// LEAN_SPOT_MAX and all A + B <= LEAN_SPOT_MAX, and compared with the values computed here.
+const LEAN_SPOT_MAX: usize = 9;
 
 const S_MAX: usize = 2000;
 const W_MAX: usize = 22;
@@ -290,6 +416,75 @@ fn check_words(s: usize, len3: &[usize], kmin: &[usize]) -> Value {
     json!([s, total_words, by_class.iter().sum::<u64>()])
 }
 
+/// #G_(s,j) for j <= s <= max_s, by the recursion on prefixes with machine integers.
+fn small_survivor_counts(max_s: usize) -> Vec<Vec<u64>> {
+    let mut rows: Vec<Vec<u64>> = vec![vec![1]];
+    for s in 1..=max_s {
+        let prev = &rows[s - 1];
+        let mut cur = vec![0u64; s + 1];
+        for (k, slot) in cur.iter_mut().enumerate() {
+            if 3u128.pow(k as u32) > 2u128.pow(s as u32) {
+                *slot = (if k < prev.len() { prev[k] } else { 0 }) + (if k >= 1 { prev[k - 1] } else { 0 });
+            }
+        }
+        rows.push(cur);
+    }
+    rows
+}
+
+/// The number of words with A ones and B zeros all of whose nonempty prefixes, of length i with
+/// b zeros, have 3^b < 2^i: entry [A + B][B], for A + B <= max_n.
+fn small_reverse_counts(max_n: usize) -> Vec<Vec<u64>> {
+    let mut rows: Vec<Vec<u64>> = vec![vec![1]];
+    for n in 1..=max_n {
+        let prev = &rows[n - 1];
+        let mut cur = vec![0u64; n + 1];
+        for (b, slot) in cur.iter_mut().enumerate() {
+            if 3u128.pow(b as u32) < 2u128.pow(n as u32) {
+                *slot = (if b < prev.len() { prev[b] } else { 0 }) + (if b >= 1 { prev[b - 1] } else { 0 });
+            }
+        }
+        rows.push(cur);
+    }
+    rows
+}
+
+fn small_binomial(n: usize, k: usize) -> u64 {
+    let mut x = 1u64;
+    for i in 0..k {
+        x = x * (n - i) as u64 / (i + 1) as u64;
+    }
+    x
+}
+
+/// The kernel proof is checked by `collatz_search::lean_kernel::kernel_check`; see that module
+/// for what the check does and does not establish. In addition the Lean kernel evaluates
+/// `G s j`, `choose s j` and `GR A B` at small arguments, and the values must be the ones
+/// computed here.
+fn kernel_check(root: &Path, out: &Path) -> Value {
+    let counts = small_survivor_counts(LEAN_SPOT_MAX);
+    let mut extra = String::new();
+    let mut spots = 0u64;
+    for (s, row) in counts.iter().enumerate().skip(1) {
+        for (j, value) in row.iter().enumerate() {
+            extra.push_str(&format!("example : SurvivorBallot.G {s} {j} = {value} := by decide +kernel\n"));
+            extra.push_str(&format!("example : SurvivorBallot.choose {s} {j} = {} := by decide +kernel\n", small_binomial(s, j)));
+            spots += 2;
+        }
+    }
+    let reverse = small_reverse_counts(LEAN_SPOT_MAX);
+    for (n, row) in reverse.iter().enumerate().skip(1) {
+        for (b, value) in row.iter().enumerate() {
+            extra.push_str(&format!("example : SurvivorBallot.GR {} {b} = {value} := by decide +kernel\n", n - b));
+            spots += 1;
+        }
+    }
+    let mut kernel = collatz_search::lean_kernel::kernel_check(root, LEAN, LEAN_SHA256, "SurvivorBallot", &LEAN_ROOTS, &extra, &out.join("axioms.txt"));
+    kernel["values_of_G_choose_and_GR_evaluated_by_the_kernel"] = json!(spots);
+    kernel["for_lengths_up_to"] = json!(LEAN_SPOT_MAX);
+    kernel
+}
+
 fn utc_now() -> String {
     let t = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let secs = t.as_secs() as i64;
@@ -324,6 +519,12 @@ fn self_test(len3: &[usize], kmin: &[usize]) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() == 2 && args[1] == "--lean-constants" {
+        // After a changed Lean file has been read again: print the constants to paste above.
+        let names: Vec<&str> = LEAN_ROOTS.iter().map(|r| r.name).collect();
+        print!("{}", collatz_search::lean_kernel::constants(&root(), LEAN, "SurvivorBallot", &names));
+        return;
+    }
     if args.len() == 3 && args[1] == "--quick" {
         QUICK.store(true, Ordering::Relaxed);
     }
@@ -344,26 +545,33 @@ fn main() {
     let out = root.join(OUT);
     std::fs::create_dir_all(&out).unwrap();
     std::fs::write(out.join("finite-checks.json"), pretty(&checks)).unwrap();
+    let kernel = kernel_check(&root, &out);
     let mut hashes = Map::new();
-    for f in [DOC, SELF, &format!("{OUT}/finite-checks.json")] {
+    for f in [DOC, SELF, LEAN, LEAN_CHECK, &format!("{OUT}/axioms.txt"), &format!("{OUT}/finite-checks.json")] {
         hashes.insert(f.to_string(), Value::from(sha(&root.join(f))));
     }
     let summary = json!({"lengths_up_to": s_max, "classes_checked": checks["classes"]["classes_checked"],
         "word_lengths": [2, w_max]});
     let rec = json!({
         "status": "passed", "verified_at_utc": utc_now(),
-        "conjecture_status": "unresolved", "kernel": null,
+        "conjecture_status": "unresolved", "kernel": kernel,
         "finite_summary": summary,
+        "kernel_checked_claims": [
+            "The bounds of Theorem 1 in integers, for all 1 <= j < s (ballot_bounds, m_unique, m_is_largest, m_note_form): for j < s with 2^s < 3^j there is exactly one m >= 1 with (3/2)^(m-1) < 3^j / 2^s < (3/2)^m; it is the largest n >= 1 with 2^(s+1-n) < 3^(j+1-n); and m C(s,j) <= s #G_(s,j) and (j+1) #G_(s,j) <= m C(s,j)",
+            "The cycle lemma for a periodic walk in natural-number weights with one up-step ratio p/q and period ratio Q/P (Walk.good_count_lower, Walk.good1_count_upper)",
+            "The same bounds for the walk read backwards, steps 1 and log2(3) - 1 (rballot_lower, rballot_upper, rballot_upper', and for single words goodRotR_lower, goodRotR1_upper, goodRotR_ge, goodRotR1_le): with W the number of words with A ones and B zeros all of whose nonempty prefixes have 3^(zeros) < 2^(length), and 2^(m-1) 3^B < 2^(A+B) < 2^m 3^B, m C(A+B,A) <= (A+B) W and (A+1) W <= m C(A+B,A)",
+            "The cycle lemma for every word of every length (goodRot_lower, goodRot1_upper, goodRot_ge, goodRot1_le): with 2^s < 3^j, among the s rotation positions at least m give a survivor, and the number n of those whose rotation ends in a one satisfies (3/2)^n <= 3^j / 2^s",
+            "The values of G s j, choose s j and GR A B for all j <= s <= LEAN_SPOT_MAX and A + B <= LEAN_SPOT_MAX, evaluated by the Lean kernel and equal to the values computed natively"],
         "certified_finite_claims": [
             "Theorem 1, m C(s,j) <= s #G_(s,j) and (j+1) #G_(s,j) <= m C(s,j), for every class with 1 <= j < s <= S_MAX and 3^j > 2^s, in exact integers",
             "For every word of length 2 <= s <= W_MAX with 3^j > 2^s: at least m good rotations, at most m - 1 good rotations ending in a one, the step after a good index is a one, the gap between consecutive good indices is at most log2(3) - 1 with equality exactly for adjacent indices, a good index entered by a one has a good predecessor, and the two double-counting identities class by class",
             "The recorded extremes of s #G_s / C(s,kmin(s)) and of ratios of consecutive class sizes"],
         "written_claims": ["Theorem 1 and its corollaries for all lengths"],
         "external_dependencies": [],
-        "not_kernel_formalized": ["All of the above"],
+        "not_kernel_formalized": ["Corollaries 2 to 4 of the note", "The sentence of Theorem 1 about the all-ones class j = s", "The description of m as floor(eta / (log2(3) - 1)) + 1 with real numbers", "The version for arbitrary real steps u, d (Theorem 5 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md); the Lean file covers the two walks that are used", "The correspondence between the Lean definitions and the notes, which rests on reading the definitions", "The finite checks of this computation, which are native"],
         "not_proved": ["Any statement about individual Collatz trajectories, cycles or divergence", "Decay of the survivor coefficients at every length"],
-        "commands": ["cargo run --release --locked --bin verify-survivor-ballot-bounds"],
+        "commands": ["cargo run --release --locked --bin verify-survivor-ballot-bounds", "lean lean/SurvivorBallotBounds.lean"],
         "sha256": Value::Object(hashes)});
     std::fs::write(out.join("verification.json"), pretty(&rec)).unwrap();
-    print!("{}", pretty(&json!({"status": "passed", "finite_summary": summary, "conjecture_status": "unresolved"})));
+    print!("{}", pretty(&json!({"status": "passed", "finite_summary": summary, "kernel_roots": LEAN_ROOTS.len(), "conjecture_status": "unresolved"})));
 }
