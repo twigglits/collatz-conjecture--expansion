@@ -1,9 +1,16 @@
 # Survivor counts beyond the horizon for almost every length
 
-**Status, 2026-11-27: two written theorems with explicit constants and one
-corollary, with exact finite support. Not a Collatz proof.** Theorems 1
-and 2 and Corollary 3 below are written mathematics without independent
-human review. They rest on Lemmas 1, 2, 3 and 9 and on the proof of
+**Status, 2026-11-27, record and review 2026-11-30: two written theorems
+with explicit constants and one corollary, with exact finite support. Not a
+Collatz proof.** Theorems 1 and 2 and Corollary 3 below are written
+mathematics without independent human review. An independent model referee
+(not a human) re-derived Sections 1 to 4 and 6, the lemmas of the
+continuation note that they cite and the quoted lower bound for the
+survivor count, checked them by exact brute force at small sizes, and found
+no error and no gap; its seven minor findings (an exponent written as 0.95
+instead of \(\gamma\), a missing \(O\), an unstated step, Lemma 6 stated for
+one function at a time, the range of the \(2^{43}\) claim, and two loose
+sentences in Section 6) are fixed. They rest on Lemmas 1, 2, 3 and 9 and on the proof of
 Theorem 10 of [the continuation note](SURVIVOR-BINARY-CONTINUATION.md),
 which are written mathematics of the same standing, and on one lower bound
 for the survivor count from Section 7.4 of
@@ -27,14 +34,15 @@ of the survivor count. This note proves the first statement about
 
 - **Written, unconditional.** For \(T\le t<2T\) the mean square of the
   Fourier coefficients of the single classes \(G_{t,k}\), weighted by the
-  class sizes, is at most \(T^{-0.95+o(1)}2^L\) (Theorem 1). This is the
+  class sizes, is at most \(T^{-\gamma+o(1)}2^L\), with
+  \(\gamma=0.94995\ldots\) (Theorem 1). This is the
   class-resolved form of Theorem 10 of the continuation note and has the
   same proof with one more use of Cauchy–Schwarz. Smoothing at the scale of
   one more block of binary digits turns it into a bound for the mean square
   of the relative deviation of \(M(t,L)\) from the density prediction
   \(\#G_{t+L}/2^L\), with explicit constants (Theorem 2). Hence, for every
-  \(c<0.4517\) and all lengths \(t\) outside a set with at most
-  \(X^{1-\kappa}\) elements below \(X\),
+  \(c<0.4517\) there is \(\kappa>0\) such that, for all lengths \(t\)
+  outside a set with \(O(X^{1-\kappa})\) elements below \(X\),
   \(M(t,L)=(1+O(t^{-\kappa}))\,\#G_{t+L}/2^L\) for all
   \(1\le L\le c\log_2t\) (Corollary 3).
 - **Certified, finite.** The exact counts \(M(t,L)\) for
@@ -43,8 +51,14 @@ of the survivor count. This note proves the first statement about
   deterministic steps of the proof of Theorem 2 in exact rational
   arithmetic at twelve triples \((t,L,r)\), the integer statements behind
   Theorem 1, and the exact value of the bound of Theorem 2 at
-  \(T=2^{40},\dots,2^{1000}\). The bound is below one from \(T=2^{43}\) on.
-- **Limits.** Nothing is proved for any individual length. The depth is
+  \(T=2^{40},\dots,2^{1000}\). For \(L=1\) and \(T=2^j\) the bound is above
+  one for \(j\le42\) and below one for every \(43\le j\le400\); larger depths
+  need larger \(T\).
+- **Limits.** Nothing is proved here for any individual length.
+  (**Update, 2026-12-01:** for each fixed \(L\),
+  [the decay note](SURVIVOR-DECAY-EVERY-LENGTH.md) proves
+  \(M(t,L)/P(t,L)\to1\) at every length, without a rate; it uses
+  inequality (3.5) below.) The depth is
   logarithmic in \(t\), and the criterion of the collision note needs a
   depth proportional to \(t\). The statements hold verbatim for \(3x-1\).
   They count exponentially many starts and cannot see a bounded number of
@@ -224,7 +238,11 @@ the \(T\) values of \(t\) is at most
 \(2T\cdot8T\cdot\tfrac52(3/5)^{J+1}\cdot T=40T^3(3/5)^{J+1}\le1\), because
 \(J+1\ge4.1\log_2T+9\) and \((3/5)^{4.1}<1/8\). For the other classes,
 \(k_{\min}(t-\ell)\in[k'-J,k']\) holds for at most \(2(J+1)\) values of
-\(t\), because \(k_{\min}\) takes each value at most twice. With (2.3),
+\(t\), because \(k_{\min}\) takes each value at most twice. Only
+\(k'\le t'\) carry mass, since \(p_t(k')=0\) for \(k'>t'\), and
+\(t'\le2T-1-\ell<2T\); the window \([k_{\min}(t'),k_{\min}(t')+J]\) may
+reach beyond \(2T\), but its part above \(t'\) contributes nothing. With
+(2.3),
 \[
  \sum_{t=T}^{2T-1}E_t(h;L)\le2(J+1)\sum_{1\le k'<2T}R^*(g_{k'})+1 .
 \]
@@ -268,11 +286,16 @@ and \((K*K)(y)=B(|y|/\delta)/\delta\) with \(B(u)=\tfrac23-u^2+\tfrac12u^3\)
 for \(0\le u\le1\), \(B(u)=(2-u)^3/6\) for \(1\le u\le2\) and \(B(u)=0\)
 for \(u\ge2\).
 
-**Lemma 6 (smoothing).** Let \(t\ge r+1\), and let \(f\) be a function on
-\(\mathbf R/\mathbf Z\) with values in \([0,1]\) that is constant on every
-block \([j2^{-L},(j+1)2^{-L})\). Then \(|f*K-f|\le1\), and
-\((f*K)(y_w)=f(y_w)\) for all \(w\in G_t\) except at most
-\(2\,\#G_{t-r-1}\le2\,\#G_t/\#G_{r+1}\) words.
+**Lemma 6 (smoothing).** Let \(t\ge r+1\) and let
+\[
+ B_{t,r}=\{w\in G_t:\ N_w<2^{t-r-1}\ \text{or}\ N_w>2^t-2^{t-r-1}\}.
+\]
+Then \(\#B_{t,r}\le2\,\#G_{t-r-1}\le2\,\#G_t/\#G_{r+1}\). For every
+function \(f\) on \(\mathbf R/\mathbf Z\) with values in \([0,1]\) that is
+constant on every block \([j2^{-L},(j+1)2^{-L})\), \(|f*K-f|\le1\), and
+\((f*K)(y_w)=f(y_w)\) for all \(w\in G_t\setminus B_{t,r}\). The set
+\(B_{t,r}\) does not depend on \(f\) or \(L\), so one set serves all the
+functions \(f_{t,k}\) at once.
 
 *Proof.* Both \(f\) and \(f*K\) take values in \([0,1]\). By (1.1),
 \(y_w=j_L(w)2^{-L}+N_w2^{-(t+L)}\), so \(y_w\) lies at distance
@@ -280,7 +303,7 @@ block \([j2^{-L},(j+1)2^{-L})\). Then \(|f*K-f|\le1\), and
 \((2^t-N_w)2^{-(t+L)}\) from the right end. If both are at least
 \(\delta\), then \(f\) is constant on the support of \(K\) around \(y_w\)
 and \((f*K)(y_w)=f(y_w)\). Otherwise \(N_w<2^{t-r-1}\) or
-\(N_w>2^t-2^{t-r-1}\). In the first case the binary digits of \(N_w\) at
+\(N_w>2^t-2^{t-r-1}\), that is, \(w\in B_{t,r}\). In the first case the binary digits of \(N_w\) at
 the positions \(t-r-1,\dots,t-1\) are all zero, in the second they are all
 one. In both cases \(w\) is determined by \(N_w\bmod2^{t-r-1}\), that is,
 by its prefix of length \(t-r-1\), which is a survivor. So at most
@@ -335,7 +358,7 @@ differences \((N_w-N_{w'})/2^{t+L}\) modulo \(2^{-L}\). \(\square\)
 *Proof of Theorem 2.* Fix \(t\in[T,2T)\), so \(t\ge r+1\). Write \(n_k\),
 \(a_k\), \(f_k\) for \(n_{t,k}\), \(a_{t,k}\), \(f_{t,k}\), and \(P\) for
 \(P(t,L)\). Let \(S_k=\sum_{w\in G_{t,k}}(f_k*K)(y_w)\). By (3.1) and
-Lemma 6,
+Lemma 6, applied with the one set \(B_{t,r}\) to every \(f_k\),
 \[
  \Bigl|M(t,L)-\sum_kS_k\Bigr|\le\frac{2\,\#G_t}{\#G_{r+1}} .
 \]
@@ -429,24 +452,163 @@ term forces \(2^{\gamma r}\) to exceed \(2^{(1-\gamma)L}\).
 
 ## 5. Certified data
 
-*This section is generated from the record and filled in by the first
-verification run.*
+Every number in this section is in
+[the finite checks](../results/survivor-count-most-lengths/finite-checks.json)
+or follows from them by the arithmetic stated. The verifier enumerates
+survivors with machine integers, checks class and total counts against the
+exact recursion, and compares in exact integer or rational arithmetic.
+Ratios with six decimals are rounded down; multiples of a square root with
+two decimals are rounded up.
+
+**Exact counts.** For every length \(16\le t\le36\) the verifier follows
+every survivor of length \(t\) (527,682,754 of them at \(t=36\)) for up to
+eight further steps. This gives \(M(t,L)\) exactly for \(0\le L\le8\), and
+\(M(t,0)=\#G_t\) is checked against the recursion. The table shows the
+ratio \(M(t,L)/P(t,L)\) at four depths and, in the last column, the largest
+value of \(|M(t,L)-P(t,L)|/\sqrt{P(t,L)}\) over \(1\le L\le8\).
+
+| \(t\) | \(\#G_t\) | \(L=1\) | \(L=2\) | \(L=4\) | \(L=8\) | largest \(\lvert M-P\rvert/\sqrt P\) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 2,114 | 1.000000 | 0.994796 | 0.981264 | 0.980832 | 0.81 |
+| 17 | 4,228 | 0.994529 | 0.994529 | 0.985175 | 0.985299 | 0.81 |
+| 18 | 7,495 | 1.000000 | 0.994730 | 0.995644 | 0.996238 | 0.44 |
+| 19 | 14,990 | 0.998829 | 0.997704 | 0.997494 | 1.005816 | 0.49 |
+| 20 | 27,328 | 1.000407 | 1.000407 | 1.000429 | 0.999860 | 0.11 |
+| 21 | 46,611 | 1.000000 | 0.999911 | 0.999117 | 0.994672 | 0.85 |
+| 22 | 93,222 | 1.000005 | 1.000122 | 1.000187 | 0.999663 | 0.14 |
+| 23 | 168,807 | 1.000624 | 1.000624 | 1.001549 | 1.001798 | 0.71 |
+| 24 | 286,581 | 1.000000 | 1.000815 | 1.000510 | 0.999723 | 0.42 |
+| 25 | 573,162 | 0.999687 | 0.999851 | 0.999733 | 0.999541 | 0.27 |
+| 26 | 1,037,374 | 0.999787 | 0.999787 | 0.999742 | 0.999468 | 0.41 |
+| 27 | 1,762,293 | 1.000000 | 0.999932 | 0.999943 | 0.999653 | 0.36 |
+| 28 | 3,524,586 | 0.999958 | 0.999958 | 1.000041 | 0.999666 | 0.48 |
+| 29 | 6,385,637 | 1.000000 | 0.999969 | 1.000047 | 0.999738 | 0.51 |
+| 30 | 12,771,274 | 1.000015 | 1.000039 | 0.999992 | 1.000038 | 0.13 |
+| 31 | 23,642,078 | 0.999990 | 0.999990 | 1.000011 | 1.000017 | 0.17 |
+| 32 | 41,347,483 | 1.000000 | 0.999994 | 0.999984 | 1.000017 | 0.11 |
+| 33 | 82,694,966 | 1.000002 | 0.999993 | 1.000009 | 1.000020 | 0.15 |
+| 34 | 151,917,636 | 0.999989 | 0.999989 | 1.000007 | 1.000001 | 0.20 |
+| 35 | 263,841,377 | 1.000000 | 1.000003 | 1.000010 | 1.000023 | 0.31 |
+| 36 | 527,682,754 | 1.000000 | 1.000000 | 0.999997 | 1.000000 | 0.19 |
+
+Over all 168 pairs \((t,L)\) with \(16\le t\le36\) and \(1\le L\le8\), the
+largest value of \((M-P)^2/P\) is 0.708027, at \(t=21\), \(L=8\). So
+\(|M(t,L)-P(t,L)|<0.8415\sqrt{P(t,L)}\) in every case: the counts deviate
+from the density prediction by less than the square root of the
+prediction. (This is not smaller than random: independent indicators with
+mean \(P\) among \(\#G_t\) trials have standard deviation
+\(\sqrt{P(1-P/\#G_t)}\), and at \(t=17\), \(L=1\) the deviation is about
+one such standard deviation.) At \(L=1\), eight of the 21 lengths give
+\(M(t,1)=P(t,1)\) exactly. These are the lengths with
+\(k_{\min}(t+1)=k_{\min}(t)\), where every survivor continues and
+\(\#G_{t+1}=2\,\#G_t\). Otherwise both signs occur at every depth: the
+numbers of lengths with \(M<P\) and \(M>P\) are 7 and 6 at \(L=1\), and
+between 11 and 14, and 7 and 10, at \(L=2,\dots,8\).
+
+Over the dyadic window \(16\le t\le31\), the mean of
+\((M(t,L)/P(t,L)-1)^2\) is at most \(2^{-18}\), \(2^{-17}\) and \(2^{-16}\)
+for \(L=1,2,3\), and at most \(2^{-14}\) for \(4\le L\le8\). The largest
+single relative deviation in the window is \(0.55\%\) for \(L=1,2\) and at
+most \(2.11\%\) for \(L\le8\), at the short lengths. Theorem 2 says nothing
+at \(T=16\); the data are far stronger than the theorem at these sizes.
+
+**The steps of the proof of Theorem 2.** For twelve triples \((t,L,r)\)
+the verifier enumerates \(G_t\) and checks, in exact integer arithmetic:
+Lemma 5 (\(M(t,L)\) is the number of words with \(j_L(w)\in J_{t,k}\), and
+\(\sum_kn_{t,k}a_{t,k}=\#G_{t+L}\)); Lemma 6 (the words with
+\(N_w<2^{t-r-1}\) and those with \(N_w>2^t-2^{t-r-1}\) number at most
+\(\#G_{t-r-1}\) each, \(\#G_{t-r-1}\#G_{r+1}\le\#G_t\), and the smoothed
+count \(\sum_kS_k\) differs from \(M(t,L)\) by at most the number of these
+boundary words); and Lemma 7 for every class (\(Q_k\ge Q_k^0\ge n_k^2\)
+and inequality (3.3), with \(S_k\), \(Q_k\) and \(Q_k^0\) computed exactly
+from the definition of \(K\) and from (3.4)). The last column is the
+largest ratio of the left side of (3.3) to its right side over the classes.
+
+| \((t,L,r)\) | \(M(t,L)\) | \(\#G_{t+L}\) | boundary words | \(2\,\#G_{t-r-1}\) | classes | largest ratio in (3.3) |
+|---|---:|---:|---:|---:|---:|---:|
+| (12,1,1) | 185 | 367 | 114 | 128 | 5 | 0.330501 |
+| (12,2,3) | 185 | 734 | 31 | 38 | 5 | 0.006047 |
+| (14,1,2) | 643 | 1,295 | 184 | 256 | 6 | 0.099051 |
+| (14,3,4) | 528 | 4,228 | 48 | 76 | 6 | 0.001058 |
+| (16,2,2) | 1,864 | 7,495 | 526 | 734 | 6 | 0.044713 |
+| (16,2,6) | 1,864 | 7,495 | 35 | 76 | 6 | 0.001293 |
+| (18,1,3) | 7,495 | 14,990 | 932 | 1,468 | 7 | (both sides 0) |
+| (18,3,5) | 5,801 | 46,611 | 226 | 452 | 7 | 0.004656 |
+| (20,2,4) | 23,315 | 93,222 | 1,692 | 2,590 | 8 | 0.000512 |
+| (20,4,6) | 17,919 | 286,581 | 406 | 734 | 8 | 0.000087 |
+| (22,1,8) | 84,404 | 168,807 | 340 | 734 | 9 | 0.000004 |
+| (22,3,7) | 71,654 | 573,162 | 705 | 1,468 | 9 | 0.000080 |
+
+At \((18,1,3)\) every survivor continues, so every class has
+\(a_k=2^L\) and both sides of (3.3) vanish. The small ratios show how much
+Cauchy–Schwarz loses in (3.3) once the classes are large.
+
+**Ingredients of Theorem 1.** For \((t,\ell,L)\) in
+\(\{(12,4,1),(14,5,2),(16,6,3),(18,6,1),(20,7,2),(22,8,4)\}\) and every
+survivor \(w\) of length \(t\) (226 to 93,222 words), the verifier checks
+that \(X_w\bmod2^t=N_w\), that the next \(L\) binary digits of \(X_w\) are
+\(j_L(w)=-v_w3^{-k}\bmod2^L\), and that
+\(X_{w'u}\equiv X_{w'}+2^{t'}3^{-k'}X_u\pmod{2^{t+L}}\) for the split of
+\(w\) into a prefix of length \(t'=t-\ell\) and a suffix of length
+\(\ell\). It checks that the \(2^\ell\) residues \(X_u\bmod2^\ell\) are
+distinct, and the second identity of (2.1): the number of survivors with
+prefix class \(k'\) and \(m\) ones in the suffix is
+\(n_{t',k'}\#A_{\ell,m}(t',k')\), and these numbers add up to \(n_{t,k}\).
+For the suffix lengths \(\ell=1,2,3,4,5,6,8,10\) and all \(t'\le6\ell+40\)
+there are 2, 4, 6, 9, 13, 17, 28 and 41 distinct suffix sets
+\(A_\ell(t',k')\), against the bound \(\ell(\ell+3)/2+1\) = 3, 6, 10, 15,
+21, 28, 45 and 66, and each contains \(G_\ell\). For \(T=2^j\),
+\(4\le j\le8\), \(\ell=j+2\) and every \(t\in[T,2T)\), the weights
+\(p_t(k')\) add up to one and satisfy
+\(p_t(k')\le t'2^\ell(3/5)^{k'-k_{\min}(t')}\), with
+\(\#G_\ell\le\#A_\ell(t',k')\le2^\ell\) (112, 494, 2,099, 8,685 and
+35,416 pairs \((t,k')\)). The tail estimate \(40T^3(3/5)^{J+1}\le1\) is
+checked for \(T=2^j\), \(4\le j\le1000\); the written proof covers every
+\(T\ge16\). The inequality \(k_{\min}(s+2)>k_{\min}(s)\) is checked for
+every \(s\le1670\), and the order of 3 modulo \(2^n\) is \(2^{n-2}\) for
+\(3\le n\le64\).
+
+**Theorem 2 at large lengths.** The verifier evaluates the right side of
+Theorem 2 exactly at \(T=2^j\), with \(\ell=j+2\) and
+\(J=\lceil4.1j\rceil+8\), and minimises over \(0\le r\le600\). An entry
+\(x\) means that the minimum is at most \(2^{-x}\) and not at most
+\(2^{-x-1}\); a negative entry means that the bound exceeds one.
+
+| \(j\) | \(L=1\) | \(L=8\) | \(L=32\) | \(L=\lfloor j/5\rfloor\) | \(L=\lfloor3j/10\rfloor\) | \(L=\lfloor2j/5\rfloor\) | \(L=\lfloor9j/20\rfloor\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 40 | −2 | −13 | −64 | −13 | −21 | −30 | −34 |
+| 60 | 8 | −4 | −48 | −10 | −18 | −31 | −37 |
+| 100 | 30 | 17 | −16 | 0 | −14 | −30 | −41 |
+| 200 | 88 | 75 | 40 | 29 | 1 | −25 | −44 |
+| 400 | 208 | 195 | 160 | 92 | 37 | −18 | −45 |
+| 1000 | 575 | 563 | 527 | 292 | 154 | 16 | −51 |
+
+For \(L=1\) the minimised bound is at least one for every \(4\le j\le42\)
+and below one for every \(43\le j\le400\). At \(T=2^{1000}\) the mean
+square of the relative deviation is at most \(2^{-16}\) for \(L=400\), but
+the bound is empty at \(L=450\): at finite \(T\) the logarithmic factors
+keep the usable depth below \(c_0\log_2T\).
 
 ## 6. What the statements say, and their limits
 
 - **Sizes.** The bounds are far from the truth. Section 5 shows deviations
   below the square root of the count at every length that can be
-  enumerated, while Theorem 2 is empty below \(T=2^{43}\). Theorem 1 gives
-  \(T^{-\gamma+o(1)}2^L\) on average. The values of \(E_t\) computed in
-  floating point for \(16\le t<128\) by the recursion of Lemma 3 of the
-  continuation note are of the order of the number of classes divided by
-  \(\#G_t\). That computation is not part of the record.
+  enumerated, while for \(L=1\) and \(T=2^j\) Theorem 2 is empty for
+  \(j\le42\). Theorem 1 gives \(T^{-\gamma+o(1)}2^L\) on average. In
+  floating-point computations with the recursion of Lemma 3 of the
+  continuation note, for \(h\in\{1,3\}\), \(L\in\{1,4\}\) and sampled
+  \(16\le t\le127\), \(E_t\) lay between about \(0.03\) and \(6\) times the
+  number of classes divided by \(\#G_t\). These computations are not part
+  of the record.
 - **No individual length.** Parseval controls the suffix sums at almost
   every frequency \(g\) modulo \(2^{\ell+L}\). The frequencies that occur,
-  \(h3^{-k'}\), are distinct for different \(k'\), and different \(k'\)
-  belong to different lengths. So the saving appears only on average over
-  \(t\). A bound for one length needs a bound at one frequency, which is
-  the conjecture of Section 10 of the continuation note.
+  \(h3^{-k'}\), are distinct for different \(k'\). Each length uses about
+  \(J\approx4.1\log_2T\) consecutive values of \(k'\), and each \(k'\) is
+  used by at most \(2(J+1)\) lengths, so the few frequencies where Parseval
+  gives nothing spoil only few lengths. That is why the saving appears only
+  on average over \(t\). A bound for one length needs a bound at the
+  particular frequencies of that length, which is the conjecture of
+  Section 10 of the continuation note.
 - **Logarithmic depth.** The proof uses the last \(\ell\approx\log_2T\)
   letters of a word and no others. The bound of Theorem 1 is at least
   \(T\), hence empty, when \(2^L\ge\#G_\ell\); that is, the method stops
@@ -478,7 +640,8 @@ verification run.*
 cargo run --release --locked --bin verify-survivor-count-most-lengths
 ```
 
-The run takes a few seconds on sixteen cores and little memory. It writes
+The run takes about four seconds on ten cores and less than 40 MB of
+memory. It writes
 `results/survivor-count-most-lengths/finite-checks.json` and
 `verification.json`, which pins the SHA-256 digests of this note, of the
 verifier source and of the finite checks. `--checks-only PATH` writes the

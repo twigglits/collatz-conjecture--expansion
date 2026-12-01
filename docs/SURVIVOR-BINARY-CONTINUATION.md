@@ -1,9 +1,16 @@
 # Binary continuation of coefficient survivors
 
-**Status, 2026-11-27: exact identities, a written theorem on average over
-lengths, certified finite cancellation and a conjecture. Not a Collatz
-proof.** The lemmas, propositions and Theorem 10 below are written
-mathematics without independent human review. The finite statements of
+**Status, 2026-11-27, partial review 2026-11-30: exact identities, a
+written theorem on average over lengths, certified finite cancellation and
+a conjecture. Not a Collatz proof.** The lemmas, propositions and
+Theorem 10 below are written mathematics without independent human review.
+On 2026-11-30 an independent model referee (not a human), reviewing the
+survivor-count note, re-derived Lemmas 1, 2, 3 and 9, the recursion (3.1)
+and the proof of Theorem 10, checked them by exact brute force for
+\(t\le20\), and found no error and no gap; it flagged the exponent in the
+summary below (written as 0.95 instead of \(\gamma\)) and one unstated step
+in the proof of Theorem 10, both fixed. Sections 4 to 8 and 10 have not
+been refereed. The finite statements of
 Sections 4, 6, 7 and 8 are certified by a native Rust computation that uses
 integer arithmetic only, with error bounds carried as exact integers; see
 [the verification record](../results/survivor-binary-continuation/verification.json).
@@ -38,12 +45,16 @@ the continuation and reports what happens at them.
   obstruction to this method, and survival conditioning is the critical
   case in which the walk moves parallel to those runs.
 - **Written, unconditional.** On average over lengths \(T\le t<2T\) the
-  squared coefficients are at most \(T^{-0.95+o(1)}\), with explicit
-  constants (Theorem 10). Hence the next parity of survivors is
+  squared coefficients are at most \(T^{-\gamma+o(1)}\), with
+  \(\gamma=0.94995\ldots\) and explicit constants (Theorem 10). Hence the next parity of survivors is
   asymptotically fair for all lengths outside a set of density zero
   (Corollary 11). The proof uses Parseval on the last \(\log_2t\) steps and
   the fact that the residues \(h3^{-k}\) are distinct.
 - **Open.** Decay at every length, and any exponential rate.
+  (**Update, 2026-12-01:** decay at every length, for fixed \(h\) and
+  \(L\) and without a rate, is proved in
+  [the decay note](SURVIVOR-DECAY-EVERY-LENGTH.md). Any rate at an
+  individual length remains open.)
 
 ## 1. Setting
 
@@ -572,7 +583,10 @@ Classes far above the lowest carry little mass. By parts 3 and 5,
 \(40T^3(3/5)^{J+1}\le1\) by the choice of \(J\).
 
 For the remaining classes, \(k_{\min}(t-\ell)\in[k'-J,k']\) holds for at
-most \(2(J+1)\) values of \(t\), by part 5. Hence
+most \(2(J+1)\) values of \(t\), by part 5. Only \(k'\le t'\) carry mass,
+since \(p_t(k')=0\) for \(k'>t'\), and \(t'\le2T-1-\ell<2T\), so the part
+of a window \([k_{\min}(t'),k_{\min}(t')+J]\) beyond \(2T\) contributes
+nothing. Hence
 \[
  \sum_{t=T}^{2T-1}|S_t(h;L)|^2\le2(J+1)\sum_{k'<2T}\rho^*(g_{k'})^2+1 .
 \]

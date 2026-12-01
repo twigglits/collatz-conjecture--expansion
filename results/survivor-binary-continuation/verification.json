@@ -151,12 +151,12 @@
     "Exclusion of nontrivial cycles or divergent trajectories"
   ],
   "sha256": {
-    "docs/SURVIVOR-BINARY-CONTINUATION.md": "b58ff56ca4e38a758d02906757fdbb76497e3a2de0944b048ef8066bcf20d140",
+    "docs/SURVIVOR-BINARY-CONTINUATION.md": "5e312beb0af2c42b8dcadcf031807ac6d33587961e7b87d7bfd0ebb4b87dd32e",
     "results/survivor-binary-continuation/finite-checks.json": "890e3b4ed6a35540c409363ffc680b2e80f498febdbd16f7ed43cb847889173e",
     "src/bin/verify-survivor-binary-continuation.rs": "a23d5fa3a1e897fe2c0f05a794ac7bf257654a26268e226e25ff3648c793b5e3"
   },
   "status": "passed",
-  "verified_at_utc": "2026-11-27T00:29:48.010942+00:00",
+  "verified_at_utc": "2026-12-01T06:20:23.160284+00:00",
   "written_claims": [
     "Lemmas 1 to 5 and 9, Propositions 6, 7 and 8, Theorem 10 and Corollary 11 of the note"
   ]

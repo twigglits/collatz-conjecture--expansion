@@ -1,0 +1,38 @@
+{
+  "certified_finite_claims": [
+    "Theorem 1, m C(s,j) <= s #G_(s,j) and (j+1) #G_(s,j) <= m C(s,j), for every class with 1 <= j < s <= S_MAX and 3^j > 2^s, in exact integers",
+    "For every word of length 2 <= s <= W_MAX with 3^j > 2^s: at least m good rotations, at most m - 1 good rotations ending in a one, the step after a good index is a one, the gap between consecutive good indices is at most log2(3) - 1 with equality exactly for adjacent indices, a good index entered by a one has a good predecessor, and the two double-counting identities class by class",
+    "The recorded extremes of s #G_s / C(s,kmin(s)) and of ratios of consecutive class sizes"
+  ],
+  "commands": [
+    "cargo run --release --locked --bin verify-survivor-ballot-bounds"
+  ],
+  "conjecture_status": "unresolved",
+  "external_dependencies": [],
+  "finite_summary": {
+    "classes_checked": 737511,
+    "lengths_up_to": 2000,
+    "word_lengths": [
+      2,
+      22
+    ]
+  },
+  "kernel": null,
+  "not_kernel_formalized": [
+    "All of the above"
+  ],
+  "not_proved": [
+    "Any statement about individual Collatz trajectories, cycles or divergence",
+    "Decay of the survivor coefficients at every length"
+  ],
+  "sha256": {
+    "docs/SURVIVOR-BALLOT-BOUNDS.md": "98c4b49fd27acd221746e90e744e1c30351c838d7e78aef3d2d44b90c66b1a08",
+    "results/survivor-ballot-bounds/finite-checks.json": "5943899adce94c0f347b95d7677d64f32c861c2ad0629fc8e9cda5e865dcf0f3",
+    "src/bin/verify-survivor-ballot-bounds.rs": "e3373373e0fe3f0b33e0a33ae4a3c71d68e5cc50f28da205e365523f166c381b"
+  },
+  "status": "passed",
+  "verified_at_utc": "2026-12-01T00:42:29.059085+00:00",
+  "written_claims": [
+    "Theorem 1 and its corollaries for all lengths"
+  ]
+}

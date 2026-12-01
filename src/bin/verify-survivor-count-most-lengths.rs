@@ -54,6 +54,9 @@ const BOUND_J: [usize; 6] = [40, 60, 100, 200, 400, 1000];
 const BOUND_L: [usize; 6] = [1, 2, 4, 8, 16, 32];
 /// Largest r tried when the bound is minimised over r.
 const R_MAX: usize = 600;
+/// The bound for L = 1 is checked to be below one at T = 2^j for every j from
+/// the least such j up to this value.
+const BELOW_ONE_TO: usize = 400;
 
 static QUICK: AtomicBool = AtomicBool::new(false);
 
@@ -718,13 +721,18 @@ fn check_bounds(totals: &[BigUint]) -> Value {
             rows.push(json!([j, l, r, x]));
         }
     }
-    // The least j at which the bound for L = 1 is below one.
-    let first = (16..=400usize).find(|&j| (0..=R_MAX).any(|r| {
+    // The least j >= 4 (T >= 16) at which the bound for L = 1, minimised over r, is below one,
+    // and a check that it stays below one for every larger j up to BELOW_ONE_TO.
+    let below_one = |j: usize| (0..=R_MAX).any(|r| {
         let (num, den) = bound(j, 1, r, totals);
         num < den
-    })).expect("the bound falls below one");
+    });
+    let first = (4..=BELOW_ONE_TO).find(|&j| below_one(j)).expect("the bound falls below one");
+    let flags = parallel_indexed(BELOW_ONE_TO - first + 1, |i| below_one(first + i));
+    assert!(flags.iter().all(|&b| b), "the bound for L = 1 stays below one up to j = BELOW_ONE_TO");
     json!({"columns": ["j_with_T_2^j", "L", "best_r", "largest_x_with_bound_at_most_2^(-x)"], "rows": rows,
-        "least_j_with_bound_below_one_for_L_1": first})
+        "least_j_with_bound_below_one_for_L_1": first,
+        "bound_for_L_1_below_one_for_every_j_in": [first, BELOW_ONE_TO]})
 }
 
 fn utc_now() -> String {
@@ -813,7 +821,8 @@ fn main() {
         "mean_square_relative_deviation": checks["counts"]["mean_square_relative_deviation"]["rows"],
         "proof_step_cases": checks["proof_steps"]["rows"].as_array().unwrap().iter().map(|r| json!([r["t"], r["L"], r["r"]])).collect::<Vec<_>>(),
         "bounds": checks["bounds"]["rows"],
-        "least_j_with_bound_below_one_for_L_1": checks["bounds"]["least_j_with_bound_below_one_for_L_1"]});
+        "least_j_with_bound_below_one_for_L_1": checks["bounds"]["least_j_with_bound_below_one_for_L_1"],
+        "bound_for_L_1_below_one_for_every_j_in": checks["bounds"]["bound_for_L_1_below_one_for_every_j_in"]});
     let rec = json!({
         "status": "passed", "verified_at_utc": utc_now(),
         "conjecture_status": "unresolved", "kernel": null,
@@ -825,7 +834,8 @@ fn main() {
             "For the listed suffix lengths, the number of distinct suffix sets is at most l(l+3)/2+1 and each contains G_l",
             "For T = 2^j, 4 <= j <= 8, and every T <= t < 2T: the class masses p_t(k') sum to one and obey the stated geometric bound",
             "The tail estimate 40 T^3 (3/5)^(J+1) <= 1 for T = 2^j, 4 <= j <= 1000, and the order of 3 modulo 2^n for 3 <= n <= 64",
-            "The exact value of the right side of Theorem 2 at T = 2^j for the listed j and L, minimised over r up to 600"],
+            "The exact value of the right side of Theorem 2 at T = 2^j for the listed j and L, minimised over r up to 600",
+            "For L = 1 the right side of Theorem 2 at T = 2^j, minimised over r up to 600, is at least one for 4 <= j < j0 and below one for every j0 <= j <= 400, where j0 is the recorded least_j_with_bound_below_one_for_L_1"],
         "written_claims": ["Theorems 1 and 2 and Corollary 3 of the note; they use Lemmas 1, 2, 3 and 9 and the proof of Theorem 10 of docs/SURVIVOR-BINARY-CONTINUATION.md"],
         "external_dependencies": [],
         "not_kernel_formalized": ["All of the above"],

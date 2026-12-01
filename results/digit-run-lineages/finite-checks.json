@@ -1,0 +1,2099 @@
+{
+  "grid": {
+    "columns_n_up_to": 512,
+    "digits": 1024,
+    "h": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31
+    ],
+    "lemma_4_column_distance_up_to": 24
+  },
+  "per_h": [
+    {
+      "h": 1,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9099217,
+      "lineage_ends_checked_for_part_4": 174884,
+      "lineage_width_histogram": {
+        "counts": [
+          117142,
+          38704,
+          12933,
+          4308,
+          1469,
+          452,
+          137,
+          59,
+          8,
+          7,
+          2,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 175221,
+      "overlapping_pairs_in_one_lineage": 130188,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 2,
+        "n2": 4,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            631
+          ],
+          [
+            2,
+            3,
+            4,
+            325
+          ],
+          [
+            4,
+            7,
+            11,
+            288
+          ],
+          [
+            8,
+            15,
+            17,
+            220
+          ],
+          [
+            16,
+            31,
+            12,
+            152
+          ],
+          [
+            32,
+            63,
+            13,
+            134
+          ],
+          [
+            64,
+            127,
+            14,
+            59
+          ],
+          [
+            128,
+            255,
+            16,
+            35
+          ],
+          [
+            256,
+            511,
+            16,
+            21
+          ],
+          [
+            512,
+            512,
+            11,
+            12
+          ]
+        ]
+      },
+      "runs_checked": 262483,
+      "runs_with_3_dividing_q": 87262,
+      "runs_with_3_not_dividing_q": 175221,
+      "widest_lineage": {
+        "a_R": 406,
+        "b_R": 422,
+        "right_column": 15,
+        "width": 11
+      }
+    },
+    {
+      "h": 3,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9081123,
+      "lineage_ends_checked_for_part_4": 174541,
+      "lineage_width_histogram": {
+        "counts": [
+          116918,
+          38638,
+          12902,
+          4295,
+          1469,
+          452,
+          135,
+          59,
+          8,
+          7,
+          2,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 174885,
+      "overlapping_pairs_in_one_lineage": 129924,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 3,
+        "n2": 5,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            3,
+            3,
+            316
+          ],
+          [
+            4,
+            7,
+            9,
+            265
+          ],
+          [
+            8,
+            15,
+            16,
+            197
+          ],
+          [
+            16,
+            31,
+            17,
+            144
+          ],
+          [
+            32,
+            63,
+            13,
+            131
+          ],
+          [
+            64,
+            127,
+            14,
+            58
+          ],
+          [
+            128,
+            255,
+            16,
+            35
+          ],
+          [
+            256,
+            511,
+            16,
+            21
+          ],
+          [
+            512,
+            512,
+            10,
+            10
+          ]
+        ]
+      },
+      "runs_checked": 261982,
+      "runs_with_3_dividing_q": 87097,
+      "runs_with_3_not_dividing_q": 174885,
+      "widest_lineage": {
+        "a_R": 406,
+        "b_R": 422,
+        "right_column": 16,
+        "width": 11
+      }
+    },
+    {
+      "h": 5,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9091453,
+      "lineage_ends_checked_for_part_4": 174626,
+      "lineage_width_histogram": {
+        "counts": [
+          116904,
+          38722,
+          12980,
+          4186,
+          1446,
+          489,
+          158,
+          47,
+          22,
+          6,
+          1,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 174962,
+      "overlapping_pairs_in_one_lineage": 130544,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 257,
+        "n2": 264,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            3,
+            1262
+          ],
+          [
+            2,
+            3,
+            5,
+            842
+          ],
+          [
+            4,
+            7,
+            11,
+            341
+          ],
+          [
+            8,
+            15,
+            15,
+            517
+          ],
+          [
+            16,
+            31,
+            12,
+            133
+          ],
+          [
+            32,
+            63,
+            13,
+            98
+          ],
+          [
+            64,
+            127,
+            16,
+            60
+          ],
+          [
+            128,
+            255,
+            15,
+            41
+          ],
+          [
+            256,
+            511,
+            18,
+            26
+          ],
+          [
+            512,
+            512,
+            9,
+            9
+          ]
+        ]
+      },
+      "runs_checked": 262228,
+      "runs_with_3_dividing_q": 87266,
+      "runs_with_3_not_dividing_q": 174962,
+      "widest_lineage": {
+        "a_R": 752,
+        "b_R": 769,
+        "right_column": 479,
+        "width": 12
+      }
+    },
+    {
+      "h": 7,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9097874,
+      "lineage_ends_checked_for_part_4": 174743,
+      "lineage_width_histogram": {
+        "counts": [
+          116787,
+          38893,
+          13084,
+          4262,
+          1362,
+          460,
+          160,
+          55,
+          20,
+          4,
+          1,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 175089,
+      "overlapping_pairs_in_one_lineage": 130279,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 77,
+        "n2": 84,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            279
+          ],
+          [
+            2,
+            3,
+            4,
+            947
+          ],
+          [
+            4,
+            7,
+            11,
+            421
+          ],
+          [
+            8,
+            15,
+            15,
+            271
+          ],
+          [
+            16,
+            31,
+            12,
+            136
+          ],
+          [
+            32,
+            63,
+            17,
+            110
+          ],
+          [
+            64,
+            127,
+            15,
+            63
+          ],
+          [
+            128,
+            255,
+            13,
+            40
+          ],
+          [
+            256,
+            511,
+            19,
+            24
+          ],
+          [
+            512,
+            512,
+            10,
+            9
+          ]
+        ]
+      },
+      "runs_checked": 262494,
+      "runs_with_3_dividing_q": 87405,
+      "runs_with_3_not_dividing_q": 175089,
+      "widest_lineage": {
+        "a_R": 630,
+        "b_R": 648,
+        "right_column": 331,
+        "width": 12
+      }
+    },
+    {
+      "h": 9,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9062913,
+      "lineage_ends_checked_for_part_4": 174205,
+      "lineage_width_histogram": {
+        "counts": [
+          116676,
+          38573,
+          12877,
+          4288,
+          1467,
+          450,
+          135,
+          59,
+          8,
+          7,
+          2,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 174542,
+      "overlapping_pairs_in_one_lineage": 129676,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 4,
+        "n2": 6,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            631
+          ],
+          [
+            2,
+            3,
+            2,
+            211
+          ],
+          [
+            4,
+            7,
+            7,
+            234
+          ],
+          [
+            8,
+            15,
+            14,
+            180
+          ],
+          [
+            16,
+            31,
+            17,
+            146
+          ],
+          [
+            32,
+            63,
+            13,
+            128
+          ],
+          [
+            64,
+            127,
+            14,
+            58
+          ],
+          [
+            128,
+            255,
+            16,
+            34
+          ],
+          [
+            256,
+            511,
+            16,
+            21
+          ],
+          [
+            512,
+            512,
+            9,
+            8
+          ]
+        ]
+      },
+      "runs_checked": 261469,
+      "runs_with_3_dividing_q": 86927,
+      "runs_with_3_not_dividing_q": 174542,
+      "widest_lineage": {
+        "a_R": 406,
+        "b_R": 422,
+        "right_column": 17,
+        "width": 11
+      }
+    },
+    {
+      "h": 11,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9102490,
+      "lineage_ends_checked_for_part_4": 175094,
+      "lineage_width_histogram": {
+        "counts": [
+          117186,
+          39086,
+          12762,
+          4330,
+          1409,
+          468,
+          151,
+          47,
+          15,
+          5,
+          1,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 175460,
+      "overlapping_pairs_in_one_lineage": 129908,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 384,
+        "n2": 391,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            387
+          ],
+          [
+            2,
+            3,
+            4,
+            348
+          ],
+          [
+            4,
+            7,
+            11,
+            414
+          ],
+          [
+            8,
+            15,
+            14,
+            267
+          ],
+          [
+            16,
+            31,
+            14,
+            188
+          ],
+          [
+            32,
+            63,
+            13,
+            144
+          ],
+          [
+            64,
+            127,
+            15,
+            54
+          ],
+          [
+            128,
+            255,
+            16,
+            33
+          ],
+          [
+            256,
+            511,
+            17,
+            29
+          ],
+          [
+            512,
+            512,
+            8,
+            8
+          ]
+        ]
+      },
+      "runs_checked": 262710,
+      "runs_with_3_dividing_q": 87250,
+      "runs_with_3_not_dividing_q": 175460,
+      "widest_lineage": {
+        "a_R": 1000,
+        "b_R": 1016,
+        "right_column": 395,
+        "width": 11
+      }
+    },
+    {
+      "h": 13,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9101501,
+      "lineage_ends_checked_for_part_4": 174717,
+      "lineage_width_histogram": {
+        "counts": [
+          116616,
+          39134,
+          12943,
+          4283,
+          1427,
+          445,
+          159,
+          58,
+          19,
+          2,
+          0,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 175087,
+      "overlapping_pairs_in_one_lineage": 130514,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 1,
+        "n2": 3,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            4,
+            1893
+          ],
+          [
+            2,
+            3,
+            4,
+            421
+          ],
+          [
+            4,
+            7,
+            11,
+            884
+          ],
+          [
+            8,
+            15,
+            14,
+            252
+          ],
+          [
+            16,
+            31,
+            13,
+            185
+          ],
+          [
+            32,
+            63,
+            14,
+            103
+          ],
+          [
+            64,
+            127,
+            14,
+            92
+          ],
+          [
+            128,
+            255,
+            20,
+            42
+          ],
+          [
+            256,
+            511,
+            16,
+            25
+          ],
+          [
+            512,
+            512,
+            8,
+            8
+          ]
+        ]
+      },
+      "runs_checked": 262681,
+      "runs_with_3_dividing_q": 87594,
+      "runs_with_3_not_dividing_q": 175087,
+      "widest_lineage": {
+        "a_R": 902,
+        "b_R": 921,
+        "right_column": 198,
+        "width": 13
+      }
+    },
+    {
+      "h": 15,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9073342,
+      "lineage_ends_checked_for_part_4": 174294,
+      "lineage_width_histogram": {
+        "counts": [
+          116690,
+          38640,
+          12955,
+          4177,
+          1444,
+          487,
+          158,
+          47,
+          22,
+          6,
+          1,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 174628,
+      "overlapping_pairs_in_one_lineage": 130272,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 258,
+        "n2": 265,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            3,
+            3,
+            631
+          ],
+          [
+            4,
+            7,
+            9,
+            631
+          ],
+          [
+            8,
+            15,
+            14,
+            474
+          ],
+          [
+            16,
+            31,
+            15,
+            127
+          ],
+          [
+            32,
+            63,
+            13,
+            95
+          ],
+          [
+            64,
+            127,
+            16,
+            60
+          ],
+          [
+            128,
+            255,
+            15,
+            41
+          ],
+          [
+            256,
+            511,
+            18,
+            26
+          ],
+          [
+            512,
+            512,
+            8,
+            8
+          ]
+        ]
+      },
+      "runs_checked": 261721,
+      "runs_with_3_dividing_q": 87093,
+      "runs_with_3_not_dividing_q": 174628,
+      "widest_lineage": {
+        "a_R": 752,
+        "b_R": 769,
+        "right_column": 480,
+        "width": 12
+      }
+    },
+    {
+      "h": 17,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9094732,
+      "lineage_ends_checked_for_part_4": 174776,
+      "lineage_width_histogram": {
+        "counts": [
+          116836,
+          39035,
+          12976,
+          4125,
+          1437,
+          477,
+          152,
+          61,
+          19,
+          3,
+          2,
+          2
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 175125,
+      "overlapping_pairs_in_one_lineage": 130325,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 2,
+        "n2": 4,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            631
+          ],
+          [
+            2,
+            3,
+            4,
+            445
+          ],
+          [
+            4,
+            7,
+            11,
+            545
+          ],
+          [
+            8,
+            15,
+            14,
+            204
+          ],
+          [
+            16,
+            31,
+            19,
+            153
+          ],
+          [
+            32,
+            63,
+            14,
+            106
+          ],
+          [
+            64,
+            127,
+            14,
+            80
+          ],
+          [
+            128,
+            255,
+            22,
+            41
+          ],
+          [
+            256,
+            511,
+            17,
+            22
+          ],
+          [
+            512,
+            512,
+            10,
+            8
+          ]
+        ]
+      },
+      "runs_checked": 262429,
+      "runs_with_3_dividing_q": 87304,
+      "runs_with_3_not_dividing_q": 175125,
+      "widest_lineage": {
+        "a_R": 801,
+        "b_R": 822,
+        "right_column": 152,
+        "width": 14
+      }
+    },
+    {
+      "h": 19,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9093738,
+      "lineage_ends_checked_for_part_4": 174858,
+      "lineage_width_histogram": {
+        "counts": [
+          117034,
+          38941,
+          12920,
+          4160,
+          1410,
+          466,
+          171,
+          58,
+          14,
+          8,
+          1,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 175183,
+      "overlapping_pairs_in_one_lineage": 130030,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 28,
+        "n2": 35,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            3,
+            774
+          ],
+          [
+            2,
+            3,
+            4,
+            325
+          ],
+          [
+            4,
+            7,
+            11,
+            337
+          ],
+          [
+            8,
+            15,
+            13,
+            186
+          ],
+          [
+            16,
+            31,
+            12,
+            163
+          ],
+          [
+            32,
+            63,
+            16,
+            129
+          ],
+          [
+            64,
+            127,
+            14,
+            86
+          ],
+          [
+            128,
+            255,
+            17,
+            38
+          ],
+          [
+            256,
+            511,
+            16,
+            30
+          ],
+          [
+            512,
+            512,
+            11,
+            7
+          ]
+        ]
+      },
+      "runs_checked": 262300,
+      "runs_with_3_dividing_q": 87117,
+      "runs_with_3_not_dividing_q": 175183,
+      "widest_lineage": {
+        "a_R": 211,
+        "b_R": 227,
+        "right_column": 136,
+        "width": 11
+      }
+    },
+    {
+      "h": 21,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9079751,
+      "lineage_ends_checked_for_part_4": 174395,
+      "lineage_width_histogram": {
+        "counts": [
+          116554,
+          38818,
+          13060,
+          4253,
+          1360,
+          459,
+          159,
+          55,
+          20,
+          4,
+          1,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 174744,
+      "overlapping_pairs_in_one_lineage": 130024,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 78,
+        "n2": 85,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            3,
+            1262
+          ],
+          [
+            2,
+            3,
+            4,
+            631
+          ],
+          [
+            4,
+            7,
+            9,
+            361
+          ],
+          [
+            8,
+            15,
+            13,
+            253
+          ],
+          [
+            16,
+            31,
+            15,
+            132
+          ],
+          [
+            32,
+            63,
+            17,
+            108
+          ],
+          [
+            64,
+            127,
+            15,
+            63
+          ],
+          [
+            128,
+            255,
+            13,
+            40
+          ],
+          [
+            256,
+            511,
+            19,
+            24
+          ],
+          [
+            512,
+            512,
+            9,
+            9
+          ]
+        ]
+      },
+      "runs_checked": 261987,
+      "runs_with_3_dividing_q": 87243,
+      "runs_with_3_not_dividing_q": 174744,
+      "widest_lineage": {
+        "a_R": 630,
+        "b_R": 648,
+        "right_column": 332,
+        "width": 12
+      }
+    },
+    {
+      "h": 23,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9090706,
+      "lineage_ends_checked_for_part_4": 174579,
+      "lineage_width_histogram": {
+        "counts": [
+          116857,
+          38811,
+          12853,
+          4215,
+          1456,
+          473,
+          148,
+          65,
+          26,
+          5,
+          2,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 174911,
+      "overlapping_pairs_in_one_lineage": 130666,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 265,
+        "n2": 272,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            3,
+            558
+          ],
+          [
+            2,
+            3,
+            5,
+            1262
+          ],
+          [
+            4,
+            7,
+            11,
+            441
+          ],
+          [
+            8,
+            15,
+            13,
+            316
+          ],
+          [
+            16,
+            31,
+            15,
+            340
+          ],
+          [
+            32,
+            63,
+            17,
+            88
+          ],
+          [
+            64,
+            127,
+            15,
+            59
+          ],
+          [
+            128,
+            255,
+            15,
+            42
+          ],
+          [
+            256,
+            511,
+            18,
+            25
+          ],
+          [
+            512,
+            512,
+            11,
+            9
+          ]
+        ]
+      },
+      "runs_checked": 262144,
+      "runs_with_3_dividing_q": 87233,
+      "runs_with_3_not_dividing_q": 174911,
+      "widest_lineage": {
+        "a_R": 810,
+        "b_R": 826,
+        "right_column": 56,
+        "width": 11
+      }
+    },
+    {
+      "h": 25,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9098827,
+      "lineage_ends_checked_for_part_4": 174545,
+      "lineage_width_histogram": {
+        "counts": [
+          116460,
+          39118,
+          12827,
+          4345,
+          1454,
+          457,
+          156,
+          47,
+          17,
+          4,
+          1,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 174887,
+      "overlapping_pairs_in_one_lineage": 130692,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 416,
+        "n2": 423,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            631
+          ],
+          [
+            2,
+            3,
+            4,
+            480
+          ],
+          [
+            4,
+            7,
+            11,
+            381
+          ],
+          [
+            8,
+            15,
+            13,
+            294
+          ],
+          [
+            16,
+            31,
+            14,
+            251
+          ],
+          [
+            32,
+            63,
+            20,
+            118
+          ],
+          [
+            64,
+            127,
+            14,
+            69
+          ],
+          [
+            128,
+            255,
+            14,
+            36
+          ],
+          [
+            256,
+            511,
+            16,
+            23
+          ],
+          [
+            512,
+            512,
+            12,
+            9
+          ]
+        ]
+      },
+      "runs_checked": 262496,
+      "runs_with_3_dividing_q": 87609,
+      "runs_with_3_not_dividing_q": 174887,
+      "widest_lineage": {
+        "a_R": 708,
+        "b_R": 727,
+        "right_column": 58,
+        "width": 13
+      }
+    },
+    {
+      "h": 27,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9044900,
+      "lineage_ends_checked_for_part_4": 173859,
+      "lineage_width_histogram": {
+        "counts": [
+          116458,
+          38495,
+          12854,
+          4275,
+          1466,
+          449,
+          135,
+          59,
+          8,
+          7,
+          2,
+          0
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 174208,
+      "overlapping_pairs_in_one_lineage": 129420,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 5,
+        "n2": 7,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            387
+          ],
+          [
+            2,
+            3,
+            2,
+            316
+          ],
+          [
+            4,
+            7,
+            6,
+            207
+          ],
+          [
+            8,
+            15,
+            13,
+            215
+          ],
+          [
+            16,
+            31,
+            17,
+            149
+          ],
+          [
+            32,
+            63,
+            13,
+            125
+          ],
+          [
+            64,
+            127,
+            14,
+            57
+          ],
+          [
+            128,
+            255,
+            16,
+            34
+          ],
+          [
+            256,
+            511,
+            16,
+            21
+          ],
+          [
+            512,
+            512,
+            8,
+            8
+          ]
+        ]
+      },
+      "runs_checked": 260971,
+      "runs_with_3_dividing_q": 86763,
+      "runs_with_3_not_dividing_q": 174208,
+      "widest_lineage": {
+        "a_R": 406,
+        "b_R": 422,
+        "right_column": 18,
+        "width": 11
+      }
+    },
+    {
+      "h": 29,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9093806,
+      "lineage_ends_checked_for_part_4": 174652,
+      "lineage_width_histogram": {
+        "counts": [
+          116870,
+          38802,
+          12894,
+          4269,
+          1523,
+          435,
+          144,
+          50,
+          20,
+          4,
+          0,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 1,
+      "lineages_with_both_ends_inside": 175012,
+      "overlapping_pairs_in_one_lineage": 130370,
+      "pair_closest_to_lemma_4": {
+        "delta": 7,
+        "n1": 117,
+        "n2": 124,
+        "overlap": 10
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            5,
+            2524
+          ],
+          [
+            2,
+            3,
+            4,
+            421
+          ],
+          [
+            4,
+            7,
+            11,
+            484
+          ],
+          [
+            8,
+            15,
+            13,
+            491
+          ],
+          [
+            16,
+            31,
+            13,
+            157
+          ],
+          [
+            32,
+            63,
+            16,
+            93
+          ],
+          [
+            64,
+            127,
+            13,
+            78
+          ],
+          [
+            128,
+            255,
+            18,
+            35
+          ],
+          [
+            256,
+            511,
+            16,
+            25
+          ],
+          [
+            512,
+            512,
+            12,
+            11
+          ]
+        ]
+      },
+      "runs_checked": 262360,
+      "runs_with_3_dividing_q": 87348,
+      "runs_with_3_not_dividing_q": 175012,
+      "widest_lineage": {
+        "a_R": 283,
+        "b_R": 300,
+        "right_column": 229,
+        "width": 12
+      }
+    },
+    {
+      "h": 31,
+      "lemma_4_pairs_of_different_lineages_with_positive_overlap": 9090622,
+      "lineage_ends_checked_for_part_4": 174750,
+      "lineage_width_histogram": {
+        "counts": [
+          117075,
+          38806,
+          12799,
+          4279,
+          1422,
+          450,
+          168,
+          60,
+          19,
+          7,
+          1,
+          1
+        ],
+        "widths": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          ">=12"
+        ]
+      },
+      "lineages_that_begin_in_column_0": 0,
+      "lineages_with_both_ends_inside": 175087,
+      "overlapping_pairs_in_one_lineage": 130349,
+      "pair_closest_to_lemma_4": {
+        "delta": 2,
+        "n1": 2,
+        "n2": 4,
+        "overlap": 2
+      },
+      "per_dyadic_block": {
+        "columns": [
+          "n_from",
+          "n_to",
+          "longest_run_length",
+          "largest_(b-a)/(n*log2(3)+a)_parts_per_thousand_rounded_up"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            180
+          ],
+          [
+            2,
+            3,
+            4,
+            631
+          ],
+          [
+            4,
+            7,
+            11,
+            474
+          ],
+          [
+            8,
+            15,
+            13,
+            395
+          ],
+          [
+            16,
+            31,
+            13,
+            219
+          ],
+          [
+            32,
+            63,
+            14,
+            174
+          ],
+          [
+            64,
+            127,
+            21,
+            115
+          ],
+          [
+            128,
+            255,
+            17,
+            50
+          ],
+          [
+            256,
+            511,
+            16,
+            19
+          ],
+          [
+            512,
+            512,
+            13,
+            12
+          ]
+        ]
+      },
+      "runs_checked": 262202,
+      "runs_with_3_dividing_q": 87115,
+      "runs_with_3_not_dividing_q": 175087,
+      "widest_lineage": {
+        "a_R": 330,
+        "b_R": 350,
+        "right_column": 73,
+        "width": 14
+      }
+    }
+  ],
+  "totals": {
+    "lemma_4_pairs": 145396995,
+    "lineages": 2799031,
+    "overlapping_pairs_in_one_lineage": 2083181,
+    "runs_checked": 4194657
+  },
+  "walk": [
+    {
+      "k": 38,
+      "middle_third_even_sites": 6,
+      "off_law_mass_mean_over_sites_at_slack_at_least_4_parts_per_billion": 240407,
+      "off_law_mass_mean_over_sites_at_slack_at_most_3_parts_per_billion": 400940679,
+      "ppm_mass_of_states_with_local_gap_law_off_by_factor_2_max_over_sites": 535995,
+      "ppm_same_mean_over_sites_rounded_down": 401180,
+      "ppm_slack_at_most_s0_somewhere_in_middle_third": [
+        [
+          2,
+          727946
+        ],
+        [
+          4,
+          960423
+        ],
+        [
+          8,
+          1000000
+        ]
+      ],
+      "survivor_words_in_class": "290838337577435",
+      "t": 60
+    },
+    {
+      "k": 76,
+      "middle_third_even_sites": 12,
+      "off_law_mass_mean_over_sites_at_slack_at_least_4_parts_per_billion": 6290,
+      "off_law_mass_mean_over_sites_at_slack_at_most_3_parts_per_billion": 193475217,
+      "ppm_mass_of_states_with_local_gap_law_off_by_factor_2_max_over_sites": 264022,
+      "ppm_same_mean_over_sites_rounded_down": 193480,
+      "ppm_slack_at_most_s0_somewhere_in_middle_third": [
+        [
+          2,
+          535583
+        ],
+        [
+          4,
+          820771
+        ],
+        [
+          8,
+          992971
+        ]
+      ],
+      "survivor_words_in_class": "15537359898820273235593329305889",
+      "t": 120
+    },
+    {
+      "k": 127,
+      "middle_third_even_sites": 21,
+      "off_law_mass_mean_over_sites_at_slack_at_least_4_parts_per_billion": 12,
+      "off_law_mass_mean_over_sites_at_slack_at_most_3_parts_per_billion": 110913392,
+      "ppm_mass_of_states_with_local_gap_law_off_by_factor_2_max_over_sites": 165069,
+      "ppm_same_mean_over_sites_rounded_down": 110912,
+      "ppm_slack_at_most_s0_somewhere_in_middle_third": [
+        [
+          2,
+          404677
+        ],
+        [
+          4,
+          671844
+        ],
+        [
+          8,
+          948240
+        ]
+      ],
+      "survivor_words_in_class": "1006961750429431450023977102603465018708896682536143619",
+      "t": 200
+    },
+    {
+      "k": 190,
+      "middle_third_even_sites": 31,
+      "off_law_mass_mean_over_sites_at_slack_at_least_4_parts_per_billion": 0,
+      "off_law_mass_mean_over_sites_at_slack_at_most_3_parts_per_billion": 75373478,
+      "ppm_mass_of_states_with_local_gap_law_off_by_factor_2_max_over_sites": 110927,
+      "ppm_same_mean_over_sites_rounded_down": 75373,
+      "ppm_slack_at_most_s0_somewhere_in_middle_third": [
+        [
+          2,
+          329008
+        ],
+        [
+          4,
+          563258
+        ],
+        [
+          8,
+          877864
+        ]
+      ],
+      "survivor_words_in_class": "19064889717968138515898207322614733115742668069827455413899424225044751955157148504",
+      "t": 300
+    }
+  ]
+}

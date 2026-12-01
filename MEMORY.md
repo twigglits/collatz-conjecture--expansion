@@ -10,7 +10,7 @@ Newer entries, source files and verification records take precedence.
 
 | File | Dates | Contents |
 |---|---|---|
-| [MEMORY.md](MEMORY.md) | 2026-11-21 to 11-27 | Current status; 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review); latest Codex milestone (central record residue response); standing context at the end |
+| [MEMORY.md](MEMORY.md) | 2026-11-21 to 12-01 | Current status; 2026-12-01 Claude lane, two milestones (decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, two milestones (digit-run lineages of h*3^-n with the subspace-theorem bound; survivor count for most lengths: record, referee, docs; new Mac build notes; pair-swap route for every-length decay); 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review); latest Codex milestone (central record residue response); standing context at the end |
 | [MEMORY_8.md](MEMORY_8.md) | 2026-11-21 | Previous 2026-11-21 milestones: fair record transfer back to first-passage distortion without a time cap |
 | [MEMORY_7.md](MEMORY_7.md) | 2026-11-20 to 11-21 | Superseded headers: central-moment barrier back to profinite ergodicity |
 | [MEMORY_6.md](MEMORY_6.md) | 2026-10-21 to 10-26 | Handoff chain: 10-26 even-exit pause back to the 10-21 negative-cycle handoff |
@@ -29,6 +29,487 @@ MEMORY_10.md, ...), so existing archive numbers never change. Then add a
 row to this table and link the new part from the previous newest part.
 Keep the standing-context section at the end of this file.
 
+
+2026-12-01 CLAUDE LANE, FOURTH MILESTONE (same session, same goal):
+DECAY OF THE SURVIVOR COEFFICIENTS AT EVERY LENGTH.
+STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
+No Python in the repo for this milestone, no new crate.
+
+Files: docs/SURVIVOR-DECAY-EVERY-LENGTH.md,
+  src/bin/verify-survivor-decay-every-length.rs,
+  results/survivor-decay-every-length/{finite-checks.json,verification.json},
+  one README row, ATTEMPT paragraphs, one reproduction line.
+  Run (with the SDKROOT export): cargo run --release --locked --bin
+  verify-survivor-decay-every-length (about 2 s, 240 MB).
+  Re-run after ANY edit of the note or the verifier.
+
+WRITTEN (ineffective; rests on Theorem 5 of DIGIT-RUN-LINEAGES, i.e. the
+p-adic subspace theorem, on Theorem 1 of SURVIVOR-BALLOT-BOUNDS, on (3.5)
+of SURVIVOR-COUNT-MOST-LENGTHS, Robbins' binomial bounds and Hoeffding):
+- Theorem 1: h odd, L >= 1, R >= 0: max over kmin(t) <= k <= kmin(t)+R of
+  |F_(t,k)(h;L)|/#G_(t,k) -> 0; hence E_t(h;L) -> 0 for every h not
+  divisible by 2^L and S_t(h;L) -> 0. EVERY length, no averaging.
+- Corollary 2: for fixed L, M(t,L)/P(t,L) -> 1 at every length.
+- Proposition 3 (pairing inequality, exact, any adaptive rule):
+  |F_(t,k)|/#G_(t,k) <= E prod gamma over free swappable pairs; 2^f words
+  per profile; given the revealed symbols the rest is a uniform completion.
+- Lemma 4: a free swappable pair at a run bottom has gamma <= 2^(-1/2).
+- Theorem 5 (ballot bounds for general steps u, d): m = ceil(theta/u),
+  m C(A+B,A)/(A+B) <= W <= m C(A+B,A)/(A+1).
+- Lemma 6: completions N(s,k) <= (ceil(theta)+q) C(n+q,a)/(z+q+1) and
+  >= ceil(theta) C(n,a)/n if theta = H - eta > 0 (q = ceil(eta)).
+- Lemma 7: P(next=1) >= a/n; P(next=0) >= 1/(1+C(eta)) for
+  eta+2 <= H <= n/2, C(eta) = 14(4+q)(1+eta)(3(1+q))^q.
+- Lemma 8: mu(some s in [t/3,2t/3] has H_s < H0 or H_s > (t-s)/2-2) -> 0
+  (low states: O(H0^3/sqrt t); high states: Hoeffding).
+- Lemmas 9-12: alternation on the WHOLE range [a,b] after a run with
+  3 not | q; rule "pair iff the point is a run bottom"; a deep stretch
+  (r >= 2) stays in one lineage, loses one depth per step, so has at most
+  b-a+1 <= eps*t positions for t >= t1(h,L,eps).
+- Section 5: trials at close positions spaced by 3, success probability
+  >= p* = c0^2/(2 beta) given the past, M = floor(1/(4 eps)) - 1 trials,
+  binomial domination, bound mu(B^c) + lambda^M.
+
+CERTIFIED: Theorem 5 for the reversed walk (113,456 classes, A+B <= 600;
+1,793,846 words up to length 20); Lemmas 6-7 at every state of 16 classes
+(t = 60, 120, 200, 300; r0 <= 3): least P(0) 0.258..0.380, least P(1)
+0.318..0.372; probability of leaving the bulk in the middle 0.948, 0.839,
+0.784, 0.662 for r0 = 0 (so the regime of the proof is far beyond
+computation); scans of every survivor of lengths 14, 18, 22 for
+h in {1,3,5,7}, L in {1,2}; Lemma 9 for 2,799,031 runs; pairing bounds
+|F_(t,kmin)(h;1)| <= 2^(-x) #G: x = 2..3, 6, 13, 27, 55 at t = 50, 100,
+200, 400, 800 (h = 1, 3, 5), rate about 2^(-0.069 t). True values (float
+scratch) are near 2^(-t/2): 2^-46 at t = 100.
+
+REFEREE (independent model agent, own Python, 26 tool runs; not a human):
+NO ERROR, NO SUBSTANTIVE GAP; judged Theorem 1 and Corollary 2 proved by
+the text given the cited results, at every large t with no averaging. It
+verified Proposition 3 (parts 1-3 and the inequality) from the definition
+for all t <= 14 and four rules, Lemmas 6-7 at 235,663 states, Lemmas 9-11
+on digits and scans, the domination argument, and every table entry.
+Seven MINOR findings, all fixed (index range in the proof of Lemma 6; the
+unused hypothesis H <= n/2 in Lemma 7(2); scope of Lemmas 10-12; status
+wording; two sentences of Section 6; the pairing table is an upper bound
+for the right side of Proposition 3; verifier coverage, now including the
+same-lineage check and the stretch-length bound). Fixes not re-read.
+Its side computations (not in the record): the right side of Proposition
+3 with the true factors is 2^-6.2, 2^-14.9, 2^-31.6 at t = 50, 100, 200
+(h = 1); the union bound of Lemma 8 is about 400/sqrt(t), below 1 only
+for t of order 1e5; for R = 0, p* is about 1e-9.
+
+DO NOT CLAIM OR RETRY:
+- No rate, no threshold: ineffective. The bulk event still fails with
+  probability 2/3 at t = 300.
+- Depth L is FIXED. Nothing at depth proportional to t; the survivor
+  exponent is unchanged. Holds verbatim for 3x-1. No orbit controlled.
+- The pairing bound's certified rate (0.069) is a property of the
+  inequality, not of the coefficients.
+
+HOUSEKEEPING DONE AFTER THE REFEREE REPORT: dated "Update, 2026-12-01"
+pointers to the decay note were added to DIGIT-RUN-LINEAGES (summary and
+Section 6), SURVIVOR-COUNT-MOST-LENGTHS (limits bullet) and
+SURVIVOR-BINARY-CONTINUATION ("Open" bullet), and their verifiers were
+re-run so the pinned hashes match (finite checks unchanged). If the
+continuation record's timestamp is older than 2026-12-01T01:10Z, its
+re-run did not finish: run verify-survivor-binary-continuation again
+(about 15 minutes on this Mac).
+
+NEXT IDEAS:
+(a) EFFECTIVE slow rate: replace Theorem 5 of the lineage note by Yu's
+    bound for linear forms in 2-adic logarithms (a run with bottom a has
+    top b <= C(h) a log n). Then a deep stretch covers depths within a
+    factor C log t, so the corridor between depths t^(1/2) and t needs
+    >= c log t / log log t stretches; with the bulk bound on
+    [S0, t-S0] (failure O(1/sqrt S0)) this should give an explicit
+    |F|/#G <= exp(-c log t / log log t) at every t. Not written; Yu's
+    constants are enormous.
+(b) Uniformity in L up to L <= t looks available in Theorem 1 (the walk
+    does not depend on L); Corollary 2 would still need rates.
+(c) A referee pass on the fixes; Lean proofs of the ballot bounds (the
+    cycle-lemma argument is short and elementary).
+
+
+2026-12-01 CLAUDE LANE, THIRD MILESTONE (same session, same goal):
+TWO-SIDED BALLOT BOUNDS FOR SURVIVOR CLASSES.
+STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
+
+Files: docs/SURVIVOR-BALLOT-BOUNDS.md,
+  src/bin/verify-survivor-ballot-bounds.rs,
+  results/survivor-ballot-bounds/{finite-checks.json,verification.json},
+  one README row, one ATTEMPT paragraph, one reproduction line.
+  Run (with the SDKROOT export): cargo run --release --locked --bin
+  verify-survivor-ballot-bounds (about 1 s). Record 2026-12-01T00:42Z,
+  hashes matched then. Re-run after any edit of the note or verifier.
+
+WRITTEN: Theorem 1: for 1 <= j < s, 3^j > 2^s, eta = j*beta - s,
+m = floor(eta/(beta-1)) + 1: m C(s,j)/s <= #G_(s,j) <= m C(s,j)/(j+1).
+(For j = s-1 the bounds coincide: #G_(s,s-1) = m.) Corollaries: at most
+(m-1) C(s,j)/s survivors of the class end in a one; #G_(s,j+r) <=
+beta (1+3r) (beta-1)^r #G_(s,j) for j+r < s; C(s,kmin)/s <= #G_s <
+97 C(s,kmin)/s. Proof and general-step version: see the bullets "KEY NEW
+TOOL" and "COMPLETE PROOF PLAN" in the first 2026-11-30 block below.
+CERTIFIED: all 737,511 classes with j < s <= 2000 (equalities: 2,003 lower
+and 5,985 upper; 5 and 3,987 outside j = s-1); good-rotation statements
+for all 1,102,093 words of length 2..22 with 3^j > 2^s; Corollary 4 for
+2 <= s <= 2000; s #G_s / C(s,kmin) in [4.07, 21.02] for 8 <= s <= 2000.
+REFEREE (independent model agent, own exact code): NO ERROR; three gaps of
+wording or scope (the "read backwards" sentence, the all-ones class in a
+remark, an overstated status line) and minor points, all fixed, fixes not
+re-read. It also confirmed the general-step version by brute force on two
+other walks (zero = +1, one = -(beta-1); and a 5^k > 2^i walk).
+
+FOLLOWED BY the fourth milestone above (decay at every length), which is
+finished, recorded and refereed.
+
+
+2026-11-30 CLAUDE LANE, SECOND MILESTONE (Opus 5.5, same goal):
+DIGIT-RUN LINEAGES OF h*3^-n ALONG THE SURVIVOR CORRIDOR.
+STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
+No Python in the repo for this milestone, no new crate.
+
+Files: docs/DIGIT-RUN-LINEAGES.md,
+  src/bin/verify-digit-run-lineages.rs,
+  results/digit-run-lineages/{finite-checks.json,verification.json},
+  one README row, one ATTEMPT block before "## Reproduction", one
+  reproduction line.
+  Run (with the SDKROOT export): cargo run --release --locked --bin
+  verify-digit-run-lineages (about 10 s on 10 cores, 545 MB;
+  --quick PATH and --checks-only PATH as in the other verifiers).
+  Re-run after ANY edit of the note or the verifier. Section 7 was written
+  by hand from finite-checks.json.
+
+WRITTEN (h odd; Y_n = h*3^-n in Z_2; a run [a,b] is a maximal block of
+equal binary digits, a>=0; a run with a=0 has digit 1):
+- Lemma 1: q = signed residue of Y_n mod 2^a; 2^(a-1)<=q<2^a or
+  -2^a<=q<-2^(a-1) (q=-1 if a=0); Y_n = q+2^(b+1) mod 2^(b+2);
+  3^n q = h mod 2^(b+1); v_2(3^n q-h) = b+1 exactly. (n,q) determines
+  the run.
+- Lemma 2: 3^n q != h and 2^(b+1) <= |3^n q-h| <= 3^n 2^a+h, so
+  b-a <= n*beta+log2(h+1)-1 (beta = log2 3). This allows a run of
+  length ~n*beta in every column, i.e. a fixed proportion of the corridor.
+- Lemma 3 (proved through tails: for an integer N, 2^p>|N|, 3 not | N,
+  the digits of N/3 from p alternate and those of N/9 are a rotation of
+  000111 repeated): (1) digits a+2..b of Y_(n-1) equal the run digit;
+  (2) if 3|q, Y_(n+1) has a run with the SAME top b, bottom <= a-1 and
+  number q/3 (the successor); (3) if 3 not | q, digits a+1..b of Y_(n+1)
+  alternate; (4) and no four consecutive positions of [a+1,b] carry
+  equal digits of Y_(n+2). Lineage = maximal chain of successors; it
+  ends exactly where 3 does not divide q; constant top; bottoms drop by
+  1 or 2 per column to the right; width W <= (b-a_R+1)/beta+1
+  (3^(W-1) 2^(a_R-1) <= 2^b), also for stretches.
+- Lemma 4 (repulsion): runs of different lineages (q1 != 3^d q2) in
+  columns at distance d satisfy 2^(min b+1) <= |q1-3^d q2| <=
+  2^a1+3^d 2^a2, so 2^(overlap+1) <= 3^d+1. Not used; structural.
+- Theorem 5 (p-adic subspace theorem, S={inf,2,3}, x=(3^n q, 3^n q-h),
+  forms X1-X2, X2 at inf and X1, X2 at 2 and 3; INEFFECTIVE): for every
+  eps>0 all but finitely many runs have
+  b-a <= log2(h(h+1))-1+eps(n*beta+a+log2(h+1)).
+- Corollary 6: for t >= t0(h,L,eps) every lineage with a run meeting
+  R_(t,L) = {1<=n<=t, t+L-(n-1)beta-1 <= D <= t+L} has at most eps*t
+  columns inside 1..t. Proof uses the stretch ending at min(n_R,t) and
+  only its bottom a_2 <= a_0 <= t+L.
+- Section 6 is an OUTLINE (not a proof) of every-length decay: needs
+  (P1) entropic repulsion, (P2) local gap bounds at typical states,
+  (P3) an occupation bound, and a combining argument. See the "BETTER
+  ROUTE" paragraph in the first 2026-11-30 block: pair swaps make (P3)
+  unnecessary and reduce everything to one hypothesis (Q).
+
+CERTIFIED (h odd <= 31, n <= 512, 1024 digits): 4,194,657 runs (8,192
+start at position 0); 1,395,626 with 3|q, each with a successor of number
+q/3 and the same top; 2,799,031 lineage ends, part 4 checked at
+2,793,518; widths geometric with ratio 1/3 (1,869,063; 621,216;
+206,619; ...), widest 14; Lemma 4 for 145,396,995 overlapping pairs at
+column distance <= 24 (closest: overlap 10 at distance 7); the ratio
+(b-a)/(n*beta+a) falls from 2.52 (column 1, runs at position 0) to
+0.012 at n=512; longest runs about 20 digits. Walk laws (exact path
+counts, k=kmin(t)): P(slack<=2 somewhere in the middle third) =
+0.727, 0.535, 0.404, 0.329 at t=60,120,200,300; mass of states whose
+two-step gap law is off by a factor 2: mean 0.401, 0.193, 0.110, 0.075.
+
+DO NOT CLAIM OR RETRY:
+- Decay at every length is NOT proved. Theorem 5 is ineffective, so even
+  the full route gives no rate.
+- Lemma 2 or Yu's effective bound cannot replace Theorem 5 (they allow
+  lineages covering most of the corridor).
+- Short windows plus forward propagation E_(t+1)(h;L) <= 2 E_t(h;L+1)
+  cannot give every t: propagation raises the depth, and Theorem 1 of the
+  count note is empty beyond depth gamma*log2(window).
+- The averaging argument uses the BOTTOM of the corridor (last log t
+  letters), where low digits of h*3^-n can form long runs for special n
+  (e.g. 3^-n = 1 mod 2^m); the Diophantine input works in the middle.
+  The two do not combine.
+- (P2) cannot be uniform: NEAR the barrier the gap laws are truncated
+  (the off-law mass is almost all at slack <= 3: 0.4009, 0.1934, 0.1109,
+  0.0753 at t=60..300, against 2.5e-4 .. <1e-9 at slack >= 4). An earlier
+  draft said "far behind the barrier, heavy tails": that was WRONG (the
+  referee caught it). (P1) and (P2) are two sides of one fact. Hitting
+  the slack <= 2 zone in the middle third still has probability 1/3 at
+  t=300.
+- After a lineage ends the walk is NOT always active: if it lands within
+  five positions above the old bottom a_R it gains nothing and can be
+  quiet in another lineage (digits below a_R+1 are uncontrolled; example
+  h=1, run [271,277] ending in column 10, ones at 259..270 in column 12).
+
+REFEREE (independent model agent, two passes, own Python brute force; not
+a human): pass 1 found Theorem 5 correct and two errors (runs at position
+0 excluded, breaking the successor for q=-3; an invalid step in the proof
+of Corollary 6), one false outline claim, two gaps; pass 2 confirmed
+Lemmas 1-4, Theorem 5, Corollary 6 and every Section 7 number (including
+an independent recomputation of the walk table) and found two new false
+explanatory statements plus minor issues. All fixed; the last fixes were
+not re-read. Nine lineages begin in column 0 (h = 5, 11, 13, 17, 19, 21,
+23, 27, 29); their recorded widths are one short.
+
+
+2026-11-30 CLAUDE LANE (Opus 5.5, user goal "solve the conjecture"):
+SURVIVOR COUNT FOR MOST LENGTHS, FINISHED AND REFEREED.
+STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
+
+MACHINE: the repo is now on a Mac (macOS 26.6, arm64, 10 cores, 16 GB).
+Rust 1.100.1 via Homebrew (installed 2026-11-30). EVERY cargo command
+needs `export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk`
+(the default 27.0 SDK has .tbd stubs the CLT linker rejects). Lean/elan
+NOT installed; Jean prefers to run installs himself: give him the
+commands (`brew install elan-init`, then
+`elan toolchain install leanprover/lean4:v4.33.1`).
+
+The previous session had left docs/SURVIVOR-COUNT-MOST-LENGTHS.md and
+src/bin/verify-survivor-count-most-lengths.rs committed but unrun, with
+Section 5 a placeholder and no README/ATTEMPT/MEMORY entry. Done now:
+- verifier extended: bound for L=1 checked below one at T=2^j for EVERY
+  43<=j<=400 and >=1 for 4<=j<=42 (previously only the least j).
+- record results/survivor-count-most-lengths/{finite-checks.json,
+  verification.json} written (about 3 s, 36 MB on this Mac).
+- Section 5 filled from the record (scratch script, not in repo): exact
+  M(t,L), 16<=t<=36, L<=8; max (M-P)^2/P = 0.708027 at (21,8), so
+  |M-P| < 0.8415 sqrt(P) in all 168 cases. NOT smaller than random:
+  at (17,1) the deviation is about one binomial s.d. Eight lengths give
+  M(t,1)=P exactly (kmin(t+1)=kmin(t)). Window 16..31 mean squares <=
+  2^-18, 2^-17, 2^-16 (L=1,2,3), <= 2^-14 (L<=8).
+- independent model referee (Opus, 38 tool runs, brute force t<=20):
+  NO ERROR, NO GAP in Sections 1-4, 6, nor in continuation-note Lemmas
+  1, 2, 3, 9 and the proof of Theorem 10, nor in the Section 7.4 lower
+  bound #G_s >= 2^(gamma s)/(4 s^2). Seven MINOR findings, all fixed:
+  T^(-0.95) -> T^(-gamma) (gamma=0.94995 < 0.95; also in the continuation
+  note summary and README row), O(X^(1-kappa)), the unstated step "only
+  k'<=t'<2T carry mass" (both notes), Lemma 6 now names ONE boundary set
+  B_(t,r) for all f, the 2^43 claim is only for L=1 at T=2^j, Section 6
+  wording (each k' serves <=2(J+1) lengths; E_t within 0.03..6 times
+  classes/#G_t in the referee's float runs).
+- continuation note re-verified after its edits (see record timestamp).
+- README row, ATTEMPT block before "## Reproduction", reproduction line.
+
+STRATEGIC NOTES (reasoning this session, not new theorems):
+- Under external PLD (Mazur, replayed), no divergent orbit <=> the set of
+  starts with unbounded orbits has lower density 0, and Collatz <=> p_1=1.
+  But PLD's constant is astronomically small (c_a ~ 3^-(132 r C), r >=
+  16^(2^80)), so explicit-constant comparisons are hopeless, and
+  SPARSE-COLLATZ-PERTURBATION shows a sparse change of C keeps PLD and the
+  inverse structure yet has a divergent orbit: density arguments alone
+  cannot exclude divergence.
+- Digit runs of h*3^-n (the obstruction to decay at every length): a run
+  [a,b] in column n gives 3^n q = h mod 2^(b+1), |q|<=2^a. Hence
+  (elementary) b-a <= n*log2(3)+log2(h)+1; (elementary REPULSION) runs of
+  different lineages (q1 != 3^(n2-n1) q2) in columns n1<=n2 overlap in
+  depth by at most (n2-n1)log2(3); (p-adic subspace theorem, ineffective)
+  all but finitely many runs have b-a <= eps(n log2 3 + a) + log2 h + eps.
+  Scratch check (not in repo): repulsion held for ~3.7e8 pairs, h in
+  {1,3,5,7,11}, n<=200, 360 digits, never within 1 of the bound.
+- A qualitative "S_t(h;L) -> 0 at EVERY t" proof outline exists (Ridout
+  bounds lineage widths by eps*t; at each lineage exit the walk gains with
+  probability >= c; jumps out of quiet runs gain ~1/G; the run-distance r
+  is a driftless walk inside a lineage, so jump exits from level r cost
+  ~ r rho^r). The renewal/conditioning details are NOT written; hardest
+  part: uniform gap probabilities need the walk away from the barrier.
+- BETTER ROUTE FOR THE PROBABILISTIC HALF (worked out 2026-11-30, NOT
+  written in any note, NOT refereed; write it next):
+  Pair swaps. Condition on the unordered content c_j in {0,1,2} of the
+  letter pairs (2j,2j+1). A pair with content 1 can be 01 or 10; the
+  choice changes k_i only at i=2j+1, so given the contents the swaps are
+  independent, and 01 is allowed iff 3^(k_2j) > 2^(2j+1) (height > 1).
+  Hence EXACTLY |F_(t,k)|/#G_(t,k) <= E_mu prod over free swappable j of
+  gamma_j, gamma_j = |omega(n,D)+omega(n,D+1)|/2 with n = k_2j+1,
+  D = t+L-2j-1, and gamma_j <= 1/sqrt2 iff digits D, D-1 of Y_n differ,
+  i.e. the point (n,D) is the BOTTOM of a run of column n.
+  The walk (n_j,D_j) moves by depth -2 and column +c_j in {0,1,2}:
+  bounded steps, so it cannot jump over a run boundary and (P3) of the
+  lineage note is NOT needed. Inside a lineage r = D - bottom changes by
+  -2 + (drop of the bottom over c_j columns, 1 or 2 per column; never
+  three 2s in a row); from r>=3 the next r>=1; the walk spends at most
+  about (W*beta+2W)/2 = 1.8W steps in a lineage of width W; it leaves
+  only via the right side (next column alternates: every position there
+  is a run bottom) or within 2 of the bottom. So every walk has, per
+  1.8*eps*t+O(1) steps, a "favourable" time from which a specific pattern
+  of <= 4 contents produces a gain. Needed hypothesis (Q): at bulk
+  states (height in [s0, t^(2/3)]) each content 0,1,2 has conditional
+  probability >= c, and the walk is in the bulk on the middle third with
+  probability -> 1. With (Q) and Corollary 6 of the lineage note the
+  number of gains dominates a binomial with ~1/(10 eps) trials, giving
+  S_t(h;L) -> 0 at EVERY t (qualitative).
+  About (Q): with N(k,s) = number of survivor completions from k ones at
+  time s, P(next=1 | s,k) >= (remaining ones)/(remaining length) EXACTLY
+  by the injection "change a one of the completion to a zero" (valid:
+  counts only go up). The reverse (P(next=0) >= c) is the hard half:
+  rho(s,k) = N(k+1,s)/N(k,s) must be bounded ABOVE; injections that
+  change a zero to a one are (run length)-to-one or need the path to
+  stay above beta for a macroscopic time, i.e. (P1)-type information.
+  Exact facts found: from a state of height >= m+1 the next m letters
+  are EXCHANGEABLE; rho(s,k) = rho(s+1,k)(1+rho(s+1,k+1))/(1+rho(s+1,k)).
+  The survivor measure is the Vervaat-type re-rooting of the free bridge
+  at a good rotation index (cycle lemma), so (P1) would follow from a
+  two-sided ballot bound #G_(s,k) <= C(eta+1) binom(s,k)/s; the upper
+  bound is NOT proved (good rotation indices can cluster because
+  a*beta-b can be small; worst case uses the irrationality measure).
+- REFINEMENT OF THE BETTER ROUTE (same day, also unwritten, unrefereed;
+  the pair-swap inequality itself was brute-force checked in scratch for
+  all 648 classes with t<=16, L<=3, h in {1,3,5,7}: holds, and factors
+  are <= 0.690 < 1/sqrt2 wherever the two digits differ):
+  (a) ADAPTIVE pairing: the rule that decides, at time s, whether to pair
+  (s,s+1) or to leave letter s unpaired may depend on the swap-invariant
+  past (contents of earlier pairs, earlier unpaired letters). The product
+  structure survives. An unpaired letter 0 moves the walk one position
+  down in the same column, so from r <= R0 above a run bottom the walk
+  reaches the bottom with probability >= c^R0, then gains with
+  probability >= c. Hence: the walk is either "close" (r <= R0, R0 = 3
+  suffices) or "deep" inside ONE lineage; leaving the deep zone through
+  the bottom passes the close zone (r changes by at most -2), and through
+  the right side lands in the alternating column or the no-four-equal
+  column, where every position of [a_R+1,b] is within 2 of a bottom. No
+  "fourth exit", no (P3). (The referee's fourth exit of the lineage note
+  exists only for the fixed even/odd splitting.) To use r = 3 at a
+  lineage end one wants alternation on [a,b], not only [a+1,b]: true for
+  odd h (|q| < 2^a for a >= 1, and -1/3 alternates from position 0); the
+  note states [a+1,b] only.
+  (b) So every-length decay <= Corollary 6 + (Q'): at bulk states the next
+  letter is 0 with conditional probability >= c, and the walk is in the
+  bulk on the middle third with probability -> 1. P(next=1) >= c is the
+  proved injection bound.
+  (c) EXACT IDENTITY for the hard half: for a state (s,k) of positive
+  height, N(k+1,s)/N(k,s) = E[R], R = length of the initial run of ones
+  of a uniform completion from (s,k). Proof: "change the first zero of a
+  completion from (s,k+1) to a one" maps onto the completions from (s,k)
+  that start with a one, and the fibre of v has exactly R(v) elements
+  (u_i = 1^i 0 1^(R-1-i) rest, all valid). In the free model both sides
+  are a/(z+1). Consequently P(next=0 | s,k) = 1/(1+E_(s+1,k)[R]) and
+  E[R] = sum_r prod_(i<r) P(next=1 | s+1+i, k+i): the bound at (s,k)
+  follows from the same bound at the LATER, HIGHER states on the
+  diagonal. A backward induction from the end fails naively because near
+  time t the local laws degenerate. Other attempts that gave only
+  trivial identities: pair-counting with exchangeability, early-window
+  surgery. A two-sided ballot bound for slope log2(3)-1 (Takacs-type,
+  irrational slope) or the local limit theorems for conditioned walks
+  would give it; neither is done.
+- KEY NEW TOOL (found 2026-12-01, scratch-verified, NOT yet in a note):
+  TWO-SIDED BALLOT BOUNDS FOR SURVIVOR CLASSES. For 1 <= j < s with
+  3^j > 2^s, beta = log2 3, eta = j*beta - s and
+  m = floor(eta/(beta-1)) + 1 (the largest m with 3^(j+1-m) > 2^(s+1-m)):
+      m * C(s,j) / s  <=  #G_(s,j)  <=  m * C(s,j) / (j+1).
+  So the proportion of words with j ones that are survivors lies between
+  m/s and m/(j+1): pinned within the factor s/(j+1) < beta. (For j = s
+  the class has one word.)
+  Proof (cycle lemma, both directions). For a word v with j ones let
+  S_i be its heights, extended periodically (S_(i+s) = S_i + eta). An
+  index g is good iff S_i > S_g for all i > g iff the rotation starting
+  after g is a survivor. Good indices have strictly increasing heights,
+  rising by exactly eta over a period. From a good g the next step is up.
+  If g+1 is good the gap is exactly beta-1; otherwise the next good index
+  is the last future minimum after g+1, with gap < beta-1. So (i) every
+  gap is <= beta-1, hence every word has >= eta/(beta-1) good rotations
+  (LOWER bound, summing over words: s*#G_(s,j) >= m*C(s,j)); (ii) a good
+  index entered by an up-step makes its predecessor good with gap exactly
+  beta-1, so each word has <= eta/(beta-1) good rotations that END in a
+  one, hence #{survivors of class (s,j) ending in 1} <= C(s,j) eta /
+  ((beta-1) s); and survivors of class (s+1,j+1) ending in 1 are exactly
+  G_(s,j) followed by a one (UPPER bound).
+  Scratch checks (Python, not in repo): both inequalities for all 2,620
+  classes with j < s <= 120 (equality is frequent); the per-word
+  statements (i), (ii) for all 6,332 words with s <= 14.
+  The same argument works for any up-step u and down-step d (gaps <= u),
+  in particular for the time-reversed walk (up 1, down beta-1).
+- EXACT MARTINGALE IDENTITY (scratch-verified at every state for
+  t = 20, 40, 60, 90): with N(k,s) = number of survivor completions from
+  k ones at time s to the class endpoint, rho(s,k) = N(k+1,s)/N(k,s)
+  satisfies rho(s,k) = P(0)rho(s+1,k) + P(1)rho(s+1,k+1) when both
+  letters are possible and rho(s,k) = 1 + rho(s+1,k+1) when a zero is
+  impossible, and rho = 0 at the end. Hence
+      N(k+1,s)/N(k,s) = E[number of forced-one steps in a uniform
+      completion from (s,k)]
+  (barrier contacts plus the final run of ones). Observed max about 5.
+  And P(next=0 | s,k) = 1/(1+rho(s+1,k)).
+- PLAN FOR THE PROBABILISTIC HALF, now apparently elementary: with the
+  ballot bounds (for the walk and its reversal) the counts of paths with
+  one endpoint near the barrier are known up to constants; then
+  E[barrier contacts from a bulk state] <= C sum_i P_hyp(i) * n/(x_i y_i)
+  with P_hyp a hypergeometric point probability <= 1/sqrt(1+variance)
+  (log-concave), giving sum_i (n/(x_i y_i))^(3/2) = O(1): this is (Q').
+  The same computation gives (P1): P(height <= s0 somewhere in the middle
+  third) <= C(s0,eta)/sqrt(t), which matches the recorded walk data
+  (0.727, 0.535, 0.404, 0.329 times sqrt(t) is about 5.7 at t = 60, 120,
+  200, 300). Class masses decay geometrically with absolute constants,
+  so finitely many classes (eta = O(1)) carry all but delta of G_t and
+  the log t window J is not needed. With the pair-swap inequality
+  (adaptive pairing), Lemma 3 and Corollary 6 of the lineage note this
+  should give S_t(h;L) -> 0 at EVERY length (ineffective). NOT WRITTEN.
+- COMPLETE PROOF PLAN FOR DECAY AT EVERY LENGTH (2026-12-01; simplified;
+  NOT yet written as a note; write docs/SURVIVOR-DECAY-EVERY-LENGTH.md):
+  Claim: for odd h and L >= 1, |F_(t,k)(h;L)|/#G_(t,k) -> 0 uniformly over
+  the classes k = kmin(t)+r, r <= R (which carry all but delta(R) of G_t by
+  Corollary 3 of the ballot note), hence E_t(h;L) -> 0, S_t(h;L) -> 0 and
+  M(t,L)/P(t,L) -> 1 for fixed L. Ineffective (subspace theorem).
+  (1) GENERAL BALLOT BOUNDS: for up-step u, down-step d, u/d irrational,
+  A ups, B >= 1 downs, theta = A u - B d > 0: the number W(A,B) of words
+  with all prefixes of positive height satisfies
+  ceil(theta/u) C(A+B,A)/(A+B) <= W <= ceil(theta/u) C(A+B,A)/(A+1).
+  Same proof as Theorem 1 of the ballot note. Forward walk: u = beta-1,
+  d = 1. REVERSED walk: u = 1, d = beta-1 (ups are the zeros).
+  (2) COMPLETIONS N(s,k) from height H to the class end height eta (n =
+  t-s letters, a ones, z zeros): reversed paths from eta to H staying
+  positive. Lower: N >= (floor(H-eta)+1) C(n,a)/n (reversed survivors
+  shifted up by eta). Upper: prepend q = ceil(eta) reversed up-steps:
+  N <= (floor(q+H-eta)+1) C(n+q,a)/(z+q+1). So N is known up to C_R(H+1)
+  factors, and rho(s,k) = N(s,k+1)/N(s,k) <= C_R when H >= 2 eta+1 and
+  z >= c n. Hence P(next=0 | s,k) = 1/(1+rho(s+1,k)) >= c0(R) at bulk
+  states; P(next=1) >= a/n by the injection "turn a one into a zero".
+  No martingale needed (the martingale identity is true but unnecessary).
+  (3) BULK: mu(state (s,k)) = #G_(s,k) N(s,k)/#G_(t,K) <= C_R (H+2)^2
+  P_hyp(k) t/(s n); P_hyp <= C sqrt(t/(s n)) near the mean (Robbins'
+  Stirling bounds); so mu(height < H0 at some middle-third time) <=
+  C_R H0^3 / sqrt(t). Upper side (height > n/2): Hoeffding for the
+  hypergeometric law.
+  (4) PAIRING: exact inequality |F|/#G <= E prod gamma over free
+  swappable pairs, for ANY rule that decides "single letter" or "pair"
+  from the symbols revealed so far (letters of singles, unordered
+  contents of pairs). Given the symbols the future is uniform over
+  completions. A pair at time p with content 1 and height > 1 gains
+  (gamma <= 1/sqrt2) iff the point (n,D) = (k_p+1, t+L-p-1) is the bottom
+  of a run of Y_n. RULE: pair iff the current point is a run bottom,
+  else reveal one letter. Then with r = D - bottom: r = 1 and letter 0
+  -> bottom; r >= 2: letter 0 -> r-1 same run; letter 1 -> successor run
+  with r' >= r, or (lineage ends) the next column alternates on [a,b]
+  so the new point is a bottom. This needs alternation on the FULL range
+  [a,b] (true for odd h: |q| < 2^a for a >= 1; the lineage note states
+  [a+1,b] only; prove and check it). So a deep stretch (r >= 2) stays in
+  one lineage and ends at a close time (r <= 1); depth drops by one per
+  step, so it has at most (run length)+1 <= eps t steps by Theorem 5 of
+  the lineage note (the points lie in the corridor region).
+  (5) Trials at close times (spaced by 3 steps) succeed with conditional
+  probability >= c0*c1 in the bulk; at least about 1/(21 eps) trials in
+  the middle third; binomial domination; conclude.
+  Verifier ideas: reversed ballot bounds (exact, classes and words);
+  completion sandwich (exact) at t <= 300; the product structure of
+  profiles as an exact identity in Z/2^(t+L); the gain criterion in exact
+  integers; the deep/close transition table on a digit grid; alternation
+  on [a,b]; minima of P(0|state) and P(content 1|state) over bulk states.
+- Cheap corollary not yet written: Theorem 1 holds on windows
+  [T,T+W) with W >= (log T)^(1/gamma+delta), using l = log2(W+J)+2
+  (needs W+J+1 <= T). Numerically vacuous until about W = 2^43 at
+  T = 2^1000 (scratch evaluation), so it was not added.
+- SOURCE AUDIT DONE: the C1, C2, C3, W1 findings on
+  docs/NATURAL-DENSITY-ALMOST-BOUNDED.md (2026-11-21 Claude block, "NEXT
+  SOURCE AUDIT") are already applied in the committed note (grep
+  2026-11-30: Tao's (6.2) at line 117, "Tao's Lemma 2.2(i)" at 154,
+  "Vaaler's Theorem 20" at 199, a Wu-Wang two-sided logarithm bound; the
+  unsupported "mu<=5.2" sentence is gone). Do not redo it.
 
 2026-11-27 CLAUDE LANE, SECOND MILESTONE (Fable 5.2, same goal):
 SURVIVOR COLLISION CRITERION AND THE FAMILY OF ADDITIVE CONSTANTS.

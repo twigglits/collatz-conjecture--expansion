@@ -1,0 +1,812 @@
+{
+  "alternation": {
+    "columns": [
+      "h",
+      "runs_with_3_not_dividing_q"
+    ],
+    "columns_n_up_to": 512,
+    "digits": 1024,
+    "rows": [
+      [
+        1,
+        175221
+      ],
+      [
+        3,
+        174885
+      ],
+      [
+        5,
+        174962
+      ],
+      [
+        7,
+        175089
+      ],
+      [
+        9,
+        174542
+      ],
+      [
+        11,
+        175460
+      ],
+      [
+        13,
+        175087
+      ],
+      [
+        15,
+        174628
+      ],
+      [
+        17,
+        175125
+      ],
+      [
+        19,
+        175183
+      ],
+      [
+        21,
+        174744
+      ],
+      [
+        23,
+        174911
+      ],
+      [
+        25,
+        174887
+      ],
+      [
+        27,
+        174208
+      ],
+      [
+        29,
+        175012
+      ],
+      [
+        31,
+        175087
+      ]
+    ]
+  },
+  "classes": [
+    {
+      "K": 38,
+      "class_size": "290838337577435",
+      "least_probability_of_a_one_there_ppm": 329103,
+      "least_probability_of_a_zero_at_those_states_ppm": 258884,
+      "least_probability_of_a_zero_there_ppm": 258884,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 948477,
+      "q": 1,
+      "r0": 0,
+      "states_of_lemma_7_part_2": 1050,
+      "states_with_a_at_least_1": 1134,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 495,
+      "states_with_the_lower_bound": 1124,
+      "t": 60
+    },
+    {
+      "K": 39,
+      "class_size": "599110974876650",
+      "least_probability_of_a_one_there_ppm": 340254,
+      "least_probability_of_a_zero_at_those_states_ppm": 325080,
+      "least_probability_of_a_zero_there_ppm": 325080,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 992414,
+      "q": 2,
+      "r0": 1,
+      "states_of_lemma_7_part_2": 1050,
+      "states_with_a_at_least_1": 1194,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 441,
+      "states_with_the_lower_bound": 1124,
+      "t": 60
+    },
+    {
+      "K": 40,
+      "class_size": "540399864764273",
+      "least_probability_of_a_one_there_ppm": 356091,
+      "least_probability_of_a_zero_at_those_states_ppm": 361081,
+      "least_probability_of_a_zero_there_ppm": 361081,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 999727,
+      "q": 4,
+      "r0": 2,
+      "states_of_lemma_7_part_2": 1050,
+      "states_with_a_at_least_1": 1251,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 389,
+      "states_with_the_lower_bound": 1124,
+      "t": 60
+    },
+    {
+      "K": 41,
+      "class_size": "374561807738108",
+      "least_probability_of_a_one_there_ppm": 372892,
+      "least_probability_of_a_zero_at_those_states_ppm": 380203,
+      "least_probability_of_a_zero_there_ppm": 380203,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 1000000,
+      "q": 5,
+      "r0": 3,
+      "states_of_lemma_7_part_2": 1050,
+      "states_with_a_at_least_1": 1306,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 341,
+      "states_with_the_lower_bound": 1124,
+      "t": 60
+    },
+    {
+      "K": 76,
+      "class_size": "15537359898820273235593329305889",
+      "least_probability_of_a_one_there_ppm": 322164,
+      "least_probability_of_a_zero_at_those_states_ppm": 259360,
+      "least_probability_of_a_zero_there_ppm": 259360,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 839042,
+      "q": 1,
+      "r0": 0,
+      "states_of_lemma_7_part_2": 4370,
+      "states_with_a_at_least_1": 4556,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 2106,
+      "states_with_the_lower_bound": 4520,
+      "t": 120
+    },
+    {
+      "K": 77,
+      "class_size": "31950302647126472304445948889199",
+      "least_probability_of_a_one_there_ppm": 327775,
+      "least_probability_of_a_zero_at_those_states_ppm": 309603,
+      "least_probability_of_a_zero_there_ppm": 309603,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 935974,
+      "q": 3,
+      "r0": 1,
+      "states_of_lemma_7_part_2": 4370,
+      "states_with_a_at_least_1": 4676,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 1992,
+      "states_with_the_lower_bound": 4520,
+      "t": 120
+    },
+    {
+      "K": 78,
+      "class_size": "29390715092084328346684521868225",
+      "least_probability_of_a_one_there_ppm": 336184,
+      "least_probability_of_a_zero_at_those_states_ppm": 337693,
+      "least_probability_of_a_zero_there_ppm": 337693,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 976047,
+      "q": 4,
+      "r0": 2,
+      "states_of_lemma_7_part_2": 4370,
+      "states_with_a_at_least_1": 4793,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 1881,
+      "states_with_the_lower_bound": 4520,
+      "t": 120
+    },
+    {
+      "K": 79,
+      "class_size": "21839350577601386733336306518128",
+      "least_probability_of_a_one_there_ppm": 344542,
+      "least_probability_of_a_zero_at_those_states_ppm": 355687,
+      "least_probability_of_a_zero_there_ppm": 355687,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 991387,
+      "q": 6,
+      "r0": 3,
+      "states_of_lemma_7_part_2": 4370,
+      "states_with_a_at_least_1": 4907,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 1774,
+      "states_with_the_lower_bound": 4520,
+      "t": 120
+    },
+    {
+      "K": 127,
+      "class_size": "1006961750429431450023977102603465018708896682536143619",
+      "least_probability_of_a_one_there_ppm": 320551,
+      "least_probability_of_a_zero_at_those_states_ppm": 280568,
+      "least_probability_of_a_zero_there_ppm": 280568,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 784162,
+      "q": 2,
+      "r0": 0,
+      "states_of_lemma_7_part_2": 12330,
+      "states_with_a_at_least_1": 12746,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 5931,
+      "states_with_the_lower_bound": 12581,
+      "t": 200
+    },
+    {
+      "K": 128,
+      "class_size": "1135411026218870237282763245128170188586148309174518864",
+      "least_probability_of_a_one_there_ppm": 324976,
+      "least_probability_of_a_zero_at_those_states_ppm": 315038,
+      "least_probability_of_a_zero_there_ppm": 315038,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 885343,
+      "q": 3,
+      "r0": 1,
+      "states_of_lemma_7_part_2": 12330,
+      "states_with_a_at_least_1": 12944,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 5739,
+      "states_with_the_lower_bound": 12581,
+      "t": 200
+    },
+    {
+      "K": 129,
+      "class_size": "954738119971547860480405510561640383760480047549685744",
+      "least_probability_of_a_one_there_ppm": 329956,
+      "least_probability_of_a_zero_at_those_states_ppm": 335244,
+      "least_probability_of_a_zero_there_ppm": 335244,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 941770,
+      "q": 5,
+      "r0": 2,
+      "states_of_lemma_7_part_2": 12330,
+      "states_with_a_at_least_1": 13140,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 5549,
+      "states_with_the_lower_bound": 12581,
+      "t": 200
+    },
+    {
+      "K": 130,
+      "class_size": "692555983198466248028225813686719773540714485657876597",
+      "least_probability_of_a_one_there_ppm": 335000,
+      "least_probability_of_a_zero_at_those_states_ppm": 348668,
+      "least_probability_of_a_zero_there_ppm": 348668,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 971034,
+      "q": 7,
+      "r0": 3,
+      "states_of_lemma_7_part_2": 12330,
+      "states_with_a_at_least_1": 13333,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 5363,
+      "states_with_the_lower_bound": 12581,
+      "t": 200
+    },
+    {
+      "K": 190,
+      "class_size": "19064889717968138515898207322614733115742668069827455413899424225044751955157148504",
+      "least_probability_of_a_one_there_ppm": 318797,
+      "least_probability_of_a_zero_at_those_states_ppm": 272784,
+      "least_probability_of_a_zero_there_ppm": 272784,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 662716,
+      "q": 2,
+      "r0": 0,
+      "states_of_lemma_7_part_2": 27959,
+      "states_with_a_at_least_1": 28554,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 13653,
+      "states_with_the_lower_bound": 28336,
+      "t": 300
+    },
+    {
+      "K": 191,
+      "class_size": "24984188184573926961190344559339523826238768983255941116282718153994203967307128286",
+      "least_probability_of_a_one_there_ppm": 321631,
+      "least_probability_of_a_zero_at_those_states_ppm": 307094,
+      "least_probability_of_a_zero_there_ppm": 307094,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 785402,
+      "q": 3,
+      "r0": 1,
+      "states_of_lemma_7_part_2": 27959,
+      "states_with_a_at_least_1": 28853,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 13360,
+      "states_with_the_lower_bound": 28336,
+      "t": 300
+    },
+    {
+      "K": 192,
+      "class_size": "21607197320450522810014450672743546343150303529763621447285254650749944855778301244",
+      "least_probability_of_a_one_there_ppm": 325094,
+      "least_probability_of_a_zero_at_those_states_ppm": 327135,
+      "least_probability_of_a_zero_there_ppm": 327135,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 868577,
+      "q": 5,
+      "r0": 2,
+      "states_of_lemma_7_part_2": 27959,
+      "states_with_a_at_least_1": 29149,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 13070,
+      "states_with_the_lower_bound": 28336,
+      "t": 300
+    },
+    {
+      "K": 193,
+      "class_size": "16212968785118582509980346202235996073379960667423917206101773550249437486251441878",
+      "least_probability_of_a_one_there_ppm": 328622,
+      "least_probability_of_a_zero_at_those_states_ppm": 340235,
+      "least_probability_of_a_zero_there_ppm": 340235,
+      "probability_of_leaving_the_bulk_in_the_middle_ppm": 921303,
+      "q": 6,
+      "r0": 3,
+      "states_of_lemma_7_part_2": 27959,
+      "states_with_a_at_least_1": 29442,
+      "states_with_height_between_eta_plus_2_and_half_the_remaining_length": 12784,
+      "states_with_the_lower_bound": 28336,
+      "t": 300
+    }
+  ],
+  "pairing_bound": {
+    "columns": [
+      "t",
+      "k",
+      "h",
+      "L",
+      "bits_of_class_size",
+      "certified_x_with_ratio_at_most_2^(-x)",
+      "states_with_a_gain"
+    ],
+    "rows": [
+      [
+        50,
+        32,
+        1,
+        1,
+        40,
+        2,
+        374
+      ],
+      [
+        50,
+        32,
+        3,
+        1,
+        40,
+        3,
+        369
+      ],
+      [
+        50,
+        32,
+        5,
+        1,
+        40,
+        3,
+        383
+      ],
+      [
+        100,
+        64,
+        1,
+        1,
+        86,
+        6,
+        1559
+      ],
+      [
+        100,
+        64,
+        3,
+        1,
+        86,
+        6,
+        1573
+      ],
+      [
+        100,
+        64,
+        5,
+        1,
+        86,
+        6,
+        1582
+      ],
+      [
+        200,
+        127,
+        1,
+        1,
+        180,
+        13,
+        6315
+      ],
+      [
+        200,
+        127,
+        3,
+        1,
+        180,
+        13,
+        6308
+      ],
+      [
+        200,
+        127,
+        5,
+        1,
+        180,
+        13,
+        6305
+      ],
+      [
+        400,
+        253,
+        1,
+        1,
+        368,
+        27,
+        25146
+      ],
+      [
+        400,
+        253,
+        3,
+        1,
+        368,
+        27,
+        25132
+      ],
+      [
+        400,
+        253,
+        5,
+        1,
+        368,
+        27,
+        25159
+      ],
+      [
+        800,
+        505,
+        1,
+        1,
+        746,
+        55,
+        100940
+      ],
+      [
+        800,
+        505,
+        3,
+        1,
+        746,
+        55,
+        100949
+      ],
+      [
+        800,
+        505,
+        5,
+        1,
+        746,
+        55,
+        100723
+      ]
+    ]
+  },
+  "reversed_walk": {
+    "classes": {
+      "classes_checked": 113456,
+      "classes_with_A_plus_B_up_to": 600,
+      "equalities_lower": 609,
+      "equalities_upper": 1196
+    },
+    "words": {
+      "columns": [
+        "length",
+        "words_with_positive_total_height"
+      ],
+      "rows": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          6,
+          41
+        ],
+        [
+          7,
+          98
+        ],
+        [
+          8,
+          218
+        ],
+        [
+          9,
+          381
+        ],
+        [
+          10,
+          847
+        ],
+        [
+          11,
+          1485
+        ],
+        [
+          12,
+          3301
+        ],
+        [
+          13,
+          7098
+        ],
+        [
+          14,
+          12910
+        ],
+        [
+          15,
+          27823
+        ],
+        [
+          16,
+          58650
+        ],
+        [
+          17,
+          109293
+        ],
+        [
+          18,
+          230963
+        ],
+        [
+          19,
+          430103
+        ],
+        [
+          20,
+          910595
+        ]
+      ]
+    }
+  },
+  "scans": {
+    "columns": [
+      "t",
+      "h",
+      "L",
+      "survivors",
+      "profiles",
+      "free_swappable_pairs",
+      "longest_deep_stretch",
+      "transitions_checked"
+    ],
+    "rows": [
+      [
+        14,
+        1,
+        1,
+        734,
+        255,
+        1354,
+        2,
+        2264
+      ],
+      [
+        14,
+        1,
+        2,
+        734,
+        248,
+        1350,
+        1,
+        1598
+      ],
+      [
+        14,
+        3,
+        1,
+        734,
+        299,
+        1184,
+        2,
+        2856
+      ],
+      [
+        14,
+        3,
+        2,
+        734,
+        274,
+        1252,
+        3,
+        2864
+      ],
+      [
+        14,
+        5,
+        1,
+        734,
+        302,
+        1312,
+        6,
+        2570
+      ],
+      [
+        14,
+        5,
+        2,
+        734,
+        397,
+        818,
+        6,
+        3694
+      ],
+      [
+        14,
+        7,
+        1,
+        734,
+        299,
+        1124,
+        3,
+        2376
+      ],
+      [
+        14,
+        7,
+        2,
+        734,
+        260,
+        1358,
+        2,
+        2414
+      ],
+      [
+        18,
+        1,
+        1,
+        7495,
+        1980,
+        17568,
+        3,
+        35554
+      ],
+      [
+        18,
+        1,
+        2,
+        7495,
+        1748,
+        18680,
+        3,
+        32292
+      ],
+      [
+        18,
+        3,
+        1,
+        7495,
+        2810,
+        12684,
+        3,
+        50215
+      ],
+      [
+        18,
+        3,
+        2,
+        7495,
+        2349,
+        15258,
+        3,
+        45910
+      ],
+      [
+        18,
+        5,
+        1,
+        7495,
+        2205,
+        15544,
+        7,
+        49680
+      ],
+      [
+        18,
+        5,
+        2,
+        7495,
+        2373,
+        15110,
+        6,
+        48322
+      ],
+      [
+        18,
+        7,
+        1,
+        7495,
+        1786,
+        18686,
+        5,
+        28151
+      ],
+      [
+        18,
+        7,
+        2,
+        7495,
+        1855,
+        18214,
+        4,
+        30120
+      ],
+      [
+        22,
+        1,
+        1,
+        93222,
+        19902,
+        252042,
+        3,
+        644042
+      ],
+      [
+        22,
+        1,
+        2,
+        93222,
+        25421,
+        213380,
+        3,
+        767566
+      ],
+      [
+        22,
+        3,
+        1,
+        93222,
+        18283,
+        279896,
+        3,
+        539808
+      ],
+      [
+        22,
+        3,
+        2,
+        93222,
+        21767,
+        240092,
+        3,
+        674666
+      ],
+      [
+        22,
+        5,
+        1,
+        93222,
+        25474,
+        218552,
+        4,
+        784776
+      ],
+      [
+        22,
+        5,
+        2,
+        93222,
+        20285,
+        255738,
+        6,
+        748416
+      ],
+      [
+        22,
+        7,
+        1,
+        93222,
+        14436,
+        302754,
+        5,
+        400484
+      ],
+      [
+        22,
+        7,
+        2,
+        93222,
+        12541,
+        324002,
+        4,
+        358348
+      ]
+    ]
+  }
+}

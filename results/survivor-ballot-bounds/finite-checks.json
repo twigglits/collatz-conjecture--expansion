@@ -1,0 +1,192 @@
+{
+  "classes": {
+    "classes_checked": 737511,
+    "corollary_4_checked_for_s_from_2_to": 2000,
+    "equalities_in_the_lower_bound": 2003,
+    "equalities_in_the_lower_bound_with_j_below_s_minus_1": 5,
+    "equalities_in_the_upper_bound": 5985,
+    "equalities_in_the_upper_bound_with_j_below_s_minus_1": 3987,
+    "largest_ratio_of_consecutive_classes_ppm_by_r_for_s_from_64": [
+      2346053,
+      1091497,
+      848497,
+      763951,
+      718238,
+      689622,
+      669990,
+      655513,
+      644297,
+      635301,
+      627834,
+      621482
+    ],
+    "largest_s_G_over_m_C_ppm_rounded_down": 1481205,
+    "lengths_up_to": 2000,
+    "s_times_G_s_over_C(s,kmin)_parts_per_thousand": {
+      "columns": [
+        "s",
+        "kmin",
+        "bits_of_G_s",
+        "ratio_ppt_rounded_down"
+      ],
+      "max_over_s_from_8": 21020,
+      "min_over_s_from_8": 4071,
+      "rows": [
+        [
+          50,
+          32,
+          42,
+          10342
+        ],
+        [
+          100,
+          64,
+          88,
+          15302
+        ],
+        [
+          200,
+          127,
+          182,
+          16795
+        ],
+        [
+          500,
+          316,
+          465,
+          16341
+        ],
+        [
+          1000,
+          631,
+          939,
+          13386
+        ],
+        [
+          2000,
+          1262,
+          1887,
+          14248
+        ]
+      ]
+    }
+  },
+  "words": {
+    "columns": [
+      "s",
+      "words_with_3^j_above_2^s",
+      "survivors"
+    ],
+    "lengths": [
+      2,
+      22
+    ],
+    "rows": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        5,
+        6,
+        4
+      ],
+      [
+        6,
+        22,
+        8
+      ],
+      [
+        7,
+        29,
+        13
+      ],
+      [
+        8,
+        37,
+        19
+      ],
+      [
+        9,
+        130,
+        38
+      ],
+      [
+        10,
+        176,
+        64
+      ],
+      [
+        11,
+        562,
+        128
+      ],
+      [
+        12,
+        794,
+        226
+      ],
+      [
+        13,
+        1093,
+        367
+      ],
+      [
+        14,
+        3473,
+        734
+      ],
+      [
+        15,
+        4944,
+        1295
+      ],
+      [
+        16,
+        6885,
+        2114
+      ],
+      [
+        17,
+        21778,
+        4228
+      ],
+      [
+        18,
+        31180,
+        7495
+      ],
+      [
+        19,
+        94184,
+        14990
+      ],
+      [
+        20,
+        137980,
+        27328
+      ],
+      [
+        21,
+        198440,
+        46611
+      ],
+      [
+        22,
+        600370,
+        93222
+      ]
+    ]
+  }
+}

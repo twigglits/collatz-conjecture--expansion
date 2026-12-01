@@ -3871,6 +3871,131 @@ The evidence stops at length 36, and even the hypothesis would only lower
 an exponent. No individual orbit is controlled, and the argument does not
 separate `3x+1` from `3x-1`.
 
+The beyond-horizon count `M(t,L)` now has
+[a theorem for almost every length](docs/SURVIVOR-COUNT-MOST-LENGTHS.md).
+The averaging argument of the continuation note works class by class: on
+average over `T<=t<2T`, the Fourier coefficients of the continuation of
+single survivor classes are at most `T^(-gamma+o(1))*2^L` in mean square,
+with `gamma=0.94995...`. Smoothing the admissible blocks at the scale of
+`r` more binary digits costs only the starts that lie within `2^(t-r-1)`
+of an end of `[0,2^t)`, and those are determined by a shorter survivor
+prefix, so they number at most `2#G_t/#G_(r+1)`. With these two facts the
+relative deviation of `M(t,L)` from the density prediction `#G_(t+L)/2^L`
+has mean square over the window at most an explicit expression. Hence for
+every `c<0.4517` all lengths outside a set with `O(X^(1-kappa))` elements
+below `X` satisfy `M(t,L)=(1+O(t^-kappa))#G_(t+L)/2^L` for every
+`1<=L<=c log2 t`. For those lengths this is a lower bound of the true
+order, `M(t,L)>=(1-o(1))#G_t#G_L/2^L`, where the residue sieve gives only
+the upper bound `#G_t`. The constant `0.4517` is where the smoothing cost,
+`2^(L+r)` frequencies, balances the boundary loss.
+
+A native Rust verifier computes `M(t,L)` exactly for `16<=t<=36` and
+`L<=8` by following every survivor; in all 168 cases the deviation from
+the prediction is less than `0.85` times its square root. It checks the
+deterministic steps of the proof in exact arithmetic at twelve small
+cases, and evaluates the bound of the theorem exactly: for `L=1` and
+`T=2^j` it is above one for `j<=42` and below one for every `43<=j<=400`.
+An independent model referee re-derived the proofs, together with the
+lemmas of the continuation note that they use, checked them by brute force
+at small sizes, and found no error or gap; its minor findings are fixed.
+Nothing is proved for an individual length, the depth is logarithmic while
+the collision criterion needs a depth proportional to `t`, the exponent of
+the survivor count is not improved, and the statements hold verbatim for
+`3x-1`. They count exponentially many starts and cannot see a cycle or a
+divergent trajectory.
+
+Decay at every length, not just on average, needs control of long digit
+runs of `h*3^(-n)` along the survivor corridor, and
+[that half is now written](docs/DIGIT-RUN-LINEAGES.md), qualitatively. A
+run `[a,b]` of `h*3^(-n)` is the congruence `3^n q = h mod 2^(b+1)` with
+`|q|<=2^a`. It continues into the next column, with the same top and the
+number `q/3`, exactly while `3 | q`; the chains of runs obtained this way
+are the triangles of the continuation note. After a chain ends, the next
+column alternates and the one after has no four equal consecutive digits.
+The elementary bound allows a run of length about `n log2 3` in every
+column, enough to silence a fixed proportion of the corridor. The p-adic
+subspace theorem, applied to the vector `(3^n q, 3^n q-h)` with the places
+`infinity, 2, 3`, shows that for every `epsilon>0` only finitely many runs
+are longer than `epsilon(n log2 3 + a)` plus a constant, so for all large
+`t` no single chain spans more than `epsilon*t` columns of the corridor.
+The bound is ineffective. A second elementary fact, that runs of different
+chains overlap in depth by at most `log2 3` times their column distance,
+holds but is not needed.
+
+A native Rust verifier checks the elementary lemmas for every run of
+`h*3^(-n)` with `h` odd and at most 31, `n<=512` and 1024 digits: 4,194,657
+runs, 2,799,031 chains and 145,396,995 overlapping pairs from different
+chains. Chain lengths are geometric with ratio one third, and the longest
+runs have about twenty digits, as for random digits. The other half is
+probabilistic and open: the survivor walk must stay away from the barrier,
+have two-step gaps with local probabilities bounded below and geometric
+tails at typical states, and not linger near the bottom of a chain, and an
+argument must combine these into a gain at each chain end with probability
+bounded below. Exact path counts at lengths 60 to 300 are consistent with
+the first two properties and show how slowly they set in: at length 300
+the walk still comes within two positions of the barrier, somewhere in the
+middle third, with probability one third. With all of that the
+coefficients would tend to zero at every length, without a rate. The
+barrier is an irrational line, so the classical reflection and ballot
+arguments do not apply directly. No individual orbit is controlled.
+
+The counting obstacle has since been removed:
+[a two-sided ballot theorem](docs/SURVIVOR-BALLOT-BOUNDS.md) holds for the
+irrational barrier. For a word with `j` ones and total height
+`eta = j log2 3 - s > 0`, call a rotation good if it is a survivor. The
+heights at the good rotation points increase, by `eta` over one period,
+in steps of at most `log2 3 - 1`, and of exactly that size when the two
+points are joined by a one. So every word has at least
+`eta/(log2 3 - 1)` good rotations and at most that many good rotations
+that end in a one, and counting survivors of length `s+1` that end in a
+one gives `m C(s,j)/s <= #G_(s,j) <= m C(s,j)/(j+1)` with
+`m = floor(eta/(log2 3 - 1)) + 1`. The two sides differ by less than the
+factor `log2 3`; the earlier bounds differed by a factor of order `s`.
+Class sizes therefore decay geometrically above any class with absolute
+constants, and the survivor count is `C(s,kmin)/s` up to a factor below
+97. A native Rust verifier checks the theorem for all 737,511 classes up
+to length 2000 and the statements about rotations for every word up to
+length 22, and an independent model referee found no error. This is
+counting; it controls no orbit.
+
+With those counts the probabilistic half closes, and
+[the survivor coefficients tend to zero at every length](docs/SURVIVOR-DECAY-EVERY-LENGTH.md).
+The splitting is new: scan a word from the left, and at each position
+either reveal one letter or form a pair with the next one and reveal only
+how many ones it has, the choice depending on what has been revealed so
+far. A pair `01` or `10` can be written either way without affecting any
+survival condition except the one between its two letters, so given
+everything revealed the orders of these pairs are independent and the
+rest of the word is a uniform survivor completion. The two orders put the
+same one at two adjacent depths, and their phases cancel by a factor
+`2^(-1/2)` exactly when the walk's point is the bottom of a digit run of
+`h*3^(-n)`. The rule "pair at run bottoms, otherwise reveal one letter"
+moves the point one position at a time, so from one above a bottom a zero
+lands on it, and from deeper inside a run the walk stays in the same chain
+of runs or lands on a bottom, because after a chain ends the next column
+alternates. A stretch inside one chain lasts at most the length of a run,
+which the lineage note bounds by `epsilon*t`. The ballot bounds, applied
+also to paths read from their end, give the number of survivor
+completions from any state up to constants; hence a zero and a one each
+have conditional probability bounded below away from the barrier, and
+the walk is near the barrier somewhere in the middle third with
+probability of order `1/sqrt(t)`. So the number of gains dominates a
+binomial variable with about `1/(4 epsilon)` trials, and the coefficients
+of the main classes are `o(#G_(t,k))`. Smoothing as before then gives
+`M(t,L) ~ #G_(t+L)/2^L` at every length, for each fixed `L`.
+
+The theorem is ineffective, because the bound on digit runs comes from
+the subspace theorem; there is no rate and no explicit threshold, and at
+length 300 the walk still leaves the bulk in the middle range with
+probability about two thirds. A native Rust verifier checks every
+counting step on finite ranges and, from the pairing inequality alone,
+certifies `|F_(t,k)(h;1)| <= 2^(-55) #G_(t,k)` at `t=800` for the lowest
+class and `h=1,3,5`. An independent model referee checked every step,
+verified the pairing inequality from the definition by brute force, and
+found no error and no substantive gap. The depth is fixed, not proportional to `t`, so the
+exponent of the survivor count is unchanged; the statements hold verbatim
+for `3x-1`; and no individual orbit is controlled.
+
 ## Reproduction
 
 ```sh
@@ -4040,6 +4165,10 @@ python3 verify_record_residue_response.py --threads 16
 cargo run --release --locked --bin verify-record-residue-second-order
 cargo run --release --locked --bin verify-survivor-binary-continuation
 cargo run --release --locked --bin verify-survivor-collision-criterion
+cargo run --release --locked --bin verify-survivor-count-most-lengths
+cargo run --release --locked --bin verify-digit-run-lineages
+cargo run --release --locked --bin verify-survivor-ballot-bounds
+cargo run --release --locked --bin verify-survivor-decay-every-length
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
 # dependency objects from the preceding verification record.
 # The subset decoder imports the exact mask-arithmetic module:

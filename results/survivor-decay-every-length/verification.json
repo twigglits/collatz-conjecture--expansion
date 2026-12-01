@@ -1,0 +1,177 @@
+{
+  "certified_finite_claims": [
+    "Theorem 5 for the reversed walk: both bounds for every class with A + B <= REV_MAX, and the counts of good rotations for every word up to the listed length",
+    "Lemma 6 at every state with at least one remaining one, and Lemma 7 (part 1 at every such state; part 2 at every state of height at least eta + 2, with eta replaced by its ceiling in the constant) for the listed classes; the recorded least probabilities, taken over the states of height between eta + 2 and half the remaining length; the exact probability of leaving the bulk in the middle range",
+    "For every survivor of the listed lengths, frequencies and depths, scanned with the rule of Section 4: 2^f words per profile, the congruence for X_w under swaps, the inequality of Lemma 4 at every free swappable pair, the transitions of Lemmas 10 and 11 including that a deep position after a deep position lies in the same run or its successor, and that a deep stretch is at most as long as its last run",
+    "Lemma 9 for every run with 3 not dividing q on the digit grid",
+    "The listed upper bounds 2^(-x) for |F_(t,k)(h;1)| / #G_(t,k), k = kmin(t), obtained from Proposition 3 with the rule of Section 4 by fixed-point arithmetic rounded upwards"
+  ],
+  "commands": [
+    "cargo run --release --locked --bin verify-survivor-decay-every-length"
+  ],
+  "conjecture_status": "unresolved",
+  "external_dependencies": [
+    "Theorem 5 of docs/DIGIT-RUN-LINEAGES.md (p-adic subspace theorem)",
+    "Robbins' bounds for binomial coefficients",
+    "Hoeffding's inequality for sampling without replacement",
+    "docs/SURVIVOR-BALLOT-BOUNDS.md, docs/SURVIVOR-BINARY-CONTINUATION.md, docs/SURVIVOR-COUNT-MOST-LENGTHS.md"
+  ],
+  "finite_summary": {
+    "pairing_bound": [
+      [
+        50,
+        32,
+        1,
+        1,
+        40,
+        2,
+        374
+      ],
+      [
+        50,
+        32,
+        3,
+        1,
+        40,
+        3,
+        369
+      ],
+      [
+        50,
+        32,
+        5,
+        1,
+        40,
+        3,
+        383
+      ],
+      [
+        100,
+        64,
+        1,
+        1,
+        86,
+        6,
+        1559
+      ],
+      [
+        100,
+        64,
+        3,
+        1,
+        86,
+        6,
+        1573
+      ],
+      [
+        100,
+        64,
+        5,
+        1,
+        86,
+        6,
+        1582
+      ],
+      [
+        200,
+        127,
+        1,
+        1,
+        180,
+        13,
+        6315
+      ],
+      [
+        200,
+        127,
+        3,
+        1,
+        180,
+        13,
+        6308
+      ],
+      [
+        200,
+        127,
+        5,
+        1,
+        180,
+        13,
+        6305
+      ],
+      [
+        400,
+        253,
+        1,
+        1,
+        368,
+        27,
+        25146
+      ],
+      [
+        400,
+        253,
+        3,
+        1,
+        368,
+        27,
+        25132
+      ],
+      [
+        400,
+        253,
+        5,
+        1,
+        368,
+        27,
+        25159
+      ],
+      [
+        800,
+        505,
+        1,
+        1,
+        746,
+        55,
+        100940
+      ],
+      [
+        800,
+        505,
+        3,
+        1,
+        746,
+        55,
+        100949
+      ],
+      [
+        800,
+        505,
+        5,
+        1,
+        746,
+        55,
+        100723
+      ]
+    ]
+  },
+  "kernel": null,
+  "not_kernel_formalized": [
+    "All of the above"
+  ],
+  "not_proved": [
+    "Any rate or explicit threshold for Theorem 1",
+    "Any statement at a depth proportional to t",
+    "Any statement about individual Collatz trajectories, cycles or divergence"
+  ],
+  "sha256": {
+    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "fa2ed5fe4e407b0a14ea9044c2515db931345e483b905046de0918026ac5cc49",
+    "results/survivor-decay-every-length/finite-checks.json": "d9146111801fc0ac2288c25f62365e3ccdd2cc7c78097f367a22e031551a62f4",
+    "src/bin/verify-survivor-decay-every-length.rs": "bcc01b7f66845db1e9346fc9afe67e2e2e5c5b90f4023f1664fd1e621bb2149c"
+  },
+  "status": "passed",
+  "verified_at_utc": "2026-12-01T06:14:35.637777+00:00",
+  "written_claims": [
+    "Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"
+  ]
+}
