@@ -8,6 +8,7 @@
     "cargo run --release --locked --bin verify-survivor-ballot-bounds",
     "lean lean/SurvivorBallotBounds.lean"
   ],
+  "comparison_claim": "The proof file passes the comparison program tools/lean-compare/Compare.lean against the challenge file lean/challenge/SurvivorBallotBounds.lean, with its two self-tests: the program built every term of both compiled files again from its parts; in this run the Lean kernel then accepted every declaration of the proof file that is not marked unsafe or partial; every root theorem has the same statement in the challenge and in the proof file, as terms; every other declaration of the challenge that is not marked unsafe or partial is the same in the proof file; and the axioms that the roots depend on are among propext, Classical.choice and Quot.sound. The record of the run is under kernel.comparison_with_the_challenge. This is not a defence against a proof file that runs code of its own while it is compiled: such a file can put another compiled file in the place of its own, the sandbox named in the record does not prevent that, and a referee obtained a pass for false statements in that way from an earlier version of the program",
   "conjecture_status": "unresolved",
   "external_dependencies": [],
   "finite_summary": {
@@ -40,6 +41,11 @@
         "propext"
       ],
       "G_eq_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NC_begin_zero": [
         "Classical.choice",
         "Quot.sound",
         "propext"
@@ -293,6 +299,11 @@
         "Classical.choice",
         "Quot.sound",
         "propext"
+      ],
+      "zero_probability_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
       ]
     },
     "classes_whose_instance_after_the_file_is_the_one_of_core_lean": [
@@ -309,17 +320,128 @@
       "Membership (List Bool) (List (List Bool))",
       "Coe Bool Prop"
     ],
+    "comparison_with_the_challenge": {
+      "axioms_that_the_roots_depend_on": "#[Classical.choice, Quot.sound, propext]",
+      "challenge": "lean/challenge/SurvivorBallotBounds.lean",
+      "challenge_sha256": "637ee0022c52245baeaa3b3f9880b426dd8f93c3c746f360b0ffa614bdcbcf0b",
+      "declarations_of_the_challenge_not_compared_because_marked_partial_or_unsafe": [
+        "allWords._unsafe_rec",
+        "choose._unsafe_rec",
+        "cnt._unsafe_rec",
+        "gsum._unsafe_rec",
+        "lones._unsafe_rec",
+        "lzeros._unsafe_rec",
+        "wordsK._unsafe_rec"
+      ],
+      "declarations_of_the_challenge_that_are_the_same_in_the_proof_file": {
+        "not_used_by_a_root_statement": [
+          "Walk.casesOn",
+          "Walk.hP",
+          "Walk.hPQ",
+          "Walk.hq",
+          "Walk.hqp",
+          "Walk.mk._flat_ctor",
+          "Walk.period",
+          "Walk.pos",
+          "Walk.recOn",
+          "Walk.step_down",
+          "Walk.step_up",
+          "Walk.up_period",
+          "allWords._sunfold",
+          "choose._sunfold",
+          "cnt._sunfold",
+          "gsum._sunfold",
+          "lones._sunfold",
+          "lzeros._sunfold",
+          "wordsK._sunfold"
+        ],
+        "used_by_a_root_statement": [
+          "Comp",
+          "DescAt",
+          "G",
+          "GR",
+          "GT",
+          "Good",
+          "Good1",
+          "NC",
+          "RSurv",
+          "Surv",
+          "SurvAt",
+          "Walk",
+          "Walk.mk",
+          "Walk.rec",
+          "allWords",
+          "allWords._f",
+          "choose",
+          "choose._f",
+          "choose.match_1",
+          "cnt",
+          "cnt._f",
+          "cnt.match_1",
+          "cutSum",
+          "cutTerm",
+          "decComp",
+          "decGood",
+          "decGood1",
+          "decRSurv",
+          "decSurv",
+          "ext",
+          "flipRev",
+          "goodRot",
+          "goodRot1",
+          "goodRotR",
+          "goodRotR1",
+          "gsum",
+          "gsum._f",
+          "lones",
+          "lones._f",
+          "lones.match_1",
+          "lzeros",
+          "lzeros._f",
+          "rot",
+          "wordsK",
+          "wordsK._f",
+          "wordsK.match_1"
+        ]
+      },
+      "declarations_of_the_proof_file": 883,
+      "declarations_of_the_proof_file_that_the_roots_depend_on": 806,
+      "every_term_was_built_again_before_the_kernel_saw_it": true,
+      "not_sent_to_the_kernel": [
+        "allWords._unsafe_rec (definition, partial)",
+        "choose._unsafe_rec (definition, partial)",
+        "cnt._unsafe_rec (definition, partial)",
+        "gsum._unsafe_rec (definition, partial)",
+        "lones._unsafe_rec (definition, partial)",
+        "lsum._unsafe_rec (definition, partial)",
+        "lzeros._unsafe_rec (definition, partial)",
+        "ones._unsafe_rec (definition, partial)",
+        "wordsK._unsafe_rec (definition, partial)",
+        "zeros._unsafe_rec (definition, partial)"
+      ],
+      "of_these_accepted_by_the_kernel_in_this_run": 873,
+      "program": "tools/lean-compare/Compare.lean",
+      "program_sha256": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791",
+      "result": "RESULT: PASS",
+      "roots_with_the_same_statement_in_challenge_and_proof_file": 57,
+      "sandbox": "sandbox-exec: while the proof file is compiled, no network and no file write outside the directory of its .olean file; it can still run programs and write that .olean file itself",
+      "self_tests": [
+        "self-test: the kernel rejected the proof of SurvivorBallot.Walk.good1_count_upper as a proof of SurvivorBallot.Walk.good_count_lower",
+        "self-test: the kernel accepted a forged term as a proof of False as it is, and rejected it after it was built again"
+      ]
+    },
     "file": "lean/SurvivorBallotBounds.lean",
-    "file_sha256": "a781750437c5628e04a3ed7c98a6c1f5a2d76c3177397cba2ecede484e947aff",
+    "file_sha256": "953ef6e528de575fbeb4603b7fec6324e0179c514b4b7f892233ce648747bcbc",
     "for_classes_of_length_up_to": 8,
     "for_lengths_up_to": 9,
     "of_which_at_the_pair_(0,0)_where_cutSum_is_zero_and_NC_is_not": 17,
-    "roots": 55,
+    "roots": 57,
     "sha256_of_statements_printed_with_pp.all": {
       "GR_le_NC": "addce836dfe379c22569cb60b3bf98070d9b97c16c245bad8e2f2c263ba8f506",
       "GR_shift": "7fa9f7ded2941cb8f0924231b27ad3208a57b53d8a3775c9370341b5145f21d3",
       "GT_eq": "c90f77fe22941741096fab0f11e59ea816fd4e5499befe4efc25fbc499415cb5",
       "G_eq_zero": "c4592d92d690ab41ec732b5bf6eebfd5fe707f77a3c0f00d5626256302f5a274",
+      "NC_begin_zero": "a6321ba4702af49715fc5c8086c94bec64b135ac2cc1931451efc8d4a93b09a0",
       "NC_eq_cutSum": "1b51ef22fc0fe34500a54fa4415d4c01e519c6e3bf31b76176685e892d2afb0c",
       "NC_le_GR": "1616d078f292ea006d5912b720ffaafad129d45f1eaa81c3169e3864ed5e84d4",
       "NC_ones_le": "a0562588f462235ea244b65173d0f81c28800aa6c5f610fadeb88d207ac5ace2",
@@ -370,13 +492,15 @@
       "tail_bound": "348e697d2d2ac20b3d35d0502623a93f5a1815be4c529c086f02501bb9ef5177",
       "twelve_nineteen": "72da0279266d3f4d67b3038f7c6f0a5c5b134a6f7f29dc0e1e573d4f8dd16fba",
       "zero_law": "53f69c5e18a56eecc9c3c7b0d249bd5fe5c3e51b595e641461578eb7bc23fe71",
-      "zero_law_uniform": "8f5b6720ed910b3ab97c329751cbe0cf95d8c3b9b30eab5679c62d5fc43a8dd0"
+      "zero_law_uniform": "8f5b6720ed910b3ab97c329751cbe0cf95d8c3b9b30eab5679c62d5fc43a8dd0",
+      "zero_probability_uniform": "ca904241c7598d63ceca515388879ee1295de84330bdba904f86935df1bd285d"
     },
     "statements": {
       "GR_le_NC": "∀ (s k a z : Nat), 2 ^ (s + (a + z)) < 3 ^ (k + a) → SurvivorBallot.GR z a ≤ SurvivorBallot.NC s k (a + z) a",
       "GR_shift": "∀ (A B : Nat), 2 * 3 ^ (B + 1) < 2 ^ (A + 1 + B) → 49 * SurvivorBallot.GR (A + 1) B ≤ 456 * SurvivorBallot.GR A (B + 1)",
       "GT_eq": "∀ (s : Nat), SurvivorBallot.GT s = List.countP (fun w => decide (SurvivorBallot.Surv w)) (SurvivorBallot.allWords s)",
       "G_eq_zero": "∀ (s j : Nat), 0 < s → ¬2 ^ s < 3 ^ j → SurvivorBallot.G s j = 0",
+      "NC_begin_zero": "∀ (s k n a : Nat), List.countP (fun c => decide (SurvivorBallot.Comp s k c ∧ c.head? = some false)) (SurvivorBallot.wordsK (n + 1) (a + 1)) = if 2 ^ (s + 1) < 3 ^ k then SurvivorBallot.NC (s + 1) k n (a + 1) else 0",
       "NC_eq_cutSum": "∀ (s k n a : Nat), 2 ^ s < 3 ^ k → SurvivorBallot.NC s k n a = SurvivorBallot.cutSum s k n a",
       "NC_le_GR": "∀ (s k a z q : Nat), 2 ^ s ≤ 3 ^ k → 3 ^ (k + a) < 2 ^ (s + (a + z) + q) → SurvivorBallot.NC s k (a + z) a ≤ SurvivorBallot.GR (z + q) a",
       "NC_ones_le": "∀ (j s k n a : Nat), 2 ^ (s + 1) < 3 ^ (k + 1) → SurvivorBallot.NC (s + j) (k + j) n a ≤ SurvivorBallot.NC s k (n + j) (a + j)",
@@ -427,7 +551,8 @@
       "tail_bound": "∀ (S k j b z q m : Nat), 0 < j + b + z → 2 ^ (S + (j + b + z)) < 3 ^ (k + (j + b)) → 3 ^ (k + (j + b)) < 2 ^ (S + (j + b + z) + q) → 1 ≤ m → 2 ^ (m - 1) * 3 ^ (j + b) < 2 ^ (j + b + z) → 2 ^ (j + b + z) < 2 ^ m * 3 ^ (j + b) → 3 ^ j * SurvivorBallot.NC (S + j) (k + j) (b + z) b ≤ 3 * (1 + j + q) * (3 * (1 + q)) ^ q * 2 ^ j * SurvivorBallot.NC S k (j + b + z) (j + b)",
       "twelve_nineteen": "∀ (x y : Nat), 2 * 3 ^ y < 2 ^ x → 12 + 19 * y < 12 * x",
       "zero_law": "∀ (S k a z q j0 : Nat), 2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 3 ^ (k + (a + 1)) < 2 ^ (S + (a + 1 + z) + q) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → (3 * (1 + q)) ^ q * 2 ^ j0 ≤ 3 ^ j0 → SurvivorBallot.NC S (k + 1) (a + 1 + z) a ≤ (7 * j0 + 6 * q + 25) * SurvivorBallot.NC S k (a + 1 + z) (a + 1)",
-      "zero_law_uniform": "∀ (S k a z : Nat), 2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → 49 * SurvivorBallot.NC S (k + 1) (a + 1 + z) a ≤ 456 * SurvivorBallot.NC S k (a + 1 + z) (a + 1)"
+      "zero_law_uniform": "∀ (S k a z : Nat), 2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → 49 * SurvivorBallot.NC S (k + 1) (a + 1 + z) a ≤ 456 * SurvivorBallot.NC S k (a + 1 + z) (a + 1)",
+      "zero_probability_uniform": "∀ (s k a z : Nat), 2 ^ (s + 1 + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → 0 < List.countP (fun c => decide (SurvivorBallot.Comp s k c ∧ c.head? = some false)) (SurvivorBallot.wordsK (a + 1 + z + 1) (a + 1)) ∧ 49 * SurvivorBallot.NC s k (a + 1 + z + 1) (a + 1) ≤ 505 * List.countP (fun c => decide (SurvivorBallot.Comp s k c ∧ c.head? = some false)) (SurvivorBallot.wordsK (a + 1 + z + 1) (a + 1))"
     },
     "text_rejected_outside_comments": [
       "\"",
@@ -525,11 +650,13 @@
     "The completions of a survivor path between two counts for the walk read backwards (GR_le_NC, NC_le_GR, completions_lower, completions_upper, comp_zero, choose_symm): with N the number of completions from (s, k) with a ones and z zeros, n = a + z, m C(n,a) <= n N if the end state has 2^(s+n) < 3^(k+a) and 2^(m-1) 3^a < 2^n with m >= 1; and (z+q+1) N <= m C(n+q,a) if 2^s <= 3^k, 3^(k+a) < 2^(s+n+q) and 2^(n+q) < 2^m 3^a. This is Lemma 6 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md in integers",
     "The zero law for two neighbouring states (zero_law, with comp_cons, NC_succ_zero, NC_succ_succ, leading_ones, NC_ones_le, choose_up_pow, choose_ratio_pow, tail_bound): if 2^(S+a+1+z) < 3^(k+a+1) < 2^(S+a+1+z+q), 2 * 3^(a+1) < 2^(a+1+z) and (3(1+q))^q 2^j0 <= 3^j0, then the number of completions from (S, k+1) with a ones and z+1 zeros is at most 7 j0 + 6 q + 25 times the number from (S, k) with a+1 ones and z zeros. This is Lemma 5 of docs/SURVIVOR-DECAY-EFFECTIVE.md in integers",
     "The number of survivors of every length s >= 1 (survivor_count, with mem_allWords, nodup_allWords, GT_eq, G_eq_zero, five_lt_eight, choose_decay, class_bound): with K the least K with 2^s < 3^K and #G_s the number of words of length s that are coefficient survivors, C(s,K) <= s #G_s <= 30 C(s,K). This is Corollary 4 of the note in integers, for s >= 1 and with 30 in place of 97",
-    "The cut of a word and the cut formula for completions (desc_take_iff, surv_drop_iff, exists_cut, cut_unique, comp_of_cut, cut_of_comp, countP_split, desc_count, NC_eq_cutSum): every word c has an index i <= |c| with DescAt c i and SurvAt c i, and there are no i < j <= |c| with SurvAt c i and DescAt c j; for i <= |c|, DescAt c i holds exactly when the first i letters of c, read backwards with the letters exchanged, are positive for the walk read backwards, and SurvAt c i exactly when the other letters form a survivor; and for 2^s < 3^k the number NC s k n a of completions is cutSum s k n a, the sum over i <= n and j <= a of the number of words with j ones of length i that are positive for the walk read backwards after flipRev (it is GR (i-j) j for j <= i), if 2^(s+i) < 3^(k+j), times G (n-i) (a-j). This is Lemma 1 of docs/SURVIVOR-DECAY-UNIFORM.md for states with 2^s < 3^k",
+    "The cut of a word and the cut formula for completions (desc_take_iff, surv_drop_iff, exists_cut, cut_unique, comp_of_cut, cut_of_comp, countP_split, desc_count, NC_eq_cutSum): every word c has an index i <= |c| with DescAt c i and SurvAt c i, and there are no i < j <= |c| with SurvAt c i and DescAt c j; for i <= |c|, DescAt c i holds exactly when the first i letters of c, read backwards with the letters exchanged, are positive for the walk read backwards, and SurvAt c i exactly when the other letters form a survivor; a word with both at i and 2^(s+i) < 3^(k+o), o the number of ones among its first i letters, satisfies Comp s k, and a word that satisfies Comp s k, where 2^s < 3^k, has such an index i <= |c| (comp_of_cut, cut_of_comp); and for 2^s < 3^k the number NC s k n a of completions is cutSum s k n a, the sum over i <= n and j <= a of the number of words with j ones of length i that are positive for the walk read backwards after flipRev (it is GR (i-j) j for j <= i), if 2^(s+i) < 3^(k+j), times G (n-i) (a-j). This is Lemma 1 of docs/SURVIVOR-DECAY-UNIFORM.md for states with 2^s < 3^k",
     "The zero law with an absolute constant (GR_shift, twelve_nineteen, zero_law_uniform): if 2 * 3^(B+1) < 2^(A+1+B), then 49 GR (A+1) B <= 456 GR A (B+1); and if 2^(S+a+1+z) < 3^(k+a+1) and 2 * 3^(a+1) < 2^(a+1+z), then 49 NC S (k+1) (a+1+z) a <= 456 NC S k (a+1+z) (a+1). This is Lemma 2 of docs/SURVIVOR-DECAY-UNIFORM.md in integers; that the hypotheses say that the end height is positive and that the height of (S, k) exceeds it by more than one is not formalised",
+    "The zero step as a proportion (NC_begin_zero, zero_probability_uniform): the words of length n+1 with a+1 ones that are completions from (s, k) and begin with a zero number NC (s+1) k n (a+1) if 2^(s+1) < 3^k and zero otherwise; and if 2^(s+1+a+1+z) < 3^(k+a+1) and 2 * 3^(a+1) < 2^(a+1+z), then among the words of length a+z+2 with a+1 ones the completions from (s, k) that begin with a zero number at least one, and 505 times their number is at least 49 times the number of all completions from (s, k). This is the probability 49/505 for a zero of docs/SURVIVOR-DECAY-UNIFORM.md, as a count",
     "The values of G s j, choose s j and GR A B for all 0 <= j <= s <= LEAN_SPOT_MAX and all A + B <= LEAN_SPOT_MAX, of GT s for all s <= LEAN_SPOT_MAX, and the values of NC and of cutSum described at LEAN_SPOT_COMPLETIONS_MAX in the source, evaluated by the Lean kernel and equal to the values computed natively"
   ],
   "not_kernel_formalized": [
+    "For Lemmas 1 and 2 of docs/SURVIVOR-DECAY-UNIFORM.md: the state (0, 0) in the cut formula, where cutSum is zero and differs from NC; the translation of the hypotheses of zero_law_uniform and zero_probability_uniform into heights; and the bound with real numbers",
     "Corollaries 2 and 3 of the note",
     "For Corollary 4: that the K of the Lean statement is the ceiling of s log_3(2), and the written proof with the constant 97",
     "The sentence of Theorem 1 about the all-ones class j = s",
@@ -546,15 +673,17 @@
     "Decay of the survivor coefficients at every length"
   ],
   "sha256": {
-    "docs/SURVIVOR-BALLOT-BOUNDS.md": "e06c6027e59e5110b51d84d05baa627ad6ca90b8fa487e58e08556e9859d7d8a",
-    "lean/SurvivorBallotBounds.lean": "a781750437c5628e04a3ed7c98a6c1f5a2d76c3177397cba2ecede484e947aff",
-    "results/survivor-ballot-bounds/axioms.txt": "1c4a61e95822022f43c46167be9b569758e803f417aaa01454ce6a47017f8922",
+    "docs/SURVIVOR-BALLOT-BOUNDS.md": "def0d1f111688eeceba56a2f6fe77c4b6ce4ec00bd74eee6bd21ef14179bdc04",
+    "lean/SurvivorBallotBounds.lean": "953ef6e528de575fbeb4603b7fec6324e0179c514b4b7f892233ce648747bcbc",
+    "lean/challenge/SurvivorBallotBounds.lean": "637ee0022c52245baeaa3b3f9880b426dd8f93c3c746f360b0ffa614bdcbcf0b",
+    "results/survivor-ballot-bounds/axioms.txt": "d94b499b56251fde88ea2f82cc77ac6ec76ac26d7288824feb59fdc1442b636c",
     "results/survivor-ballot-bounds/finite-checks.json": "5943899adce94c0f347b95d7677d64f32c861c2ad0629fc8e9cda5e865dcf0f3",
-    "src/bin/verify-survivor-ballot-bounds.rs": "fc9067bf345b1cacf9ac3c06b4b9e1c830043d0f0ebdb306baa5f595241479bf",
-    "src/lean_kernel.rs": "0dad046d83e67066784cefcd20af8882104324efcb50efd229f6cde6c78c0adc"
+    "src/bin/verify-survivor-ballot-bounds.rs": "2dbe8839d9f4471d2f32288cba234503b617cd2527592aaf22f97f72366c1728",
+    "src/lean_kernel.rs": "3f5717a096cedae92a458e1af2b343a547f70aadacf498e434074335cef6f0d8",
+    "tools/lean-compare/Compare.lean": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T20:08:57.976115+00:00",
+  "verified_at_utc": "2026-12-01T21:57:07.378088+00:00",
   "written_claims": [
     "Theorem 1 and its corollaries for all lengths"
   ]

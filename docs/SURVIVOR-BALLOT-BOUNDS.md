@@ -9,9 +9,10 @@ the proof uses, the cycle lemma in a general form, the same bounds for
 the walk read backwards, the bounds for the completions of a survivor
 path that follow from them, the zero law for two neighbouring states,
 Corollary 4 for every length \(s\ge1\) with the constant 30 in
-place of 97, and the cut formula for completions and the zero law with
-an absolute constant (Lemmas 1 and 2 of
-[the uniform note](SURVIVOR-DECAY-UNIFORM.md))
+place of 97, and, from [the uniform note](SURVIVOR-DECAY-UNIFORM.md),
+the cut formula for the completions from a state with \(3^k>2^s\)
+(Lemma 1 there) and the inequality of the zero law with an absolute
+constant (Lemma 2 there)
 ([`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean):
 core Lean only, no `sorry`, no native evaluation, no axioms other than
 `propext`, `Classical.choice` and `Quot.sound`). Corollaries 2 and 3 are
@@ -19,7 +20,9 @@ written mathematics and are not formalised. The theorem and the
 statements about single words are also checked by a native Rust
 computation in exact integer arithmetic on a finite range; see
 [the verification record](../results/survivor-ballot-bounds/verification.json),
-which pins the Lean file and what Lean reports about it.
+which pins the Lean file and what Lean reports about it, and the
+challenge file with which the compiled Lean file is compared as kernel
+terms (Section 6).
 
 Review, by independent model referees, not by a human. The first
 re-derived the written proofs and recomputed every number with its own
@@ -46,8 +49,13 @@ sixth read the part on the number of survivors of a length and found
 that it proves \(\binom s{k_{\min}}\le s\,\#G_s\le30\binom s{k_{\min}}\)
 for every \(s\ge1\) as described, with its own count for every
 \(s\le3000\). The part on the cut and the zero law with an absolute
-constant was added later on 2026-12-01 and has not been read by a
-referee.
+constant was added later on 2026-12-01. A seventh referee compared its
+statements and definitions with this note and with the uniform note,
+using its own transcription of the definitions on every word of length
+at most 12. It found no error in the statements and none that is
+vacuous, and four sentences that were false as worded, two of them in
+the header comment of the Lean file; they are corrected, in versions
+that it has not re-read.
 
 The program that checks Lean's output was examined by seven referees,
 the second to the sixth above and two more. Each of them constructed
@@ -57,8 +65,21 @@ its other checks or all its checks of the text. Most of them also found
 sentences of this note about the check that were false as worded. It is
 described in Section 6 as what it is: a check of one recorded file, not
 a defence against a hostile one. The last changes to it, made in answer
-to the seventh referee, have not been read by a referee. The
-positive-integer Collatz conjecture remains unresolved.
+to the seventh referee, have not been read by a referee. A second check
+was added on 2026-12-01: the compiled Lean file is compared, as kernel
+terms, with a challenge file that holds only the definitions and the
+statements (Section 6). The method is that of Lean's `comparator`; the
+program is this project's own, written for the pinned toolchain. A
+referee who was asked to break it did so on the same day: a Lean file
+that runs code while it is compiled put a forged compiled file in the
+place of its own and passed, for false statements too. The program was
+changed to defeat that forgery and is described in Section 6 with what
+it still does not do. It is not a defence against a hostile file, and
+the changed version has not been examined by a referee. On the same day
+the consequence of the zero law that is used, a lower bound \(49/505\)
+for the proportion of completions that begin with a zero, was added to
+the Lean file (`zero_probability_uniform`); no referee has read that
+addition. The positive-integer Collatz conjecture remains unresolved.
 
 The coefficient survivors of length \(s\) with \(j\) ones, \(G_{s,j}\),
 are the words with \(j\) ones whose prefixes all satisfy
@@ -88,9 +109,11 @@ factor \(\log_23\).
   two statements about the good rotations of a single word, a general
   form of the cycle lemma, the same bounds for the walk read backwards,
   the resulting bounds for the completions of a survivor path, the zero
-  law for two neighbouring states, and
+  law for two neighbouring states,
   \(\binom s{k_{\min}(s)}\le s\,\#G_s\le30\binom s{k_{\min}(s)}\) for
-  every \(s\ge1\), in Lean 4.
+  every \(s\ge1\), and the cut formula for completions with the
+  inequality of the zero law with an absolute constant (integer forms of
+  Lemmas 1 and 2 of the uniform note), in Lean 4.
 - **Certified, finite.** Theorem 1 for all 737,511 classes with
   \(j<s\le2000\); the statements about good rotations behind the proof
   for every word of length 2 to 22 with \(3^j>2^s\).
@@ -375,9 +398,13 @@ class \(j=s\) is not in the file.
   \]
   This is Corollary 4 with 30 in place of 97, and also for \(s=1\). That
   this \(K\) is \(\lceil s\log_32\rceil\) is not formalised.
-- **The cut and the zero law with an absolute constant.** These are
-  Lemmas 1 and 2 of [the uniform note](SURVIVOR-DECAY-UNIFORM.md), which
-  describes the Lean statements at the ends of its Sections 2 and 3. For
+- **The cut and the zero law with an absolute constant.** These are, in
+  integer form, Lemma 1 of [the uniform note](SURVIVOR-DECAY-UNIFORM.md)
+  for pairs with \(2^s<3^k\) and the inequality of its Lemma 2. That
+  note describes the Lean statements at the ends of its Sections 2 and 3
+  and says what is not formalised: the state \((0,0)\), where `cutSum`
+  is zero; that \(N(s+1,k)>0\); the translation of the hypotheses into
+  heights; and the reading as a probability. For
   a word `c` and an index `i`, `DescAt c i` and `SurvAt c i` say, in
   integers, that the path of `c` is above its state at `i` before `i`
   and after `i`. For \(i\le|c|\) the first holds exactly when the first
@@ -407,7 +434,18 @@ class \(j=s\) is not in the file.
    49\cdot\texttt{NC}\ S\ (k+1)\ (a+1+z)\ a\ \le\ 456\cdot\texttt{NC}\ S\ k\ (a+1+z)\ (a+1).
   \]
   These are the hypotheses of `zero_law` without the two that name \(q\)
-  and \(j_0\).
+  and \(j_0\). The same as a proportion: `NC_begin_zero` says that the
+  words of length \(n+1\) with \(a+1\) ones that satisfy `Comp s k` and
+  begin with a zero number \(\texttt{NC}\ (s+1)\ k\ n\ (a+1)\) if
+  \(2^{s+1}<3^k\), and zero otherwise; and `zero_probability_uniform`
+  says that if \(2^{s+1+a+1+z}<3^{k+a+1}\) and
+  \(2\cdot3^{a+1}<2^{a+1+z}\), then among the words of length
+  \(a+z+2\) with \(a+1\) ones those that satisfy `Comp s k` and begin
+  with a zero number at least one, and 505 times their number is at
+  least \(49\cdot\texttt{NC}\ s\ k\ (a+z+2)\ (a+1)\). It follows from
+  `zero_law_uniform` at \(S=s+1\), from `NC_succ_succ`, and from
+  `completions_lower` with \(m=1\), which gives that the number is
+  positive.
 - **How it differs from the text.** Heights are replaced by natural
   numbers as above, so that comparing heights is comparing natural
   numbers. The next good index after a good index is found as the last
@@ -419,7 +457,7 @@ class \(j=s\) is not in the file.
   onto the words of that class that have the property and end in a one.
   The identity \((s+1)\binom sj=(j+1)\binom{s+1}{j+1}\) is proved from
   Pascal's rule.
-- **What it rests on.** The fifty-five root theorems depend on no axioms
+- **What it rests on.** The fifty-seven root theorems depend on no axioms
   other than `propext`, `Classical.choice` and `Quot.sound`. What the
   statements mean rests on the definitions in the file (`lones`,
   `lzeros`, `Surv`, `RSurv`, `ext`, `rot`, `cnt`, `goodRot`, `goodRot1`,
@@ -594,25 +632,39 @@ Every number in this section is in
 cargo run --release --locked --bin verify-survivor-ballot-bounds
 lean lean/SurvivorBallotBounds.lean
 cargo test --release --locked --lib lean_kernel
+cargo run --release --locked --bin verify-lean-comparison
 ```
 
-The first command takes about two minutes on ten cores: one second for
-the finite checks and the rest for Lean, most of it for the kernel
-evaluations of `cutSum`. It writes
+The first command takes about two minutes: one second for the finite
+checks and the rest for Lean, which uses little more than one core. The
+runs made before the comparison with the challenge file was added took
+between half a minute and two minutes, and before the kernel
+evaluations of `cutSum` were added between fifteen and twenty-five
+seconds. The first two runs with the comparison in its present form
+took two minutes each. It writes
 `results/survivor-ballot-bounds/finite-checks.json`, `axioms.txt` (the
 output of Lean) and `verification.json`, which pins the SHA-256 digests
-of this note, of the verifier, of the Lean file, of the shared program
-`src/lean_kernel.rs` that checks it, of `axioms.txt` and of the finite
-checks, and records the statements and the axioms of the fifty-five
-root theorems. `--checks-only PATH` writes the finite checks only,
-without Lean, and `--quick PATH` does the same on a smaller range. The
-second command runs Lean on the file alone and prints the axioms of the
-root theorems. The third runs the tests of the checking program. There
-is no Python in this milestone.
+of this note, of the verifier, of the Lean file, of the challenge file
+`lean/challenge/SurvivorBallotBounds.lean`, of the shared program
+`src/lean_kernel.rs` that checks them, of the comparison program
+`tools/lean-compare/Compare.lean`, of `axioms.txt` and of the finite
+checks, and records the statements and the axioms of the fifty-seven
+root theorems and the outcome of the comparison. `--checks-only PATH`
+writes the finite checks only, without Lean, and `--quick PATH` does the
+same on a smaller range. The second command runs Lean on the file alone
+and prints the axioms of the root theorems. The third runs the tests of
+the checking program. The fourth is described at the end of this
+section. There is no Python in this milestone.
 
-**What the check of the Lean file is.** The verifier accepts only the
-version of the Lean file whose SHA-256 digest is written in its source.
-That is the check which everything else here depends on. Lean lets a
+The Lean file is checked in two ways. The first reads the text of the
+file and what Lean prints about it. The second, added on 2026-12-01,
+compares the compiled file with a separate challenge file as kernel
+terms. They are described in turn.
+
+**The first check: the text of the Lean file and Lean's output.** The
+verifier accepts only the version of the Lean file whose SHA-256 digest
+is written in its source. That is the check which everything else in
+this first part depends on. Lean lets a
 file change notation, instances, printing and the meaning of commands,
 so no inspection of the text or of the compiler's output is a defence
 against an arbitrary hostile file, and seven referees showed it in
@@ -689,3 +741,140 @@ The nineteen hostile files of the referees are kept unchanged in
 scan of the text rejects each of them, for the reason listed in the
 test, and accepts the two Lean files that this program checks. This is
 not a claim that no other hostile file exists.
+
+**The second check: the comparison with a challenge file.** This check
+does not read the text of the Lean file and does not read anything that
+Lean prints about it. It is not a defence against a hostile Lean file
+either; what it is good for and where it fails are both stated below.
+The file
+[`lean/challenge/SurvivorBallotBounds.lean`](../lean/challenge/SurvivorBallotBounds.lean)
+has the one structure, the twenty-seven definitions and the five
+instance declarations that the statements of the root theorems use,
+copied from the Lean file, and the statement of each of the fifty-seven
+root theorems with `sorry` in place of its proof. It proves nothing.
+The verifier requires it to be the version whose SHA-256 digest is
+written in the verifier's source, compiles the Lean file and the
+challenge file separately, and runs the program
+[`tools/lean-compare/Compare.lean`](../tools/lean-compare/Compare.lean)
+on the two compiled files. The program reads them as data, so that no
+notation, macro, attribute, option or instance of either file is in
+force in it. It does the following, and the verifier requires every
+step to succeed.
+
+- It builds every name, universe level and term of both compiled files
+  again from its parts, and uses only the new objects. The reason is
+  given below.
+- The two files import the same modules with the same options, here
+  only `Init` of core Lean; no declaration of the Lean file has the name
+  of a declaration of those modules; and no name of the Lean file
+  contains a control character.
+- Every declaration of the Lean file that is not marked unsafe or
+  partial is sent to the Lean kernel, on top of the imported modules, so
+  that the kernel checks each of them again in this run. These are 873
+  of the 883 declarations of the compiled file. The other ten are the
+  copies of recursive definitions that Lean's compiler makes for running
+  code, with names ending in `_unsafe_rec`.
+- Each root theorem is a theorem in the environment that the kernel
+  built, and it has the same universe parameters and the same type as
+  the root of that name in the challenge. Types are compared as terms,
+  up to the names and the annotations (explicit, implicit and so on) of
+  bound variables.
+- Every other declaration of the challenge that is not marked unsafe or
+  partial is in that environment and is the same there: its kind, its
+  universe parameters, its type, its value and the other data of its
+  kind. These are 65 declarations: the thirty-three written ones and
+  what Lean generates from them. None of them is an axiom or uses
+  `sorry`, and no root statement uses a declaration that is marked
+  unsafe or partial.
+- Every declaration of the Lean file that a root depends on, found by
+  following the terms, is in the environment that the kernel built;
+  there are 806 of them. The kernel would already have refused a
+  declaration that refers to a missing one, so this is a second look and
+  not a separate guarantee.
+- The axioms that the roots depend on, found in the same way, are among
+  `propext`, `Classical.choice` and `Quot.sound`.
+- Two tests of the program itself. It replaces the proof of one root by
+  the proof of another root with a different statement, and the kernel
+  must reject the result. And it builds the forged term described
+  below, which the kernel must accept as a proof of `False` as it is and
+  must reject after it was built again.
+
+What this is good for. The statement that is compared is the one that
+Lean made from the challenge file alone. A rogue instance, a notation,
+a macro, a printing rule or an option in the Lean file can make the
+comparison fail; it cannot change what the root theorems are compared
+with. Tricks of that kind are how referees passed the first check. To
+know what is proved, one reads the challenge file: 374 lines, of which
+the definitions and instance declarations are the part that needs care.
+
+Where it fails. A referee who was asked to break the comparison broke
+the version of that day. A Lean file can run code of its own while it
+is compiled: one `#eval` is enough, and the file needs to import
+nothing but `Init`. The referee's file used that to compile itself a
+second time, to replace the proof of a lemma `bad : False` in the
+compiled result by a forged term, and to put the result where Lean had
+been asked to write the compiled file. The forged term was a free
+variable whose stored data said that it was not one. A compiled file
+stores such facts inside its terms, and the Lean kernel believes them;
+so the kernel, inside the comparison program, accepted the forged proof
+of `False`, and the comparison passed. Against a challenge of the
+referee's own with the roots `1 = 2` and `2 = 3` it passed too, with no
+axiom reported. The sandbox under which the verifier compiles the Lean
+file on macOS (no network, file writes only in the directory of the
+compiled file) was no obstacle, because that directory is where the
+forged file goes; the profile also lets the file run other programs.
+
+Since then the program builds every term again before the kernel sees
+it, which is the first step above, and a free variable or a
+metavariable in a declaration is a failure. This defeats the referee's
+file. That file is kept as `tests/lean-hostile/forged-compiled-file.lean`
+and is compiled and compared in every run of the fourth command, and
+the program's own test builds the same forged term. It does not make
+the comparison a defence against a file that runs code while it is
+compiled. Such a file chooses the compiled file that the comparison
+judges. The program reads the objects of that file in order to build
+new ones, and a compiled file that is malformed as a file (wrong sizes,
+wrong tags, pointers to the wrong place) could still mislead or take
+over the program while it is read. Lean's own tool for this purpose,
+`comparator`, writes the compiled file out as text in one process and
+checks the text in another, and can use a second kernel; according to
+its documentation it is part of Lean from version 4.35, which is newer
+than the toolchain pinned here, and it is not used. No referee has
+examined the program as it is now.
+
+So the two checks lean on each other. The scan of the first check
+rejects, in the text of the recorded Lean file as that scan reads it,
+every `#` command and the words `import`, `macro`, `syntax`, `elab`,
+`run_cmd`, `initialize`, `unsafe`, `implemented_by` and `extern`. The
+referee reports that a file which imports only `Init` and has no `#`
+command, no `unsafe` and no `implemented_by` could not do input or
+output while it is compiled; that is a finding by trial, not a proof.
+The scan is not Lean's reading of the file, and referees have hidden
+words from earlier versions of it. The comparison also trusts the Lean
+kernel of the pinned toolchain and its compiled files of `Init`, and it
+says nothing about what the definitions of the challenge mean.
+
+The fourth command above, `verify-lean-comparison`, runs the comparison
+for both Lean files of the survivor lane, and it compares each of the
+twenty-one hostile files with the challenge of the Lean file that it
+imitates. Each of them fails. Twelve fail only because roots and
+definitions of the challenge are missing in them: those files were
+written against the scan of the text and do not contain the roots, so
+their failure says little about the comparison. In five the statement
+of a root differs from the challenge (the rogue order instance, the
+printing rule, the two files with decoys in the outer namespace, and
+the instance with a `let` in its type); in one a definition differs
+(`Surv`, in `comment-splits-keyword-definition.lean`); in one a root is
+an axiom; in the file with the forged compiled file the forged
+declaration has a free variable; and in the last a name contains line
+breaks, with which it wrote lines of its own into the output of the
+earlier version of the program (they changed numbers in the record, not
+the result). The command also checks the text of the two challenge
+files: cut at blank lines, every theorem ends in `:= sorry` and the
+rest of it stands exactly once in the Lean file, followed by `:=`, and
+every other part stands in the Lean file word for word. It takes about
+three minutes and writes `results/lean-comparison/verification.json`.
+One of the hostile files runs programs while it is compiled, inside the
+sandbox; they write only into the temporary folder of that run. This is
+a test of these twenty-one files and of the two Lean files, not a claim
+that no hostile file can pass the comparison.

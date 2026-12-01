@@ -51,6 +51,10 @@ const OUT: &str = "results/survivor-decay-every-length";
 /// constants are updated.
 const LEAN: &str = "lean/SurvivorLocalLaw.lean";
 const LEAN_CHECK: &str = "src/lean_kernel.rs";
+/// The challenge file of the Lean file and the digest of the one version of it that this
+/// program accepts; the proof file is compared with it as kernel terms.
+const CHALLENGE: &str = "lean/challenge/SurvivorLocalLaw.lean";
+const CHALLENGE_SHA256: &str = "c09af1484ef5cb9c460f748d7666b42f1e3b64154d8b24a8f7c3d4e7d93b6def";
 const LEAN_SHA256: &str = "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485";
 const LEAN_ROOTS: [Root; 7] = [
     Root {
@@ -756,6 +760,8 @@ fn kernel_check(root: &Path, out: &Path, len3: &[usize]) -> Value {
     }
     let mut kernel = collatz_search::lean_kernel::kernel_check(root, LEAN, LEAN_SHA256, "SurvivorLocalLaw", &LEAN_ROOTS, &extra, &out.join("axioms.txt"));
     kernel["completion_counts_evaluated_by_the_kernel"] = json!(spots);
+    let names: Vec<&str> = LEAN_ROOTS.iter().map(|r| r.name).collect();
+    kernel["comparison_with_the_challenge"] = collatz_search::lean_kernel::compare(root, LEAN, CHALLENGE, CHALLENGE_SHA256, "SurvivorLocalLaw", &names);
     kernel["for_the_classes_(t,K)"] = json!(LEAN_SPOT_CLASSES.iter().map(|(t, k)| vec![*t, *k]).collect::<Vec<_>>());
     kernel
 }
@@ -832,7 +838,7 @@ fn main() {
     std::fs::write(out.join("finite-checks.json"), pretty(&checks)).unwrap();
     let kernel = kernel_check(&root, &out, &len3);
     let mut hashes = Map::new();
-    for f in [DOC, SELF, LEAN, LEAN_CHECK, &format!("{OUT}/axioms.txt"), &format!("{OUT}/finite-checks.json")] {
+    for f in [DOC, SELF, LEAN, CHALLENGE, LEAN_CHECK, collatz_search::lean_kernel::COMPARE_PROGRAM, &format!("{OUT}/axioms.txt"), &format!("{OUT}/finite-checks.json")] {
         hashes.insert(f.to_string(), Value::from(sha(&root.join(f))));
     }
     let summary = json!({"pairing_bound": checks["pairing_bound"]["rows"]});
@@ -840,6 +846,7 @@ fn main() {
         "status": "passed", "verified_at_utc": utc_now(),
         "conjecture_status": "unresolved", "kernel": kernel,
         "finite_summary": summary,
+        "comparison_claim": "The proof file passes the comparison program tools/lean-compare/Compare.lean against the challenge file lean/challenge/SurvivorLocalLaw.lean, with its two self-tests: the program built every term of both compiled files again from its parts; in this run the Lean kernel then accepted every declaration of the proof file that is not marked unsafe or partial; every root theorem has the same statement in the challenge and in the proof file, as terms; every other declaration of the challenge that is not marked unsafe or partial is the same in the proof file; and the axioms that the roots depend on are among propext, Classical.choice and Quot.sound. The record of the run is under kernel.comparison_with_the_challenge. This is not a defence against a proof file that runs code of its own while it is compiled: such a file can put another compiled file in the place of its own, the sandbox named in the record does not prevent that, and a referee obtained a pass for false statements in that way from an earlier version of the program",
         "kernel_checked_claims": [
             "Part 1 of Lemma 7, for all states (one_probability): from a state with n = a + z letters left, a >= 1 of them ones, the completions that begin with a one number at least a/n of all",
             "The recursion for the completion counts by the first letter (N_base, N_succ_zero, N_succ_succ), the count of the completions that begin with a one (N_begin_one), the description of completions by prefixes (comp_iff), and the comparison of two states at the same time (ratio_adjacent)",

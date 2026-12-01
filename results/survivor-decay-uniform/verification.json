@@ -71,12 +71,12 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-UNIFORM.md": "ae76b27522334e2edbbd332f9718b3be0b9a41fe1493f79e14387653e75e6b57",
+    "docs/SURVIVOR-DECAY-UNIFORM.md": "7a5c69ad0a10ce4da71714d9fd63a6382de04f4aae4e72bcb2e081024cd42d11",
     "results/survivor-decay-uniform/finite-checks.json": "33e7765732371b9131aa31e9316112c37347bdf537a9e38a392d1927208a5954",
     "src/bin/verify-survivor-decay-uniform.rs": "2ec3a315e692fa4dc585d72edb9054ff3dbcc05a3a50ebbb433d3fe056aa811e"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T20:03:44.083293+00:00",
+  "verified_at_utc": "2026-12-01T21:57:25.753103+00:00",
   "written_claims": [
     "Lemmas 1 and 2, Theorems 3 and 4 and Corollaries 5 and 6 of the note in general"
   ]

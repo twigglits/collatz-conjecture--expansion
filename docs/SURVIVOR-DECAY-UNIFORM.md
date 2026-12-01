@@ -1,22 +1,28 @@
 # A zero law with an absolute constant, and a rate at every length beyond every power of the logarithm
 
-**Status, 2026-12-01: two lemmas that are kernel checked in integer form,
-and written theorems with explicit constants that follow from them and
-from the effective note. Not a Collatz proof.** Theorems 3 and 4 and
+**Status, 2026-12-01: two lemmas, kernel checked in the integer forms
+described below, and written theorems with explicit constants that follow
+from them and from the effective note. Not a Collatz proof.** Theorems 3 and 4 and
 Corollaries 5 and 6 are written mathematics without independent human
 review. They rest on Lemma 2 of this note, on
 [the effective note](SURVIVOR-DECAY-EFFECTIVE.md) (cited below with an E:
 Theorem E1, Lemma E5) and, through it, on the notes it rests on and on
 K. Yu's theorem on linear forms in p-adic logarithms, as quoted there.
-Lemmas 1 and 2 rest on the two ballot bounds for the survivor walk read
-backwards (Theorem 5 of
+Lemma 1 is self-contained. Lemma 2 rests on Lemma 1 and on the two
+ballot bounds for the survivor walk read backwards (Theorem 5 of
 [the decay note](SURVIVOR-DECAY-EVERY-LENGTH.md), cited as Theorem D5).
-Lemma 1, for states \((s,k)\) with \(3^k>2^s\), and Lemma 2, with the
-constant \(456/49\), are proved in Lean 4 in integer form (`NC_eq_cutSum`
-and `zero_law_uniform` in
+Lemma 1, for states \((s,k)\) with \(3^k>2^s\), and the inequality
+\(49\,N(s+1,k+1)\le456\,N(s+1,k)\) of Lemma 2 are proved in Lean 4 in
+integer form (`NC_eq_cutSum` and `zero_law_uniform` in
 [`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean),
-core Lean only; see the ends of Sections 2 and 3). That file is checked
-by the verifier of the ballot note, not by the verifier of this note.
+core Lean only; see the ends of Sections 2 and 3). So is the form in
+which Lemma 2 is used: under its hypotheses some completion from
+\((s,k)\) begins with a zero, and the completions that begin with a
+zero number at least \(49/505\) of all (`zero_probability_uniform`,
+added later on 2026-12-01 and not read by a referee). The bound with
+real numbers and the translation of the hypotheses into heights are not
+formalised. That file is checked by the verifier of the ballot note, not
+by the verifier of this note.
 The counting steps are also checked on finite ranges by a native Rust
 computation in exact integer arithmetic; see
 [the verification record](../results/survivor-decay-uniform/verification.json).
@@ -28,8 +34,14 @@ every class of length at most 215 and in 50 classes of length up to
 the text given the cited results; its findings were one false sentence
 in the limits section, a missing hypothesis in part 2 of Lemma 1 and
 points of wording. All are corrected here, in a version that it has not
-re-read. The Lean proof was written after that review. The
-positive-integer Collatz conjecture remains unresolved.
+re-read. The Lean proof was written after that review. A second referee
+compared the Lean statements and definitions with this note and with the
+ballot note, using its own transcription of the definitions on every
+word of length at most 12. It found no error in the statements and none
+that is vacuous, and four sentences that were false as worded, two of
+them in the header comment of the Lean file and two in this note; they
+and its looser points are corrected, in versions that it has not
+re-read. The positive-integer Collatz conjecture remains unresolved.
 
 The effective note bounds the Fourier coefficients of the binary
 continuation of coefficient survivors at every length, with the rate
@@ -46,8 +58,8 @@ from a state.
   completions from a state (Lemma 1; in Lean for states with
   \(3^k>2^s\)). At a state with a one left and height at least
   \(\eta+2\), the completions that begin with a one are at most
-  \(456/49\) times those that begin with a zero, in every class
-  (Lemma 2, in Lean in integers).
+  \(456/49\) times those that begin with a zero, in every class (the
+  inequality of Lemma 2, in Lean in integers).
 - **Written.** So a uniform completion from such a state begins with a
   zero with probability at least \(49/505\), the bound of Theorem E1
   holds with one constant \(\lambda_*\) in place of \(\lambda_R\)
@@ -282,12 +294,13 @@ file proves
 \[
  \texttt{NC}\ s\ k\ n\ a=\texttt{cutSum}\ s\ k\ n\ a\qquad\text{if }2^s<3^k
 \]
-(`NC_eq_cutSum`), and that the first factor of `cutTerm` is
+(`NC_eq_cutSum`), and that the number of those words is
 `GR (i - j) j` for \(j\le i\) (`desc_count`). This is part 3 with
 \(i=A+B\) and \(j=B\), for states other than \((0,0)\). For \((0,0)\)
-part 3 reads \(N(0,0)=\#G_{n,a}\); there `cutSum 0 0 n a` is zero,
-because its term for the empty left part asks for \(2^0<3^0\), and the
-Lean statement does not apply. Parts 1 and 2 are formalised in the forms
+part 3 reads \(N(0,0)=\#G_{n,a}\); there `cutSum 0 0 n a` is zero: its
+term for the empty left part asks for \(2^0<3^0\), and its other terms
+vanish because a descending word \(u\) has \(3^{o(u)}<2^{|u|}\). So the
+Lean statement does not apply at \((0,0)\). Parts 1 and 2 are formalised in the forms
 just described, for prefixes and suffixes given by indices; the
 description by heights and the formula with the word "state" are not.
 
@@ -381,8 +394,8 @@ of (3.3) reaches 9.12 for \(A\le300\), and its supremum is
 \(H<\eta+1\) from which no completion begins with a zero. This is not
 used here and is not checked by the verifier.
 
-*Lemma 2 in Lean.* The same file proves the lemma in integers, by the
-argument above. `GR_shift` is the comparison of the two kinds of left
+*Lemma 2 in Lean.* The same file proves the inequality of the lemma in
+integers, with the constant \(456/49\), by the argument above. `GR_shift` is the comparison of the two kinds of left
 parts: if \(2\cdot3^{B+1}<2^{A+1+B}\), then
 \(49\,\texttt{GR}\,(A+1)\,B\le456\,\texttt{GR}\,A\,(B+1)\); it uses
 `rballot_lower`, `rballot_upper'`, the identity for the two binomial
@@ -401,10 +414,29 @@ The two numbers are \(N(s+1,k+1)\) and \(N(s+1,k)\). The hypotheses are
 the first and the third of `zero_law`: the first says that the end
 height \(\eta\) is positive, the second that \(\theta'>1\), that is
 \(H>\eta+2\). The proof applies the cut formula to both sides and
-compares the terms with the same right part (`cutTerm_shift`). Not
-formalised: the translation of the hypotheses into heights, that
-\(N(s+1,k)>0\), the reading as a probability, and the bound
-\(2\beta/(\beta-1)^2\) with real numbers.
+compares the terms with the same right part (`cutTerm_shift`).
+
+The form in which the lemma is used is the theorem
+`zero_probability_uniform`, stated for the state \((s,k)\) before the
+zero step. Let \(n'=a+1+z\) as above, so that \((s,k)\) is followed by
+\(n'+1\) letters, \(a+1\) of them ones. If
+\[
+ 2^{s+1+n'}<3^{k+a+1}\qquad\text{and}\qquad2\cdot3^{a+1}<2^{n'},
+\]
+then, with \(Z\) the number of words of length \(n'+1\) with \(a+1\)
+ones that are completions from \((s,k)\) and begin with a zero,
+\[
+ Z\ge1\qquad\text{and}\qquad 49\cdot\texttt{NC}\ s\ k\ (n'+1)\ (a+1)\ \le\ 505\cdot Z .
+\]
+So under the uniform measure on the completions from \((s,k)\) the
+next letter is a zero with probability at least \(49/505=c_*\). The
+theorem `NC_begin_zero` identifies \(Z\) as \(N(s+1,k)\) when
+\(2^{s+1}<3^k\), and as zero otherwise. The proof takes
+`zero_law_uniform` at \(S=s+1\), the recursion `NC_succ_succ`, and
+`completions_lower` with \(m=1\) for \(N(s+1,k)\ge1\); the two
+hypotheses imply \(2^{s+1}<3^k\). Not formalised: the translation of
+the hypotheses into heights, and the bound \(2\beta/(\beta-1)^2\) with
+real numbers.
 
 ## 4. Proofs of the theorems
 
@@ -600,9 +632,11 @@ and does not establish.
   \(t\), and nothing about any individual trajectory, cycle or divergent
   orbit.
 - **What is kernel checked.** Lemma 1 for states with \(3^k>2^s\) and
-  Lemma 2, in the integer forms of Sections 2 and 3. Theorems 3 and 4
-  and the corollaries are written proofs; they use Lemma 2 through its
-  reading as a probability, and the results of the effective note.
+  the inequality of Lemma 2 with the constant \(456/49\), in the integer
+  forms of Sections 2 and 3; not that \(N(s+1,k)>0\), and not the bound
+  with real numbers. Theorems 3 and 4 and the corollaries are written
+  proofs; they use Lemma 2 through its reading as a probability, and the
+  results of the effective note.
 
 ## 7. Reproduction
 
@@ -613,4 +647,4 @@ cargo run --release --locked --bin verify-survivor-ballot-bounds
 
 The first run takes a few seconds; with `--quick FILE` it runs smaller
 ranges and writes the checks to `FILE` without touching the record. The
-second checks the Lean file and takes about two minutes.
+second checks the Lean file and takes about a minute.

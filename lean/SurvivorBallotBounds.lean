@@ -95,16 +95,20 @@
 
       C(s, K) <= s * GT s <= 30 * C(s, K)              (`survivor_count`).
 
-  The cut of a word. For a word c and an index i, `DescAt c i` says, in
-  integers, that the path of c is above its state at i before i, and
-  `SurvAt c i` that it is above it after i. The first holds exactly when
-  the first i letters, read backwards with the letters exchanged, are
-  positive for the walk read backwards (`desc_take_iff`), the second
-  exactly when the other letters form a survivor (`surv_drop_iff`). Every
-  word has such an index (`exists_cut`), and not two (`cut_unique`). A
-  word that is cut at i with 2^(s+i) < 3^(k+o), o the number of ones among
+  The cut of a word. For a word c and an index i <= |c|, `DescAt c i`
+  says, in integers, that the path of c is above its state at i before i,
+  and `SurvAt c i` that it is above it after i. For i <= |c| the first
+  holds exactly when the first i letters, read backwards with the letters
+  exchanged, are positive for the walk read backwards (`desc_take_iff`),
+  and the second exactly when the other letters form a survivor
+  (`surv_drop_iff`). Every word c has an index i <= |c| with both
+  (`exists_cut`), and there are no i < j <= |c| with `SurvAt c i` and
+  `DescAt c j` (`cut_unique`). The two properties are also defined for
+  indices beyond |c|; they are not used there, and both can hold there. A
+  word with both at i and 2^(s+i) < 3^(k+o), o the number of ones among
   its first i letters, is a completion from (s, k) (`comp_of_cut`), and a
-  completion from a state with 2^s < 3^k has such a cut (`cut_of_comp`).
+  completion from a pair with 2^s < 3^k has such an index i <= |c|
+  (`cut_of_comp`).
   The words of a class are counted by their first i letters and their
   other letters (`countP_split`). This gives the cut formula
   (`NC_eq_cutSum`): for 2^s < 3^k,
@@ -117,7 +121,8 @@
   GR (i - j) j for j <= i (`desc_count`), if 2^(s+i) < 3^(k+j), and zero
   otherwise, times G (n - i) (a - j).
 
-  One zero replaced by a one: if 2 * 3^(B+1) < 2^(A+1+B), then
+  In the descending words, one zero replaced by a one (in the words that
+  `GR` counts, a one by a zero): if 2 * 3^(B+1) < 2^(A+1+B), then
 
       49 * GR (A + 1) B <= 456 * GR A (B + 1)          (`GR_shift`),
 
@@ -128,6 +133,15 @@
   ends at a positive height, then
 
       49 * NC S (k + 1) (a + 1 + z) a <= 456 * NC S k (a + 1 + z) (a + 1).
+
+  The same as a proportion (`zero_probability_uniform`), for the state
+  (s, k) before the zero step and S = s + 1: under the same two
+  hypotheses some completion from (s, k) with a + z + 2 letters, a + 1 of
+  them ones, begins with a zero, and the completions that begin with a
+  zero number at least 49/505 of all of them. `NC_begin_zero` says that
+  the completions from (s, k) that begin with a zero are as many as the
+  completions from (s + 1, k) if 2^(s+1) < 3^k, and that there are none
+  otherwise.
 
   Everything is kernel proved: no `sorry`, no native evaluation. The small
   numerical examples at the end are evaluated by the kernel (`decide`). The
@@ -3560,7 +3574,7 @@ theorem shift_arith (U V C1 C0 m a B n : Nat) (h1 : (a + 1) * U ≤ (m + 2) * C1
   have hK : 0 < (a + 1) * a * m := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
   exact Nat.le_of_mul_le_mul_right s3 hK
 
-/-- **One zero replaced by a one.** If `2 * 3^(B+1) < 2^(A+1+B)`, the positive
+/-- **One one replaced by a zero.** If `2 * 3^(B+1) < 2^(A+1+B)`, the positive
     words with `A + 1` ones and `B` zeros are at most `456/49` times those
     with `A` ones and `B + 1` zeros. -/
 theorem GR_shift (A B : Nat) (h : 2 * 3 ^ (B + 1) < 2 ^ (A + 1 + B)) :
@@ -3794,6 +3808,78 @@ theorem zero_law_uniform (S k a z : Nat)
     _ ≤ 456 * cutSum S k (a + 1 + z) (a + 1) := hmid
     _ ≤ 456 * NC S k (a + 1 + z) (a + 1) := Nat.mul_le_mul_left 456 hL
 
+theorem choose_pos (x : Nat) : ∀ y, 0 < choose (x + y) x := by
+  induction x with
+  | zero => intro y; rw [choose_zero]; decide
+  | succ x ih =>
+    intro y
+    have e : x + 1 + y = (x + y) + 1 := by omega
+    rw [e]
+    show 0 < choose (x + y) x + choose (x + y) (x + 1)
+    have := ih y
+    omega
+
+/-- The completions that begin with a zero are counted by the second term
+    of `NC_succ_succ`. -/
+theorem NC_begin_zero (s k n a : Nat) :
+    (wordsK (n + 1) (a + 1)).countP (fun c => decide (Comp s k c ∧ c.head? = some false)) =
+      if 2 ^ (s + 1) < 3 ^ k then NC (s + 1) k n (a + 1) else 0 := by
+  unfold NC
+  simp only [wordsK, List.countP_append, List.countP_map]
+  have e1 : ((fun c => decide (Comp s k c ∧ c.head? = some false)) ∘ fun t => true :: t) =
+      fun _ => false := by
+    funext c
+    simp
+  have e0 : ((fun c => decide (Comp s k c ∧ c.head? = some false)) ∘ fun t => false :: t) =
+      fun c => decide (2 ^ (s + 1) < 3 ^ k ∧ Comp (s + 1) k c) := by
+    funext c
+    simp [comp_cons]
+  rw [e1, e0, countP_and]
+  simp
+
+/-- **The next letter is a zero with probability at least `49/505`.** Let
+    the state `(s, k)` be followed by `a + z + 2` letters, `a + 1` of them
+    ones; let the end state have positive height; and let the state
+    `(s + 1, k)` after a zero be more than one above the end height, in the
+    form `2 * 3^(a+1) < 2^(a+1+z)`. Then some completion from `(s, k)`
+    begins with a zero, and the completions that begin with a zero number
+    at least `49/505` of all. -/
+theorem zero_probability_uniform (s k a z : Nat)
+    (hend : 2 ^ (s + 1 + (a + 1 + z)) < 3 ^ (k + (a + 1)))
+    (hth : 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z)) :
+    0 < (wordsK (a + 1 + z + 1) (a + 1)).countP
+          (fun c => decide (Comp s k c ∧ c.head? = some false)) ∧
+      49 * NC s k (a + 1 + z + 1) (a + 1) ≤
+        505 * (wordsK (a + 1 + z + 1) (a + 1)).countP
+          (fun c => decide (Comp s k c ∧ c.head? = some false)) := by
+  have hst : 2 ^ (s + 1) < 3 ^ k := by
+    have hend' := hend
+    rw [Nat.pow_add 2 (s + 1) (a + 1 + z), Nat.pow_add 3 k (a + 1)] at hend'
+    have b1 : 2 ^ (s + 1) * (2 * 3 ^ (a + 1)) < 2 ^ (s + 1) * 2 ^ (a + 1 + z) :=
+      Nat.mul_lt_mul_of_pos_left hth (Nat.pow_pos (by decide))
+    have b2 : 2 ^ (s + 1) * 2 * 3 ^ (a + 1) < 3 ^ k * 3 ^ (a + 1) := by
+      rw [Nat.mul_assoc]; omega
+    have b3 := Nat.lt_of_mul_lt_mul_right b2
+    omega
+  have h3 : 2 ^ (s + 1) < 3 ^ (k + 1) := by
+    have p3 : 3 ^ (k + 1) = 3 ^ k * 3 := Nat.pow_succ 3 k
+    omega
+  have hm : 2 ^ (1 - 1) * 3 ^ (a + 1) < 2 ^ (a + 1 + z) := by
+    have e : (2 : Nat) ^ (1 - 1) = 1 := by decide
+    rw [e, Nat.one_mul]; omega
+  have hlow := completions_lower (s + 1) k (a + 1) z 1 (by omega) hend (Nat.le_refl 1) hm
+  have hc := choose_pos (a + 1) z
+  have hN : 0 < NC (s + 1) k (a + 1 + z) (a + 1) := by
+    apply Nat.pos_of_ne_zero
+    intro h0
+    rw [h0, Nat.mul_zero] at hlow
+    omega
+  have hz := zero_law_uniform (s + 1) k a z hend hth
+  rw [NC_begin_zero, if_pos hst]
+  refine ⟨hN, ?_⟩
+  rw [NC_succ_succ s k (a + 1 + z) a, if_pos h3, if_pos hst]
+  omega
+
 /-! ## Small cases, evaluated by the kernel -/
 
 example : G 3 2 = 1 := by decide
@@ -3827,6 +3913,14 @@ example : 49 * NC 0 (2 + 1) (0 + 1 + 2) 0 ≤ 456 * NC 0 2 (0 + 1 + 2) (0 + 1) :
 example : GT 6 = 8 := by decide
 example : (allWords 6).countP (fun w => decide (Surv w)) = 8 := by decide
 example : choose 6 4 ≤ 6 * GT 6 ∧ 6 * GT 6 ≤ 30 * choose 6 4 := by decide
+example : (wordsK 4 1).countP (fun c => decide (Comp 0 2 c ∧ c.head? = some false)) = 3 := by decide
+example : NC 0 2 4 1 = 4 := by decide
+example : 0 < (wordsK (0 + 1 + 2 + 1) (0 + 1)).countP
+      (fun c => decide (Comp 0 2 c ∧ c.head? = some false)) ∧
+    49 * NC 0 2 (0 + 1 + 2 + 1) (0 + 1) ≤
+      505 * (wordsK (0 + 1 + 2 + 1) (0 + 1)).countP
+        (fun c => decide (Comp 0 2 c ∧ c.head? = some false)) :=
+  zero_probability_uniform 0 2 0 2 (by decide) (by decide)
 
 end SurvivorBallot
 
@@ -3885,3 +3979,5 @@ end SurvivorBallot
 #print axioms SurvivorBallot.twelve_nineteen
 #print axioms SurvivorBallot.GR_shift
 #print axioms SurvivorBallot.zero_law_uniform
+#print axioms SurvivorBallot.NC_begin_zero
+#print axioms SurvivorBallot.zero_probability_uniform

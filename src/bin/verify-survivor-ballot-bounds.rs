@@ -57,8 +57,13 @@ const OUT: &str = "results/survivor-ballot-bounds";
 const LEAN: &str = "lean/SurvivorBallotBounds.lean";
 /// The shared program that checks the Lean file.
 const LEAN_CHECK: &str = "src/lean_kernel.rs";
-const LEAN_SHA256: &str = "a781750437c5628e04a3ed7c98a6c1f5a2d76c3177397cba2ecede484e947aff";
-const LEAN_ROOTS: [Root; 55] = [
+/// The challenge file: the definitions and the statements of the root theorems, without
+/// proofs; and the digest of the one version of it that this program accepts. The proof file
+/// is compared with it as kernel terms (`collatz_search::lean_kernel::compare`).
+const CHALLENGE: &str = "lean/challenge/SurvivorBallotBounds.lean";
+const CHALLENGE_SHA256: &str = "637ee0022c52245baeaa3b3f9880b426dd8f93c3c746f360b0ffa614bdcbcf0b";
+const LEAN_SHA256: &str = "953ef6e528de575fbeb4603b7fec6324e0179c514b4b7f892233ce648747bcbc";
+const LEAN_ROOTS: [Root; 57] = [
     Root {
         name: "Walk.good_count_lower",
         statement: "∀ {W : Nat → Nat} {up : Nat → Bool} {N s p q P Q : Nat}, SurvivorBallot.Walk W up N s p q P Q → 0 < s → 3 * s ≤ N → Q * q ^ SurvivorBallot.cnt (SurvivorBallot.Good W s) 0 s ≤ p ^ SurvivorBallot.cnt (SurvivorBallot.Good W s) 0 s * P",
@@ -333,6 +338,16 @@ const LEAN_ROOTS: [Root; 55] = [
         name: "zero_law_uniform",
         statement: "∀ (S k a z : Nat), 2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → 49 * SurvivorBallot.NC S (k + 1) (a + 1 + z) a ≤ 456 * SurvivorBallot.NC S k (a + 1 + z) (a + 1)",
         explicit_sha256: "8f5b6720ed910b3ab97c329751cbe0cf95d8c3b9b30eab5679c62d5fc43a8dd0",
+    },
+    Root {
+        name: "NC_begin_zero",
+        statement: "∀ (s k n a : Nat), List.countP (fun c => decide (SurvivorBallot.Comp s k c ∧ c.head? = some false)) (SurvivorBallot.wordsK (n + 1) (a + 1)) = if 2 ^ (s + 1) < 3 ^ k then SurvivorBallot.NC (s + 1) k n (a + 1) else 0",
+        explicit_sha256: "a6321ba4702af49715fc5c8086c94bec64b135ac2cc1931451efc8d4a93b09a0",
+    },
+    Root {
+        name: "zero_probability_uniform",
+        statement: "∀ (s k a z : Nat), 2 ^ (s + 1 + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → 0 < List.countP (fun c => decide (SurvivorBallot.Comp s k c ∧ c.head? = some false)) (SurvivorBallot.wordsK (a + 1 + z + 1) (a + 1)) ∧ 49 * SurvivorBallot.NC s k (a + 1 + z + 1) (a + 1) ≤ 505 * List.countP (fun c => decide (SurvivorBallot.Comp s k c ∧ c.head? = some false)) (SurvivorBallot.wordsK (a + 1 + z + 1) (a + 1))",
+        explicit_sha256: "ca904241c7598d63ceca515388879ee1295de84330bdba904f86935df1bd285d",
     },
 ];
 /// `G s j`, `choose s j` and `GR A B` are evaluated by the Lean kernel for all 0 <= j <= s <=
@@ -704,8 +719,8 @@ fn small_binomial(n: usize, k: usize) -> u64 {
 
 /// The kernel proof is checked by `collatz_search::lean_kernel::kernel_check`; see that module
 /// for what the check does and does not establish. In addition the Lean kernel evaluates
-/// `G s j`, `choose s j`, `GR A B`, `GT s` and `NC s k n a` at small arguments, and the values
-/// must be the ones computed here.
+/// `G s j`, `choose s j`, `GR A B`, `GT s`, `NC s k n a` and `cutSum s k n a` at small
+/// arguments, and the values must be the ones computed here.
 fn kernel_check(root: &Path, out: &Path) -> Value {
     let counts = small_survivor_counts(LEAN_SPOT_MAX);
     let mut extra = String::new();
@@ -733,7 +748,9 @@ fn kernel_check(root: &Path, out: &Path) -> Value {
     for (s, k, n, a, value) in &completions {
         extra.push_str(&format!("example : SurvivorBallot.NC {s} {k} {n} {a} = {value} := by decide +kernel\n"));
         // The cut formula equals the number of completions at the pairs with 2^s < 3^k. At
-        // (0, 0) its value is zero, because its term for the empty left part asks for 2^0 < 3^0.
+        // (0, 0) its value is zero: its term for the empty left part asks for 2^0 < 3^0, and
+        // its other terms vanish, because a word that is positive for the walk read backwards
+        // after flipRev has 3^ones < 2^length.
         let cut = cut_sum(*s, *k, *n, *a, &counts, &reverse);
         if (*s, *k) == (0, 0) {
             assert_eq!(cut, 0);
@@ -749,6 +766,8 @@ fn kernel_check(root: &Path, out: &Path) -> Value {
     kernel["values_of_GT_evaluated_by_the_kernel"] = json!(counts.len());
     kernel["values_of_NC_evaluated_by_the_kernel"] = json!(completions.len());
     kernel["values_of_cutSum_evaluated_by_the_kernel"] = json!(completions.len());
+    let names: Vec<&str> = LEAN_ROOTS.iter().map(|r| r.name).collect();
+    kernel["comparison_with_the_challenge"] = collatz_search::lean_kernel::compare(root, LEAN, CHALLENGE, CHALLENGE_SHA256, "SurvivorBallot", &names);
     kernel["of_which_at_the_pair_(0,0)_where_cutSum_is_zero_and_NC_is_not"] = json!(cut_differs);
     kernel["for_classes_of_length_up_to"] = json!(LEAN_SPOT_COMPLETIONS_MAX);
     kernel
@@ -816,7 +835,7 @@ fn main() {
     std::fs::write(out.join("finite-checks.json"), pretty(&checks)).unwrap();
     let kernel = kernel_check(&root, &out);
     let mut hashes = Map::new();
-    for f in [DOC, SELF, LEAN, LEAN_CHECK, &format!("{OUT}/axioms.txt"), &format!("{OUT}/finite-checks.json")] {
+    for f in [DOC, SELF, LEAN, CHALLENGE, LEAN_CHECK, collatz_search::lean_kernel::COMPARE_PROGRAM, &format!("{OUT}/axioms.txt"), &format!("{OUT}/finite-checks.json")] {
         hashes.insert(f.to_string(), Value::from(sha(&root.join(f))));
     }
     let summary = json!({"lengths_up_to": s_max, "classes_checked": checks["classes"]["classes_checked"],
@@ -825,6 +844,7 @@ fn main() {
         "status": "passed", "verified_at_utc": utc_now(),
         "conjecture_status": "unresolved", "kernel": kernel,
         "finite_summary": summary,
+        "comparison_claim": "The proof file passes the comparison program tools/lean-compare/Compare.lean against the challenge file lean/challenge/SurvivorBallotBounds.lean, with its two self-tests: the program built every term of both compiled files again from its parts; in this run the Lean kernel then accepted every declaration of the proof file that is not marked unsafe or partial; every root theorem has the same statement in the challenge and in the proof file, as terms; every other declaration of the challenge that is not marked unsafe or partial is the same in the proof file; and the axioms that the roots depend on are among propext, Classical.choice and Quot.sound. The record of the run is under kernel.comparison_with_the_challenge. This is not a defence against a proof file that runs code of its own while it is compiled: such a file can put another compiled file in the place of its own, the sandbox named in the record does not prevent that, and a referee obtained a pass for false statements in that way from an earlier version of the program",
         "kernel_checked_claims": [
             "The bounds of Theorem 1 in integers, for all 1 <= j < s (ballot_bounds, m_unique, m_is_largest, m_note_form): for j < s with 2^s < 3^j there is exactly one m >= 1 with (3/2)^(m-1) < 3^j / 2^s < (3/2)^m; it is the largest n >= 1 with (3/2)^(n-1) < 3^j / 2^s (m_is_largest); for 1 <= n <= j + 1 and n <= s + 1 that inequality is 2^(s+1-n) < 3^(j+1-n), the condition of the note (m_note_form); and m C(s,j) <= s #G_(s,j) and (j+1) #G_(s,j) <= m C(s,j)",
             "The cycle lemma for a periodic walk in natural-number weights with one up-step ratio p/q and period ratio Q/P (Walk.good_count_lower, Walk.good1_count_upper)",
@@ -833,8 +853,9 @@ fn main() {
             "The completions of a survivor path between two counts for the walk read backwards (GR_le_NC, NC_le_GR, completions_lower, completions_upper, comp_zero, choose_symm): with N the number of completions from (s, k) with a ones and z zeros, n = a + z, m C(n,a) <= n N if the end state has 2^(s+n) < 3^(k+a) and 2^(m-1) 3^a < 2^n with m >= 1; and (z+q+1) N <= m C(n+q,a) if 2^s <= 3^k, 3^(k+a) < 2^(s+n+q) and 2^(n+q) < 2^m 3^a. This is Lemma 6 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md in integers",
             "The zero law for two neighbouring states (zero_law, with comp_cons, NC_succ_zero, NC_succ_succ, leading_ones, NC_ones_le, choose_up_pow, choose_ratio_pow, tail_bound): if 2^(S+a+1+z) < 3^(k+a+1) < 2^(S+a+1+z+q), 2 * 3^(a+1) < 2^(a+1+z) and (3(1+q))^q 2^j0 <= 3^j0, then the number of completions from (S, k+1) with a ones and z+1 zeros is at most 7 j0 + 6 q + 25 times the number from (S, k) with a+1 ones and z zeros. This is Lemma 5 of docs/SURVIVOR-DECAY-EFFECTIVE.md in integers",
             "The number of survivors of every length s >= 1 (survivor_count, with mem_allWords, nodup_allWords, GT_eq, G_eq_zero, five_lt_eight, choose_decay, class_bound): with K the least K with 2^s < 3^K and #G_s the number of words of length s that are coefficient survivors, C(s,K) <= s #G_s <= 30 C(s,K). This is Corollary 4 of the note in integers, for s >= 1 and with 30 in place of 97",
-            "The cut of a word and the cut formula for completions (desc_take_iff, surv_drop_iff, exists_cut, cut_unique, comp_of_cut, cut_of_comp, countP_split, desc_count, NC_eq_cutSum): every word c has an index i <= |c| with DescAt c i and SurvAt c i, and there are no i < j <= |c| with SurvAt c i and DescAt c j; for i <= |c|, DescAt c i holds exactly when the first i letters of c, read backwards with the letters exchanged, are positive for the walk read backwards, and SurvAt c i exactly when the other letters form a survivor; and for 2^s < 3^k the number NC s k n a of completions is cutSum s k n a, the sum over i <= n and j <= a of the number of words with j ones of length i that are positive for the walk read backwards after flipRev (it is GR (i-j) j for j <= i), if 2^(s+i) < 3^(k+j), times G (n-i) (a-j). This is Lemma 1 of docs/SURVIVOR-DECAY-UNIFORM.md for states with 2^s < 3^k",
+            "The cut of a word and the cut formula for completions (desc_take_iff, surv_drop_iff, exists_cut, cut_unique, comp_of_cut, cut_of_comp, countP_split, desc_count, NC_eq_cutSum): every word c has an index i <= |c| with DescAt c i and SurvAt c i, and there are no i < j <= |c| with SurvAt c i and DescAt c j; for i <= |c|, DescAt c i holds exactly when the first i letters of c, read backwards with the letters exchanged, are positive for the walk read backwards, and SurvAt c i exactly when the other letters form a survivor; a word with both at i and 2^(s+i) < 3^(k+o), o the number of ones among its first i letters, satisfies Comp s k, and a word that satisfies Comp s k, where 2^s < 3^k, has such an index i <= |c| (comp_of_cut, cut_of_comp); and for 2^s < 3^k the number NC s k n a of completions is cutSum s k n a, the sum over i <= n and j <= a of the number of words with j ones of length i that are positive for the walk read backwards after flipRev (it is GR (i-j) j for j <= i), if 2^(s+i) < 3^(k+j), times G (n-i) (a-j). This is Lemma 1 of docs/SURVIVOR-DECAY-UNIFORM.md for states with 2^s < 3^k",
             "The zero law with an absolute constant (GR_shift, twelve_nineteen, zero_law_uniform): if 2 * 3^(B+1) < 2^(A+1+B), then 49 GR (A+1) B <= 456 GR A (B+1); and if 2^(S+a+1+z) < 3^(k+a+1) and 2 * 3^(a+1) < 2^(a+1+z), then 49 NC S (k+1) (a+1+z) a <= 456 NC S k (a+1+z) (a+1). This is Lemma 2 of docs/SURVIVOR-DECAY-UNIFORM.md in integers; that the hypotheses say that the end height is positive and that the height of (S, k) exceeds it by more than one is not formalised",
+            "The zero step as a proportion (NC_begin_zero, zero_probability_uniform): the words of length n+1 with a+1 ones that are completions from (s, k) and begin with a zero number NC (s+1) k n (a+1) if 2^(s+1) < 3^k and zero otherwise; and if 2^(s+1+a+1+z) < 3^(k+a+1) and 2 * 3^(a+1) < 2^(a+1+z), then among the words of length a+z+2 with a+1 ones the completions from (s, k) that begin with a zero number at least one, and 505 times their number is at least 49 times the number of all completions from (s, k). This is the probability 49/505 for a zero of docs/SURVIVOR-DECAY-UNIFORM.md, as a count",
             "The values of G s j, choose s j and GR A B for all 0 <= j <= s <= LEAN_SPOT_MAX and all A + B <= LEAN_SPOT_MAX, of GT s for all s <= LEAN_SPOT_MAX, and the values of NC and of cutSum described at LEAN_SPOT_COMPLETIONS_MAX in the source, evaluated by the Lean kernel and equal to the values computed natively"],
         "certified_finite_claims": [
             "Theorem 1, m C(s,j) <= s #G_(s,j) and (j+1) #G_(s,j) <= m C(s,j), for every class with 1 <= j < s <= S_MAX and 3^j > 2^s, in exact integers",
@@ -842,7 +863,7 @@ fn main() {
             "The recorded extremes of s #G_s / C(s,kmin(s)) and of ratios of consecutive class sizes"],
         "written_claims": ["Theorem 1 and its corollaries for all lengths"],
         "external_dependencies": [],
-        "not_kernel_formalized": ["Corollaries 2 and 3 of the note", "For Corollary 4: that the K of the Lean statement is the ceiling of s log_3(2), and the written proof with the constant 97", "The sentence of Theorem 1 about the all-ones class j = s", "The description of m as floor(eta / (log2(3) - 1)) + 1 with real numbers", "The version for arbitrary real steps u, d (Theorem 5 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md); the Lean file covers the two walks that are used", "For the walk read backwards: that the m of the Lean statements exists, is unique and equals the ceiling of A - B (log2(3) - 1)", "For the completions: that the m and q of the Lean statements are the ceilings used in Lemma 6 of the decay note", "For the zero law: that the hypotheses of the Lean statement are those of Lemma 5 of the effective note (H >= eta + 2, q = ceil(eta), j0 = j0(q)), and its reading as a probability", "The correspondence between the Lean definitions and the notes, which rests on reading the definitions", "The finite checks of this computation, which are native"],
+        "not_kernel_formalized": ["For Lemmas 1 and 2 of docs/SURVIVOR-DECAY-UNIFORM.md: the state (0, 0) in the cut formula, where cutSum is zero and differs from NC; the translation of the hypotheses of zero_law_uniform and zero_probability_uniform into heights; and the bound with real numbers", "Corollaries 2 and 3 of the note", "For Corollary 4: that the K of the Lean statement is the ceiling of s log_3(2), and the written proof with the constant 97", "The sentence of Theorem 1 about the all-ones class j = s", "The description of m as floor(eta / (log2(3) - 1)) + 1 with real numbers", "The version for arbitrary real steps u, d (Theorem 5 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md); the Lean file covers the two walks that are used", "For the walk read backwards: that the m of the Lean statements exists, is unique and equals the ceiling of A - B (log2(3) - 1)", "For the completions: that the m and q of the Lean statements are the ceilings used in Lemma 6 of the decay note", "For the zero law: that the hypotheses of the Lean statement are those of Lemma 5 of the effective note (H >= eta + 2, q = ceil(eta), j0 = j0(q)), and its reading as a probability", "The correspondence between the Lean definitions and the notes, which rests on reading the definitions", "The finite checks of this computation, which are native"],
         "not_proved": ["Any statement about individual Collatz trajectories, cycles or divergence", "Decay of the survivor coefficients at every length"],
         "commands": ["cargo run --release --locked --bin verify-survivor-ballot-bounds", "lean lean/SurvivorBallotBounds.lean"],
         "sha256": Value::Object(hashes)});

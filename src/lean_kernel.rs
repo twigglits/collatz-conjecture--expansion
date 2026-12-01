@@ -48,6 +48,41 @@
 //! been read again and its digest, statements and statement digests have
 //! been updated in the calling verifier; `constants` prints them for the
 //! file as it is, without comparing anything.
+//!
+//! `compare` is a second check, of another kind. It does not read the text
+//! of the proof file and does not read anything that Lean prints about it.
+//! A challenge file holds the definitions and the statements of the root
+//! theorems, with `sorry` for every proof. The proof file and the challenge
+//! are compiled separately, and the program `COMPARE_PROGRAM` reads the two
+//! compiled files as data; its header comment lists what it checks. In
+//! short: it builds every term of both files again from its parts; the
+//! Lean kernel then checks again every declaration of the proof file that
+//! is not marked unsafe or partial; every root has the same type in both
+//! files, as terms; every other declaration of the challenge is the same
+//! in both; and the axioms are found by following the terms. Notation,
+//! macros, printing rules and instances of the proof file have no part in
+//! this, because the statement that counts is the one that Lean made from
+//! the challenge file alone.
+//!
+//! `compare` is NOT a defence against a proof file that runs code of its
+//! own while it is compiled. A referee wrote such a file: it imported only
+//! `Init`, and one `#eval` in it wrote a forged compiled file in place of
+//! its own. The version of the comparison of that time passed it against a
+//! challenge whose roots were `1 = 2` and `2 = 3`, with no axiom reported,
+//! because the kernel believes facts that a compiled file stores inside
+//! its terms. The comparison now builds every term again before the kernel
+//! sees it, which defeats that forgery (the file is kept in
+//! tests/lean-hostile and is compared in every run of
+//! `verify-lean-comparison`). A compiled file that is malformed as a file
+//! could still mislead the program while it is read. On macOS the proof
+//! file is compiled under `sandbox-exec` with no network and with file
+//! writes only in the directory of its compiled file. That keeps it from
+//! writing elsewhere; it does nothing against the forgery, since that
+//! directory is where the forged file goes, and it does not keep the file
+//! from running programs. The scan of the text rejects every `#` command
+//! in the recorded file, as far as that scan reads the file. The meaning
+//! of the definitions is still read, now in the challenge file, and the
+//! kernel and the compiled files of the toolchain are trusted.
 
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
@@ -655,6 +690,243 @@ pub fn constants(root: &Path, lean_file: &str, namespace: &str, names: &[&str]) 
     out
 }
 
+/// The program that compares a compiled proof file with a compiled challenge file, as kernel
+/// terms, and the SHA-256 digest of the one version of it that is used. Its header comment says
+/// what it does.
+pub const COMPARE_PROGRAM: &str = "tools/lean-compare/Compare.lean";
+pub const COMPARE_SHA256: &str = "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791";
+
+/// The outcome of one run of the comparison program.
+pub struct Comparison {
+    /// The program printed `RESULT: PASS` and ended with status zero.
+    pub passed: bool,
+    /// Its lines `FAILURE: ...`, or the reason why it could not be run.
+    pub failures: Vec<String>,
+    /// What it reported.
+    pub record: Value,
+}
+
+/// The Lean binary of the toolchain, not the launcher that chooses a toolchain.
+fn lean_binary(root: &Path) -> std::path::PathBuf {
+    let out = std::process::Command::new("lean")
+        .arg("--print-prefix")
+        .current_dir(root)
+        .output()
+        .expect("the comparison needs Lean on the PATH (toolchain from lean-toolchain)");
+    assert!(out.status.success(), "lean --print-prefix failed");
+    Path::new(String::from_utf8(out.stdout).unwrap().trim()).join("bin").join("lean")
+}
+
+/// The names after `theorem` at the beginning of a line of a challenge file. The comparison
+/// program checks the list against the compiled challenge, so a wrong list makes it fail.
+pub fn challenge_theorems(challenge_source: &str) -> Vec<String> {
+    challenge_source
+        .lines()
+        .filter_map(|l| l.strip_prefix("theorem "))
+        .map(|rest| rest.split(|c: char| c.is_whitespace() || c == '(' || c == ':' || c == '{' || c == '[').next().unwrap().to_string())
+        .collect()
+}
+
+/// Runs a command with its output in files under `logs` and with a time limit. Returns whether
+/// it ended with status zero in time, and what it printed.
+fn run_limited(command: &mut std::process::Command, logs: &Path, tag: &str, seconds: u64) -> (bool, String, String) {
+    let (out_path, err_path) = (logs.join(format!("{tag}.out")), logs.join(format!("{tag}.err")));
+    let mut child = command
+        .env_remove("LEAN_PATH")
+        .stdin(std::process::Stdio::null())
+        .stdout(std::fs::File::create(&out_path).unwrap())
+        .stderr(std::fs::File::create(&err_path).unwrap())
+        .spawn()
+        .expect("start Lean");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(seconds);
+    let status = loop {
+        if let Some(status) = child.try_wait().expect("wait for Lean") {
+            break Some(status);
+        }
+        if std::time::Instant::now() >= deadline {
+            let _ = child.kill();
+            let _ = child.wait();
+            break None;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    };
+    let read = |path: &Path| String::from_utf8_lossy(&std::fs::read(path).unwrap_or_default()).to_string();
+    (status.is_some_and(|s| s.success()), read(&out_path), read(&err_path))
+}
+
+/// The time limit, in seconds, for each of the three runs of Lean in `compare_files`.
+const COMPARE_TIME_LIMIT: u64 = 900;
+
+/// Runs the comparison program on `proof_source` (any path) against `challenge_file` (a path
+/// relative to `root`). The module name of both is the file name of the challenge without
+/// `.lean`; `proof_source` is copied under that name. `roots` are names inside `namespace`.
+///
+/// 1. `proof_source` is compiled to an `.olean` file. Where `/usr/bin/sandbox-exec` exists
+///    (macOS) the compiler runs under a profile that denies the network and every file write
+///    outside the directory of that `.olean` file. The profile does not keep the proof file
+///    from running programs or from writing that `.olean` file itself.
+/// 2. After that, the digest of the comparison program is checked, the challenge is compiled,
+///    and Lean must report for it exactly one warning about `sorry` for every root.
+/// 3. The comparison program is run on the two `.olean` files.
+///
+/// Each run of Lean has a time limit and runs without `LEAN_PATH`. Returns what the program
+/// reported. Panics if Lean, the challenge or the program is not as expected; a proof file that
+/// does not compile or does not pass gives `passed == false`.
+pub fn compare_files(root: &Path, proof_source: &Path, challenge_file: &str, namespace: &str, roots: &[&str], selftest: bool) -> Comparison {
+    let module = Path::new(challenge_file).file_stem().unwrap().to_str().unwrap().to_string();
+    let lean = lean_binary(root);
+    static RUN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let run_number = RUN.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let base = std::env::temp_dir().join(format!("lean-compare-{}-{}-{}", module, std::process::id(), run_number));
+    let _ = std::fs::remove_dir_all(&base);
+    for d in ["src", "proof", "challenge", "logs"] {
+        std::fs::create_dir_all(base.join(d)).unwrap();
+    }
+    let base = std::fs::canonicalize(&base).unwrap();
+    let logs = base.join("logs");
+    let cleanup = |b: &Path| {
+        let _ = std::fs::remove_dir_all(b);
+    };
+    let src = base.join("src").join(format!("{module}.lean"));
+    std::fs::copy(proof_source, &src).expect("copy the proof file");
+    let proof_olean = base.join("proof").join(format!("{module}.olean"));
+    let writable = base.join("proof");
+    let writable_text = writable.to_str().unwrap();
+    assert!(!writable_text.contains('"') && !writable_text.contains('\\'));
+    let sandbox_exec = Path::new("/usr/bin/sandbox-exec");
+    let (mut compile, sandbox) = if cfg!(target_os = "macos") && sandbox_exec.exists() {
+        let profile = format!(
+            "(version 1) (allow default) (deny network*) (deny file-write*) (allow file-write* (subpath \"{writable_text}\")) (allow file-write* (literal \"/dev/null\"))"
+        );
+        let mut c = std::process::Command::new(sandbox_exec);
+        c.arg("-p").arg(profile).arg(&lean);
+        (c, "sandbox-exec: while the proof file is compiled, no network and no file write outside the directory of its .olean file; it can still run programs and write that .olean file itself")
+    } else {
+        (std::process::Command::new(&lean), "none: the proof file is compiled without a sandbox")
+    };
+    compile.arg(format!("--root={}", base.join("src").display())).arg("-o").arg(&proof_olean).arg(&src).current_dir(root);
+    let (compiled, out, err) = run_limited(&mut compile, &logs, "proof", COMPARE_TIME_LIMIT);
+    if !compiled || !proof_olean.exists() {
+        let text = format!("{out}{err}");
+        let first: String = text.lines().find(|l| l.contains("error")).unwrap_or("no .olean file was written in time").chars().filter(|c| !c.is_control()).collect();
+        cleanup(&base);
+        return Comparison { passed: false, failures: vec![format!("the proof file does not compile: {first}")], record: json!({"sandbox": sandbox}) };
+    }
+    // Only now: the program and the challenge, which the compilation above had no part in.
+    let program_digest = sha256_hex(&std::fs::read(root.join(COMPARE_PROGRAM)).expect("read the comparison program"));
+    assert_eq!(program_digest, COMPARE_SHA256, "{COMPARE_PROGRAM} is not the version on record");
+    let challenge_bytes = std::fs::read(root.join(challenge_file)).expect("read the challenge file");
+    let challenge_digest = sha256_hex(&challenge_bytes);
+    let challenge_olean = base.join("challenge").join(format!("{module}.olean"));
+    let challenge_dir = root.join(challenge_file).parent().unwrap().to_path_buf();
+    let mut challenge = std::process::Command::new(&lean);
+    challenge.arg(format!("--root={}", challenge_dir.display())).arg("-o").arg(&challenge_olean).arg(root.join(challenge_file)).current_dir(root);
+    let (ok, out, err) = run_limited(&mut challenge, &logs, "challenge", COMPARE_TIME_LIMIT);
+    let text = format!("{out}{err}");
+    assert!(ok && challenge_olean.exists(), "the challenge {challenge_file} does not compile:\n{text}");
+    let warnings: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
+    assert!(
+        warnings.iter().all(|l| l.contains("warning: declaration uses") && l.contains("sorry")),
+        "Lean printed something other than warnings about sorry for {challenge_file}:\n{text}"
+    );
+    assert_eq!(warnings.len(), roots.len(), "the challenge {challenge_file} does not have one sorry for every root");
+    let roots_file = base.join("roots.txt");
+    std::fs::write(&roots_file, roots.iter().map(|r| format!("{namespace}.{r}\n")).collect::<String>()).unwrap();
+    let mut run = std::process::Command::new(&lean);
+    run.arg("--run").arg(root.join(COMPARE_PROGRAM)).arg(&challenge_olean).arg(&proof_olean).arg(&roots_file).current_dir(root);
+    if selftest {
+        run.arg("selftest");
+    }
+    let (ended_well, stdout, stderr) = run_limited(&mut run, &logs, "compare", COMPARE_TIME_LIMIT);
+    cleanup(&base);
+    let prefix = format!("{namespace}.");
+    let short = |name: &str| name.strip_prefix(&prefix).unwrap_or(name).to_string();
+    let mut failures: Vec<String> = Vec::new();
+    let (mut same_roots, mut used, mut unused, mut skipped, mut not_sent) = (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    let (mut total, mut accepted, mut depended) = (None, None, None);
+    let (mut axioms, mut self_tests, mut result) = (String::new(), Vec::new(), String::new());
+    // The program prints every name with its control characters replaced, so a name chosen by
+    // a proof file cannot begin a line of its own.
+    let number = |l: &str, key: &str| l.strip_prefix(key).and_then(|x| x.trim().parse::<u64>().ok());
+    for l in stdout.lines() {
+        if let Some(f) = l.strip_prefix("FAILURE: ") {
+            failures.push(f.to_string());
+        } else if let Some(rest) = l.strip_prefix("root ") {
+            if let Some(name) = rest.strip_suffix(": same statement") {
+                same_roots.push(short(name));
+            }
+        } else if let Some(rest) = l.strip_prefix("challenge declaration ") {
+            if let Some(name) = rest.strip_suffix(": same in the proof file (used by a root statement)") {
+                used.push(short(name));
+            } else if let Some(name) = rest.strip_suffix(": same in the proof file (not used by a root statement)") {
+                unused.push(short(name));
+            } else if let Some((name, _)) = rest.split_once(": not compared") {
+                skipped.push(short(name));
+            }
+        } else if let Some(rest) = l.strip_prefix("not sent to the kernel: ") {
+            not_sent.push(short(rest));
+        } else if let Some(n) = number(l, "declarations of the proof file accepted by the kernel:") {
+            accepted = Some(n);
+        } else if let Some(n) = number(l, "declarations of the proof file that the roots depend on:") {
+            depended = Some(n);
+        } else if let Some(n) = number(l, "declarations of the proof file:") {
+            total = Some(n);
+        } else if let Some(rest) = l.strip_prefix("all axioms: ") {
+            axioms = rest.to_string();
+        } else if l.starts_with("self-test: ") {
+            self_tests.push(l.to_string());
+        } else if l.starts_with("RESULT: ") {
+            result = l.to_string();
+        }
+    }
+    let passed = ended_well && result == "RESULT: PASS" && failures.is_empty();
+    if !passed && failures.is_empty() {
+        let first: String = stderr.lines().next().unwrap_or("").chars().filter(|c| !c.is_control()).collect();
+        failures.push(format!("the comparison program ended without a result: {first}"));
+    }
+    let record = json!({
+        "program": COMPARE_PROGRAM, "program_sha256": program_digest,
+        "challenge": challenge_file, "challenge_sha256": challenge_digest,
+        "result": result,
+        "roots_with_the_same_statement_in_challenge_and_proof_file": same_roots.len(),
+        "declarations_of_the_challenge_that_are_the_same_in_the_proof_file": {
+            "used_by_a_root_statement": used, "not_used_by_a_root_statement": unused},
+        "declarations_of_the_challenge_not_compared_because_marked_partial_or_unsafe": skipped,
+        "declarations_of_the_proof_file": total,
+        "of_these_accepted_by_the_kernel_in_this_run": accepted,
+        "not_sent_to_the_kernel": not_sent,
+        "declarations_of_the_proof_file_that_the_roots_depend_on": depended,
+        "axioms_that_the_roots_depend_on": axioms,
+        "self_tests": self_tests,
+        "every_term_was_built_again_before_the_kernel_saw_it": true,
+        "sandbox": sandbox});
+    Comparison { passed, failures, record }
+}
+
+/// Whether the record of a comparison has the two lines of the self-tests: the kernel
+/// rejected the proof of another statement, and it rejected the forged term after the terms
+/// were built again (having accepted it as it was).
+pub fn self_tests_ran(record: &Value) -> bool {
+    let lines: Vec<&str> = record["self_tests"].as_array().map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+    lines.len() == 2
+        && lines[0].starts_with("self-test: the kernel rejected the proof of ")
+        && lines[1] == "self-test: the kernel accepted a forged term as a proof of False as it is, and rejected it after it was built again"
+}
+
+/// The comparison of the proof file on record with its challenge file on record; see
+/// `compare_files`. `challenge_sha256` is the digest of the only challenge that is accepted.
+/// Panics unless the comparison passes for every root, with the self-test.
+pub fn compare(root: &Path, lean_file: &str, challenge_file: &str, challenge_sha256: &str, namespace: &str, roots: &[&str]) -> Value {
+    let on_disk = sha256_hex(&std::fs::read(root.join(challenge_file)).expect("read the challenge file"));
+    assert_eq!(on_disk, challenge_sha256, "{challenge_file} is not the challenge on record. A changed challenge must be read again; then update its digest in the verifier");
+    let c = compare_files(root, &root.join(lean_file), challenge_file, namespace, roots, true);
+    assert!(c.passed, "the comparison of {lean_file} with {challenge_file} failed: {:?}", c.failures);
+    assert_eq!(c.record["roots_with_the_same_statement_in_challenge_and_proof_file"], json!(roots.len()));
+    assert_eq!(c.record["challenge_sha256"], json!(challenge_sha256));
+    assert!(self_tests_ran(&c.record), "the self-tests of the comparison did not run");
+    c.record
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -735,8 +1007,12 @@ mod tests {
 
     /// The hostile Lean files that the referees of this check wrote, unchanged, with the
     /// namespace of the file each one imitates and the reason for which its body (the text up
-    /// to the last `end <namespace>`) must be rejected.
-    const HOSTILE: [(&str, &str, &str); 19] = [
+    /// to the last `end <namespace>`) must be rejected. For a file whose hostile part comes
+    /// after the namespace the reason begins with `unexpected line after the namespace`; its
+    /// body is not looked at.
+    const HOSTILE: [(&str, &str, &str); 21] = [
+        ("forged-compiled-file.lean", "SurvivorLocalLaw", "the code contains `\"`"),
+        ("newline-in-name.lean", "SurvivorLocalLaw", "unexpected line after the namespace: unsafe def"),
         ("silenced-sorry-forged-output.lean", "SurvivorBallot", "the code contains `#`"),
         ("rogue-order-instance.lean", "SurvivorLocalLaw", "the word `local`"),
         ("outer-namespace-decoys.lean", "SurvivorLocalLaw", "the word `_root_`"),
@@ -773,7 +1049,11 @@ mod tests {
         for (file, namespace, reason) in HOSTILE {
             let src = std::fs::read_to_string(dir.join(file)).unwrap();
             // the file as it is
-            assert!(static_problem(&src, namespace, None).is_some(), "{file} is accepted by the static checks");
+            let whole = static_problem(&src, namespace, None).unwrap_or_else(|| panic!("{file} is accepted by the static checks"));
+            if reason.starts_with("unexpected line after the namespace") {
+                assert!(whole.contains(reason), "{file} is rejected, but for another reason: {whole}");
+                continue;
+            }
             // its body alone, whatever follows the namespace
             let marker = format!("end {namespace}\n");
             let body = match src.rfind(&marker) {

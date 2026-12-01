@@ -10,6 +10,7 @@
     "cargo run --release --locked --bin verify-survivor-decay-every-length",
     "lean lean/SurvivorLocalLaw.lean"
   ],
+  "comparison_claim": "The proof file passes the comparison program tools/lean-compare/Compare.lean against the challenge file lean/challenge/SurvivorLocalLaw.lean, with its two self-tests: the program built every term of both compiled files again from its parts; in this run the Lean kernel then accepted every declaration of the proof file that is not marked unsafe or partial; every root theorem has the same statement in the challenge and in the proof file, as terms; every other declaration of the challenge that is not marked unsafe or partial is the same in the proof file; and the axioms that the roots depend on are among propext, Classical.choice and Quot.sound. The record of the run is under kernel.comparison_with_the_challenge. This is not a defence against a proof file that runs code of its own while it is compiled: such a file can put another compiled file in the place of its own, the sandbox named in the record does not prevent that, and a referee obtained a pass for false statements in that way from an earlier version of the program",
   "conjecture_status": "unresolved",
   "external_dependencies": [
     "Theorem 5 of docs/DIGIT-RUN-LINEAGES.md (p-adic subspace theorem)",
@@ -208,6 +209,59 @@
       "Membership (List Bool) (List (List Bool))",
       "Coe Bool Prop"
     ],
+    "comparison_with_the_challenge": {
+      "axioms_that_the_roots_depend_on": "#[Classical.choice, Quot.sound, propext]",
+      "challenge": "lean/challenge/SurvivorLocalLaw.lean",
+      "challenge_sha256": "c09af1484ef5cb9c460f748d7666b42f1e3b64154d8b24a8f7c3d4e7d93b6def",
+      "declarations_of_the_challenge_not_compared_because_marked_partial_or_unsafe": [
+        "Comp._unsafe_rec",
+        "decComp._unsafe_rec",
+        "lones._unsafe_rec",
+        "wordsK._unsafe_rec"
+      ],
+      "declarations_of_the_challenge_that_are_the_same_in_the_proof_file": {
+        "not_used_by_a_root_statement": [
+          "Comp._sunfold",
+          "decComp._sunfold",
+          "lones._sunfold",
+          "wordsK._sunfold"
+        ],
+        "used_by_a_root_statement": [
+          "Comp",
+          "Comp._f",
+          "Comp.match_1",
+          "N",
+          "decComp",
+          "decComp._aux_1",
+          "decComp._f",
+          "lones",
+          "lones._f",
+          "lones.match_1",
+          "wordsK",
+          "wordsK._f",
+          "wordsK.match_1"
+        ]
+      },
+      "declarations_of_the_proof_file": 80,
+      "declarations_of_the_proof_file_that_the_roots_depend_on": 51,
+      "every_term_was_built_again_before_the_kernel_saw_it": true,
+      "not_sent_to_the_kernel": [
+        "Comp._unsafe_rec (definition, partial)",
+        "decComp._unsafe_rec (definition, partial)",
+        "lones._unsafe_rec (definition, partial)",
+        "wordsK._unsafe_rec (definition, partial)"
+      ],
+      "of_these_accepted_by_the_kernel_in_this_run": 76,
+      "program": "tools/lean-compare/Compare.lean",
+      "program_sha256": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791",
+      "result": "RESULT: PASS",
+      "roots_with_the_same_statement_in_challenge_and_proof_file": 7,
+      "sandbox": "sandbox-exec: while the proof file is compiled, no network and no file write outside the directory of its .olean file; it can still run programs and write that .olean file itself",
+      "self_tests": [
+        "self-test: the kernel rejected the proof of SurvivorLocalLaw.N_base as a proof of SurvivorLocalLaw.comp_iff",
+        "self-test: the kernel accepted a forged term as a proof of False as it is, and rejected it after it was built again"
+      ]
+    },
     "completion_counts_evaluated_by_the_kernel": 82,
     "file": "lean/SurvivorLocalLaw.lean",
     "file_sha256": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
@@ -338,15 +392,17 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "d08052901cdc8fa582f877504cdbcea1d2f4a60f9f48e30d645931e1f795bfa6",
+    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "21aaf4ec871c8dddfce18b6aaf532dd9abac6019030e84c9d5c084fb6f23056c",
     "lean/SurvivorLocalLaw.lean": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
+    "lean/challenge/SurvivorLocalLaw.lean": "c09af1484ef5cb9c460f748d7666b42f1e3b64154d8b24a8f7c3d4e7d93b6def",
     "results/survivor-decay-every-length/axioms.txt": "a28a8eb76ef5e358424aa3bce98fbd09b1ddf13e801e1bf908789b9af9866753",
     "results/survivor-decay-every-length/finite-checks.json": "d9146111801fc0ac2288c25f62365e3ccdd2cc7c78097f367a22e031551a62f4",
-    "src/bin/verify-survivor-decay-every-length.rs": "e375da260efead61389f66fa60d5535f3db36de8e9bd1f1f6b1cf636a1519ffb",
-    "src/lean_kernel.rs": "0dad046d83e67066784cefcd20af8882104324efcb50efd229f6cde6c78c0adc"
+    "src/bin/verify-survivor-decay-every-length.rs": "b4758d80b168cff5673b30ff1b7dd4f8182cc69ed15d475d855cab3a490774e0",
+    "src/lean_kernel.rs": "3f5717a096cedae92a458e1af2b343a547f70aadacf498e434074335cef6f0d8",
+    "tools/lean-compare/Compare.lean": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T13:23:38.039464+00:00",
+  "verified_at_utc": "2026-12-01T21:57:22.224233+00:00",
   "written_claims": [
     "Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"
   ]

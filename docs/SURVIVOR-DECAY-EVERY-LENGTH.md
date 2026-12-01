@@ -40,7 +40,13 @@ as described. Referees also constructed hostile Lean files against the
 program that reads Lean's output: the first ones passed all its checks
 of the time, and after the digest of the file was pinned the later ones
 passed all its other checks or all its checks of the text. That program
-is described in Section 8 as what it is, a check of one recorded file. Nothing else in this note is kernel checked. The positive-integer
+is described in Section 8 as what it is, a check of one recorded file.
+Since 2026-12-01 the compiled Lean file is also compared, as kernel
+terms, with a challenge file that holds only the definitions and the
+statements (Section 8). A referee broke the first version of that
+comparison with a file that runs code while it is compiled; the version
+changed in answer has not been examined.
+Nothing else in this note is kernel checked. The positive-integer
 Collatz conjecture remains unresolved.
 
 The continuation note and the survivor-count note proved that the Fourier
@@ -736,9 +742,13 @@ Probabilities are rounded down to three decimals.
   constant. The pairing inequality, the other counting lemmas,
   the lemmas on digits and the probabilistic argument are written
   mathematics.
-- The verifier's check of a Lean file is a check of one recorded file. It
-  is not a defence against a hostile Lean file, and the meaning of the
-  formal statements rests on reading the definitions.
+- The verifier's first check of a Lean file, which reads its text and
+  Lean's output, is a check of one recorded file and is not a defence
+  against a hostile Lean file. Its second check, the comparison with a
+  challenge file (Section 8), does not depend on the text of the Lean
+  file, but it is not a defence against a Lean file that runs code of
+  its own while it is compiled. The meaning of the formal statements
+  rests on reading the definitions.
 - The statements hold verbatim for \(3x-1\): its coefficients are complex
   conjugates, and its survivor words are the same.
 - The results concern counts of exponentially many starts. They cannot
@@ -752,22 +762,27 @@ cargo run --release --locked --bin verify-survivor-decay-every-length
 lean lean/SurvivorLocalLaw.lean
 ```
 
-The first command takes between three and seven seconds on ten cores
-and about 240 MB of memory: about two seconds for the finite checks and
-the rest for Lean. It writes `results/survivor-decay-every-length/finite-checks.json`,
+Before the comparison with a challenge file was added, the first
+command took between three and seven seconds on ten cores and about
+240 MB of memory: about two seconds for the finite checks and the rest
+for Lean. The first run with the comparison in its present form took 22
+seconds. It writes `results/survivor-decay-every-length/finite-checks.json`,
 `axioms.txt` (the output of Lean) and `verification.json`, which pins the
 SHA-256 digests of this note, of the verifier, of the Lean file, of the
-shared program `src/lean_kernel.rs` that checks it, of `axioms.txt` and
+challenge file `lean/challenge/SurvivorLocalLaw.lean`, of the shared
+program `src/lean_kernel.rs` that checks them, of the comparison program
+`tools/lean-compare/Compare.lean`, of `axioms.txt` and
 of the finite checks, and records the statements and axioms of the seven
 root theorems. `--checks-only PATH` writes the finite checks only,
 without Lean, and `--quick PATH` does the same on a small grid. The
 second command runs Lean on the file alone. There is no Python in this
 milestone.
 
-**What the check of the Lean file is.** It is the check described in
-Section 6 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md), by the same
-program, and that section says what it does and what it does not do. In
-short: the verifier accepts only the version of
+**What the check of the Lean file is.** There are two checks, both
+described in Section 6 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md),
+by the same programs, and that section says what they do and what they
+do not do. The first reads the text of the Lean file and Lean's output.
+In short: the verifier accepts only the version of
 `lean/SurvivorLocalLaw.lean` whose SHA-256 digest is written in its
 source. Lean lets a file change notation, instances, printing and the
 meaning of commands, so no inspection of the text or of the compiler's
@@ -792,3 +807,29 @@ as it is. What the statements mean rests on the definitions `lones`,
 `Comp`, `wordsK` and `N` in the Lean file and on its one instance
 declaration, which says that `Comp` is decidable; they are short and
 are meant to be read.
+
+The second check, added on 2026-12-01, compares the compiled Lean file
+with the compiled challenge file
+[`lean/challenge/SurvivorLocalLaw.lean`](../lean/challenge/SurvivorLocalLaw.lean),
+73 lines with those four definitions, the instance declaration and the
+statements of the seven root theorems with `sorry` in place of their
+proofs. The program `tools/lean-compare/Compare.lean` reads the two
+compiled files as data and builds every term of both again from its
+parts. In this run the Lean kernel then checked again 76 of
+the 80 declarations of the compiled Lean file (the other four are the
+compiler's own copies of recursive definitions, marked partial); each
+of the seven roots has the same type in both files, as terms; the 17
+other declarations of the challenge that are not marked partial are the
+same in both; the 51 declarations of the Lean file that the roots
+depend on were all checked by the kernel; the axioms, found by
+following the terms, are `propext`, `Classical.choice` and
+`Quot.sound`; and the kernel rejected the proof of one root offered as
+a proof of another. The statement that is compared is therefore the one
+that Lean made from the challenge file alone. The comparison is not a
+defence against a Lean file that runs code of its own while it is
+compiled. Such a file can put another compiled file in the place of its
+own, and the sandbox under which the verifier compiles it on macOS does
+not prevent that. A referee obtained a pass for false statements in
+this way from the first version of the program. Section 6 of the ballot
+note says what was changed in answer and what remains; the changed
+program has not been examined by a referee.

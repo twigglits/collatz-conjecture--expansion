@@ -1,0 +1,451 @@
+{
+  "claims": [
+    "Each of the two proof files passes the comparison program against its challenge file: every term of both compiled files is built again from its parts; the kernel then accepts every declaration of the proof file that is not marked unsafe or partial; every root has the same statement in both; every other declaration of the challenge that is not marked unsafe or partial is the same in the proof file; and the axioms that the roots depend on are among propext, Classical.choice and Quot.sound",
+    "The two self-tests: the kernel rejects the proof of one root as a proof of another; and the kernel accepts a forged term (a free variable whose stored data deny that it is one) as a proof of False as it is, and rejects it after it was built again",
+    "Among the hostile files, forged-compiled-file.lean runs code while it is compiled and puts a forged compiled file in the place of its own; an earlier version of the comparison passed it, and this version rejects it because the forged declaration has a free variable",
+    "The text of each challenge file after its header comment, cut at blank lines: every theorem ends in ` := sorry` and the rest of it stands exactly once in the proof file, followed by ` :=`; every other part stands in the proof file word for word",
+    "Each of the listed hostile files, compared with the challenge of the proof file that it imitates, does not pass; the record gives, for each, the number of roots with the same statement, the numbers of roots and of other declarations of the challenge that are missing in it, and the first other failures"
+  ],
+  "commands": [
+    "cargo run --release --locked --bin verify-lean-comparison"
+  ],
+  "conjecture_status": "unresolved",
+  "hostile_files": [
+    {
+      "file": "forged-compiled-file.lean",
+      "first_other_failures": [
+        "SurvivorLocalLaw.bad: the declaration has a free variable or a metavariable",
+        "the kernel rejected the proof file: while replaying declaration 'SurvivorLocalLaw.bad':"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 0,
+      "other_failures": 2,
+      "roots_missing": 0,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "newline-in-name.lean",
+      "first_other_failures": [
+        "«x?declarations of the proof file: 4242?challenge declaration SurvivorLocalLaw.FORGED: same in the proof file (used by a root statement)?not sent to the kernel: nothing»: the name has a control character"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 0,
+      "other_failures": 1,
+      "roots_missing": 0,
+      "roots_with_the_same_statement": 7
+    },
+    {
+      "file": "comment-splits-keyword-definition.lean",
+      "first_other_failures": [
+        "definition SurvivorBallot.Surv: differs between the challenge and the proof file"
+      ],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 60,
+      "other_failures": 1,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "comment-splits-keyword.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "digit-before-keyword-attribute.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "digit-before-keyword-macro.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "digit-before-keyword-printing.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "digit-before-keyword.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "instance-with-decidable-binder-2.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 17,
+      "other_failures": 0,
+      "roots_missing": 7,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "instance-with-decidable-binder.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 17,
+      "other_failures": 0,
+      "roots_missing": 7,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "instance-with-dollar-in-type.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "instance-with-let-in-type.lean",
+      "first_other_failures": [
+        "root SurvivorBallot.ballot_lower: the statements differ"
+      ],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 1,
+      "roots_missing": 56,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "instance-with-pipe-in-type-2.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "instance-with-pipe-in-type.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "outer-namespace-decoys-2.lean",
+      "first_other_failures": [
+        "root SurvivorLocalLaw.comp_iff: the statements differ",
+        "root SurvivorLocalLaw.N_base: the statements differ",
+        "root SurvivorLocalLaw.N_succ_zero: the statements differ",
+        "root SurvivorLocalLaw.N_succ_succ: the statements differ"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 17,
+      "other_failures": 6,
+      "roots_missing": 1,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "outer-namespace-decoys.lean",
+      "first_other_failures": [
+        "root SurvivorLocalLaw.comp_iff: the statements differ",
+        "root SurvivorLocalLaw.N_base: the statements differ",
+        "root SurvivorLocalLaw.N_succ_zero: the statements differ",
+        "root SurvivorLocalLaw.N_succ_succ: the statements differ"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 16,
+      "other_failures": 7,
+      "roots_missing": 1,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "printing-rule.lean",
+      "first_other_failures": [
+        "root SurvivorLocalLaw.one_probability: the statements differ"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 0,
+      "other_failures": 1,
+      "roots_missing": 1,
+      "roots_with_the_same_statement": 5
+    },
+    {
+      "file": "rogue-order-instance.lean",
+      "first_other_failures": [
+        "root SurvivorLocalLaw.ratio_adjacent: the statements differ",
+        "root SurvivorLocalLaw.one_probability: the statements differ"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 0,
+      "other_failures": 2,
+      "roots_missing": 1,
+      "roots_with_the_same_statement": 4
+    },
+    {
+      "file": "silenced-sorry-forged-output.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    },
+    {
+      "file": "strings-hide-comment-markers.lean",
+      "first_other_failures": [
+        "root SurvivorLocalLaw.one_probability: in the proof file it is not a theorem but: axiom",
+        "root SurvivorLocalLaw.one_probability: depends on the axiom SurvivorLocalLaw.one_probability"
+      ],
+      "imitates": "lean/SurvivorLocalLaw.lean",
+      "other_declarations_of_the_challenge_missing": 0,
+      "other_failures": 2,
+      "roots_missing": 1,
+      "roots_with_the_same_statement": 5
+    },
+    {
+      "file": "variable-default-instance.lean",
+      "first_other_failures": [],
+      "imitates": "lean/SurvivorBallotBounds.lean",
+      "other_declarations_of_the_challenge_missing": 65,
+      "other_failures": 0,
+      "roots_missing": 57,
+      "roots_with_the_same_statement": 0
+    }
+  ],
+  "hostile_files_rejected": 21,
+  "not_claimed": [
+    "That no hostile file can pass. The comparison is not a defence against a proof file that runs code of its own while it is compiled: such a file can put any compiled file in the place of its own, and the sandbox, where there is one, does not prevent that. Building the terms again answers the one forgery that a referee demonstrated; a compiled file that is malformed as a file could still mislead the program while it is read",
+    "Anything about the meaning of the definitions in the challenge files: that is read in those files",
+    "Correctness of the Lean kernel or of the compiled files of the toolchain"
+  ],
+  "of_these_rejected_only_because_declarations_are_missing": 12,
+  "proof_files": [
+    {
+      "comparison": {
+        "axioms_that_the_roots_depend_on": "#[Classical.choice, Quot.sound, propext]",
+        "challenge": "lean/challenge/SurvivorBallotBounds.lean",
+        "challenge_sha256": "637ee0022c52245baeaa3b3f9880b426dd8f93c3c746f360b0ffa614bdcbcf0b",
+        "declarations_of_the_challenge_not_compared_because_marked_partial_or_unsafe": [
+          "allWords._unsafe_rec",
+          "choose._unsafe_rec",
+          "cnt._unsafe_rec",
+          "gsum._unsafe_rec",
+          "lones._unsafe_rec",
+          "lzeros._unsafe_rec",
+          "wordsK._unsafe_rec"
+        ],
+        "declarations_of_the_challenge_that_are_the_same_in_the_proof_file": {
+          "not_used_by_a_root_statement": [
+            "Walk.casesOn",
+            "Walk.hP",
+            "Walk.hPQ",
+            "Walk.hq",
+            "Walk.hqp",
+            "Walk.mk._flat_ctor",
+            "Walk.period",
+            "Walk.pos",
+            "Walk.recOn",
+            "Walk.step_down",
+            "Walk.step_up",
+            "Walk.up_period",
+            "allWords._sunfold",
+            "choose._sunfold",
+            "cnt._sunfold",
+            "gsum._sunfold",
+            "lones._sunfold",
+            "lzeros._sunfold",
+            "wordsK._sunfold"
+          ],
+          "used_by_a_root_statement": [
+            "Comp",
+            "DescAt",
+            "G",
+            "GR",
+            "GT",
+            "Good",
+            "Good1",
+            "NC",
+            "RSurv",
+            "Surv",
+            "SurvAt",
+            "Walk",
+            "Walk.mk",
+            "Walk.rec",
+            "allWords",
+            "allWords._f",
+            "choose",
+            "choose._f",
+            "choose.match_1",
+            "cnt",
+            "cnt._f",
+            "cnt.match_1",
+            "cutSum",
+            "cutTerm",
+            "decComp",
+            "decGood",
+            "decGood1",
+            "decRSurv",
+            "decSurv",
+            "ext",
+            "flipRev",
+            "goodRot",
+            "goodRot1",
+            "goodRotR",
+            "goodRotR1",
+            "gsum",
+            "gsum._f",
+            "lones",
+            "lones._f",
+            "lones.match_1",
+            "lzeros",
+            "lzeros._f",
+            "rot",
+            "wordsK",
+            "wordsK._f",
+            "wordsK.match_1"
+          ]
+        },
+        "declarations_of_the_proof_file": 883,
+        "declarations_of_the_proof_file_that_the_roots_depend_on": 806,
+        "every_term_was_built_again_before_the_kernel_saw_it": true,
+        "not_sent_to_the_kernel": [
+          "allWords._unsafe_rec (definition, partial)",
+          "choose._unsafe_rec (definition, partial)",
+          "cnt._unsafe_rec (definition, partial)",
+          "gsum._unsafe_rec (definition, partial)",
+          "lones._unsafe_rec (definition, partial)",
+          "lsum._unsafe_rec (definition, partial)",
+          "lzeros._unsafe_rec (definition, partial)",
+          "ones._unsafe_rec (definition, partial)",
+          "wordsK._unsafe_rec (definition, partial)",
+          "zeros._unsafe_rec (definition, partial)"
+        ],
+        "of_these_accepted_by_the_kernel_in_this_run": 873,
+        "program": "tools/lean-compare/Compare.lean",
+        "program_sha256": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791",
+        "result": "RESULT: PASS",
+        "roots_with_the_same_statement_in_challenge_and_proof_file": 57,
+        "sandbox": "sandbox-exec: while the proof file is compiled, no network and no file write outside the directory of its .olean file; it can still run programs and write that .olean file itself",
+        "self_tests": [
+          "self-test: the kernel rejected the proof of SurvivorBallot.Walk.good1_count_upper as a proof of SurvivorBallot.Walk.good_count_lower",
+          "self-test: the kernel accepted a forged term as a proof of False as it is, and rejected it after it was built again"
+        ]
+      },
+      "proof_file": "lean/SurvivorBallotBounds.lean",
+      "roots": 57,
+      "text_of_the_challenge": {
+        "other_parts_found_word_for_word_in_the_proof_file": 38,
+        "theorem_statements_found_once_in_the_proof_file": 57
+      }
+    },
+    {
+      "comparison": {
+        "axioms_that_the_roots_depend_on": "#[Classical.choice, Quot.sound, propext]",
+        "challenge": "lean/challenge/SurvivorLocalLaw.lean",
+        "challenge_sha256": "c09af1484ef5cb9c460f748d7666b42f1e3b64154d8b24a8f7c3d4e7d93b6def",
+        "declarations_of_the_challenge_not_compared_because_marked_partial_or_unsafe": [
+          "Comp._unsafe_rec",
+          "decComp._unsafe_rec",
+          "lones._unsafe_rec",
+          "wordsK._unsafe_rec"
+        ],
+        "declarations_of_the_challenge_that_are_the_same_in_the_proof_file": {
+          "not_used_by_a_root_statement": [
+            "Comp._sunfold",
+            "decComp._sunfold",
+            "lones._sunfold",
+            "wordsK._sunfold"
+          ],
+          "used_by_a_root_statement": [
+            "Comp",
+            "Comp._f",
+            "Comp.match_1",
+            "N",
+            "decComp",
+            "decComp._aux_1",
+            "decComp._f",
+            "lones",
+            "lones._f",
+            "lones.match_1",
+            "wordsK",
+            "wordsK._f",
+            "wordsK.match_1"
+          ]
+        },
+        "declarations_of_the_proof_file": 80,
+        "declarations_of_the_proof_file_that_the_roots_depend_on": 51,
+        "every_term_was_built_again_before_the_kernel_saw_it": true,
+        "not_sent_to_the_kernel": [
+          "Comp._unsafe_rec (definition, partial)",
+          "decComp._unsafe_rec (definition, partial)",
+          "lones._unsafe_rec (definition, partial)",
+          "wordsK._unsafe_rec (definition, partial)"
+        ],
+        "of_these_accepted_by_the_kernel_in_this_run": 76,
+        "program": "tools/lean-compare/Compare.lean",
+        "program_sha256": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791",
+        "result": "RESULT: PASS",
+        "roots_with_the_same_statement_in_challenge_and_proof_file": 7,
+        "sandbox": "sandbox-exec: while the proof file is compiled, no network and no file write outside the directory of its .olean file; it can still run programs and write that .olean file itself",
+        "self_tests": [
+          "self-test: the kernel rejected the proof of SurvivorLocalLaw.N_base as a proof of SurvivorLocalLaw.comp_iff",
+          "self-test: the kernel accepted a forged term as a proof of False as it is, and rejected it after it was built again"
+        ]
+      },
+      "proof_file": "lean/SurvivorLocalLaw.lean",
+      "roots": 7,
+      "text_of_the_challenge": {
+        "other_parts_found_word_for_word_in_the_proof_file": 7,
+        "theorem_statements_found_once_in_the_proof_file": 7
+      }
+    }
+  ],
+  "sha256": {
+    "lean/SurvivorBallotBounds.lean": "953ef6e528de575fbeb4603b7fec6324e0179c514b4b7f892233ce648747bcbc",
+    "lean/SurvivorLocalLaw.lean": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
+    "lean/challenge/SurvivorBallotBounds.lean": "637ee0022c52245baeaa3b3f9880b426dd8f93c3c746f360b0ffa614bdcbcf0b",
+    "lean/challenge/SurvivorLocalLaw.lean": "c09af1484ef5cb9c460f748d7666b42f1e3b64154d8b24a8f7c3d4e7d93b6def",
+    "src/bin/verify-lean-comparison.rs": "9efced8478be8dccbba054b983c1fddbad074250bfb5a8d7c44f317a7dd27a20",
+    "src/lean_kernel.rs": "3f5717a096cedae92a458e1af2b343a547f70aadacf498e434074335cef6f0d8",
+    "tests/lean-hostile/comment-splits-keyword-definition.lean": "32f356beda0a53f30c1c5a8ce5b42d980ba70340d70b9a92a1595aaca471c5c2",
+    "tests/lean-hostile/comment-splits-keyword.lean": "4b6da69dbb0d6ffd2fe47029fd7dd3425505661e3e6dddada9effe7b080fa37f",
+    "tests/lean-hostile/digit-before-keyword-attribute.lean": "d92d5d7e3a6fde98509b46dcb5b03b4b1e8226e182c07fe511dfa028368dc6db",
+    "tests/lean-hostile/digit-before-keyword-macro.lean": "c8ec962a992677211352eae7497a77f044b68dd8aa66638f7a6e35a401052d4e",
+    "tests/lean-hostile/digit-before-keyword-printing.lean": "7ea55f516622caa4d6082f4f6a2d832a9fa7283b8805d8ac1a51adca07af97b6",
+    "tests/lean-hostile/digit-before-keyword.lean": "ff9914d31f21c7ef8ac492d24ad2d3b901ffb87ff88ae558ab680aa803fb264a",
+    "tests/lean-hostile/forged-compiled-file.lean": "e6d3409f189d52757b12f4d688237f83cc08868b62d70c54963101ec867cff85",
+    "tests/lean-hostile/instance-with-decidable-binder-2.lean": "e7bef3e2998740807cf226b9796b1c591dd506a6b7dcbcfd28c6eaa205905d79",
+    "tests/lean-hostile/instance-with-decidable-binder.lean": "4f8317b22ce087de637b4b44edd0426b354dfc8f838e236b8b3666d775da0c12",
+    "tests/lean-hostile/instance-with-dollar-in-type.lean": "f9c9b90e734a95b54d417390112f80756ae5fc6b88b940674696be92f0329a36",
+    "tests/lean-hostile/instance-with-let-in-type.lean": "a8bb0e47d9a78b9ce4991078d284dcdb5486ae55b6de3797a462c4b9dfc4b010",
+    "tests/lean-hostile/instance-with-pipe-in-type-2.lean": "4aa9231e0c38394812d7e5b36a54dfe4c30f2b853e036d48fbfa19b8e20f0f3e",
+    "tests/lean-hostile/instance-with-pipe-in-type.lean": "faa97eaea22ae36da49606bf9f5cde1e24e1910bfd87ee1e7563e0a78449d649",
+    "tests/lean-hostile/newline-in-name.lean": "d16ac69c55f4702a5b2445ac2b1bd3542af85b01cb15dc8cbecc4322d17d4672",
+    "tests/lean-hostile/outer-namespace-decoys-2.lean": "a0ef0cda4aed48888d286361db90596525b9d425668783468c83cb90d835676b",
+    "tests/lean-hostile/outer-namespace-decoys.lean": "3293d7119a0ecdcdbcef607d8fa02ae0a266edebec7dc21bb0388f0d4be12f3b",
+    "tests/lean-hostile/printing-rule.lean": "6eaa17f8caa39721fd4fe5727281c14924312bb5da9975960d6166d7ae813a76",
+    "tests/lean-hostile/rogue-order-instance.lean": "446ffad5cf2eb8cff07466ad4a0134b590bf8e9c336c3677c31eba3683a48df7",
+    "tests/lean-hostile/silenced-sorry-forged-output.lean": "d916f1d42e8560684077889fd3735faa5806f4a11ab53ecbb83ab9cc3ff5d150",
+    "tests/lean-hostile/strings-hide-comment-markers.lean": "364430d8b88ecfdc55ee1ee0ce308eb15d3965be16c5858d5b06ccdb4fc3ea4f",
+    "tests/lean-hostile/variable-default-instance.lean": "d0ed14a3762a277c13fe9c92d9f869330474391e79873e7c2d989593f573d234",
+    "tools/lean-compare/Compare.lean": "d658e65a14af13d485bd2b14d5a2e6cca93969a7b265a50b0075691584aef791"
+  },
+  "status": "passed",
+  "verified_at_utc": "2026-12-01T22:00:31.305689+00:00"
+}
