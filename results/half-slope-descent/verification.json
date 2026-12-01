@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-08T14:59:58.566662+00:00",
+  "verified_at_utc": "2026-12-01T22:04:16.182733+00:00",
   "conjecture_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_scope": [
@@ -51,7 +51,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-half-slope-yw3esxp4/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-half-slope-1699518ed4067fce01140/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
@@ -61,7 +61,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-half-slope-yw3esxp4/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-half-slope-1699518ed4067fce01140/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
@@ -71,7 +71,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-half-slope-yw3esxp4/CollatzGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-half-slope-1699518ed4067fce01140/CollatzGrowth.olean",
         "CollatzGrowth.lean"
       ],
       "returncode": 0,
@@ -81,7 +81,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-half-slope-yw3esxp4/CoalescenceDescent.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-half-slope-1699518ed4067fce01140/CoalescenceDescent.olean",
         "lean/CoalescenceDescent.lean"
       ],
       "returncode": 0,
@@ -91,7 +91,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-half-slope-yw3esxp4/CoalescenceEnvelope.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-half-slope-1699518ed4067fce01140/CoalescenceEnvelope.olean",
         "lean/CoalescenceEnvelope.lean"
       ],
       "returncode": 0,
@@ -101,7 +101,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-half-slope-yw3esxp4/HalfSlopeDescent.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-half-slope-1699518ed4067fce01140/HalfSlopeDescent.olean",
         "lean/HalfSlopeDescent.lean"
       ],
       "returncode": 0,
@@ -115,7 +115,7 @@
     "lean/CoalescenceDescent.lean": "661eaa09f67e61ed65bb9ee3593b8d5a6a9c8b829e6c9efd809f19d892b2cbe7",
     "lean/CoalescenceEnvelope.lean": "352fc48428f7c5d499d76870cf53bb62bdf2a61a5bf577ef2bce24894cc3280a",
     "lean/HalfSlopeDescent.lean": "0776a92825cf45ea2fb9b263e8f03ab2f62ecf53755db386f3b4eb3699008154",
-    "verify_half_slope_descent.py": "34f003f1f16c30c4d11da8ed93ccf84fdbef446cb65c7f0b83bd3f418cc40dbb",
+    "src/bin/verify-half-slope-descent.rs": "83b984172558a2ce3d96435e09b8b5b81b46f36943ff7132dea6b6b79182e468",
     "results/half-slope-descent/replay.json": "f5ff37055d44b1c23cbe48b9c8a6b92520dbdf997b44185cde167eed532d0d9d",
     "results/half-slope-descent/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/half-slope-descent/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cargo",
+    "run",
+    "--release",
+    "--locked",
+    "--bin",
+    "verify-explicit-log-gap",
+    "--",
+    "--cover"
+  ],
+  "exit_code": 0,
+  "seconds": 14.455581666,
+  "log": "results/explicit-log-gap/rust-replay.json"
+}

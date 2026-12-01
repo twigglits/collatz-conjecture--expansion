@@ -18,7 +18,8 @@
     "lean/MaskTransitionBounds.lean": "b90a2865694921ad3a3de84cf3b6916054e3092b8aa4cb946baf357b3ea70eb9",
     "lean/MaskDensityBounds.lean": "6c06b77cb28afda066cb23a9a5dc374f59b1849cc479c0db1f3205c9c80b7e1c",
     "lean/MaskResonance.lean": "2276fe4f10328876f41bbf1343d0b12e5d5691b2e62959e10092d019438bd382",
-    "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
   },
   "written_document_sha256": {
     "docs/NARROW-CYCLE-MASKS.md": "01f65c953556ed5f5336cbb72978a9cf15b43ad5eb30fbb7cb6d2809739bd696",
@@ -169,13 +170,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_mask_resonance.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-resonance"
       ],
       "exit_code": 0,
-      "seconds": 7.693022287996428,
-      "log": "results/narrow-cycle-masks/python-resonance-replay.log",
-      "log_sha256": "20eafb227292de48f691aecc72a9c48ea694f72f88b5c5f0cefda1bf1bce6947"
+      "seconds": 0.503976959,
+      "log": "results/narrow-cycle-masks/rust-resonance-replay.json",
+      "log_sha256": "2942192afc37eafc0281fa85c2e2256323f54119614eefadef8054e531ec9423"
     }
   ],
   "LEAN_PATH": "/tmp/collatz-narrow-cycle-7yippw7l",
@@ -248,5 +253,32 @@
     ]
   },
   "all_checks_passed": true,
-  "finished_utc": "2026-09-13T15:29:36.979764+00:00"
+  "finished_utc": "2026-09-13T15:29:36.979764+00:00",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T21:22:37.972755+00:00",
+    "what": "The Python program of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust sources, the Rust command and the output of the Rust run of this date; the other entries are the record of the original date. The digests under written_document_sha256 are those of the original date; several of those documents were changed later, before and for this replacement, and are not re-pinned here.",
+    "removed_python_sha256": {
+      "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+      "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-mask-resonance"
+    ],
+    "rust_output": "results/narrow-cycle-masks/rust-resonance-replay.json",
+    "rust_output_sha256": "2942192afc37eafc0281fa85c2e2256323f54119614eefadef8054e531ec9423",
+    "archived_python_output": {
+      "results/narrow-cycle-masks/python-resonance-replay.log": "20eafb227292de48f691aecc72a9c48ea694f72f88b5c5f0cefda1bf1bce6947"
+    },
+    "comparison": "The output of the Python program, the output of the Rust program and the archived Python output are equal byte for byte after the value of the one field \"seconds\" (elapsed time) is replaced by a fixed token.",
+    "the_section_independent_replay": "It is kept as written: it repeats values of the archived Python output, which the Rust output has too.",
+    "parity_record": "results/mask-resonance/rust-parity.json"
+  }
 }

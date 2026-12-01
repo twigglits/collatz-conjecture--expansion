@@ -2132,7 +2132,7 @@ a lower bound, not an upper bound or a claim of divergence. The input
 changes with K; no single positive n can be 1 modulo `3^K` for every
 K while remaining greater than 1.
 
-The [independent replay](verify_adaptive_inverse_barrier.py) compares
+The [independent replay](src/bin/verify-adaptive-inverse-barrier.rs) compares
 complete inverse levels through depth 20 for 80 roots, checking 30,188
 transported ancestors against (22.1). It also exhausts both sides of
 the proposed meeting through K=18 for 72 unit CRT roots, checking
@@ -2213,7 +2213,7 @@ a proof that a parity process behaves randomly. A logarithmic upper
 bound on these crossing times would eventually imply `K≤n`, but no
 such bound has been established here.
 
-The [independent replay](verify_half_slope_descent.py) uses exact
+The [independent replay](src/bin/verify-half-slope-descent.rs) uses exact
 integers to check (23.1) at every tested prefix and (23.2) at the first
 half crossing. It checks all starts 1..32768, plus 3,072 CRT-family
 instances through K=512: the least representative greater than one of

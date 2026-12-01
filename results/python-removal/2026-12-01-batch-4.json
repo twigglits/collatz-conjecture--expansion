@@ -1,0 +1,156 @@
+{
+ "date_utc": "2026-12-01T22:07:03.025069+00:00",
+ "what": "Fourth batch: Rust pairs for three small verifiers, written by separate model agents in private copies of the repository and compared again in the repository. Two Python files were removed; the third has a Rust pair with parity and was kept, for the reason given.",
+ "git": {
+  "head_at_removal": "439c122b3729be504d64f2dd9d45d6b9309c886a",
+  "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+  "recover_with": "git show 439c122b3729be504d64f2dd9d45d6b9309c886a:<file>",
+  "removal_is_from_the_working_tree_only": true
+ },
+ "checks_before_removal": "Each file tracked and unmodified at HEAD; no remaining Python file imports it; fresh comparison in the repository (Python first, then Rust): stdout equal byte for byte, every written file equal byte for byte except verification.json, which has the same number of lines and differs only in the time, in the path of the temporary directory and in the entry for the program's own source; the record left in the repository is the one of the Rust run and pins the Rust source; no other record pins the record of either removed lane, and no other file pins either Python file.",
+ "removed": [
+  {
+   "python": "verify_adaptive_inverse_barrier.py",
+   "python_bytes": 5489,
+   "python_sha256": "12027b22b8eb495fc0fd41e09560c4defabffc9687a5d3be50d5724dc1907be7",
+   "rust_pair": "src/bin/verify-adaptive-inverse-barrier.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-adaptive-inverse-barrier.rs": "3331ec5ae254cec5fecdb833385cd936c35a8ef978dcd524184c174cea8d9d84"
+   },
+   "parity_record": "results/adaptive-inverse-barrier/rust-parity.json",
+   "parity_record_sha256": "89920750beb08fc771bb89c9b434c0043ebb24f23aac1f9d94dbd874e76c180f",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_adaptive_inverse_barrier.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-adaptive-inverse-barrier"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 327,
+    "stdout_equal_byte_for_byte": true,
+    "files_written": [
+     "AdaptiveInverseBarrier.log",
+     "BasinResidueShadow.log",
+     "CollatzAffine.log",
+     "CollatzPacking.log",
+     "InverseFibreGrowth.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "AdaptiveInverseBarrier.log",
+     "BasinResidueShadow.log",
+     "CollatzAffine.log",
+     "CollatzPacking.log",
+     "InverseFibreGrowth.log",
+     "replay.json"
+    ],
+    "verification_json_lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 5,
+     "own_source": 1
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/adaptive-inverse-barrier/verification.json",
+   "manifest_sha256": "2eb1466bfd38785431e0b7fa5e31cb3936748228ecff3e0475d2c3cc27c0db09",
+   "references_switched": [
+    "APERIODIC-ATTEMPT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md"
+   ],
+   "other_mentions": []
+  },
+  {
+   "python": "verify_half_slope_descent.py",
+   "python_bytes": 6614,
+   "python_sha256": "34f003f1f16c30c4d11da8ed93ccf84fdbef446cb65c7f0b83bd3f418cc40dbb",
+   "rust_pair": "src/bin/verify-half-slope-descent.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-half-slope-descent.rs": "83b984172558a2ce3d96435e09b8b5b81b46f36943ff7132dea6b6b79182e468"
+   },
+   "parity_record": "results/half-slope-descent/rust-parity.json",
+   "parity_record_sha256": "ecdbf592aaad4fc27ff1a093272356d0a414dfd6fef240fc9ba2becd10faec62",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_half_slope_descent.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-half-slope-descent"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 590,
+    "stdout_equal_byte_for_byte": true,
+    "files_written": [
+     "CoalescenceDescent.log",
+     "CoalescenceEnvelope.log",
+     "CollatzAffine.log",
+     "CollatzContradiction.log",
+     "CollatzGrowth.log",
+     "HalfSlopeDescent.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "CoalescenceDescent.log",
+     "CoalescenceEnvelope.log",
+     "CollatzAffine.log",
+     "CollatzContradiction.log",
+     "CollatzGrowth.log",
+     "HalfSlopeDescent.log",
+     "replay.json"
+    ],
+    "verification_json_lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 6,
+     "own_source": 1
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/half-slope-descent/verification.json",
+   "manifest_sha256": "4bc07e492d25a1786befbf095e33bc76488eeb486c65f85caf63ebb606a9e7e1",
+   "references_switched": [
+    "APERIODIC-ATTEMPT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md"
+   ],
+   "other_mentions": []
+  }
+ ],
+ "rust_pair_written_but_python_kept": [
+  {
+   "python": "verify_uniform_inverse_branching.py",
+   "python_sha256": "72914868dc862f40d57865747b79ef0eea4c3fa7896d8f8203f01fc1bd7944e6",
+   "rust_pair": "src/bin/verify-uniform-inverse-branching.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-uniform-inverse-branching.rs": "ce6546228d28b0bfd7d04a3a533425e1416ce0ce733c2afa9b8eb77136432368"
+   },
+   "parity": "passes; record results/uniform-inverse-branching/rust-parity.json (stdout and four of the five written files equal byte for byte; verification.json equal apart from the time, the temporary path and the entry for the program's own source)",
+   "parity_record_sha256": "4f1a67e7ee5b7845828e6eff174ce65fc8bed647fce828b5daa598538eb774e9",
+   "reason": "61 other records depend, directly or through other records, on results/uniform-inverse-branching/verification.json: results/annulus-time-budgets/verification.json pins its digest and three records pin that one, and so on. A record regenerated by the Rust program has a new digest, so those pins would be stale and the verifiers of those records, which check the pins of the records they build on, would stop. The files of the lane were therefore put back as they were and the Python file was kept.",
+   "what_would_unblock_it": "Re-running the 61 dependent verifiers in order after the switch, or switching this record when all of them have Rust pairs and the whole set is verified again in order."
+  }
+ ],
+ "excluded_from_every_comparison": "In verification.json: the value of verified_at_utc; the path of the temporary directory in the Lean commands; the entry for the program's own source under sha256 (key and digest). Nothing else."
+}

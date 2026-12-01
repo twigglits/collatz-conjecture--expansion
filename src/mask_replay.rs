@@ -1,5 +1,5 @@
-//! Exact helpers for the mask replays. `catalog` and `require` also mirror
-//! the Python helpers imported by `verify_explicit_log_gap.py`.
+//! Exact helpers for the mask replays. `catalog` and `require` are also
+//! used by `verify-explicit-log-gap`.
 
 // Each binary includes this module and uses only the helpers it needs.
 #![allow(dead_code)]

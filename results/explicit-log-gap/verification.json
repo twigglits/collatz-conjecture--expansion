@@ -20,8 +20,8 @@
     "CollatzCycleCriterion.lean": "88f9f7ef4177107e560d859524fa28c40c8289aa7b5cff39c1b647dbbe3351e6",
     "lean/FoldedCycleBounds.lean": "a4306eddce55604ee98b1fca585afd9465bf2fafe15d8a374033fc47ebde79df",
     "lean/NarrowCycleMasks.lean": "edccac0a52febe53ba6afbe47107061e9aa2640f38dea5cbd7093013f2244154",
-    "verify_explicit_log_gap.py": "440aab5984405902ed9f1cb5238616fccacd2f4892e5a7e227f70f19fb04908e",
-    "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    "src/bin/verify-explicit-log-gap.rs": "b634d243cc3d23fdac2324dda0274074c2c9239621fbf012f42facf562e447ea",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
   },
   "written_document_sha256": {
     "docs/EXPLICIT-LOG-GAP.md": "5b070706d3432743cc537f603c7e6bfbf15916bf48b343aa1f96da71bea2fac6",
@@ -130,14 +130,19 @@
     },
     {
       "command": [
-        "python3",
-        "verify_explicit_log_gap.py",
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-explicit-log-gap",
+        "--",
         "--cover"
       ],
       "exit_code": 0,
-      "seconds": 89.3779170400012,
-      "log": "results/explicit-log-gap/python-replay.log",
-      "log_sha256": "9e2328213fb9bfd6fb669b2c18d646bdf1502ba95af85231d5a11374b8f18750",
+      "seconds": 14.455581666,
+      "log": "results/explicit-log-gap/rust-replay.json",
+      "log_sha256": "4a93129a1232a39c2ead0da63cc8e71177d8ce1f715c9ea5a1af14b866bc43c0",
       "native_evaluation_detected": false,
       "passed_without_warnings_or_admitted_proofs": true
     }
@@ -145,11 +150,13 @@
   "evidence_file_sha256": {
     "results/explicit-log-gap/commands.json": "131fd338259e41192235aaf00df334e3f2e04bd5a4e2450118db8807024250d3",
     "results/explicit-log-gap/python-command.json": "6d9711df428bede6349bf5689fb0fffa23b89ba5e566792e4a1cc2e7790151cd",
-    "results/explicit-log-gap/python-replay.json": "9e2328213fb9bfd6fb669b2c18d646bdf1502ba95af85231d5a11374b8f18750"
+    "results/explicit-log-gap/python-replay.json": "9e2328213fb9bfd6fb669b2c18d646bdf1502ba95af85231d5a11374b8f18750",
+    "results/explicit-log-gap/rust-command.json": "6aadd32f4aa4abf710485fdf0ce0a41fd156de1b7bd465242ec96f8c643ad215",
+    "results/explicit-log-gap/rust-replay.json": "4a93129a1232a39c2ead0da63cc8e71177d8ce1f715c9ea5a1af14b866bc43c0"
   },
   "reused_kernel_verification": {
     "record": "results/narrow-cycle-masks/verification.json",
-    "record_sha256": "c1e02e5c501bfe46e24959bc55e539d724e7e46e9588a7398403b1bd2b591c34",
+    "record_sha256": "c1d01dee43b634385d3fb94ae1029fef234ddd1d16ce13ed5351e98bfa727af3",
     "unchanged_sources": {
       "CollatzRepetition.lean": "410c3b11551eb67cabfd4220cb24d4562427b626d791c01df82ed46b1ecc5a2f",
       "CollatzCycleCriterion.lean": "88f9f7ef4177107e560d859524fa28c40c8289aa7b5cff39c1b647dbbe3351e6",
@@ -246,5 +253,39 @@
       },
       "scope": "Only the external small-period closure; the original convergence computation through 2^40 was not rerun."
     }
-  ]
+  ],
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T21:22:37.972755+00:00",
+    "what": "The Python program of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust sources, the Rust command and the output of the Rust run of this date; the other entries are the record of the original date. The digests under written_document_sha256 are those of the original date; several of those documents were changed later, before and for this replacement, and are not re-pinned here.",
+    "removed_python_sha256": {
+      "verify_explicit_log_gap.py": "440aab5984405902ed9f1cb5238616fccacd2f4892e5a7e227f70f19fb04908e",
+      "verify_mask_resonance.py (helper that the Python program imported)": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-explicit-log-gap.rs": "b634d243cc3d23fdac2324dda0274074c2c9239621fbf012f42facf562e447ea",
+      "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-explicit-log-gap",
+      "--",
+      "--cover"
+    ],
+    "rust_output": "results/explicit-log-gap/rust-replay.json",
+    "rust_output_sha256": "4a93129a1232a39c2ead0da63cc8e71177d8ce1f715c9ea5a1af14b866bc43c0",
+    "archived_python_output": {
+      "results/explicit-log-gap/python-replay.json": "9e2328213fb9bfd6fb669b2c18d646bdf1502ba95af85231d5a11374b8f18750",
+      "results/explicit-log-gap/python-replay.log": "9e2328213fb9bfd6fb669b2c18d646bdf1502ba95af85231d5a11374b8f18750"
+    },
+    "comparison": "The output of the Python program, the output of the Rust program and the archived Python output are equal byte for byte after the value of the one field \"seconds\" (elapsed time) is replaced by a fixed token.",
+    "the_section_independent_python_replay": "It is kept as written: it repeats values of the archived Python output, which the Rust output has too.",
+    "parity_record": "results/explicit-log-gap/rust-parity.json",
+    "evidence_files": "rust-command.json and rust-replay.json are added to evidence_file_sha256. python-command.json and python-replay.json are kept as the archive of the original Python run; python-command.json therefore still names the removed script.",
+    "reused_kernel_verification": "record_sha256 is updated to the digest that results/narrow-cycle-masks/verification.json has after the same replacement was recorded there; its other entries are unchanged.",
+    "digest_of_this_record_before_the_change": "6c27a1c7dafdeae1414bc275ec12f7e4f9b43947a643006f4b6ca7114b64fff4"
+  }
 }

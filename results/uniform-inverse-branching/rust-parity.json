@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-01T22:02:27.472768+00:00",
+  "pair": {
+    "python": "verify_uniform_inverse_branching.py",
+    "rust": "src/bin/verify-uniform-inverse-branching.rs",
+    "rust_binary": "verify-uniform-inverse-branching"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_uniform_inverse_branching.py": "72914868dc862f40d57865747b79ef0eea4c3fa7896d8f8203f01fc1bd7944e6",
+    "src/bin/verify-uniform-inverse-branching.rs": "ce6546228d28b0bfd7d04a3a533425e1416ce0ce733c2afa9b8eb77136432368",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_uniform_inverse_branching.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.3,
+      "stdout_bytes": 202,
+      "stdout_sha256": "fb98cd8d73ce003012143207645a06d2e5f0d43de58e201e0946ab337f5f4c28",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-uniform-inverse-branching"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.7,
+      "stdout_bytes": 202,
+      "stdout_sha256": "fb98cd8d73ce003012143207645a06d2e5f0d43de58e201e0946ab337f5f4c28",
+      "stderr": "the messages of cargo only"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "files_written_by_both": {
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "InverseFibreGrowth.log": {
+      "python_sha256": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",
+      "rust_sha256": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",
+      "equal_byte_for_byte": true
+    },
+    "UniformInverseBranching.log": {
+      "python_sha256": "39f2f31f1c8be1a4f3e1e43db50cdd804e4150031ca2350a752891bb4a2c1663",
+      "rust_sha256": "39f2f31f1c8be1a4f3e1e43db50cdd804e4150031ca2350a752891bb4a2c1663",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "6c409bb34069d7b82ae675a56b0691159a21fc56db6ae12c06ef49a6214a63a0",
+      "rust_sha256": "6c409bb34069d7b82ae675a56b0691159a21fc56db6ae12c06ef49a6214a63a0",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "54bc1b5aba4e823f61a65a2461b7a725632b299c05796b2d5183f003d9c28997",
+      "rust_sha256": "f8958f1d07e28f17b0e8316271bb9be316860b4c8410bd7ba9b459c0602c1ae9",
+      "equal_byte_for_byte": false
+    }
+  },
+  "verification_json": "The two files have the same number of lines and differ only in the lines counted below.",
+  "excluded_lines_in_verification_json": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1
+  },
+  "excluded_fields": [
+    {
+      "field": "verified_at_utc",
+      "reason": "time of the run"
+    },
+    {
+      "field": "the path of the temporary directory inside commands[].command",
+      "reason": "a temporary path, different in every run (prefix collatz-uniform-branch-)"
+    },
+    {
+      "field": "the entry for the program's own source under sha256",
+      "reason": "the key verify_uniform_inverse_branching.py with its digest is replaced, in the same position, by the key src/bin/verify-uniform-inverse-branching.rs with its digest"
+    }
+  ],
+  "run_order": "Both programs were run in the repository, the Python first and the Rust second. Afterwards the files of results/uniform-inverse-branching were put back exactly as they were before the two runs (the record of the Python run of 2026-10), and the Python file was kept: 61 other records depend, directly or through other records, on results/uniform-inverse-branching/verification.json, and a regenerated record would make their pins stale. The switch of this record to the Rust program is left for a re-verification of those records in order.",
+  "prepared_by": "The Rust file was written and first compared in a private copy of the repository by a separate model agent; this record is from the repetition in the repository.",
+  "status_of_the_python_file": "kept; not removed"
+}

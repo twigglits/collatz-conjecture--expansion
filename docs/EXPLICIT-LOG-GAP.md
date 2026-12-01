@@ -183,7 +183,8 @@ For each, (8) gives \(v_p(b_j)\ge2n-j=s+1\), so all three
 negative powers have integral coefficients after evaluation.
 No other primes enter. Multiplying (7) by \(2^nd_{2n}\) proves (6).
 
-The Python checker also reconstructs the complete partial-fraction
+The independent checker (a Python script at the time, now its Rust pair
+with the same output) also reconstructs the complete partial-fraction
 identity and checks (6) for \(1\le n\le16\). These are sanity checks;
 the argument (7)–(8), not those sixteen examples, proves the all-index claim.
 
@@ -375,7 +376,9 @@ The finite extension uses 32,768-bit logarithm sums with 16,384 terms,
 the existing uniform full-mask catalog, and the existing kernel Farey
 cover checker. Its endpoint is now \(10^{4000}\). The generator remains
 untrusted: every accepted bracket and every interval endpoint is checked.
-An independent Python replay corroborates all 7,726 accepted intervals.
+An independent replay (made by a Python script at the time and now by
+its Rust pair, with the same output) corroborates all 7,726 accepted
+intervals.
 It uses exact integer and Fraction arithmetic, and finds a minimum
 separation-margin floor of 13 against the required threshold 1.
 The original \(10^{1000}\) certificate is retained unchanged.
@@ -520,6 +523,6 @@ Reproduce the finite checks with:
     mkdir -p /tmp/collatz-explicit-log
     lean -o /tmp/collatz-explicit-log/MaskResonance.olean lean/MaskResonance.lean
     LEAN_PATH=/tmp/collatz-explicit-log lean lean/MaskResonanceExtended.lean
-    python3 verify_explicit_log_gap.py --cover
+    cargo run --release --locked --bin verify-explicit-log-gap -- --cover
 
 No complete proof or counterexample to the Collatz conjecture is established.

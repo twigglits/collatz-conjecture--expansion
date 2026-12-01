@@ -12,7 +12,8 @@
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lean/MaskResonance.lean": "2276fe4f10328876f41bbf1343d0b12e5d5691b2e62959e10092d019438bd382",
     "CollatzRepetition.lean": "410c3b11551eb67cabfd4220cb24d4562427b626d791c01df82ed46b1ecc5a2f",
-    "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
   },
   "written_document_sha256": {
     "docs/MASK-RESONANCE.md": "2a64a89d7097b3f060d82c526c96fb73e4b6fe52a722e2f5a1a56aed3f07c054",
@@ -59,12 +60,17 @@
     {
       "name": "independent-integer-replay",
       "command": [
-        "/home/jeannaude/.pyenv/versions/3.11.9/bin/python3",
-        "verify_mask_resonance.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-resonance"
       ],
       "exit_code": 0,
-      "seconds": 6.677289936000307,
-      "log": "results/mask-resonance/python-replay.log"
+      "seconds": 0.503976959,
+      "log": "results/mask-resonance/rust-replay.json",
+      "log_sha256": "2942192afc37eafc0281fa85c2e2256323f54119614eefadef8054e531ec9423"
     }
   ],
   "sources_and_documents_unchanged_during_verification": true,
@@ -125,5 +131,33 @@
     "inspected_pdf_sha256": "077292bebdf53a6e06d92fb475ce395ee1c8af4cc3e9f5c2e4620b2e35134689",
     "inspected_pages": "Journal pages 45-48: shortcut-map definition, stated theorem, minimum hypothesis, and cited convergence input.",
     "used_for": "Only the corollary closing periods below the local certificate start, not the local interval exclusion."
+  },
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T21:22:37.972755+00:00",
+    "what": "The Python program of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust sources, the Rust command and the output of the Rust run of this date; the other entries are the record of the original date. The digests under written_document_sha256 are those of the original date; several of those documents were changed later, before and for this replacement, and are not re-pinned here.",
+    "removed_python_sha256": {
+      "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+      "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-mask-resonance"
+    ],
+    "rust_output": "results/mask-resonance/rust-replay.json",
+    "rust_output_sha256": "2942192afc37eafc0281fa85c2e2256323f54119614eefadef8054e531ec9423",
+    "archived_python_output": {
+      "results/mask-resonance/python-replay.json": "2ed06c5b089e19bfd1f3f29178cbf2fbe389096b3eae901b3bb757cd1fffa0c9"
+    },
+    "comparison": "The output of the Python program, the output of the Rust program and the archived Python output are equal byte for byte after the value of the one field \"seconds\" (elapsed time) is replaced by a fixed token.",
+    "the_section_independent_replay": "It is kept as written: it repeats values of the archived Python output, which the Rust output has too.",
+    "parity_record": "results/mask-resonance/rust-parity.json",
+    "note_on_the_parity_record": "The parity record was written before this change and names the digest that this record had then."
   }
 }

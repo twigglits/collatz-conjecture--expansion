@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-01T21:22:37.972755+00:00",
+  "pair": {
+    "python": "verify_explicit_log_gap.py",
+    "rust": "src/bin/verify-explicit-log-gap.rs",
+    "rust_binary": "verify-explicit-log-gap",
+    "shared_rust_module": "src/mask_replay.rs",
+    "python_helper_imported": "verify_mask_resonance.py (catalog, require); in Rust these are in src/mask_replay.rs"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_explicit_log_gap.py": "440aab5984405902ed9f1cb5238616fccacd2f4892e5a7e227f70f19fb04908e",
+    "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700",
+    "src/bin/verify-explicit-log-gap.rs": "b634d243cc3d23fdac2324dda0274074c2c9239621fbf012f42facf562e447ea",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs_without_arguments": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_explicit_log_gap.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.038,
+      "stdout_bytes": 501,
+      "stdout_sha256": "299164c341cdb2d210058647047054cc06de12f8f0b02e85907684581b614c43",
+      "stdout_sha256_with_seconds_masked": "635ff6656c96266525db140688776c745f689a5beed5a33afe2107a5c88f6616",
+      "stderr_bytes": 0,
+      "excluded_value_of_seconds": 0.01004320802167058
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-explicit-log-gap"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.009,
+      "stdout_bytes": 493,
+      "stdout_sha256": "e471952217823d0cb37210328ccd21b84d98f76906646a207401fa95ab02b6a4",
+      "stdout_sha256_with_seconds_masked": "635ff6656c96266525db140688776c745f689a5beed5a33afe2107a5c88f6616",
+      "stderr_bytes": 0,
+      "excluded_value_of_seconds": 0.005481041
+    },
+    "rust_through_cargo": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-explicit-log-gap"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.285,
+      "stdout_bytes": 493,
+      "stdout_sha256": "a6f1aec23f15c45440c2e8e0a159a32956b4b5fff281b0f1013011a76ca3b02a",
+      "stdout_sha256_with_seconds_masked": "635ff6656c96266525db140688776c745f689a5beed5a33afe2107a5c88f6616",
+      "stderr_bytes": 116,
+      "excluded_value_of_seconds": 0.006346417
+    }
+  },
+  "runs_with_cover": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_explicit_log_gap.py",
+        "--cover"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 40.36,
+      "stdout_bytes": 820,
+      "stdout_sha256": "59e7acccd6d6e99aedb28063e9eefdfa7ed624a4094da8460737760b7ced77e8",
+      "stdout_sha256_with_seconds_masked": "58e97905d07a8b0a656a58054e60fcb09eb4ddc07738105a3572d6f2d1ad3e42",
+      "stderr_bytes": 0,
+      "excluded_value_of_seconds": 40.3069927499746
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-explicit-log-gap",
+        "--cover"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.302,
+      "stdout_bytes": 815,
+      "stdout_sha256": "d47e4035eb04fe22cb477a71fdd11e93d4d2f5481b7ee8d5f02787b0dcd9cf05",
+      "stdout_sha256_with_seconds_masked": "58e97905d07a8b0a656a58054e60fcb09eb4ddc07738105a3572d6f2d1ad3e42",
+      "stderr_bytes": 0,
+      "excluded_value_of_seconds": 11.28878475
+    },
+    "rust_through_cargo": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-explicit-log-gap",
+        "--",
+        "--cover"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 15.41,
+      "stdout_bytes": 816,
+      "stdout_sha256": "4a93129a1232a39c2ead0da63cc8e71177d8ce1f715c9ea5a1af14b866bc43c0",
+      "stdout_sha256_with_seconds_masked": "58e97905d07a8b0a656a58054e60fcb09eb4ddc07738105a3572d6f2d1ad3e42",
+      "stderr_bytes": 124,
+      "excluded_value_of_seconds": 14.455581666
+    }
+  },
+  "comparison": "For each of the two invocations the three outputs are equal byte for byte after the value of the one field seconds is replaced by the token <EXCLUDED>. The archived outputs of the original Python run with --cover (results/explicit-log-gap/python-replay.json, results/explicit-log-gap/python-replay.log) are equal to them in the same sense.",
+  "excluded_fields": [
+    {
+      "stream": "stdout",
+      "field": "seconds",
+      "reason": "Elapsed wall-clock time of the run (Python time.monotonic(), Rust std::time::Instant). It differs on every run, occurs exactly once, at top level, and is the only difference."
+    }
+  ],
+  "files_written_by_either_program": [],
+  "not_compared": "The help text and the error message for an unknown argument, which Python's argparse produces; the Rust program accepts the same two invocations.",
+  "scope": "Finite exact arithmetic of one Python run and two Rust runs per invocation, in the repository. The Lean files and the written arguments of the note were not replayed."
+}

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-08T14:40:45.342127+00:00",
+  "verified_at_utc": "2026-12-01T22:03:14.162528+00:00",
   "conjecture_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_scope": [
@@ -38,7 +38,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-adaptive-inverse-wgix3q4u/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-adaptive-inverse-92357-1796162587952724000-0/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
@@ -48,7 +48,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-adaptive-inverse-wgix3q4u/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-adaptive-inverse-92357-1796162587952724000-0/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
@@ -58,7 +58,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-adaptive-inverse-wgix3q4u/InverseFibreGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-adaptive-inverse-92357-1796162587952724000-0/InverseFibreGrowth.olean",
         "lean/InverseFibreGrowth.lean"
       ],
       "returncode": 0,
@@ -68,7 +68,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-adaptive-inverse-wgix3q4u/BasinResidueShadow.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-adaptive-inverse-92357-1796162587952724000-0/BasinResidueShadow.olean",
         "lean/BasinResidueShadow.lean"
       ],
       "returncode": 0,
@@ -78,7 +78,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-adaptive-inverse-wgix3q4u/AdaptiveInverseBarrier.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-adaptive-inverse-92357-1796162587952724000-0/AdaptiveInverseBarrier.olean",
         "lean/AdaptiveInverseBarrier.lean"
       ],
       "returncode": 0,
@@ -91,7 +91,7 @@
     "lean/InverseFibreGrowth.lean": "c7f0714c03dcfa56aec4c6753442c8b7757bf701ed00f71fe2b40ffbb36f73cc",
     "lean/BasinResidueShadow.lean": "828f6505b38cfd3dde3b0263fc1d95290f23b8b04dcb8a6cb43e7cbab6fb297f",
     "lean/AdaptiveInverseBarrier.lean": "51e4335b12dbf01b24af87f11e208d1b006c1ffa654d288d09a983a30148473f",
-    "verify_adaptive_inverse_barrier.py": "12027b22b8eb495fc0fd41e09560c4defabffc9687a5d3be50d5724dc1907be7",
+    "src/bin/verify-adaptive-inverse-barrier.rs": "3331ec5ae254cec5fecdb833385cd936c35a8ef978dcd524184c174cea8d9d84",
     "results/adaptive-inverse-barrier/replay.json": "2b2f1f82239e0bf6f209e48d3fc5655f65f80271555aa2ba6718878367adba79",
     "results/adaptive-inverse-barrier/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/adaptive-inverse-barrier/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",

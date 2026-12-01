@@ -1,0 +1,178 @@
+{
+ "date_utc": "2026-12-01T21:24:51.164318+00:00",
+ "what": "Third batch of the removal recorded in 2026-12-01-batch-1.json and -batch-2.json: verify_explicit_log_gap.py, whose Rust pair was written on this date, and verify_mask_resonance.py, which it imported and which could not be removed before.",
+ "git": {
+  "head_at_removal": "439c122b3729be504d64f2dd9d45d6b9309c886a",
+  "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+  "recover_with": "git show 439c122b3729be504d64f2dd9d45d6b9309c886a:<file>",
+  "removal_is_from_the_working_tree_only": true
+ },
+ "checks_before_removal": "Both files tracked and unmodified at HEAD. No remaining Python file imports either of them (verify_explicit_log_gap.py was the only importer of verify_mask_resonance.py, and nothing imports verify_explicit_log_gap.py). Fresh comparison in the repository on this date: for each invocation the Python output, the output of the Rust binary and the output through cargo run are equal byte for byte after the value of the one field seconds is masked, and equal in the same sense to the archived outputs of the original runs. The four records that named the Python files now name the Rust sources and commands; every digest that those records pin for sources and evidence files was checked against the files after the change.",
+ "removed": [
+  {
+   "python": "verify_explicit_log_gap.py",
+   "python_bytes": 10823,
+   "python_sha256": "440aab5984405902ed9f1cb5238616fccacd2f4892e5a7e227f70f19fb04908e",
+   "rust_pair": "src/bin/verify-explicit-log-gap.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-explicit-log-gap.rs": "b634d243cc3d23fdac2324dda0274074c2c9239621fbf012f42facf562e447ea",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+   },
+   "parity_record": "results/explicit-log-gap/rust-parity.json",
+   "parity_record_sha256": "8cf353bb9c9188250755a44260f75d721999fe1ad5a4201afa8aa31a5ad7785e",
+   "fresh_comparison_without_arguments": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_explicit_log_gap.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-explicit-log-gap"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes_python": 501,
+    "stdout_bytes_rust": 493,
+    "stderr_bytes_python": 0,
+    "stderr_bytes_rust_program": 0,
+    "files_written": [],
+    "stdout_sha256_python_with_seconds_masked": "635ff6656c96266525db140688776c745f689a5beed5a33afe2107a5c88f6616",
+    "stdout_sha256_rust_with_seconds_masked": "635ff6656c96266525db140688776c745f689a5beed5a33afe2107a5c88f6616",
+    "excluded_fields": [
+     "seconds (elapsed time; one top-level line)"
+    ],
+    "stdout_equal_after_the_exclusion": true
+   },
+   "fresh_comparison_with_cover": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_explicit_log_gap.py",
+     "--cover"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-explicit-log-gap",
+     "--",
+     "--cover"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes_python": 820,
+    "stdout_bytes_rust": 816,
+    "stderr_bytes_python": 0,
+    "stderr_bytes_rust_program": 0,
+    "files_written": [],
+    "stdout_sha256_python_with_seconds_masked": "58e97905d07a8b0a656a58054e60fcb09eb4ddc07738105a3572d6f2d1ad3e42",
+    "stdout_sha256_rust_with_seconds_masked": "58e97905d07a8b0a656a58054e60fcb09eb4ddc07738105a3572d6f2d1ad3e42",
+    "excluded_fields": [
+     "seconds (elapsed time; one top-level line)"
+    ],
+    "stdout_equal_after_the_exclusion": true
+   },
+   "equal_to_archived_replay_after_the_exclusion": [
+    "results/explicit-log-gap/python-replay.json",
+    "results/explicit-log-gap/python-replay.log"
+   ],
+   "references_switched": [
+    "results/explicit-log-gap/verification.json",
+    "results/mask-span/verification.json",
+    "docs/EXPLICIT-LOG-GAP.md",
+    "ATTEMPT.md",
+    "README.md"
+   ],
+   "mentions_left_as_history": [
+    "results/explicit-log-gap/python-command.json (archive of the original Python command)",
+    "the notes python_verifier_replaced inside the records",
+    "MEMORY.md (handoff block of 2026-12-01 that describes the earlier state)"
+   ]
+  },
+  {
+   "python": "verify_mask_resonance.py",
+   "python_bytes": 4521,
+   "python_sha256": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700",
+   "rust_pair": "src/bin/verify-mask-resonance.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+    "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+   },
+   "parity_record": "results/mask-resonance/rust-parity.json",
+   "parity_record_sha256": "34ecdeb1111963bea2cfc86fe80cdba6bb14a134186d73227059fa873a2a5e46",
+   "note_on_the_parity_record": "Written earlier on 2026-12-01 in a private copy of the repository; it names the digests that src/mask_replay.rs and results/mask-resonance/verification.json had then. A comment in src/mask_replay.rs was changed since, and the comparison was repeated in the repository; the digests here are from that repetition.",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_mask_resonance.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-mask-resonance"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes_python": 565,
+    "stdout_bytes_rust": 559,
+    "stderr_bytes_python": 0,
+    "stderr_bytes_rust_program": 0,
+    "files_written": [],
+    "stdout_sha256_python_with_seconds_masked": "6d4949ec2ab293377a4b8cdbb87956f9959cf9d8627db6baa51d1af097bdafd5",
+    "stdout_sha256_rust_with_seconds_masked": "6d4949ec2ab293377a4b8cdbb87956f9959cf9d8627db6baa51d1af097bdafd5",
+    "excluded_fields": [
+     "seconds (elapsed time; one top-level line)"
+    ],
+    "stdout_equal_after_the_exclusion": true
+   },
+   "equal_to_archived_replay_after_the_exclusion": [
+    "results/mask-resonance/python-replay.json",
+    "results/mask-resonance/python-replay.log",
+    "results/narrow-cycle-masks/python-resonance-replay.log"
+   ],
+   "references_switched": [
+    "results/mask-resonance/verification.json",
+    "results/narrow-cycle-masks/verification.json",
+    "results/explicit-log-gap/verification.json",
+    "results/mask-span/verification.json",
+    "docs/MASK-RESONANCE.md",
+    "README.md"
+   ],
+   "mentions_left_as_history": [
+    "the notes python_verifier_replaced inside the records",
+    "MEMORY.md (handoff block of 2026-12-01 that describes the earlier state)"
+   ]
+  }
+ ],
+ "records_changed_sha256": {
+  "results/narrow-cycle-masks/verification.json": "c1d01dee43b634385d3fb94ae1029fef234ddd1d16ce13ed5351e98bfa727af3",
+  "results/mask-resonance/verification.json": "6327c9b9b44d8dba9ee9dcde32c82db9e0084beaef8a41f601dbb05a9bda227d",
+  "results/explicit-log-gap/verification.json": "39543d4f97926a9417552a040ea12a14c3868513402bedfda13708de3c10649d",
+  "results/mask-span/verification.json": "b254e57d5918353017b9b37909bf822d54e1fb8630e6454ac71599750fdd36fd"
+ },
+ "new_files": [
+  "results/explicit-log-gap/rust-replay.json",
+  "results/explicit-log-gap/rust-command.json",
+  "results/explicit-log-gap/rust-parity.json",
+  "results/mask-resonance/rust-replay.json",
+  "results/narrow-cycle-masks/rust-resonance-replay.json"
+ ],
+ "excluded_from_every_comparison": "The value of the field seconds (elapsed wall-clock time), which occurs once in each output. Nothing else."
+}

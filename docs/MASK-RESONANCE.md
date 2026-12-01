@@ -223,7 +223,9 @@ to the endpoint it covers; exhaustion succeeds only after the final endpoint
 has been reached. The theorem for this recursive checker extracts a
 validated row for every integer \(2^{21}\le N\le10^{1000}\).
 
-An independent exact Python replay finds 1,927 accepted intervals. This
+An independent exact replay (made by a Python script at the time and
+now by its Rust pair, with the same output) finds 1,927 accepted
+intervals. This
 count describes the compressed certificate, not the number of periods or
 masks excluded. The Lean theorem quantifies all periods in the interval.
 No value \(2^N\) or \(3^k\) with astronomically large \(N,k\) is constructed.
@@ -277,7 +279,7 @@ The proof boundaries are:
 Reproduce with the pinned compiler from the repository root:
 
     lean lean/MaskResonance.lean
-    python3 verify_mask_resonance.py
+    cargo run --release --locked --bin verify-mask-resonance
 
 The [verification record](../results/mask-resonance/verification.json) saves
 commands, compiler output, source hashes, and the independent replay.

@@ -72,7 +72,7 @@
   "reused_verification": [
     {
       "record": "results/narrow-cycle-masks/verification.json",
-      "record_sha256": "c1e02e5c501bfe46e24959bc55e539d724e7e46e9588a7398403b1bd2b591c34",
+      "record_sha256": "c1d01dee43b634385d3fb94ae1029fef234ddd1d16ce13ed5351e98bfa727af3",
       "unchanged_source_sha256": {
         "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
         "lean/NarrowCycleMasks.lean": "edccac0a52febe53ba6afbe47107061e9aa2640f38dea5cbd7093013f2244154",
@@ -84,7 +84,8 @@
         "lean/MaskTransitionBounds.lean": "b90a2865694921ad3a3de84cf3b6916054e3092b8aa4cb946baf357b3ea70eb9",
         "lean/MaskDensityBounds.lean": "6c06b77cb28afda066cb23a9a5dc374f59b1849cc479c0db1f3205c9c80b7e1c",
         "lean/MaskResonance.lean": "2276fe4f10328876f41bbf1343d0b12e5d5691b2e62959e10092d019438bd382",
-        "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+        "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+        "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
       },
       "verified_log_sha256": {
         "results/narrow-cycle-masks/NarrowCycleMasks.log": "ca0f5dcccfd3faca348168039a7ebeb065d49902c11cc65089f94e0c92ac0a88",
@@ -102,7 +103,7 @@
     },
     {
       "record": "results/explicit-log-gap/verification.json",
-      "record_sha256": "6c27a1c7dafdeae1414bc275ec12f7e4f9b43947a643006f4b6ca7114b64fff4",
+      "record_sha256": "39543d4f97926a9417552a040ea12a14c3868513402bedfda13708de3c10649d",
       "unchanged_source_sha256": {
         "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
         "lean/ExplicitLogConstants.lean": "49fca8929cf7957b3089abf818f349023e5c02e9b4f3146b7de0d91b4d1fdb49",
@@ -115,8 +116,9 @@
         "CollatzCycleCriterion.lean": "88f9f7ef4177107e560d859524fa28c40c8289aa7b5cff39c1b647dbbe3351e6",
         "lean/FoldedCycleBounds.lean": "a4306eddce55604ee98b1fca585afd9465bf2fafe15d8a374033fc47ebde79df",
         "lean/NarrowCycleMasks.lean": "edccac0a52febe53ba6afbe47107061e9aa2640f38dea5cbd7093013f2244154",
-        "verify_explicit_log_gap.py": "440aab5984405902ed9f1cb5238616fccacd2f4892e5a7e227f70f19fb04908e",
-        "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+        "src/bin/verify-explicit-log-gap.rs": "b634d243cc3d23fdac2324dda0274074c2c9239621fbf012f42facf562e447ea",
+        "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+        "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
       },
       "verified_log_sha256": {
         "results/explicit-log-gap/MaskResonance.log": "248280a0de1c9a6c02da407c5b7b903c5fb726a04ff8e5ad85c8f0605b205b07",
@@ -311,5 +313,22 @@
     },
     "parity_record": "results/mask-span/rust-parity.json",
     "parity_record_sha256": "24832671f44af0be5ea537e14eeaa4d8aa070a5ac4c5f442c3739551a66bdd2e"
+  },
+  "python_programs_of_the_reused_records_replaced": {
+    "date_utc": "2026-12-01T21:22:37.972755+00:00",
+    "what": "The two reused records (results/narrow-cycle-masks/verification.json and results/explicit-log-gap/verification.json) were changed on this date because their Python programs were replaced by Rust pairs with the same output and removed from the working tree. Under reused_verification, record_sha256 is updated to the digests of those records after that change, and under unchanged_source_sha256 the entries for the two Python files are replaced by entries for the Rust sources. The archived logs under verified_log_sha256 are unchanged. The other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_explicit_log_gap.py": "440aab5984405902ed9f1cb5238616fccacd2f4892e5a7e227f70f19fb04908e",
+      "verify_mask_resonance.py": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-explicit-log-gap.rs": "b634d243cc3d23fdac2324dda0274074c2c9239621fbf012f42facf562e447ea",
+      "src/bin/verify-mask-resonance.rs": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667",
+      "src/mask_replay.rs": "337560b98ced335285b5511308164131f36d0ebaf2d5b37e09a6dd586b4ffee8"
+    },
+    "digests_of_the_reused_records_before_the_change": {
+      "results/narrow-cycle-masks/verification.json": "c1e02e5c501bfe46e24959bc55e539d724e7e46e9588a7398403b1bd2b591c34",
+      "results/explicit-log-gap/verification.json": "6c27a1c7dafdeae1414bc275ec12f7e4f9b43947a643006f4b6ca7114b64fff4"
+    }
   }
 }
