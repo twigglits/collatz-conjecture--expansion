@@ -236,3 +236,16 @@ SurvivorLocalLaw.one_probability : ∀ (s k a' z : Nat),
           (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a' z) a')
         (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
 'SurvivorLocalLaw.one_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorLocalLaw.decComp : (s k : Nat) → (c : List.{0} Bool) → Decidable (SurvivorLocalLaw.Comp s k c)
+instLENat
+instLTNat
+@instHAdd.{0} Nat instAddNat
+@instHMul.{0} Nat instMulNat
+@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat)
+@instHSub.{0} Nat instSubNat
+@instHMod.{0} Nat Nat.instMod
+instOfNatNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+@instHAppendOfAppend.{0} (List.{0} Bool) (@List.instAppend.{0} Bool)
+@instHAppendOfAppend.{0} (List.{0} (List.{0} Bool)) (@List.instAppend.{0} (List.{0} Bool))
+@List.instMembership.{0} (List.{0} Bool)
+boolToProp

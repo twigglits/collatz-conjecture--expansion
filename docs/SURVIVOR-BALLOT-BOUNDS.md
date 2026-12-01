@@ -8,8 +8,10 @@ together with the statements about the rotations of single words that
 the proof uses, the cycle lemma in a general form, the same bounds for
 the walk read backwards, the bounds for the completions of a survivor
 path that follow from them, the zero law for two neighbouring states,
-and Corollary 4 for every length \(s\ge1\) with the constant 30 in
-place of 97
+Corollary 4 for every length \(s\ge1\) with the constant 30 in
+place of 97, and the cut formula for completions and the zero law with
+an absolute constant (Lemmas 1 and 2 of
+[the uniform note](SURVIVOR-DECAY-UNIFORM.md))
 ([`lean/SurvivorBallotBounds.lean`](../lean/SurvivorBallotBounds.lean):
 core Lean only, no `sorry`, no native evaluation, no axioms other than
 `propext`, `Classical.choice` and `Quot.sound`). Corollaries 2 and 3 are
@@ -39,19 +41,24 @@ that note, with its own count of completions for every state of every
 class of length at most 19. A fifth read the part on the zero law and
 found that it proves Lemma 5 of the effective note in the integer form
 described there and here, with its own exact count at every state with
-\(a\ge1\) and \(H\ge\eta+2\) of every class of length at most 90. The
-part on the number of survivors of a length was added after that reading
-and has not been read by a referee.
+\(a\ge1\) and \(H\ge\eta+2\) of every class of length at most 90. A
+sixth read the part on the number of survivors of a length and found
+that it proves \(\binom s{k_{\min}}\le s\,\#G_s\le30\binom s{k_{\min}}\)
+for every \(s\ge1\) as described, with its own count for every
+\(s\le3000\). The part on the cut and the zero law with an absolute
+constant was added later on 2026-12-01 and has not been read by a
+referee.
 
-The program that checks Lean's output was examined by the second, the
-third, a further, the fourth and the fifth referee, and each of them
-constructed hostile Lean files that passed the checks it then had; the
-third and the fourth also found sentences of this note about the check
-that were false as worded. It is described in Section 6 as what it is: a
-check of one recorded file, not a defence against a hostile one. The
-last changes to it, made in answer to the fifth referee, have not been
-read by a referee. The positive-integer Collatz conjecture remains
-unresolved.
+The program that checks Lean's output was examined by seven referees,
+the second to the sixth above and two more. Each of them constructed
+hostile Lean files: the first ones passed all the checks of the time,
+and after the digest of the file was pinned the later ones passed all
+its other checks or all its checks of the text. Most of them also found
+sentences of this note about the check that were false as worded. It is
+described in Section 6 as what it is: a check of one recorded file, not
+a defence against a hostile one. The last changes to it, made in answer
+to the seventh referee, have not been read by a referee. The
+positive-integer Collatz conjecture remains unresolved.
 
 The coefficient survivors of length \(s\) with \(j\) ones, \(G_{s,j}\),
 are the words with \(j\) ones whose prefixes all satisfy
@@ -368,6 +375,39 @@ class \(j=s\) is not in the file.
   \]
   This is Corollary 4 with 30 in place of 97, and also for \(s=1\). That
   this \(K\) is \(\lceil s\log_32\rceil\) is not formalised.
+- **The cut and the zero law with an absolute constant.** These are
+  Lemmas 1 and 2 of [the uniform note](SURVIVOR-DECAY-UNIFORM.md), which
+  describes the Lean statements at the ends of its Sections 2 and 3. For
+  a word `c` and an index `i`, `DescAt c i` and `SurvAt c i` say, in
+  integers, that the path of `c` is above its state at `i` before `i`
+  and after `i`. For \(i\le|c|\) the first holds exactly when the first
+  \(i\) letters, read backwards with the letters exchanged, satisfy
+  `RSurv` (`desc_take_iff`), and the second exactly when the other
+  letters satisfy `Surv` (`surv_drop_iff`). Every word has an index
+  \(i\le|c|\) with both (`exists_cut`); there are no \(i<j\le|c|\) with
+  `SurvAt c i` and `DescAt c j` (`cut_unique`); a word with both at
+  \(i\) and \(2^{s+i}<3^{k+o}\), \(o\) the number of ones among its
+  first \(i\) letters, satisfies `Comp s k` (`comp_of_cut`); and a word
+  that satisfies `Comp s k`, where \(2^s<3^k\), has such an index
+  (`cut_of_comp`). The words of a class are counted by their first \(i\)
+  letters and their other letters (`countP_split`), which gives
+  \(\texttt{NC}\ s\ k\ n\ a=\texttt{cutSum}\ s\ k\ n\ a\) for
+  \(2^s<3^k\) (`NC_eq_cutSum`); `cutSum s k n a` is the sum over
+  \(i\le n\) and \(j\le a\) of `cutTerm s k n a i j`, the number of
+  words with \(j\) ones of length \(i\) whose reversal with the letters
+  exchanged satisfies `RSurv`, if \(2^{s+i}<3^{k+j}\), and zero
+  otherwise, times `G (n - i) (a - j)`; that number of words is
+  `GR (i - j) j` for \(j\le i\) (`desc_count`). The file proves that
+  \(2\cdot3^y<2^x\) implies \(12+19y<12x\) (`twelve_nineteen`), that
+  \(2\cdot3^{B+1}<2^{A+1+B}\) implies
+  \(49\,\texttt{GR}\,(A+1)\,B\le456\,\texttt{GR}\,A\,(B+1)\)
+  (`GR_shift`), and the theorem `zero_law_uniform`: if
+  \(2^{S+a+1+z}<3^{k+a+1}\) and \(2\cdot3^{a+1}<2^{a+1+z}\), then
+  \[
+   49\cdot\texttt{NC}\ S\ (k+1)\ (a+1+z)\ a\ \le\ 456\cdot\texttt{NC}\ S\ k\ (a+1+z)\ (a+1).
+  \]
+  These are the hypotheses of `zero_law` without the two that name \(q\)
+  and \(j_0\).
 - **How it differs from the text.** Heights are replaced by natural
   numbers as above, so that comparing heights is comparing natural
   numbers. The next good index after a good index is found as the last
@@ -379,12 +419,13 @@ class \(j=s\) is not in the file.
   onto the words of that class that have the property and end in a one.
   The identity \((s+1)\binom sj=(j+1)\binom{s+1}{j+1}\) is proved from
   Pascal's rule.
-- **What it rests on.** The forty-three root theorems depend on no axioms
+- **What it rests on.** The fifty-five root theorems depend on no axioms
   other than `propext`, `Classical.choice` and `Quot.sound`. What the
   statements mean rests on the definitions in the file (`lones`,
   `lzeros`, `Surv`, `RSurv`, `ext`, `rot`, `cnt`, `goodRot`, `goodRot1`,
   `goodRotR`, `goodRotR1`, `wordsK`, `choose`, `G`, `GR`, `Comp`, `NC`,
-  `flipRev`, `gsum`, `allWords`, `GT`, `Walk`, `Good`, `Good1`) and on
+  `flipRev`, `gsum`, `allWords`, `GT`, `Walk`, `Good`, `Good1`, `DescAt`,
+  `SurvAt`, `cutTerm`, `cutSum`) and on
   its five instance
   declarations, each of which says that one of these properties is
   decidable; they are short and are meant to be read. As a check of the
@@ -397,7 +438,12 @@ class \(j=s\) is not in the file.
   \((s,k)=(0,0)\) or \(3^k>2^s\). It compares them with its own exact
   counts. (These pairs are the states of the class in the sense of the
   decay note that leave room for the remaining ones; \(k\) may exceed
-  \(s\).) The file itself evaluates a few small values in the kernel.
+  \(s\).) The kernel also evaluates `cutSum` at the same 383 arguments,
+  and the verifier compares the values with its own sum over the cuts,
+  computed from its counts of survivors and of words that are positive
+  for the walk read backwards. At the 17 arguments with \((s,k)=(0,0)\)
+  that sum is zero and differs from `NC`; at the others the two agree.
+  The file itself evaluates a few small values in the kernel.
   Section 6 says what the verifier checks about the file and what it
   does not.
 
@@ -463,8 +509,12 @@ class \(K+i\) directly by \(3i+3\), uses \(5s<8j\) for every class
 \(j\) with \(2^s<3^j\), which holds because \(3^5<2^8\), so that
 \(s/(j+1)<8/5\) and \(\binom s{K+i}\le(3/5)^i\binom sK\), and sums
 \(\tfrac85\sum_{i\ge0}(3i+3)(3/5)^i=30\). It treats the all-ones class
-like the others, with the upper bound of Theorem 1, which the Lean file
-proves for \(j=s\) too. On the lengths \(s\le2000\) the ratio
+like the others: the Lean inequality `ballot_upper'` behind the upper
+bound of Theorem 1 has no hypothesis \(j<s\), and for \(j=s\) it is used
+with \(m=s+1\), where it says \((s+1)\cdot1\le(s+1)\cdot1\). That is not
+a case of Theorem 1: the largest \(m\) with \(3^{j+1-m}>2^{s+1-m}\), by
+which Section 2 defines \(m\), would be \(s\) there, and the upper bound
+with that \(m\) is false for the all-ones class. On the lengths \(s\le2000\) the ratio
 \(s\,\#G_s/\binom sK\) stays below \(21.03\) (Section 4).
 
 So \(\#G_s\) has the order \(\binom s{k_{\min}(s)}/s\), which is
@@ -546,77 +596,96 @@ lean lean/SurvivorBallotBounds.lean
 cargo test --release --locked --lib lean_kernel
 ```
 
-The first command takes between fifteen and twenty-five seconds on ten
-cores: one second for the finite checks and the rest for Lean. It writes
+The first command takes about two minutes on ten cores: one second for
+the finite checks and the rest for Lean, most of it for the kernel
+evaluations of `cutSum`. It writes
 `results/survivor-ballot-bounds/finite-checks.json`, `axioms.txt` (the
 output of Lean) and `verification.json`, which pins the SHA-256 digests
 of this note, of the verifier, of the Lean file, of the shared program
 `src/lean_kernel.rs` that checks it, of `axioms.txt` and of the finite
-checks, and records the statements and the axioms of the forty-three
+checks, and records the statements and the axioms of the fifty-five
 root theorems. `--checks-only PATH` writes the finite checks only,
 without Lean, and `--quick PATH` does the same on a smaller range. The
 second command runs Lean on the file alone and prints the axioms of the
 root theorems. The third runs the tests of the checking program. There
 is no Python in this milestone.
 
-**What the check of the Lean file is.** Lean lets a file change notation,
-instances, printing and the meaning of commands, so no inspection of the
-text or of the compiler's output is a defence against an arbitrary
-hostile file. Five referees showed this in practice: each constructed
-hostile files that passed the checks of the time (a `sorry` whose
-warning can be switched off, with forged output; comment markers hidden
-in strings; an instance that redefines \(\le\) on the natural numbers; a
-printing rule that makes a trivial predicate look like \(\le\); a
-namespace left open; and, against three successive rules on instances,
-a rogue instance that mentions `Decidable` in an argument, one whose
-type hides the rogue class behind a `let`, and one whose type continues
-after a `|>`). The check is therefore tied to one file. The verifier accepts only the version of the Lean file
-whose SHA-256 digest is written in its source, and for that file it
-confirms the following.
+**What the check of the Lean file is.** The verifier accepts only the
+version of the Lean file whose SHA-256 digest is written in its source.
+That is the check which everything else here depends on. Lean lets a
+file change notation, instances, printing and the meaning of commands,
+so no inspection of the text or of the compiler's output is a defence
+against an arbitrary hostile file, and seven referees showed it in
+practice. Each constructed hostile files. The first ones passed all the
+checks of the time; after the digest was pinned, the later ones passed
+every other check, or every check of the text. They used: a `sorry`
+whose warning can be switched off, with forged output; comment markers
+hidden in strings; an instance that redefines \(\le\) on the natural
+numbers; a printing rule that makes a trivial predicate look like
+\(\le\); a namespace left open; four ways of writing a rogue instance
+so that its text looked like an instance of `Decidable`; and words
+hidden from the program's scan behind a comment or a number, where Lean
+still reads them. For the recorded file the verifier also does the
+following.
 
-- `lean` is the version named in `lean-toolchain`.
-- The text of the file passes these checks. Outside comments it contains
-  no string, no quoted name, no `#` command, no attribute, not the
-  letters `native`, and none of the words `sorry`, `admit`, `axiom`,
-  `unsafe`, `partial`, `opaque`, `set_option`, `import`, `open`,
-  `local`, `notation`, `macro`, `syntax`, `elab`, `class`, `inductive`,
-  `abbrev`, `_root_` and the others listed in `src/lean_kernel.rs`. The
-  header of every `instance` runs up to its first `:=`, or to the first
-  `|` before that which begins a line and is not followed by `>`. It
-  contains no bracket, brace, `|` or semicolon and none of the words
-  `let`, `have`, `fun`, `match`, `show`, `by` and the others listed
-  there, has balanced parentheses before the word `Decidable`, and ends
-  in `Decidable (…)`.
-  The word `Decidable` occurs only applied to an argument. The code is
-  one namespace block, and after it there are only `#print axioms` lines
+- It requires `lean` to be the version named in `lean-toolchain`.
+- It scans the text. The scan replaces comments by spaces and looks for
+  words in its own way, which is not Lean's way of reading a file. On
+  the text as the scan reads it: there is no string, no quoted name, no
+  `#` command, no attribute, not the letters `native`, and none of the
+  words `sorry`, `admit`, `axiom`, `unsafe`, `partial`, `opaque`,
+  `set_option`, `import`, `open`, `local`, `notation`, `macro`,
+  `syntax`, `elab`, `class`, `inductive`, `abbrev`, `_root_` and the
+  others listed in `src/lean_kernel.rs`; no `variable` command has `:=`
+  or `[`; the header of every `instance` (the text up to its first
+  `:=`, or to the first `|` before that which begins a line and is not
+  followed by `>`) contains no bracket, brace, `|`, `$` or semicolon and
+  none of the words `let`, `have`, `fun`, `match`, `show`, `by` and the
+  others listed there, and outside parentheses it reads: a name, groups
+  in parentheses, a colon, groups in parentheses each followed by `→`,
+  the word `Decidable`, and one last group in parentheses; the word
+  `Decidable` occurs only applied to an argument; the code is one
+  namespace block; and after it there are only `#print axioms` lines
   for the root theorems.
-- A temporary copy followed by the verifier's own commands compiles, and
-  Lean prints nothing but the answers to those commands. For each root
+- It compiles a temporary copy followed by commands of its own and
+  requires Lean to print nothing but the answers to them. For each root
   theorem the commands are `#check`, `#check` with `pp.all`, which shows
   every instance and implicit argument and uses no notation, and
-  `#print axioms`.
-- Each statement is the one recorded in the verifier, the digest of each
-  statement printed with `pp.all` is the recorded one, and each root
-  theorem depends on no axiom other than `propext`, `Classical.choice`
-  and `Quot.sound`.
+  `#print axioms`. For each instance name that the scan found the
+  command is `#check` with `pp.all`. For each of twelve classes of core
+  Lean that the definitions use for arithmetic, order, lists and the
+  reading of a Boolean as a proposition, the command is `#synth` with
+  `pp.all`.
+- Each statement must be the one recorded in the verifier, the digest of
+  each statement printed with `pp.all` the recorded one, and each root
+  theorem may depend on no axiom other than `propext`,
+  `Classical.choice` and `Quot.sound`.
+- The type that Lean prints for each of those instance names, read after
+  its last arrow outside parentheses and brackets, must begin with the
+  word `Decidable`: its result is an application of `Decidable`.
+- The instance that Lean finds for each of the twelve classes after the
+  file must be the one of core Lean, for example `instLTNat` for `<` on
+  the natural numbers.
 - The Lean kernel evaluates 165 values of `G`, `choose` and `GR`, 10
-  values of `GT` and 383 values of `NC`, the ones named in Section 2, to
-  the values that the verifier computes itself.
+  values of `GT`, 383 values of `NC` and 383 values of `cutSum`, the
+  ones named in Section 2, to the values that the verifier computes
+  itself.
 
-The checks of the text are syntactic and prove nothing about what Lean
-makes of the text. The rule on instances is meant to let the file
-declare instances of `Decidable` only. Each earlier form of it was
-passed by an instance of another class, the present form may be passed
-too, and a definition can still use a local instance inside its body.
-So the checks are no substitute for
-reading the definitions and the instance declarations of a changed
-file. A changed Lean file is refused until its digest, statements and
-statement digests are updated in the verifier, which is the moment to
-read it again; the option `--lean-constants` prints them for the file as
-it is.
+The scan of the text proves nothing about what Lean makes of the text,
+and every version of it so far has been passed by a hostile file. The
+two checks that ask Lean about instances see only an instance that is
+in force at the end of the file or whose name the scan found; none of
+the checks sees a local instance inside the body of a definition, or any
+other way of writing a definition that means something other than it
+seems to. So the checks are no substitute for reading the definitions
+and the instance declarations of a changed file. A changed Lean file is
+refused until its digest, statements and statement digests are updated
+in the verifier, which is the moment to read it again; the option
+`--lean-constants` prints them for the file as it is, without comparing
+anything.
 
-The eleven hostile files of the referees are kept unchanged in
+The nineteen hostile files of the referees are kept unchanged in
 `tests/lean-hostile`. The tests of `src/lean_kernel.rs` check that the
-text checks reject each of them, for the reason listed in the test, and
-accept the two Lean files that this program checks. This is not a claim
-that no other hostile file exists.
+scan of the text rejects each of them, for the reason listed in the
+test, and accepts the two Lean files that this program checks. This is
+not a claim that no other hostile file exists.

@@ -15,11 +15,11 @@
   @LE.le.{0} Nat instLENat
     (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) Q
       (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat)) q
-        (@SurvivorBallot.cnt (SurvivorBallot.Good W s) (SurvivorBallot.instDecidableGood W s)
+        (@SurvivorBallot.cnt (SurvivorBallot.Good W s) (SurvivorBallot.decGood W s)
           (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s)))
     (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
       (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat)) p
-        (@SurvivorBallot.cnt (SurvivorBallot.Good W s) (SurvivorBallot.instDecidableGood W s)
+        (@SurvivorBallot.cnt (SurvivorBallot.Good W s) (SurvivorBallot.decGood W s)
           (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s))
       P)
 'SurvivorBallot.Walk.good_count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -40,12 +40,12 @@
   @LE.le.{0} Nat instLENat
     (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
       (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat)) p
-        (@SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) (SurvivorBallot.instDecidableGood1 W up s)
+        (@SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) (SurvivorBallot.decGood1 W up s)
           (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s))
       P)
     (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) Q
       (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat)) q
-        (@SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) (SurvivorBallot.instDecidableGood1 W up s)
+        (@SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) (SurvivorBallot.decGood1 W up s)
           (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s)))
 'SurvivorBallot.Walk.good1_count_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 SurvivorBallot.goodRot_lower : ∀ (w : List Bool),
@@ -1185,7 +1185,7 @@ SurvivorBallot.GT_eq : ∀ (s : Nat),
 SurvivorBallot.GT_eq : ∀ (s : Nat),
   @Eq.{1} Nat (SurvivorBallot.GT s)
     (@List.countP.{0} (List.{0} Bool)
-      (fun (w : List.{0} Bool) => @Decidable.decide (SurvivorBallot.Surv w) (SurvivorBallot.instDecidableSurv w))
+      (fun (w : List.{0} Bool) => @Decidable.decide (SurvivorBallot.Surv w) (SurvivorBallot.decSurv w))
       (SurvivorBallot.allWords s))
 'SurvivorBallot.GT_eq' depends on axioms: [propext, Quot.sound]
 SurvivorBallot.G_eq_zero : ∀ (s j : Nat), 0 < s → ¬2 ^ s < 3 ^ j → SurvivorBallot.G s j = 0
@@ -1312,3 +1312,232 @@ SurvivorBallot.survivor_count : ∀ (s : Nat)
             (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
               (@OfNat.ofNat.{0} Nat (nat_lit 30) (instOfNatNat (nat_lit 30))) (SurvivorBallot.choose s K)))))
 'SurvivorBallot.survivor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.desc_take_iff : ∀ (c : List Bool) (i : Nat),
+  i ≤ c.length → (SurvivorBallot.RSurv (SurvivorBallot.flipRev (List.take i c)) ↔ SurvivorBallot.DescAt c i)
+SurvivorBallot.desc_take_iff : ∀ (c : List.{0} Bool) (i : Nat)
+  (hi : @LE.le.{0} Nat instLENat i (@List.length.{0} Bool c)),
+  Iff (SurvivorBallot.RSurv (SurvivorBallot.flipRev (@List.take.{0} Bool i c))) (SurvivorBallot.DescAt c i)
+'SurvivorBallot.desc_take_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.surv_drop_iff : ∀ (c : List Bool) (i : Nat),
+  i ≤ c.length → (SurvivorBallot.Surv (List.drop i c) ↔ SurvivorBallot.SurvAt c i)
+SurvivorBallot.surv_drop_iff : ∀ (c : List.{0} Bool) (i : Nat)
+  (hi : @LE.le.{0} Nat instLENat i (@List.length.{0} Bool c)),
+  Iff (SurvivorBallot.Surv (@List.drop.{0} Bool i c)) (SurvivorBallot.SurvAt c i)
+'SurvivorBallot.surv_drop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.exists_cut : ∀ (c : List Bool), ∃ i, i ≤ c.length ∧ SurvivorBallot.DescAt c i ∧ SurvivorBallot.SurvAt c i
+SurvivorBallot.exists_cut : ∀ (c : List.{0} Bool),
+  @Exists.{1} Nat fun (i : Nat) =>
+    And (@LE.le.{0} Nat instLENat i (@List.length.{0} Bool c))
+      (And (SurvivorBallot.DescAt c i) (SurvivorBallot.SurvAt c i))
+'SurvivorBallot.exists_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.cut_unique : ∀ (c : List Bool) (i j : Nat),
+  j ≤ c.length → SurvivorBallot.SurvAt c i → SurvivorBallot.DescAt c j → i < j → False
+SurvivorBallot.cut_unique : ∀ (c : List.{0} Bool) (i j : Nat)
+  (hj : @LE.le.{0} Nat instLENat j (@List.length.{0} Bool c)) (hsi : SurvivorBallot.SurvAt c i)
+  (hdj : SurvivorBallot.DescAt c j) (hij : @LT.lt.{0} Nat instLTNat i j), False
+'SurvivorBallot.cut_unique' depends on axioms: [propext, Quot.sound]
+SurvivorBallot.comp_of_cut : ∀ (s k : Nat) (c : List Bool) (i : Nat),
+  SurvivorBallot.DescAt c i →
+    SurvivorBallot.SurvAt c i → 2 ^ (s + i) < 3 ^ (k + SurvivorBallot.lones (List.take i c)) → SurvivorBallot.Comp s k c
+SurvivorBallot.comp_of_cut : ∀ (s k : Nat) (c : List.{0} Bool) (i : Nat) (hd : SurvivorBallot.DescAt c i)
+  (hs : SurvivorBallot.SurvAt c i)
+  (hst :
+    @LT.lt.{0} Nat instLTNat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) s i))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (SurvivorBallot.lones (@List.take.{0} Bool i c))))),
+  SurvivorBallot.Comp s k c
+'SurvivorBallot.comp_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.cut_of_comp : ∀ (s k : Nat) (c : List Bool),
+  2 ^ s < 3 ^ k →
+    SurvivorBallot.Comp s k c →
+      ∃ i,
+        i ≤ c.length ∧
+          SurvivorBallot.DescAt c i ∧
+            SurvivorBallot.SurvAt c i ∧ 2 ^ (s + i) < 3 ^ (k + SurvivorBallot.lones (List.take i c))
+SurvivorBallot.cut_of_comp : ∀ (s k : Nat) (c : List.{0} Bool)
+  (hpos :
+    @LT.lt.{0} Nat instLTNat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s)
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k))
+  (h : SurvivorBallot.Comp s k c),
+  @Exists.{1} Nat fun (i : Nat) =>
+    And (@LE.le.{0} Nat instLENat i (@List.length.{0} Bool c))
+      (And (SurvivorBallot.DescAt c i)
+        (And (SurvivorBallot.SurvAt c i)
+          (@LT.lt.{0} Nat instLTNat
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) s i))
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                (SurvivorBallot.lones (@List.take.{0} Bool i c)))))))
+'SurvivorBallot.cut_of_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.countP_split : ∀ (i m a : Nat) (P Q : List Bool → Bool),
+  List.countP (fun c => P (List.take i c) && Q (List.drop i c)) (SurvivorBallot.wordsK (i + m) a) =
+    SurvivorBallot.gsum
+      (fun j => List.countP P (SurvivorBallot.wordsK i j) * List.countP Q (SurvivorBallot.wordsK m (a - j))) (a + 1)
+SurvivorBallot.countP_split : ∀ (i m a : Nat) (P Q : List.{0} Bool → Bool),
+  @Eq.{1} Nat
+    (@List.countP.{0} (List.{0} Bool)
+      (fun (c : List.{0} Bool) => Bool.and (P (@List.take.{0} Bool i c)) (Q (@List.drop.{0} Bool i c)))
+      (SurvivorBallot.wordsK (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i m) a))
+    (SurvivorBallot.gsum
+      (fun (j : Nat) =>
+        @HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@List.countP.{0} (List.{0} Bool) P (SurvivorBallot.wordsK i j))
+          (@List.countP.{0} (List.{0} Bool) Q
+            (SurvivorBallot.wordsK m (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) a j))))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+'SurvivorBallot.countP_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.desc_count : ∀ (i j : Nat),
+  j ≤ i →
+    List.countP (fun u => decide (SurvivorBallot.RSurv (SurvivorBallot.flipRev u))) (SurvivorBallot.wordsK i j) =
+      SurvivorBallot.GR (i - j) j
+SurvivorBallot.desc_count : ∀ (i j : Nat) (h : @LE.le.{0} Nat instLENat j i),
+  @Eq.{1} Nat
+    (@List.countP.{0} (List.{0} Bool)
+      (fun (u : List.{0} Bool) =>
+        @Decidable.decide (SurvivorBallot.RSurv (SurvivorBallot.flipRev u))
+          (SurvivorBallot.decRSurv (SurvivorBallot.flipRev u)))
+      (SurvivorBallot.wordsK i j))
+    (SurvivorBallot.GR (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) i j) j)
+'SurvivorBallot.desc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.NC_eq_cutSum : ∀ (s k n a : Nat),
+  2 ^ s < 3 ^ k → SurvivorBallot.NC s k n a = SurvivorBallot.cutSum s k n a
+SurvivorBallot.NC_eq_cutSum : ∀ (s k n a : Nat)
+  (hpos :
+    @LT.lt.{0} Nat instLTNat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s)
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) k)),
+  @Eq.{1} Nat (SurvivorBallot.NC s k n a) (SurvivorBallot.cutSum s k n a)
+'SurvivorBallot.NC_eq_cutSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.twelve_nineteen : ∀ (x y : Nat), 2 * 3 ^ y < 2 ^ x → 12 + 19 * y < 12 * x
+SurvivorBallot.twelve_nineteen : ∀ (x y : Nat)
+  (h :
+    @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) y))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) x)),
+  @LT.lt.{0} Nat instLTNat
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 19) (instOfNatNat (nat_lit 19))) y))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))) x)
+'SurvivorBallot.twelve_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.GR_shift : ∀ (A B : Nat),
+  2 * 3 ^ (B + 1) < 2 ^ (A + 1 + B) → 49 * SurvivorBallot.GR (A + 1) B ≤ 456 * SurvivorBallot.GR A (B + 1)
+SurvivorBallot.GR_shift : ∀ (A B : Nat)
+  (h :
+    @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) B
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) A
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          B))),
+  @LE.le.{0} Nat instLENat
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))
+      (SurvivorBallot.GR
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) A
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        B))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 456) (instOfNatNat (nat_lit 456)))
+      (SurvivorBallot.GR A
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) B
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'SurvivorBallot.GR_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.zero_law_uniform : ∀ (S k a z : Nat),
+  2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)) →
+    2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) →
+      49 * SurvivorBallot.NC S (k + 1) (a + 1 + z) a ≤ 456 * SurvivorBallot.NC S k (a + 1 + z) (a + 1)
+SurvivorBallot.zero_law_uniform : ∀ (S k a z : Nat)
+  (hend :
+    @LT.lt.{0} Nat instLTNat
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) S
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            z)))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+  (hth :
+    @LT.lt.{0} Nat instLTNat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+      (@HPow.hPow.{0, 0, 0} Nat Nat Nat (@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          z))),
+  @LE.le.{0} Nat instLENat
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))
+      (SurvivorBallot.NC S
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          z)
+        a))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@OfNat.ofNat.{0} Nat (nat_lit 456) (instOfNatNat (nat_lit 456)))
+      (SurvivorBallot.NC S k
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          z)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) a
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+'SurvivorBallot.zero_law_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+SurvivorBallot.decGood : (W : Nat → Nat) → (s g : Nat) → Decidable (SurvivorBallot.Good W s g)
+SurvivorBallot.decGood1 : (W : Nat → Nat) → (up : Nat → Bool) → (s g : Nat) → Decidable (SurvivorBallot.Good1 W up s g)
+SurvivorBallot.decSurv : (w : List.{0} Bool) → Decidable (SurvivorBallot.Surv w)
+SurvivorBallot.decRSurv : (w : List.{0} Bool) → Decidable (SurvivorBallot.RSurv w)
+SurvivorBallot.decComp : (s k : Nat) → (c : List.{0} Bool) → Decidable (SurvivorBallot.Comp s k c)
+instLENat
+instLTNat
+@instHAdd.{0} Nat instAddNat
+@instHMul.{0} Nat instMulNat
+@instHPow.{0, 0} Nat Nat (@instPowNat.{0} Nat instNatPowNat)
+@instHSub.{0} Nat instSubNat
+@instHMod.{0} Nat Nat.instMod
+instOfNatNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+@instHAppendOfAppend.{0} (List.{0} Bool) (@List.instAppend.{0} Bool)
+@instHAppendOfAppend.{0} (List.{0} (List.{0} Bool)) (@List.instAppend.{0} (List.{0} Bool))
+@List.instMembership.{0} (List.{0} Bool)
+boolToProp

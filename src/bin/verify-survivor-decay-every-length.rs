@@ -737,7 +737,8 @@ fn pairing_bound(t: usize, h: u64, l: usize, len3: &[usize]) -> Value {
 
 /// The kernel proof is checked by `collatz_search::lean_kernel::kernel_check`; see that module
 /// for what the check does and does not establish. In addition the Lean kernel evaluates the
-/// completion counts `N s k (t - s) (K - k)` at every state of the classes LEAN_SPOT_CLASSES,
+/// completion counts `N s k (t - s) (K - k)` at every state (s, k) with K - k <= t - s of the
+/// classes LEAN_SPOT_CLASSES,
 /// and the values must be the ones computed here.
 fn kernel_check(root: &Path, out: &Path, len3: &[usize]) -> Value {
     let mut extra = String::new();

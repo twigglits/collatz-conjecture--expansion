@@ -194,6 +194,20 @@
         "propext"
       ]
     },
+    "classes_whose_instance_after_the_file_is_the_one_of_core_lean": [
+      "LE Nat",
+      "LT Nat",
+      "HAdd Nat Nat Nat",
+      "HMul Nat Nat Nat",
+      "HPow Nat Nat Nat",
+      "HSub Nat Nat Nat",
+      "HMod Nat Nat Nat",
+      "OfNat Nat 1",
+      "HAppend (List Bool) (List Bool) (List Bool)",
+      "HAppend (List (List Bool)) (List (List Bool)) (List (List Bool))",
+      "Membership (List Bool) (List (List Bool))",
+      "Coe Bool Prop"
+    ],
     "completion_counts_evaluated_by_the_kernel": 82,
     "file": "lean/SurvivorLocalLaw.lean",
     "file_sha256": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
@@ -235,7 +249,29 @@
       "native"
     ],
     "toolchain": "leanprover/lean4:v4.33.1",
+    "types_of_the_instances_printed_with_pp.all": {
+      "decComp": "(s k : Nat) → (c : List.{0} Bool) → Decidable (SurvivorLocalLaw.Comp s k c)"
+    },
     "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "words_rejected_in_instance_headers": [
+      "let",
+      "have",
+      "fun",
+      "match",
+      "show",
+      "by",
+      "if",
+      "then",
+      "else",
+      "do",
+      "from",
+      "with",
+      "in",
+      "where",
+      "at",
+      "calc",
+      "suffices"
+    ],
     "words_rejected_outside_comments": [
       "sorry",
       "admit",
@@ -302,15 +338,15 @@
     "Any statement about individual Collatz trajectories, cycles or divergence"
   ],
   "sha256": {
-    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "62bfb7e828665a30f39c10dc29dd6293fa67ece988508b0a81d86e6cf4a8d97d",
+    "docs/SURVIVOR-DECAY-EVERY-LENGTH.md": "d08052901cdc8fa582f877504cdbcea1d2f4a60f9f48e30d645931e1f795bfa6",
     "lean/SurvivorLocalLaw.lean": "4d358897c0aa03212afe27436b20bbaeb7bee9b3080e61956b68b1f6506ed485",
-    "results/survivor-decay-every-length/axioms.txt": "37c4441cfe816e89e16bfceb445ae1db77208c90f5fe9a74383d739a64aaedd8",
+    "results/survivor-decay-every-length/axioms.txt": "a28a8eb76ef5e358424aa3bce98fbd09b1ddf13e801e1bf908789b9af9866753",
     "results/survivor-decay-every-length/finite-checks.json": "d9146111801fc0ac2288c25f62365e3ccdd2cc7c78097f367a22e031551a62f4",
-    "src/bin/verify-survivor-decay-every-length.rs": "db7454b63852c61738891e53cefa4d9c694de7bd0ff96de91097b9028edde6c4",
-    "src/lean_kernel.rs": "5bfed7e9ba9ba408de1785c18ae64706ea8e01789803d3aebcf3ada70f2aee71"
+    "src/bin/verify-survivor-decay-every-length.rs": "e375da260efead61389f66fa60d5535f3db36de8e9bd1f1f6b1cf636a1519ffb",
+    "src/lean_kernel.rs": "0dad046d83e67066784cefcd20af8882104324efcb50efd229f6cde6c78c0adc"
   },
   "status": "passed",
-  "verified_at_utc": "2026-12-01T12:31:23.827016+00:00",
+  "verified_at_utc": "2026-12-01T13:23:38.039464+00:00",
   "written_claims": [
     "Theorem 1 and Corollary 2 of the note, and Lemmas 6 to 12 in general"
   ]

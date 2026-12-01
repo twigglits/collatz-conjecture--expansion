@@ -41,7 +41,11 @@ independent model referee compared the Lean statements with this section
 and with its own exact count, and found that the file proves Lemma 5 in
 the integer form described here; its count confirmed the lemma at every
 state with \(a\ge1\) and \(H\ge\eta+2\) of every class of length at
-most 90. The positive-integer Collatz conjecture remains unresolved.
+most 90. A later note, [the uniform note](SURVIVOR-DECAY-UNIFORM.md),
+proves Lemma 5 with a constant that does not depend on the class and
+obtains Theorem 2 and Corollaries 3 and 4 with a better rate; the
+statements of this note are unchanged. The positive-integer Collatz
+conjecture remains unresolved.
 
 The decay note proved that the Fourier coefficients of the binary
 continuation of coefficient survivors tend to zero at every length, for a

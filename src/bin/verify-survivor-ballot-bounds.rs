@@ -21,16 +21,19 @@
 //! The full run also checks lean/SurvivorBallotBounds.lean, the kernel
 //! proof of Theorem 1 for all lengths, of the same bounds for the walk
 //! read backwards, of the bounds for completions that follow from them, of
-//! the zero law for two neighbouring states and of the two-sided bound for
-//! the number of survivors of a length, with the shared check of
+//! the zero law for two neighbouring states, of the two-sided bound for
+//! the number of survivors of a length, and of the cut formula for
+//! completions and the zero law with an absolute constant (Lemmas 1 and 2
+//! of docs/SURVIVOR-DECAY-UNIFORM.md), with the shared check of
 //! src/lean_kernel.rs. That check
 //! accepts only the version of the file whose digest is recorded here,
 //! applies static checks to its source, compiles a temporary copy followed
 //! by its own commands, and requires the recorded statements, the axioms
 //! propext, Classical.choice and Quot.sound at most, and no other output.
 //! It is not a defence against an arbitrary hostile Lean file; see the
-//! module. The Lean kernel also evaluates `G`, `choose`, `GR`, `GT` and `NC`
-//! at small arguments against the values computed here. `--checks-only` and
+//! module. The Lean kernel also evaluates `G`, `choose`, `GR`, `GT`, `NC`
+//! and `cutSum` at small arguments against the values computed here.
+//! `--checks-only` and
 //! `--quick` do not run Lean.
 //! No Collatz proof.
 
@@ -54,17 +57,17 @@ const OUT: &str = "results/survivor-ballot-bounds";
 const LEAN: &str = "lean/SurvivorBallotBounds.lean";
 /// The shared program that checks the Lean file.
 const LEAN_CHECK: &str = "src/lean_kernel.rs";
-const LEAN_SHA256: &str = "a441f2444375e1c93bdbc3abdb0f278abba3f426d6ddd5b678c010892b75c4b7";
-const LEAN_ROOTS: [Root; 43] = [
+const LEAN_SHA256: &str = "a781750437c5628e04a3ed7c98a6c1f5a2d76c3177397cba2ecede484e947aff";
+const LEAN_ROOTS: [Root; 55] = [
     Root {
         name: "Walk.good_count_lower",
         statement: "∀ {W : Nat → Nat} {up : Nat → Bool} {N s p q P Q : Nat}, SurvivorBallot.Walk W up N s p q P Q → 0 < s → 3 * s ≤ N → Q * q ^ SurvivorBallot.cnt (SurvivorBallot.Good W s) 0 s ≤ p ^ SurvivorBallot.cnt (SurvivorBallot.Good W s) 0 s * P",
-        explicit_sha256: "0f147f7f763f3ce0d915a41243397d4ecc7ded2d8baf665a31dab6615fff8d5c",
+        explicit_sha256: "90a61a0e1cb1b85bb3d1944e0c261ea58ec9836da56b578f992b1bce4db174bb",
     },
     Root {
         name: "Walk.good1_count_upper",
         statement: "∀ {W : Nat → Nat} {up : Nat → Bool} {N s p q P Q : Nat}, SurvivorBallot.Walk W up N s p q P Q → 0 < s → 3 * s ≤ N → p ^ SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) 0 s * P ≤ Q * q ^ SurvivorBallot.cnt (SurvivorBallot.Good1 W up s) 0 s",
-        explicit_sha256: "3ccebc96aef4fa7dbe9de587d2d5bd22139c0d8693796179539a748b4e8f1c1d",
+        explicit_sha256: "5e7b2331abb340559391f5f2242f21c2c0f042c9810f1dc30d0cebbea987488d",
     },
     Root {
         name: "goodRot_lower",
@@ -244,7 +247,7 @@ const LEAN_ROOTS: [Root; 43] = [
     Root {
         name: "GT_eq",
         statement: "∀ (s : Nat), SurvivorBallot.GT s = List.countP (fun w => decide (SurvivorBallot.Surv w)) (SurvivorBallot.allWords s)",
-        explicit_sha256: "cef28de185b748c46e65ed4880bb0619330ede5ff94d5b8e03cac627e0be1878",
+        explicit_sha256: "c90f77fe22941741096fab0f11e59ea816fd4e5499befe4efc25fbc499415cb5",
     },
     Root {
         name: "G_eq_zero",
@@ -271,6 +274,66 @@ const LEAN_ROOTS: [Root; 43] = [
         statement: "∀ (s : Nat), 0 < s → ∃ K, 2 ^ s < 3 ^ K ∧ (∀ (k : Nat), k < K → ¬2 ^ s < 3 ^ k) ∧ SurvivorBallot.choose s K ≤ s * SurvivorBallot.GT s ∧ s * SurvivorBallot.GT s ≤ 30 * SurvivorBallot.choose s K",
         explicit_sha256: "4f5007d5b8c464597987a62da9fbfe312c2df762dd1cac04f52afa2a0fd03333",
     },
+    Root {
+        name: "desc_take_iff",
+        statement: "∀ (c : List Bool) (i : Nat), i ≤ c.length → (SurvivorBallot.RSurv (SurvivorBallot.flipRev (List.take i c)) ↔ SurvivorBallot.DescAt c i)",
+        explicit_sha256: "d0cad80bcecc13d42ed4486fab2b7dbb8fab8af13801c826bd53453b74254bdc",
+    },
+    Root {
+        name: "surv_drop_iff",
+        statement: "∀ (c : List Bool) (i : Nat), i ≤ c.length → (SurvivorBallot.Surv (List.drop i c) ↔ SurvivorBallot.SurvAt c i)",
+        explicit_sha256: "fad29374ee189569b229c2083f110404e347a0a08bc433c5d2a3fc6c29f3b966",
+    },
+    Root {
+        name: "exists_cut",
+        statement: "∀ (c : List Bool), ∃ i, i ≤ c.length ∧ SurvivorBallot.DescAt c i ∧ SurvivorBallot.SurvAt c i",
+        explicit_sha256: "77248315f5b42b38b86a593a0875be5084a6e0a420bf8f9530c5a44d8de2b195",
+    },
+    Root {
+        name: "cut_unique",
+        statement: "∀ (c : List Bool) (i j : Nat), j ≤ c.length → SurvivorBallot.SurvAt c i → SurvivorBallot.DescAt c j → i < j → False",
+        explicit_sha256: "853254cc4f530462793540a6ac03f659a75e6aca334b874e8cbb7b85fbea87eb",
+    },
+    Root {
+        name: "comp_of_cut",
+        statement: "∀ (s k : Nat) (c : List Bool) (i : Nat), SurvivorBallot.DescAt c i → SurvivorBallot.SurvAt c i → 2 ^ (s + i) < 3 ^ (k + SurvivorBallot.lones (List.take i c)) → SurvivorBallot.Comp s k c",
+        explicit_sha256: "93f69d5720e775e2d80ea14e380da215166161abdf2a4d6a6becb3f9ed4f1c21",
+    },
+    Root {
+        name: "cut_of_comp",
+        statement: "∀ (s k : Nat) (c : List Bool), 2 ^ s < 3 ^ k → SurvivorBallot.Comp s k c → ∃ i, i ≤ c.length ∧ SurvivorBallot.DescAt c i ∧ SurvivorBallot.SurvAt c i ∧ 2 ^ (s + i) < 3 ^ (k + SurvivorBallot.lones (List.take i c))",
+        explicit_sha256: "16f11b9eeaa50c5fc39605e03aaf2647abb97a4d936250868819b169b0a687fe",
+    },
+    Root {
+        name: "countP_split",
+        statement: "∀ (i m a : Nat) (P Q : List Bool → Bool), List.countP (fun c => P (List.take i c) && Q (List.drop i c)) (SurvivorBallot.wordsK (i + m) a) = SurvivorBallot.gsum (fun j => List.countP P (SurvivorBallot.wordsK i j) * List.countP Q (SurvivorBallot.wordsK m (a - j))) (a + 1)",
+        explicit_sha256: "f425e50331f83fb3430b523f946863f8c0c1bf171d859aa75a4dffb70c0607d3",
+    },
+    Root {
+        name: "desc_count",
+        statement: "∀ (i j : Nat), j ≤ i → List.countP (fun u => decide (SurvivorBallot.RSurv (SurvivorBallot.flipRev u))) (SurvivorBallot.wordsK i j) = SurvivorBallot.GR (i - j) j",
+        explicit_sha256: "c01bb8b73ff420c2a178c75cd0ae0caf42ed17060fcc1e5ec63a5d82b9adaf1d",
+    },
+    Root {
+        name: "NC_eq_cutSum",
+        statement: "∀ (s k n a : Nat), 2 ^ s < 3 ^ k → SurvivorBallot.NC s k n a = SurvivorBallot.cutSum s k n a",
+        explicit_sha256: "1b51ef22fc0fe34500a54fa4415d4c01e519c6e3bf31b76176685e892d2afb0c",
+    },
+    Root {
+        name: "twelve_nineteen",
+        statement: "∀ (x y : Nat), 2 * 3 ^ y < 2 ^ x → 12 + 19 * y < 12 * x",
+        explicit_sha256: "72da0279266d3f4d67b3038f7c6f0a5c5b134a6f7f29dc0e1e573d4f8dd16fba",
+    },
+    Root {
+        name: "GR_shift",
+        statement: "∀ (A B : Nat), 2 * 3 ^ (B + 1) < 2 ^ (A + 1 + B) → 49 * SurvivorBallot.GR (A + 1) B ≤ 456 * SurvivorBallot.GR A (B + 1)",
+        explicit_sha256: "7fa9f7ded2941cb8f0924231b27ad3208a57b53d8a3775c9370341b5145f21d3",
+    },
+    Root {
+        name: "zero_law_uniform",
+        statement: "∀ (S k a z : Nat), 2 ^ (S + (a + 1 + z)) < 3 ^ (k + (a + 1)) → 2 * 3 ^ (a + 1) < 2 ^ (a + 1 + z) → 49 * SurvivorBallot.NC S (k + 1) (a + 1 + z) a ≤ 456 * SurvivorBallot.NC S k (a + 1 + z) (a + 1)",
+        explicit_sha256: "8f5b6720ed910b3ab97c329751cbe0cf95d8c3b9b30eab5679c62d5fc43a8dd0",
+    },
 ];
 /// `G s j`, `choose s j` and `GR A B` are evaluated by the Lean kernel for all 0 <= j <= s <=
 /// LEAN_SPOT_MAX and all A, B >= 0 with A + B <= LEAN_SPOT_MAX, and `GT s` for all
@@ -282,6 +345,8 @@ const LEAN_SPOT_MAX: usize = 9;
 /// n = t - s and a = K - k. These pairs are the states of the class in the sense of Section 3
 /// of the decay note that leave room for the remaining ones; k may exceed s, in which case no
 /// survivor path passes through the pair. The same pair occurs once for each of its classes.
+/// `cutSum s k n a` is evaluated by the Lean kernel at the same arguments, and compared with
+/// `cut_sum` below.
 const LEAN_SPOT_COMPLETIONS_MAX: usize = 8;
 
 const S_MAX: usize = 2000;
@@ -613,6 +678,22 @@ fn small_completion_counts(max_t: usize) -> Vec<(usize, usize, usize, usize, u64
     out
 }
 
+/// The cut formula, as `cutSum` of the Lean file defines it: the sum over i <= n and j <= a of
+/// [2^(s+i) < 3^(k+j)] * D(i, j) * #G_(n-i, a-j), where D(i, j) is the number of words with j
+/// ones of length i that, read backwards with the letters exchanged, are positive for the walk
+/// read backwards; D(i, j) is `reverse[i][j]` for j <= i and zero otherwise.
+fn cut_sum(s: usize, k: usize, n: usize, a: usize, counts: &[Vec<u64>], reverse: &[Vec<u64>]) -> u64 {
+    let mut total = 0;
+    for i in 0..=n {
+        for j in 0..=a.min(i) {
+            if 2u128.pow((s + i) as u32) < 3u128.pow((k + j) as u32) && a - j <= n - i {
+                total += reverse[i][j] * counts[n - i][a - j];
+            }
+        }
+    }
+    total
+}
+
 fn small_binomial(n: usize, k: usize) -> u64 {
     let mut x = 1u64;
     for i in 0..k {
@@ -648,14 +729,27 @@ fn kernel_check(root: &Path, out: &Path) -> Value {
         extra.push_str(&format!("example : SurvivorBallot.GT {s} = {total} := by decide +kernel\n"));
     }
     let completions = small_completion_counts(LEAN_SPOT_COMPLETIONS_MAX);
+    let mut cut_differs = 0u64;
     for (s, k, n, a, value) in &completions {
         extra.push_str(&format!("example : SurvivorBallot.NC {s} {k} {n} {a} = {value} := by decide +kernel\n"));
+        // The cut formula equals the number of completions at the pairs with 2^s < 3^k. At
+        // (0, 0) its value is zero, because its term for the empty left part asks for 2^0 < 3^0.
+        let cut = cut_sum(*s, *k, *n, *a, &counts, &reverse);
+        if (*s, *k) == (0, 0) {
+            assert_eq!(cut, 0);
+            cut_differs += u64::from(cut != *value);
+        } else {
+            assert_eq!(cut, *value, "the cut formula at ({s}, {k}, {n}, {a})");
+        }
+        extra.push_str(&format!("example : SurvivorBallot.cutSum {s} {k} {n} {a} = {cut} := by decide +kernel\n"));
     }
     let mut kernel = collatz_search::lean_kernel::kernel_check(root, LEAN, LEAN_SHA256, "SurvivorBallot", &LEAN_ROOTS, &extra, &out.join("axioms.txt"));
     kernel["values_of_G_choose_and_GR_evaluated_by_the_kernel"] = json!(spots);
     kernel["for_lengths_up_to"] = json!(LEAN_SPOT_MAX);
     kernel["values_of_GT_evaluated_by_the_kernel"] = json!(counts.len());
     kernel["values_of_NC_evaluated_by_the_kernel"] = json!(completions.len());
+    kernel["values_of_cutSum_evaluated_by_the_kernel"] = json!(completions.len());
+    kernel["of_which_at_the_pair_(0,0)_where_cutSum_is_zero_and_NC_is_not"] = json!(cut_differs);
     kernel["for_classes_of_length_up_to"] = json!(LEAN_SPOT_COMPLETIONS_MAX);
     kernel
 }
@@ -739,7 +833,9 @@ fn main() {
             "The completions of a survivor path between two counts for the walk read backwards (GR_le_NC, NC_le_GR, completions_lower, completions_upper, comp_zero, choose_symm): with N the number of completions from (s, k) with a ones and z zeros, n = a + z, m C(n,a) <= n N if the end state has 2^(s+n) < 3^(k+a) and 2^(m-1) 3^a < 2^n with m >= 1; and (z+q+1) N <= m C(n+q,a) if 2^s <= 3^k, 3^(k+a) < 2^(s+n+q) and 2^(n+q) < 2^m 3^a. This is Lemma 6 of docs/SURVIVOR-DECAY-EVERY-LENGTH.md in integers",
             "The zero law for two neighbouring states (zero_law, with comp_cons, NC_succ_zero, NC_succ_succ, leading_ones, NC_ones_le, choose_up_pow, choose_ratio_pow, tail_bound): if 2^(S+a+1+z) < 3^(k+a+1) < 2^(S+a+1+z+q), 2 * 3^(a+1) < 2^(a+1+z) and (3(1+q))^q 2^j0 <= 3^j0, then the number of completions from (S, k+1) with a ones and z+1 zeros is at most 7 j0 + 6 q + 25 times the number from (S, k) with a+1 ones and z zeros. This is Lemma 5 of docs/SURVIVOR-DECAY-EFFECTIVE.md in integers",
             "The number of survivors of every length s >= 1 (survivor_count, with mem_allWords, nodup_allWords, GT_eq, G_eq_zero, five_lt_eight, choose_decay, class_bound): with K the least K with 2^s < 3^K and #G_s the number of words of length s that are coefficient survivors, C(s,K) <= s #G_s <= 30 C(s,K). This is Corollary 4 of the note in integers, for s >= 1 and with 30 in place of 97",
-            "The values of G s j, choose s j and GR A B for all 0 <= j <= s <= LEAN_SPOT_MAX and all A + B <= LEAN_SPOT_MAX, of GT s for all s <= LEAN_SPOT_MAX, and the values of NC described at LEAN_SPOT_COMPLETIONS_MAX in the source, evaluated by the Lean kernel and equal to the values computed natively"],
+            "The cut of a word and the cut formula for completions (desc_take_iff, surv_drop_iff, exists_cut, cut_unique, comp_of_cut, cut_of_comp, countP_split, desc_count, NC_eq_cutSum): every word c has an index i <= |c| with DescAt c i and SurvAt c i, and there are no i < j <= |c| with SurvAt c i and DescAt c j; for i <= |c|, DescAt c i holds exactly when the first i letters of c, read backwards with the letters exchanged, are positive for the walk read backwards, and SurvAt c i exactly when the other letters form a survivor; and for 2^s < 3^k the number NC s k n a of completions is cutSum s k n a, the sum over i <= n and j <= a of the number of words with j ones of length i that are positive for the walk read backwards after flipRev (it is GR (i-j) j for j <= i), if 2^(s+i) < 3^(k+j), times G (n-i) (a-j). This is Lemma 1 of docs/SURVIVOR-DECAY-UNIFORM.md for states with 2^s < 3^k",
+            "The zero law with an absolute constant (GR_shift, twelve_nineteen, zero_law_uniform): if 2 * 3^(B+1) < 2^(A+1+B), then 49 GR (A+1) B <= 456 GR A (B+1); and if 2^(S+a+1+z) < 3^(k+a+1) and 2 * 3^(a+1) < 2^(a+1+z), then 49 NC S (k+1) (a+1+z) a <= 456 NC S k (a+1+z) (a+1). This is Lemma 2 of docs/SURVIVOR-DECAY-UNIFORM.md in integers; that the hypotheses say that the end height is positive and that the height of (S, k) exceeds it by more than one is not formalised",
+            "The values of G s j, choose s j and GR A B for all 0 <= j <= s <= LEAN_SPOT_MAX and all A + B <= LEAN_SPOT_MAX, of GT s for all s <= LEAN_SPOT_MAX, and the values of NC and of cutSum described at LEAN_SPOT_COMPLETIONS_MAX in the source, evaluated by the Lean kernel and equal to the values computed natively"],
         "certified_finite_claims": [
             "Theorem 1, m C(s,j) <= s #G_(s,j) and (j+1) #G_(s,j) <= m C(s,j), for every class with 1 <= j < s <= S_MAX and 3^j > 2^s, in exact integers",
             "For every word of length 2 <= s <= W_MAX with 3^j > 2^s: at least m good rotations, at most m - 1 good rotations ending in a one, the step after a good index is a one, the gap between consecutive good indices is at most log2(3) - 1 with equality exactly for adjacent indices, a good index entered by a one has a good predecessor, and the two double-counting identities class by class",

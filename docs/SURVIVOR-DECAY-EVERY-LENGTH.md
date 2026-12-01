@@ -36,10 +36,11 @@ further independent model referees compared the definitions and
 statements of these Lean proofs with the notes and with their own brute
 force, one part each, and found that they prove part 1 of Lemma 7, the
 two cases of Theorem 5, Lemma 6 and the zero law of the effective note
-as described. The referees also constructed hostile Lean files that
-passed the checks which the program reading Lean's output then had; that
-program is described in Section 8 as what it is, a check of one recorded
-file. Nothing else in this note is kernel checked. The positive-integer
+as described. Referees also constructed hostile Lean files against the
+program that reads Lean's output: the first ones passed all its checks
+of the time, and after the digest of the file was pinned the later ones
+passed all its other checks or all its checks of the text. That program
+is described in Section 8 as what it is, a check of one recorded file. Nothing else in this note is kernel checked. The positive-integer
 Collatz conjecture remains unresolved.
 
 The continuation note and the survivor-count note proved that the Fourier
@@ -765,26 +766,29 @@ milestone.
 
 **What the check of the Lean file is.** It is the check described in
 Section 6 of [the ballot note](SURVIVOR-BALLOT-BOUNDS.md), by the same
-program. Lean lets a file change notation, instances, printing and the
-meaning of commands, so no inspection of the text or of the compiler's
-output is a defence against an arbitrary hostile file; five referees
-constructed such files, each passing the checks of the time. The check
-is therefore tied to one file: the verifier accepts only the version of
+program, and that section says what it does and what it does not do. In
+short: the verifier accepts only the version of
 `lean/SurvivorLocalLaw.lean` whose SHA-256 digest is written in its
-source. For that file it confirms that `lean` is the version named in
-`lean-toolchain`; that the text passes the syntactic checks listed in
-that section (outside comments no string, quoted name, `#` command,
-attribute or forbidden word; the rule on the header of every
-`instance`; the word `Decidable` only applied to an argument; one
-namespace block); that a temporary copy followed by the verifier's own
-`#check`, `#check` with `pp.all` and `#print axioms` commands compiles
-and prints nothing else; that each statement, and the digest of each
-statement printed with `pp.all`, is the recorded one; that no root
-theorem depends on an axiom other than `propext`, `Classical.choice` and
-`Quot.sound`; and that the Lean kernel evaluates the 82 completion
-counts to the verifier's own values. A changed Lean file is refused
-until its digest and statements are updated in the verifier; the option
-`--lean-constants` prints them for the file as it is. What the
-statements mean rests on the definitions `lones`, `Comp`, `wordsK` and
-`N` in the Lean file and on its one instance declaration, which says
-that `Comp` is decidable; they are short and are meant to be read.
+source. Lean lets a file change notation, instances, printing and the
+meaning of commands, so no inspection of the text or of the compiler's
+output is a defence against an arbitrary hostile file, and seven
+referees constructed files that passed the checks other than the digest
+which the program then had. For the recorded file the verifier also
+requires `lean` to be the version named in `lean-toolchain`; scans the
+text for the words, characters and shapes listed in that section;
+compiles a temporary copy followed by its own `#check`, `#check` with
+`pp.all`, `#print axioms` and `#synth` commands and requires Lean to
+print nothing else; requires each statement, and the digest of each
+statement printed with `pp.all`, to be the recorded one, and no root
+theorem to depend on an axiom other than `propext`, `Classical.choice`
+and `Quot.sound`; requires the type that Lean prints for the one
+instance name which the scan finds to have an application of `Decidable`
+as its result, and the instances that Lean finds after the file for
+twelve classes of core Lean to be those of core Lean; and has the Lean
+kernel evaluate the 82 completion counts to the verifier's own values. A
+changed Lean file is refused until its digest and statements are updated
+in the verifier; the option `--lean-constants` prints them for the file
+as it is. What the statements mean rests on the definitions `lones`,
+`Comp`, `wordsK` and `N` in the Lean file and on its one instance
+declaration, which says that `Comp` is decidable; they are short and
+are meant to be read.

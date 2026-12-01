@@ -491,12 +491,12 @@ argument. A fixed number of odd steps and a fixed number of contracting
 returns cannot be interchanged. This identifies a gap in that proposed
 proof; it does not disprove tower re-entry finiteness by another method.
 
-The independent [Python replay](verify_tower_deposits.py) checks the actual
+The independent [Rust replay](src/bin/verify-tower-deposits.rs) checks the actual
 first-return stopping rule for \(s=1,\ldots,13\), including a 16,384-bit
 seed. All checks passed. The [verification record](results/tower-deposits/verification.json)
 separates the universal kernel arithmetic from the written orbit argument
 and these finite examples. Reproduce with `lean lean/TowerDepositObstruction.lean`
-and `python3 verify_tower_deposits.py`.
+and `cargo run --release --locked --bin verify-tower-deposits`.
 
 The audit rules out importing this proposed shortcut to non-divergence.
 It neither produces a divergent orbit nor removes either unresolved
@@ -3995,12 +3995,15 @@ file proves the survivor count of every length within a constant factor:
 with `K` the least integer with `2^s < 3^K`,
 `C(s,K) <= s*#G_s <= 30*C(s,K)` for all `s >= 1`. That is Corollary 4 of
 the ballot note with 30 in place of the 97 of the written proof; it has
-not been read by a referee. Corollaries 2 and 3 and the version for
-arbitrary real steps are not formalised.
+been read by a sixth referee, who found that it proves the bounds as
+described and recomputed them for every length up to 3000. Corollaries 2
+and 3 and the version for arbitrary real steps are not formalised.
 
-The Rust verifier runs Lean on the file. Five referees each built
-hostile Lean files that passed the checks of the time, so the check is
-tied to one file and is described as such: it accepts only the version
+The Rust verifier runs Lean on the file. Seven referees each built
+hostile Lean files; the first passed all the checks of the time, and
+after the digest of the file was pinned the later ones passed its other
+checks or its checks of the text. So the check is tied to one file and
+is described as such: it accepts only the version
 whose digest is written in the verifier, applies checks to the text of
 the source, compiles a copy followed by its own commands, compares each
 statement (also printed with every implicit argument) with the one on
@@ -4109,6 +4112,44 @@ length. The factor tends to zero more slowly than any power of `t`, the
 exponent `gamma` is unchanged, and the bound first falls below the sieve
 count when `log t` is about `2e18`. A second independent model referee
 checked this addition and found it proved.
+
+The exponent `1/3` in that rate was a loss of the argument itself, not
+of Yu's theorem: the local law for zeros had a constant that grew with
+the survivor class, so that only about `(log t)^(1/3)` classes could be
+treated. [A further note](docs/SURVIVOR-DECAY-UNIFORM.md) removes it.
+Every word is cut in exactly one way at the minimum of its heights, into
+a word that descends to the minimum and a survivor word, and a word is a
+completion from a state exactly when the state at its cut is one. This
+gives an exact formula: the number of completions is a sum, over the
+shapes of the left part, of the number of descending words times a
+survivor count. A completion that begins with a one and a completion
+that begins with a zero can then be paired through their right parts,
+and their left parts are descending words of the same length with one
+zero exchanged for a one; the two-sided ballot bounds for the walk read
+backwards compare those. So at every state with a one left and height
+at least `eta + 2`, in every class, the completions that begin with a
+one are at most `456/49` times those that begin with a zero, and a zero
+has probability at least `49/505`. With this the same proof gives
+`E_t(h;L) <= exp(-log t / (1250 (log log t + 25.5)))` for `log t >= 1e7`,
+uniformly for `|h| <= 2^sqrt(t)` and `L <= sqrt(t)`; the count of starts
+that survive `L` further steps matches the density prediction at every
+length for depths up to `log t / (8700 (log log t + 25.5))`; and the
+bound below the sieve count improves in the same way. The first length
+at which the bound for `E_t` is below one now has `log t` about `2.8e5`
+in place of `3e10`.
+
+The cut formula, for states other than the start, and the new zero law
+are proved in Lean in integer form, in the ballot file. The native
+verifier checks the cut for every word of length at most 20, the formula
+at 762,495 states, and the zero law at 18.8 million states of all
+classes of length at most 160, where the largest ratio is 3.22. An
+independent model referee found no mathematical error and judged every
+result proved by the text. This is still not a power of `t`: the rate is
+now set by the number of scales that Yu's theorem gives, about
+`log t / (2 log log t)`, and a better rate by this argument needs a
+better bound for the digit runs of `h*3^(-n)`. The depth is far from
+proportional to `t`, the statements hold verbatim for `3x-1`, and no
+individual orbit is controlled.
 
 ## Reproduction
 
@@ -4350,8 +4391,9 @@ the published prime estimates, and the all-period family and span deductions
 are explicitly distinguished from the finite Lean checks.
 
 The stronger span bound has [its own verification record](results/mask-span/verification.json).
-Its new Lean arithmetic uses kernel proofs only. The independent Python
-checks include circle-boundary cases and nonintegral rational mask cycles
+Its new Lean arithmetic uses kernel proofs only. The independent finite
+checks (made by a Python script at the time and now by its Rust pair, with
+the same output) include circle-boundary cases and nonintegral rational mask cycles
 below span 2.45; these finite examples are distinguished from the written
 all-period integer-cycle theorem.
 

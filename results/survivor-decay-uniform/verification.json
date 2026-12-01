@@ -1,0 +1,83 @@
+{
+  "certified_finite_claims": [
+    "Lemma 1 on words: every word of length at most the listed length has exactly one index i such that its first i letters form a descending word and its other letters a survivor word",
+    "Lemma 1 as a formula: at every state (s, k) with a <= n of every class of length at most the listed length, the number of completions equals the sum over A, B of [(s+A+B, k+B) is a state] GR(A, B) #G_(n-A-B, a-B)",
+    "Lemma 2 in the form 49 N(s+1, k+1) <= 456 N(s+1, k), with N(s+1, k) > 0, at every state with a >= 1 and height at least eta + 2 of every class of length at most the listed length and of the listed larger classes",
+    "The steps of the proof of Lemma 2 for every pair (A, B) with 1 <= A <= the listed bound and 2^(A+B) > 2 * 3^(B+1): the number m with 2^(m-1) 3^(B+1) < 2^(A+B) < 2^m 3^(B+1) is at least 2; the least m' with 2^(A+B) < 2^m' 3^B is at most m + 2; 12 A > 7 B + 31; (A+1) GR(A, B) <= m' C(A+B, A); m C(A+B, A-1) <= (A+B) GR(A-1, B+1); 49 (m+2)(B+1)(A+B) <= 456 m A (A+1); and 49 GR(A, B) <= 456 GR(A-1, B+1)",
+    "3^12 > 2^19"
+  ],
+  "commands": [
+    "cargo run --release --locked --bin verify-survivor-decay-uniform"
+  ],
+  "conjecture_status": "unresolved",
+  "external_dependencies": [
+    "K. Yu's theorem on linear forms in p-adic logarithms, through docs/SURVIVOR-DECAY-EFFECTIVE.md",
+    "docs/SURVIVOR-DECAY-EFFECTIVE.md and the notes it rests on",
+    "docs/SURVIVOR-BALLOT-BOUNDS.md and docs/SURVIVOR-DECAY-EVERY-LENGTH.md for the ballot bounds of the walk read backwards"
+  ],
+  "finite_summary": {
+    "lemma_1_formula": {
+      "classes": 800,
+      "lengths_up_to": 64,
+      "states": 762495
+    },
+    "lemma_1_words": {
+      "lengths_up_to": 20,
+      "words": 2097151
+    },
+    "lemma_2_all_classes": {
+      "at_(t,K,s,k)": [
+        160,
+        101,
+        9,
+        7
+      ],
+      "classes": 4834,
+      "largest_rho_in_millionths": 3219269,
+      "lengths_up_to": 160,
+      "states_with_height_at_least_eta_plus_2": 18792419
+    },
+    "lemma_2_steps": {
+      "A_up_to": 300,
+      "at_(A,B)": [
+        298,
+        505
+      ],
+      "at_(A,B)_": [
+        298,
+        505
+      ],
+      "largest_(m+2)(B+1)(A+B)/(m_A_(A+1))_in_millionths": 9120289,
+      "largest_GR(A,B)/GR(A-1,B+1)_in_millionths": 3386006,
+      "pairs": 76011
+    }
+  },
+  "floating_point_checks": [
+    "The inequalities between constants used in the proofs of Lemma 2, Theorem 4 and Corollary 5",
+    "The illustration of sizes"
+  ],
+  "kernel": null,
+  "not_checked_by_this_computation": [
+    "Theorems 3 and 4 and Corollaries 5 and 6 at any length: their first nontrivial lengths are far beyond computation",
+    "The results of docs/SURVIVOR-DECAY-EFFECTIVE.md that the proofs use"
+  ],
+  "not_kernel_formalized": [
+    "Theorems 3 and 4 and Corollaries 5 and 6",
+    "Of Lemmas 1 and 2: the case of the state (0, 0) in part 3 of Lemma 1, the descriptions by heights, that N(s+1, k) > 0, the reading of Lemma 2 as a probability, and its bound with real numbers. Integer forms of Lemma 1, for states with 3^k > 2^s, and of Lemma 2, with the constant 456/49, are the theorems NC_eq_cutSum and zero_law_uniform of lean/SurvivorBallotBounds.lean; that file is checked by the verifier of the ballot note, and this program does not run Lean"
+  ],
+  "not_proved": [
+    "Any power saving",
+    "Any statement at a depth proportional to t",
+    "Any statement about individual Collatz trajectories, cycles or divergence"
+  ],
+  "sha256": {
+    "docs/SURVIVOR-DECAY-UNIFORM.md": "ae76b27522334e2edbbd332f9718b3be0b9a41fe1493f79e14387653e75e6b57",
+    "results/survivor-decay-uniform/finite-checks.json": "33e7765732371b9131aa31e9316112c37347bdf537a9e38a392d1927208a5954",
+    "src/bin/verify-survivor-decay-uniform.rs": "2ec3a315e692fa4dc585d72edb9054ff3dbcc05a3a50ebbb433d3fe056aa811e"
+  },
+  "status": "passed",
+  "verified_at_utc": "2026-12-01T20:03:44.083293+00:00",
+  "written_claims": [
+    "Lemmas 1 and 2, Theorems 3 and 4 and Corollaries 5 and 6 of the note in general"
+  ]
+}
