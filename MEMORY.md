@@ -31,11 +31,125 @@ row to this table and link the new part from the previous newest part.
 Keep the standing-context section at the end of this file.
 
 
+2026-12-01, LATE EVENING (UTC): THE LEAN COMPARISON, A NEW LEAN THEOREM,
+MORE PYTHON REMOVED (read this first; the block "EVENING: STATE AFTER
+THREE THINGS" below is older and still describes items A to C).
+The work of this block, and the seven files of the second review (block
+below, B5), were committed and pushed to origin/main late on 2026-12-01
+(UTC) at Jean's request ("you can go ahead and commit and push the
+work"), in three commits on top of 439c122 whose subjects begin
+"Survivor lane: Lean files compared with challenge files", "Remove four
+more Python verifiers" and "Handoff notes"; see `git log`. Anything
+changed after those commits is uncommitted until Jean says so.
+
+D. THE COMPARISON WITH A CHALLENGE FILE (new check of the two Lean files).
+- Files: lean/challenge/SurvivorBallotBounds.lean and
+  lean/challenge/SurvivorLocalLaw.lean (definitions copied word for word,
+  root statements with `:= sorry`); tools/lean-compare/Compare.lean (the
+  program; its header says what it does); `compare`, `compare_files`,
+  COMPARE_SHA256 in src/lean_kernel.rs; src/bin/verify-lean-comparison.rs
+  with results/lean-comparison/. Both lane verifiers call `compare` and
+  pin the challenge (CHALLENGE_SHA256 in each) and the program.
+- WHEN A LEAN FILE CHANGES: add or change the statement in the challenge
+  by hand (the statement up to its `:=`, then `:= sorry`; definitions
+  word for word), re-pin CHALLENGE_SHA256 in the lane verifier, run
+  `--lean-constants` for the roots, and if Compare.lean changes re-pin
+  COMPARE_SHA256. verify-lean-comparison checks the text of the
+  challenge against the Lean file. There is no generator in the repo
+  (the one used was a scratch script).
+- A referee (Opus, asked to break it) DID break the first version: a file
+  importing only Init, with one `#eval`, compiled itself again, replaced
+  the proof of `bad : False` by a forged term (a free variable whose
+  stored data bit denies it) and wrote that compiled file in place of
+  its own; the kernel in the comparison accepted it; PASS also against
+  roots `1 = 2`, `2 = 3`, no axiom reported. The sandbox does nothing
+  against it (the writable folder is where the forged file goes).
+- Answer: Compare.lean now builds every name, level and term again from
+  its parts before the kernel sees it; a free variable or metavariable is
+  a failure; names are printed without control characters. The referee's
+  two files are tests/lean-hostile/forged-compiled-file.lean (RUNS
+  PROGRAMS WHEN COMPILED, inside the sandbox) and newline-in-name.lean:
+  21 hostile files now, all fail the comparison. The program's self-test
+  builds the forged term and requires: accepted as it is, rejected after
+  rebuilding.
+- STILL TRUE AND STATED IN THE NOTES: the comparison is NOT a defence
+  against a file that runs code while it is compiled (such a file chooses
+  the compiled file that is judged; a file malformed at the memory level
+  could still mislead the program). The changed version has NOT been
+  refereed. The scan of the text (first check) rejects `#` commands in
+  the recorded file; the two checks lean on each other.
+- Run times now: verify-survivor-ballot-bounds 2 minutes,
+  verify-lean-comparison about 3 minutes, every-length verifier 22 s.
+
+E. NEW LEAN THEOREMS in lean/SurvivorBallotBounds.lean (57 roots, digest
+953ef6e5...): `NC_begin_zero` and `zero_probability_uniform`: under the
+two hypotheses of zero_law_uniform (for S = s + 1) some completion from
+(s, k) begins with a zero, and those that do number at least 49/505 of
+all. This is the form in which Lemma 2 of the uniform note is used; the
+note and the ballot note say so. NOT read by a referee.
+
+F. PYTHON REMOVAL. Jean, 2026-12-01: "the eventual goal is to get rid of
+the Python files and pythond verifier entirely , so that we just have
+Rust and Lean and markdown files in this repo". State: 128 Python files
+left (122 without a Rust file, 6 with one but blocked).
+- Batch 3 (results/python-removal/2026-12-01-batch-3.json): new Rust
+  pair src/bin/verify-explicit-log-gap.rs (identical output with and
+  without --cover, apart from `seconds`); verify_explicit_log_gap.py and
+  verify_mask_resonance.py removed; the four records that named them
+  (explicit-log-gap, mask-resonance, narrow-cycle-masks, mask-span) name
+  the Rust sources and are consistent with one another.
+- Batch 4 (…-batch-4.json): three small verifiers were ported by three
+  Sonnet agents, each in a private copy, about 70k tokens and 2 to 4
+  minutes each, all three identical on the first delivery. Removed:
+  verify_adaptive_inverse_barrier.py, verify_half_slope_descent.py.
+  KEPT: verify_uniform_inverse_branching.py (Rust pair and parity record
+  exist) because of the next point.
+- RECORDS DEPEND ON RECORDS. 112 of the 158 results/*/verification.json
+  name another one, and the verifiers check the pins of the records they
+  build on. Regenerating one record makes every record downstream stale
+  (61 downstream of uniform-inverse-branching; up to 96). 26 records
+  already had a stale pin of another record (34 pins), all from commits
+  of 2026-11-29 or earlier. TOOL: `cargo run --release --locked --bin
+  record-dependencies` (src/bin/record-dependencies.rs, Rust only)
+  prints, for every record, its program, the records it names, the
+  number of records downstream, its stale pins by kind, and an order in
+  which every record comes after the records it depends on; `--stale`
+  makes the exit status 1 if a record pins another with a stale digest.
+  CONSEQUENCE: port first, then ONE re-verification of all records in
+  dependency order; a verifier with dependents cannot be switched alone.
+- Scratch helpers (outside the repo, may be gone): pyremoval/switch3.py,
+  pyremoval/integrate_port.py; the port brief is in the session
+  transcript. The acceptance test is: stdout and every written file
+  byte-identical except the time, the temporary path and the entry for
+  the program's own source.
+- JEAN'S ANSWERS, late 2026-12-01 (UTC): "you can go ahead and commit
+  and push the work" (done, see the top of this block); "same values is
+  enough" (for the four original ports analyze.py, verify_universal.py,
+  verify_frontier.py, search_counterexample.py: they may be removed on
+  equality of the result values, without byte-identical output; NOT YET
+  DONE when this was written, and bench/compare.py and the unit test in
+  src/bin/analyze.rs that runs analyze.py have to be dealt with); "Only
+  the Python files are meant to go" (.cu, .sh and logs stay).
+- STILL OPEN, FOR JEAN: whether to fan out the remaining ports to
+  parallel agents (cost, rough: 70k to 150k tokens per file) or continue
+  a few per session (the default until Jean says); the stale-pin lane
+  record-residue-response (block below, item C).
+
+The positive-integer Collatz conjecture remains unresolved. Nothing in
+this block is a step towards it; D is about how the Lean files are
+checked, E completes a formal statement, F is housekeeping.
+
+
 2026-12-01, EVENING: STATE AFTER THREE THINGS (read this first; the
 block "LATE: STATE AT A USAGE-LIMIT STOP" below is older, and its
 paragraph "ONLINE RESEARCH" is superseded by item A here).
-origin/main = 49db466. EVERYTHING BELOW IS UNCOMMITTED (Jean has not
-said to commit or push it).
+origin/main = 439c122: three commits made and pushed at Jean's request
+on 2026-12-01 ("commit this milestone and work that has been done",
+then "you can push the commites up to main branch"): 639a900
+(milestone B), 249781e (research A), 439c122 (Python removal C).
+Anything changed after those commits, this paragraph included, is
+uncommitted until Jean says so; that is the answer to the second review
+(item B5): seven files.
 
 A. RESEARCH (Jean's request). Five notes in research_notes/Collatz
 conjecture routes survey/ and the report reports/Collatz conjecture
@@ -95,18 +209,26 @@ cutSum is 0 and the statement does not apply), desc_count,
 twelve_nineteen, GR_shift, zero_law_uniform. The file now has 55 roots
 (was 43); the ballot verifier pins the new digest, the 12 new
 statements, and has the kernel evaluate cutSum at 383 arguments. Its run
-now takes about two minutes. Lean techniques that worked: state the cut
+now takes between half a minute and two minutes. Lean techniques that worked: state the cut
 in multiplied integer form (no subtraction of exponents of 3); existence
 by exists_last_min on the weights 3^ones * 2^(length - l); counting by
 countP_le_gsum / gsum_countP_le (cover / disjoint parts) and
 countP_split (first i letters x other letters, by induction on i).
 (5) REVIEW: one independent model referee read the written note (before
 the Lean proof existed), recomputed everything, found no mathematical
-error; its ten wording findings are fixed. A second referee was asked to
-compare the Lean statements with the notes; CHECK whether its findings
-were applied (look for its report in the session, or re-run such a
-review) before trusting the sentences about Lean in the uniform note and
-the ballot note.
+error; its ten wording findings are fixed. A second referee compared the
+Lean statements and definitions with the two notes, with its own
+transcription of the definitions on all words of length at most 12: no
+error in the statements, none vacuous; four sentences false as worded
+(two in the header comment of the Lean file: DescAt/SurvAt are defined
+for indices beyond |c| too, and exists_cut, cut_unique and desc_take_iff
+all need i <= |c|; one in the uniform note about desc_count; one about
+what Lemma 1 rests on) and looser points. ALL APPLIED after the three
+commits above, so these corrections (Lean header comment and digest,
+both notes, ballot verifier texts, two records) are UNCOMMITTED. Lesson,
+again: say exactly what a Lean statement says, with its hypotheses;
+"Lemma 2 is proved in Lean" was too much, because Lean proves the
+inequality only, not N(s+1,k) > 0 and not the real bound.
 (6) AFTER ANY EDIT of docs/SURVIVOR-DECAY-UNIFORM.md,
 docs/SURVIVOR-BALLOT-BOUNDS.md, docs/SURVIVOR-DECAY-EFFECTIVE.md, the
 Lean file or a verifier source: re-run the verifier that pins it.

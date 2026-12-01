@@ -4151,6 +4151,27 @@ better bound for the digit runs of `h*3^(-n)`. The depth is far from
 proportional to `t`, the statements hold verbatim for `3x-1`, and no
 individual orbit is controlled.
 
+Two further things were done on 2026-12-01. The form in which the new
+zero law is used is now in the Lean file as well: under its two
+hypotheses some completion begins with a zero, and the completions that
+begin with a zero number at least `49/505` of all
+(`zero_probability_uniform`, with `NC_begin_zero` for the count). No
+referee has read that addition. And the two Lean files of this lane are
+now checked in a second way, modelled on Lean's `comparator`: a
+challenge file holds only the definitions and the statements, and a
+program compares the compiled proof file with it as kernel terms, so
+that notation, instances and printing rules of the proof file cannot
+change what is compared. A referee who was asked to break this did. A
+file that runs code while it is compiled replaced its own compiled file
+by a forged one, and the first version of the comparison passed it,
+also against the false statements `1 = 2` and `2 = 3`, because the
+kernel believes facts that a compiled file stores inside its terms. The
+program now builds every term again before the kernel sees it, which
+defeats that file. It remains no defence against a file that runs code
+while it is compiled, and the changed version has not been examined by
+a referee. Section 6 of [the ballot note](docs/SURVIVOR-BALLOT-BOUNDS.md)
+has the details.
+
 ## Reproduction
 
 ```sh
@@ -4205,7 +4226,7 @@ lean lean/ExplicitLogConstants.lean
 mkdir -p /tmp/collatz-explicit-log
 lean -o /tmp/collatz-explicit-log/MaskResonance.olean lean/MaskResonance.lean
 LEAN_PATH=/tmp/collatz-explicit-log lean lean/MaskResonanceExtended.lean
-python3 verify_explicit_log_gap.py --cover
+cargo run --release --locked --bin verify-explicit-log-gap -- --cover
 # The rank arithmetic imports the local-lift Bezout proof:
 mkdir -p /tmp/collatz-mask-rank
 lean -o /tmp/collatz-mask-rank/CollatzCycleCriterion.olean CollatzCycleCriterion.lean
@@ -4326,6 +4347,7 @@ cargo run --release --locked --bin verify-survivor-ballot-bounds
 lean lean/SurvivorBallotBounds.lean
 lean lean/SurvivorLocalLaw.lean
 cargo test --release --locked --lib lean_kernel
+cargo run --release --locked --bin verify-lean-comparison
 cargo run --release --locked --bin verify-survivor-decay-every-length
 cargo run --release --locked --bin verify-survivor-decay-effective
 # Optional: add --cache /tmp/collatz-locality-dev to authenticate and reuse
@@ -4386,7 +4408,8 @@ It checks the new algebra without native evaluation and distinguishes it
 from the written cycle classification and the reused analytic deductions.
 The explicit logarithm argument and extended cover have
 [a further record](results/explicit-log-gap/verification.json), including an
-independent exact Python replay. The all-index integral and denominator proof,
+independent exact replay (made by a Python script at the time and now by
+its Rust pair, with the same output). The all-index integral and denominator proof,
 the published prime estimates, and the all-period family and span deductions
 are explicitly distinguished from the finite Lean checks.
 
