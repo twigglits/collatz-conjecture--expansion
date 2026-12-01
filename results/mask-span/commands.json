@@ -17,13 +17,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_mask_span.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-span"
       ],
       "exit_code": 0,
-      "seconds": 3.70084637599939,
-      "log": "results/mask-span/python-replay.json",
-      "log_sha256": "894b2a9538218780627ba5b6b178ece96afa5e3a4ddc53693d418e9176f04a29",
+      "seconds": 0.31972924998262897,
+      "log": "results/mask-span/rust-replay.json",
+      "log_sha256": "8875ca5ee900e78f55f1370ee0d199bbf0baa92af0205cc7804bb029e0df1e53",
       "passed_without_warnings_or_admitted_proofs": true
     }
   ]

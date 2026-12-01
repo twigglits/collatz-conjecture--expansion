@@ -141,7 +141,7 @@
   "sha256": {
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/InverseFibreGrowth.lean": "c7f0714c03dcfa56aec4c6753442c8b7757bf701ed00f71fe2b40ffbb36f73cc",
-    "verify_inverse_fibre_growth.py": "c3504acb94daee225e55bc5ea09aa5b5dd6da36e17aeba166de639142687a17d",
+    "src/bin/verify-inverse-fibre-growth.rs": "0f87f06c442ca1ece6fdda0cf70e32a0ec898e2f03cfaf6dc40b68d7053ae47f",
     "results/inverse-fibre-growth/certificate.json": "9c0cbcf0f84a5f57585596250b43fd08d277b182bacf411dac1e0b84586d7071",
     "results/inverse-fibre-growth/replay.json": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b",
     "APERIODIC-ATTEMPT.md": "9a4d80b62d7805cd4f27e460d6d5cd7bc64826cbd7faf645935408d9701757bd",
@@ -150,5 +150,28 @@
     "MEMORY.md": "1abbbcf84d720cfb09118d436c98ff4fb2346ba731c0d638e04ed81b8bf7b2ca",
     "results/inverse-fibre-growth/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/inverse-fibre-growth/InverseFibreGrowth.log": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560"
+  },
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_inverse_fibre_growth.py": "c3504acb94daee225e55bc5ea09aa5b5dd6da36e17aeba166de639142687a17d"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-inverse-fibre-growth.rs": "0f87f06c442ca1ece6fdda0cf70e32a0ec898e2f03cfaf6dc40b68d7053ae47f"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-inverse-fibre-growth"
+    ],
+    "rust_stdout_sha256": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/inverse-fibre-growth/replay.json",
+    "parity_record": "results/inverse-fibre-growth/rust-parity.json",
+    "parity_record_sha256": "78d7a16d43ed97089d27883134cd45ab26a0b8d0859ed3fe1a0e7c05261cbac0"
   }
 }

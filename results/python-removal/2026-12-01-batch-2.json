@@ -1,0 +1,209 @@
+{
+  "date_utc": "2026-12-01T15:02:47.848616+00:00",
+  "what": "Second batch of the removal recorded in 2026-12-01-batch-1.json: four more Python files whose parity records were written on 2026-12-01.",
+  "git": {
+    "head_at_removal": "49db46616bc241ac50db0ae5e82bba04e2d775fc",
+    "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+    "recover_with": "git show 49db46616bc241ac50db0ae5e82bba04e2d775fc:<file>",
+    "removal_is_from_the_working_tree_only": true
+  },
+  "checks_before_removal": "As in batch 1. The parity records of this batch were written by a separate run in a private copy of the repository; the comparison was then repeated in the repository, and the digests below are from that repetition.",
+  "removed": [
+    {
+      "python": "verify_buchi_arithmetic.py",
+      "python_bytes": 6751,
+      "python_sha256": "4b54b4668a531c3e5967539124ea8b8cc89e400551589b4302bb649f1dab8ff2",
+      "rust_pair": "src/bin/verify-buchi-arithmetic.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-buchi-arithmetic.rs": "d364e5a604284967281a85f24387c87b356fb44d27c1e7444b957d8e2a53af26"
+      },
+      "parity_record": "results/buchi-arithmetic/rust-parity.json",
+      "parity_record_sha256": "c740bad5d84ae9ea316487b491186ef5a691cb3373ba68b3ca22e801fbdde4bd",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_buchi_arithmetic.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-buchi-arithmetic"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 17423,
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_sha256_python": "045b5680db822e9fae1ea305249aa99bd934ec7c9c718065628f7ab609ab7469",
+        "stdout_sha256_rust": "045b5680db822e9fae1ea305249aa99bd934ec7c9c718065628f7ab609ab7469",
+        "excluded_fields": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/buchi-arithmetic/replay.json"
+      },
+      "references_switched": [
+        "results/buchi-arithmetic/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_coalescence.py",
+      "python_bytes": 5022,
+      "python_sha256": "f00c23ae92b5957e26645f76511942b89ed3bf6bf34a62493377fb653c2d220a",
+      "rust_pair": "src/bin/verify-coalescence.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-coalescence.rs": "58098615c9a60bf50ea831066d0d5f2449079be194e6dc52281ef04da5bcff31"
+      },
+      "parity_record": "results/coalescence/rust-parity.json",
+      "parity_record_sha256": "0b8fafcffe99b0d87963471e4c336b3ef2df2f313afce3550a60b8911eae8e4a",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_coalescence.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-coalescence"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 23721,
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_sha256_python": "0c0c0bee3b35634be66dc9a2766d2527450b27801196b9b7731634e68dba318e",
+        "stdout_sha256_rust": "0c0c0bee3b35634be66dc9a2766d2527450b27801196b9b7731634e68dba318e",
+        "excluded_fields": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/coalescence/replay.json"
+      },
+      "references_switched": [
+        "results/coalescence/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": [
+        "MEMORY_1.md"
+      ]
+    },
+    {
+      "python": "verify_cycle_local_lifts.py",
+      "python_bytes": 6222,
+      "python_sha256": "eb67e94026948646d0170930acfc74965318d2a8ee6997eb62c0dc0ed083afa7",
+      "rust_pair": "src/bin/verify-cycle-local-lifts.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-cycle-local-lifts.rs": "ed2f2d5e1ceaa0075052fe809a1873fce0a1a8ba7980020e2615f4877dbd2457"
+      },
+      "parity_record": "results/cycle-local-lifts/rust-parity.json",
+      "parity_record_sha256": "0149f211687cae20aafa75f4ecf4afb0a90440b838bbc9ae3b2fb8c0f8e4e8f2",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_cycle_local_lifts.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-cycle-local-lifts"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 2273,
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_sha256_python": "d352e57729d2430dc8446ecaedcacd17d28c01bf3fea5ac9af93f43f4efae3e8",
+        "stdout_sha256_rust": "1e4d4711a1e80a3229917eded1a58f8df15e95e3ebfeaf9d019234b0bf460436",
+        "excluded_fields": [
+          {
+            "stream": "stdout",
+            "field": "seconds",
+            "reason": "elapsed time of the run"
+          }
+        ],
+        "stdout_equal_byte_for_byte_after_the_value_of_seconds_is_replaced_by_0": true,
+        "stdout_sha256_with_seconds_set_to_0": "13f3f19717bc21574fd663d7ec074a2f979dc03ce61e7bf501c86d474b3aea8b",
+        "equal_in_the_same_way_to_the_archived_output": "results/cycle-local-lifts/python-replay.json",
+        "rust_output_kept_as": "results/cycle-local-lifts/rust-replay.json"
+      },
+      "references_switched": [
+        "results/cycle-local-lifts/verification.json",
+        "results/cycle-local-lifts/commands.json",
+        "docs/CYCLE-LOCAL-LIFTS.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_mask_span.py",
+      "python_bytes": 6737,
+      "python_sha256": "166495c0f6ab91d74fac82c6f986cc1635711b305d000318825f1ddd94a97b0e",
+      "rust_pair": "src/bin/verify-mask-span.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-mask-span.rs": "d4a435186521266fe8e78cc181aed222b4fd107faa486527888ef9f04f4f3039"
+      },
+      "parity_record": "results/mask-span/rust-parity.json",
+      "parity_record_sha256": "24832671f44af0be5ea537e14eeaa4d8aa070a5ac4c5f442c3739551a66bdd2e",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_mask_span.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-mask-span"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 1944,
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_sha256_python": "13f253d8597ea42d27c3fc270d40800ea7a5e026d42e854ed71f7536cc4e9223",
+        "stdout_sha256_rust": "8875ca5ee900e78f55f1370ee0d199bbf0baa92af0205cc7804bb029e0df1e53",
+        "excluded_fields": [
+          {
+            "stream": "stdout",
+            "field": "seconds",
+            "reason": "elapsed time of the run"
+          }
+        ],
+        "stdout_equal_byte_for_byte_after_the_value_of_seconds_is_replaced_by_0": true,
+        "stdout_sha256_with_seconds_set_to_0": "f46f0186bb6cbda48e69c1e1febf864e0ef58ef1793a22b2cb6679c43f875c99",
+        "equal_in_the_same_way_to_the_archived_output": "results/mask-span/python-replay.json",
+        "rust_output_kept_as": "results/mask-span/rust-replay.json"
+      },
+      "references_switched": [
+        "results/mask-span/verification.json",
+        "results/mask-span/commands.json",
+        "docs/MASK-SPAN-BOUND.md"
+      ],
+      "mentions_left_as_history": []
+    }
+  ]
+}

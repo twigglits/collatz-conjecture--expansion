@@ -4,7 +4,7 @@
   "source_sha256": {
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lean/TowerDepositObstruction.lean": "09144c08eee96c8f2d283afa5e6eed53ed14446d3f13f8fee35de8fd4b861516",
-    "verify_tower_deposits.py": "5b137e87d27151b90013e361bec91d97fa1e9e9b7dcd804d9e3c314fcc72a919",
+    "src/bin/verify-tower-deposits.rs": "9a2bf503452c6c499f5e8d4ff08ebc9a48977704724b4b8b583fc795703ff1d8",
     "ATTEMPT.md": "390be8bc4f7c4b6188ea3166b684d315407411fdb380bab2a8309c26e24f562a"
   },
   "commands": [
@@ -20,11 +20,15 @@
     },
     {
       "command": [
-        "python3",
-        "verify_tower_deposits.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-tower-deposits"
       ],
       "exit_code": 0,
-      "seconds": 0.17955149995395914,
+      "seconds": 0.29657795903040096,
       "log": "results/tower-deposits/replay.json",
       "log_sha256": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e"
     }
@@ -46,5 +50,28 @@
     "assessment": "Pointwise finite bit dependence does not imply uniform finite precision; the required contracting-return deposit table is impossible."
   },
   "all_checks_passed": true,
-  "conjecture_status": "Unresolved; no counterexample or complete proof."
+  "conjecture_status": "Unresolved; no counterexample or complete proof.",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_tower_deposits.py": "5b137e87d27151b90013e361bec91d97fa1e9e9b7dcd804d9e3c314fcc72a919"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-tower-deposits.rs": "9a2bf503452c6c499f5e8d4ff08ebc9a48977704724b4b8b583fc795703ff1d8"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-tower-deposits"
+    ],
+    "rust_stdout_sha256": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/tower-deposits/replay.json",
+    "parity_record": "results/tower-deposits/rust-parity.json",
+    "parity_record_sha256": "f3f9db6508ea9313e5e571d1d20fbabe5dfb3e07f29696c49b35378523ad894a"
+  }
 }

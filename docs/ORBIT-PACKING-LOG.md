@@ -442,5 +442,5 @@ Reproduce the finite checks from the repository root:
 mkdir -p /tmp/collatz-first-passage
 lean -o /tmp/collatz-first-passage/CollatzPacking.olean CollatzPacking.lean
 LEAN_PATH=/tmp/collatz-first-passage lean lean/FirstPassagePacking.lean
-python3 verify_first_passage.py
+cargo run --release --locked --bin verify-first-passage
 ```

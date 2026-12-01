@@ -7,7 +7,7 @@
     "CollatzGrowth.lean": "75a1b24235cf70d73ffd7577eeb71fd3bd6631f291025f48d14da96b3e61559e",
     "CollatzRepetition.lean": "410c3b11551eb67cabfd4220cb24d4562427b626d791c01df82ed46b1ecc5a2f",
     "lean/BuchiArithmetic.lean": "4fe1b2446ec58419720556f71279b63bb3f40a2b93b5d6ec6f799db25c114390",
-    "verify_buchi_arithmetic.py": "4b54b4668a531c3e5967539124ea8b8cc89e400551589b4302bb649f1dab8ff2",
+    "src/bin/verify-buchi-arithmetic.rs": "d364e5a604284967281a85f24387c87b356fb44d27c1e7444b957d8e2a53af26",
     "APERIODIC-ATTEMPT.md": "f807634ba4abed2606bc23cfda908fa841ff19dcb5a2b77b2226eff3122a958a",
     "ATTEMPT.md": "a3b2763eafd363740c2ea020840c2f8b06938325dd468337137defe7527b50a7"
   },
@@ -59,11 +59,15 @@
     },
     {
       "command": [
-        "python3",
-        "verify_buchi_arithmetic.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-buchi-arithmetic"
       ],
       "exit_code": 0,
-      "seconds": 0.14183404197683558,
+      "seconds": 0.2806172500131652,
       "log": "results/buchi-arithmetic/replay.json",
       "log_sha256": "045b5680db822e9fae1ea305249aa99bd934ec7c9c718065628f7ab609ab7469"
     }
@@ -113,5 +117,28 @@
     "Ranking obstruction concerns strict stepwise decrease and monotonicity in magnitude at fixed finite local features; it does not exclude general ranking functions."
   ],
   "all_checks_passed": true,
-  "conjecture_status": "Unresolved; goal remains active."
+  "conjecture_status": "Unresolved; goal remains active.",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T15:02:04.988980+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_buchi_arithmetic.py": "4b54b4668a531c3e5967539124ea8b8cc89e400551589b4302bb649f1dab8ff2"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-buchi-arithmetic.rs": "d364e5a604284967281a85f24387c87b356fb44d27c1e7444b957d8e2a53af26"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-buchi-arithmetic"
+    ],
+    "rust_stdout_sha256": "045b5680db822e9fae1ea305249aa99bd934ec7c9c718065628f7ab609ab7469",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/buchi-arithmetic/replay.json",
+    "parity_record": "results/buchi-arithmetic/rust-parity.json",
+    "parity_record_sha256": "c740bad5d84ae9ea316487b491186ef5a691cb3373ba68b3ca22e801fbdde4bd"
+  }
 }

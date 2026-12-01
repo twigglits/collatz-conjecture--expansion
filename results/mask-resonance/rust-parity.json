@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "date": "2026-12-01",
+  "pair": {
+    "python": "verify_mask_resonance.py",
+    "rust": "src/bin/verify-mask-resonance.rs",
+    "rust_binary": "verify-mask-resonance"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-buchi-arithmetic",
+      "--bin",
+      "verify-coalescence",
+      "--bin",
+      "verify-cycle-local-lifts",
+      "--bin",
+      "verify-mask-resonance",
+      "--bin",
+      "verify-mask-span",
+      "--bin",
+      "verify-record-residue-second-order",
+      "--bin",
+      "analyze",
+      "--bin",
+      "verify-universal",
+      "--bin",
+      "verify-frontier",
+      "--bin",
+      "collatz-search"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+    "env": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
+    },
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1057,
+      "sha256": "8974b8e48886af934d92d038fa01158237768244e3e331bcb935a3f2ed4c47de"
+    },
+    "note": "One build of ten binaries for this batch of parity checks."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2 (/opt/homebrew/bin/python3)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "not used: none of these verifiers invokes Lean"
+  },
+  "platform": "macOS (Darwin 25.6.0), arm64",
+  "run_environment": {
+    "inherited_shell_environment": true,
+    "LANG": "en_ZA.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "python_flag": "-B (no bytecode files)"
+  },
+  "scratch_setup": {
+    "working_copy": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+    "made_with": "rsync -a --exclude target --exclude .git of the repository working tree; sources verified byte-identical to the repository at record time",
+    "build_and_run_outputs_outside_repository": true,
+    "written_file_detection": "SHA-256 and mtime of every file in the working copy (except target/) before and after each run; neither run created, modified, rewrote or deleted any file"
+  },
+  "inputs": {
+    "verify_mask_resonance.py": {
+      "bytes": 4521,
+      "sha256": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700"
+    },
+    "src/bin/verify-mask-resonance.rs": {
+      "bytes": 6175,
+      "sha256": "ee2150f5bb2fc263d5923425c9d7829b38bdc6f386e82ae6605e38e09feac667"
+    },
+    "src/mask_replay.rs": {
+      "bytes": 1587,
+      "sha256": "1666f419a5053dc27a06dcb92cf5911b5c3e0cde63e0e953404a9f92c162efd8"
+    },
+    "Cargo.toml": {
+      "bytes": 452,
+      "sha256": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734"
+    },
+    "Cargo.lock": {
+      "bytes": 6276,
+      "sha256": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+    }
+  },
+  "rust_executable_sha256": "5e8045b94b8145359fd9e51d22ab43e8c51c0cfa01534ed1b9923f67942e036c",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_mask_resonance.py"
+      ],
+      "cwd": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+      "exit_code": 0,
+      "wall_seconds": 2.458,
+      "streams": {
+        "stdout": {
+          "bytes": 565,
+          "sha256": "ec2d924950a2ded48bbd8a0352d9b7154cc94958c143f3356e394d8bf4218e36"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "output_files": []
+    },
+    "rust": {
+      "command": [
+        "./target/release/verify-mask-resonance"
+      ],
+      "cwd": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.233,
+      "streams": {
+        "stdout": {
+          "bytes": 556,
+          "sha256": "5f417397e1e6770ccb167ea5c81d3ebd7b20b466dea7e51a0b99efa3c4e62acc"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "output_files": []
+    }
+  },
+  "comparisons": [
+    {
+      "items": [
+        "python.stdout",
+        "rust.stdout"
+      ],
+      "byte_for_byte_equal": false,
+      "after_listed_exclusions": {
+        "method": "The single top-level \"seconds\" value (one line '  \"seconds\": <number>,') replaced by the token <EXCLUDED> in the raw bytes; parsed JSON objects compared with that key deleted.",
+        "masked_bytes_identical": true,
+        "masked_bytes": 558,
+        "masked_sha256": "6d4949ec2ab293377a4b8cdbb87956f9959cf9d8627db6baa51d1af097bdafd5",
+        "parsed_objects_equal": true,
+        "python_excluded_value": "2.422408084035851",
+        "rust_excluded_value": "0.226417"
+      }
+    },
+    {
+      "items": [
+        "python.stderr",
+        "rust.stderr"
+      ],
+      "byte_for_byte_equal": true
+    }
+  ],
+  "excluded_fields": [
+    {
+      "stream": "stdout",
+      "field": "seconds",
+      "reason": "Elapsed wall-clock time of the run (Python time.monotonic(), Rust std::time::Instant); differs on every run. It is the only differing field; it occurs exactly once, at top level."
+    }
+  ],
+  "archived_replays": [
+    {
+      "path": "results/mask-resonance/python-replay.json",
+      "bytes": 565,
+      "sha256": "2ed06c5b089e19bfd1f3f29178cbf2fbe389096b3eae901b3bb757cd1fffa0c9",
+      "raw_bytes_equal_to_python": false,
+      "raw_bytes_equal_to_rust": false,
+      "equal_to_python_and_rust_after_listed_exclusions": true,
+      "archived_excluded_value": "6.613853511000343"
+    },
+    {
+      "path": "results/mask-resonance/python-replay.log",
+      "bytes": 565,
+      "sha256": "2ed06c5b089e19bfd1f3f29178cbf2fbe389096b3eae901b3bb757cd1fffa0c9",
+      "raw_bytes_equal_to_python": false,
+      "raw_bytes_equal_to_rust": false,
+      "equal_to_python_and_rust_after_listed_exclusions": true,
+      "archived_excluded_value": "6.613853511000343"
+    }
+  ],
+  "manifest": {
+    "path": "results/mask-resonance/verification.json",
+    "bytes": 7176,
+    "sha256": "7b269e28cbd345a6aed7a09db9a7bf571c8930f1ba08494c4cd4628a3caf714f",
+    "manifest_python_source_sha256": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700",
+    "manifest_python_source_sha256_matches": true,
+    "manifest_log_entry": {
+      "log": "results/mask-resonance/python-replay.log",
+      "command": [
+        "/home/jeannaude/.pyenv/versions/3.11.9/bin/python3",
+        "verify_mask_resonance.py"
+      ]
+    },
+    "manifest_log_sha256": null,
+    "manifest_embedded_independent_replay_equals_archive": true,
+    "note": "This manifest records no log_sha256; its embedded independent_replay object (including its seconds value) equals the archived replay parsed as JSON."
+  },
+  "repeat_run": "An earlier round of the same two commands, in the same scratch copy before it was reset from the repository, gave the same results (equal raw stdout digests where nothing is excluded; equal masked digests otherwise).",
+  "scope": "Compared raw captured stdout and stderr bytes and exit codes of one Python run and one Rust run, both with no arguments in the same scratch copy, plus the archived replay(s). Neither program writes files (checked by hashing the copy before and after). Only the listed elapsed-time field was excluded; everything else is byte-identical. Lean proofs, written documents and the historical verification manifest were not replayed; the manifest was consulted only for the Python source pin and the replay log pin. This record does not by itself satisfy the other CLAUDE.md preconditions for deleting the Python file."
+}

@@ -11,10 +11,10 @@
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "CollatzCycleCriterion.lean": "88f9f7ef4177107e560d859524fa28c40c8289aa7b5cff39c1b647dbbe3351e6",
     "lean/CycleLocalLifts.lean": "c6191b9a3098b1fe3813d987cd60a3f09519582dd91476b17bc8339451e0605f",
-    "verify_cycle_local_lifts.py": "eb67e94026948646d0170930acfc74965318d2a8ee6997eb62c0dc0ed083afa7"
+    "src/bin/verify-cycle-local-lifts.rs": "ed2f2d5e1ceaa0075052fe809a1873fce0a1a8ba7980020e2615f4877dbd2457"
   },
   "written_document_sha256": {
-    "docs/CYCLE-LOCAL-LIFTS.md": "a143234a848154c07981347050565a84c852d8892d73fcd07376b77674c58833",
+    "docs/CYCLE-LOCAL-LIFTS.md": "2e8b6653989bf94943b3e75cf86eb8f2b25f52f11a6a34392888e15ac99828b8",
     "docs/MASK-CYCLE-OBSTRUCTIONS.md": "ecff6bf08555180ba58fbea9ef6c91c8d30b2c01115b60491cd6845ff3aa1a97",
     "ATTEMPT.md": "a5238a0a365d314407853633576b6e6ea99a83c8ae858e80dd1c5841bc885532",
     "README.md": "d8ad195774089cbf642ead12eaef07f1128e0a40a2066bb532e389f54c0d8356"
@@ -52,13 +52,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_cycle_local_lifts.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-cycle-local-lifts"
       ],
       "exit_code": 0,
-      "seconds": 1.758117678000417,
-      "log": "results/cycle-local-lifts/python-replay.json",
-      "log_sha256": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca",
+      "seconds": 0.6055155840003863,
+      "log": "results/cycle-local-lifts/rust-replay.json",
+      "log_sha256": "1e4d4711a1e80a3229917eded1a58f8df15e95e3ebfeaf9d019234b0bf460436",
       "passed_without_warnings_or_admitted_proofs": true
     }
   ],
@@ -67,10 +71,11 @@
     "/tmp/collatz-local-lifts-1e91wj79/CycleLocalLifts.olean": "d91ef56184cdf9c4145731227ae00791f51ef444e1515920606ce5fcf965bc33"
   },
   "evidence_file_sha256": {
-    "results/cycle-local-lifts/commands.json": "d8f6a9a5ace35c3cce9bcac13794249e2a0b9802420cb89785385add734c1acd",
+    "results/cycle-local-lifts/commands.json": "8ba0c8354ce0fc567a55d688409bb20fe41816a6e76d38d40b206df3e53bfc2d",
     "results/cycle-local-lifts/CollatzCycleCriterion.log": "88bbade2faeb94f73d3e50b2104d2db23b694f3135224279d17faa723fd7b484",
     "results/cycle-local-lifts/CycleLocalLifts.log": "0683228247a99a1e57430cd4d4131c6403cc547416c4e8ee394b38e807dbb51f",
-    "results/cycle-local-lifts/python-replay.json": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca"
+    "results/cycle-local-lifts/python-replay.json": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca",
+    "results/cycle-local-lifts/rust-replay.json": "1e4d4711a1e80a3229917eded1a58f8df15e95e3ebfeaf9d019234b0bf460436"
   },
   "independent_python_replay": {
     "all_exact_checks_passed": true,
@@ -240,5 +245,37 @@
     },
     "status": "The stated size inequality fails. The claimed binary-cycle exclusion is not used as an external result."
   },
-  "all_checks_passed": true
+  "all_checks_passed": true,
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T15:02:04.988980+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record and in commands.json now name the Rust source, the Rust command and the output of the Rust run of this date; the digests of commands.json and of the note, which were changed for this, are updated; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_cycle_local_lifts.py": "eb67e94026948646d0170930acfc74965318d2a8ee6997eb62c0dc0ed083afa7"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-cycle-local-lifts.rs": "ed2f2d5e1ceaa0075052fe809a1873fce0a1a8ba7980020e2615f4877dbd2457"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-cycle-local-lifts"
+    ],
+    "rust_output": "results/cycle-local-lifts/rust-replay.json",
+    "rust_output_sha256": "1e4d4711a1e80a3229917eded1a58f8df15e95e3ebfeaf9d019234b0bf460436",
+    "archived_python_output": "results/cycle-local-lifts/python-replay.json",
+    "archived_python_output_sha256": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca",
+    "comparison": "The output of the Python program, the output of the Rust program and the archived Python output are equal byte for byte after the value of the one field \"seconds\" (elapsed time) is replaced by 0.",
+    "the_section_independent_python_replay": "It is kept as written: it repeats values of the archived Python output, which the Rust output has too.",
+    "document_updated": {
+      "docs/CYCLE-LOCAL-LIFTS.md": {
+        "was": "a143234a848154c07981347050565a84c852d8892d73fcd07376b77674c58833",
+        "now": "2e8b6653989bf94943b3e75cf86eb8f2b25f52f11a6a34392888e15ac99828b8"
+      }
+    },
+    "parity_record": "results/cycle-local-lifts/rust-parity.json",
+    "parity_record_sha256": "0149f211687cae20aafa75f4ecf4afb0a90440b838bbc9ae3b2fb8c0f8e4e8f2"
+  }
 }

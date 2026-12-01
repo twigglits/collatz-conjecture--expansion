@@ -176,7 +176,8 @@ exclusion is therefore not used as a result here.
 
 The [verification record](../results/cycle-local-lifts/verification.json)
 records the compiler, source hashes, kernel dependencies, and independent
-Python checks. Those checks exercise words with larger halving exponents,
+finite checks (made by a Python script when the record was written, and since
+2026-12-01 by its Rust pair, with the same output). Those checks exercise words with larger halving exponents,
 several precisions, the concrete graph, and mechanical masks. They provide
 finite corroboration; the theorem for arbitrary words and precisions is
 proved in Lean.
@@ -184,9 +185,9 @@ proved in Lean.
 Reproduce the kernel proof by first compiling its dependency into a
 temporary import directory, then checking the new file with that
 directory in `LEAN_PATH`. Exact commands are in the record. The independent
-script is:
+program is:
 
-    python3 verify_cycle_local_lifts.py
+    cargo run --release --locked --bin verify-cycle-local-lifts
 
 The immediate research consequence is that imposing more consistency
 conditions modulo powers of 2 and 3 on otherwise unrestricted cycle

@@ -1,0 +1,192 @@
+{
+  "status": "passed",
+  "date": "2026-12-01",
+  "pair": {
+    "python": "verify_cycle_local_lifts.py",
+    "rust": "src/bin/verify-cycle-local-lifts.rs",
+    "rust_binary": "verify-cycle-local-lifts"
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-buchi-arithmetic",
+      "--bin",
+      "verify-coalescence",
+      "--bin",
+      "verify-cycle-local-lifts",
+      "--bin",
+      "verify-mask-resonance",
+      "--bin",
+      "verify-mask-span",
+      "--bin",
+      "verify-record-residue-second-order",
+      "--bin",
+      "analyze",
+      "--bin",
+      "verify-universal",
+      "--bin",
+      "verify-frontier",
+      "--bin",
+      "collatz-search"
+    ],
+    "cwd": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+    "env": {
+      "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
+    },
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1057,
+      "sha256": "8974b8e48886af934d92d038fa01158237768244e3e331bcb935a3f2ed4c47de"
+    },
+    "note": "One build of ten binaries for this batch of parity checks."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2 (/opt/homebrew/bin/python3)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "not used: none of these verifiers invokes Lean"
+  },
+  "platform": "macOS (Darwin 25.6.0), arm64",
+  "run_environment": {
+    "inherited_shell_environment": true,
+    "LANG": "en_ZA.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "python_flag": "-B (no bytecode files)"
+  },
+  "scratch_setup": {
+    "working_copy": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+    "made_with": "rsync -a --exclude target --exclude .git of the repository working tree; sources verified byte-identical to the repository at record time",
+    "build_and_run_outputs_outside_repository": true,
+    "written_file_detection": "SHA-256 and mtime of every file in the working copy (except target/) before and after each run; neither run created, modified, rewrote or deleted any file"
+  },
+  "inputs": {
+    "verify_cycle_local_lifts.py": {
+      "bytes": 6222,
+      "sha256": "eb67e94026948646d0170930acfc74965318d2a8ee6997eb62c0dc0ed083afa7"
+    },
+    "src/bin/verify-cycle-local-lifts.rs": {
+      "bytes": 9233,
+      "sha256": "ed2f2d5e1ceaa0075052fe809a1873fce0a1a8ba7980020e2615f4877dbd2457"
+    },
+    "Cargo.toml": {
+      "bytes": 452,
+      "sha256": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734"
+    },
+    "Cargo.lock": {
+      "bytes": 6276,
+      "sha256": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+    }
+  },
+  "rust_executable_sha256": "ef15be7df2bfe52e51088248cfd8d3fad74e6f05adc35dce313be4ae82dfc245",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_cycle_local_lifts.py"
+      ],
+      "cwd": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+      "exit_code": 0,
+      "wall_seconds": 1.052,
+      "streams": {
+        "stdout": {
+          "bytes": 2280,
+          "sha256": "521c7373ecc184d0ee2be8bcfd697229cd069c3b6446e8df78c663908566554c"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "output_files": []
+    },
+    "rust": {
+      "command": [
+        "./target/release/verify-cycle-local-lifts"
+      ],
+      "cwd": "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/parity-work/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.317,
+      "streams": {
+        "stdout": {
+          "bytes": 2273,
+          "sha256": "f5e7f26fff36da9c3c1d2722b0e33ce0d33533521d14783e746073606e3f2eff"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "output_files": []
+    }
+  },
+  "comparisons": [
+    {
+      "items": [
+        "python.stdout",
+        "rust.stdout"
+      ],
+      "byte_for_byte_equal": false,
+      "after_listed_exclusions": {
+        "method": "The single top-level \"seconds\" value (one line '  \"seconds\": <number>,') replaced by the token <EXCLUDED> in the raw bytes; parsed JSON objects compared with that key deleted.",
+        "masked_bytes_identical": true,
+        "masked_bytes": 2272,
+        "masked_sha256": "df23adac68303f7f7f60d367541c0950c3695e4ee8ccbe5126d8e3d736b739d3",
+        "parsed_objects_equal": true,
+        "python_excluded_value": "1.0200269169872627",
+        "rust_excluded_value": "0.307461458"
+      }
+    },
+    {
+      "items": [
+        "python.stderr",
+        "rust.stderr"
+      ],
+      "byte_for_byte_equal": true
+    }
+  ],
+  "excluded_fields": [
+    {
+      "stream": "stdout",
+      "field": "seconds",
+      "reason": "Elapsed wall-clock time of the run (Python time.monotonic(), Rust std::time::Instant); differs on every run. It is the only differing field; it occurs exactly once, at top level."
+    }
+  ],
+  "archived_replays": [
+    {
+      "path": "results/cycle-local-lifts/python-replay.json",
+      "bytes": 2280,
+      "sha256": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca",
+      "raw_bytes_equal_to_python": false,
+      "raw_bytes_equal_to_rust": false,
+      "equal_to_python_and_rust_after_listed_exclusions": true,
+      "archived_excluded_value": "1.6684185230042203"
+    }
+  ],
+  "manifest": {
+    "path": "results/cycle-local-lifts/verification.json",
+    "bytes": 8734,
+    "sha256": "74943c88767c078bf3c0b3bafc60155b5d665c0726bde9b5bc89b1249cfea37f",
+    "manifest_python_source_sha256": "eb67e94026948646d0170930acfc74965318d2a8ee6997eb62c0dc0ed083afa7",
+    "manifest_python_source_sha256_matches": true,
+    "manifest_log_entry": {
+      "log": "results/cycle-local-lifts/python-replay.json",
+      "command": [
+        "python3",
+        "verify_cycle_local_lifts.py"
+      ]
+    },
+    "manifest_log_sha256": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca",
+    "manifest_log_sha256_matches_archive": true
+  },
+  "repeat_run": "An earlier round of the same two commands, in the same scratch copy before it was reset from the repository, gave the same results (equal raw stdout digests where nothing is excluded; equal masked digests otherwise).",
+  "scope": "Compared raw captured stdout and stderr bytes and exit codes of one Python run and one Rust run, both with no arguments in the same scratch copy, plus the archived replay(s). Neither program writes files (checked by hashing the copy before and after). Only the listed elapsed-time field was excluded; everything else is byte-identical. Lean proofs, written documents and the historical verification manifest were not replayed; the manifest was consulted only for the Python source pin and the replay log pin. This record does not by itself satisfy the other CLAUDE.md preconditions for deleting the Python file."
+}

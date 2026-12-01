@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-08T16:27:30.553627+00:00",
+  "verified_at_utc": "2026-12-01T14:52:25.666449+00:00",
   "conjecture_status": "unresolved",
   "kernel_scope": [
     "witness hypotheses",
@@ -22,13 +22,13 @@
   "command": [
     "lean",
     "-o",
-    "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-budget-axiom-uoh30dj3/BudgetAxiomAudit.olean",
+    "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-budget-axiom-14545-1796136744180207000-0/BudgetAxiomAudit.olean",
     "lean/BudgetAxiomAudit.lean"
   ],
   "returncode": 0,
   "sha256": {
     "lean/BudgetAxiomAudit.lean": "bfc7dd52d4781688bd57d5e4f8a2c65720a8356a3a131cd99f3ecc41365f1424",
-    "verify_budget_axiom.py": "f5c6b8b8aca0531fcaf6788271ca84aaf9aea49b025480483b0c681b05a18b63",
+    "src/bin/verify-budget-axiom.rs": "0c6b6ec6f3ac843b146a3f22cbaa4baa46fd03688c4c284f6d2d5b783001e06e",
     "docs/BUDGET-AXIOM-AUDIT.md": "4dc62f64de753a7ad5f359fe48b4845197ed9f8c9af81b781e4d03f873b50315",
     "results/budget-axiom-audit/replay.json": "c896c1d89833e8b29954a0bb38cf331cf17de34f91c41d1c453a765f7981d91b",
     "results/budget-axiom-audit/BudgetAxiomAudit.log": "72f87b2d845766a15e97dc5c6aca8467f6d5da1c906ced4b62e5199de69e63d8"

@@ -68,11 +68,15 @@
     },
     {
       "command": [
-        "python3",
-        "verify_coalescence_envelope.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-coalescence-envelope"
       ],
       "exit_code": 0,
-      "seconds": 5.221552082977723,
+      "seconds": 0.4863129999721423,
       "log": "results/coalescence-envelope/replay.json",
       "log_sha256": "20bc4ad4a1f27e4da43c5dc6c70f7d65da86308e07b0687d773e165d7cf86725"
     },
@@ -96,7 +100,7 @@
     "CollatzGrowth.lean": "75a1b24235cf70d73ffd7577eeb71fd3bd6631f291025f48d14da96b3e61559e",
     "lean/CoalescenceDescent.lean": "661eaa09f67e61ed65bb9ee3593b8d5a6a9c8b829e6c9efd809f19d892b2cbe7",
     "lean/CoalescenceEnvelope.lean": "352fc48428f7c5d499d76870cf53bb62bdf2a61a5bf577ef2bce24894cc3280a",
-    "verify_coalescence_envelope.py": "d083023db0f2267040662d10af3e963c0d5b9cea5a023a56914e4381dfe60bbc",
+    "src/bin/verify-coalescence-envelope.rs": "ba8a6f0c27c581e420a96d549477def6a6b27d2df1340b28d59de5bd46cb3714",
     "search_graph_ranks.py": "fca0174a8a9d9a495ccc7c0d171b81416b68b9ddf336c993b0b6739e41713894",
     "APERIODIC-ATTEMPT.md": "5eaaf3c832b50071911c6bffa21af52c39dc405b9b428ad997f1e861da6f0f3c",
     "ATTEMPT.md": "1cdacb0d4b0b904ff629674193dc137d6f321ccceae24025cb81fdb70f5cf6d9",
@@ -166,5 +170,28 @@
     "Neither all nontrivial positive cycles nor arbitrary divergent orbits have been excluded."
   ],
   "all_checks_passed": true,
-  "conjecture_status": "Unresolved; full objective remains active."
+  "conjecture_status": "Unresolved; full objective remains active.",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_coalescence_envelope.py": "d083023db0f2267040662d10af3e963c0d5b9cea5a023a56914e4381dfe60bbc"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-coalescence-envelope.rs": "ba8a6f0c27c581e420a96d549477def6a6b27d2df1340b28d59de5bd46cb3714"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-coalescence-envelope"
+    ],
+    "rust_stdout_sha256": "20bc4ad4a1f27e4da43c5dc6c70f7d65da86308e07b0687d773e165d7cf86725",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/coalescence-envelope/replay.json",
+    "parity_record": "results/coalescence-envelope/rust-parity.json",
+    "parity_record_sha256": "f11ca40680e432dcc5063acbff47d164ea15c6a757f6708bef5db46449ca306b"
+  }
 }

@@ -10,7 +10,7 @@
   "source_sha256": {
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lean/MaskSpanBounds.lean": "80aa6b9c6e8e15dee1cba481287d11f4618ae8bf4255b89d9510cf5c9a20c356",
-    "verify_mask_span.py": "166495c0f6ab91d74fac82c6f986cc1635711b305d000318825f1ddd94a97b0e",
+    "src/bin/verify-mask-span.rs": "d4a435186521266fe8e78cc181aed222b4fd107faa486527888ef9f04f4f3039",
     "lean/MaskFoldedOrder.lean": "c151e40361b5e12305cac4372782f9374af3aa7da1f4d9a6faf5a2bc0ddd87d1",
     "lean/NarrowCycleMasks.lean": "edccac0a52febe53ba6afbe47107061e9aa2640f38dea5cbd7093013f2244154",
     "CollatzRepetition.lean": "410c3b11551eb67cabfd4220cb24d4562427b626d791c01df82ed46b1ecc5a2f",
@@ -19,7 +19,7 @@
     "lean/ExplicitLogConstants.lean": "49fca8929cf7957b3089abf818f349023e5c02e9b4f3146b7de0d91b4d1fdb49"
   },
   "written_document_sha256": {
-    "docs/MASK-SPAN-BOUND.md": "c7e6b190c4b04c950bcb2a8b957c6cf73b3edeaa07dc8bf0b3105e0127bff2bb",
+    "docs/MASK-SPAN-BOUND.md": "2e7c4b992cb99142fa38cedd5b4ba35044b28e4ec807c02a41aa180f12462a6d",
     "docs/NARROW-CYCLE-MASKS.md": "6bda902a6e287a2b862b345862e5a26e729ae7fa1d3c20d8713f4f691ea4aa24",
     "docs/MASK-FOLDED-ORDER.md": "c0b172c6b378e52794fac810703c8784deca9f1bd1a5d76ee1c0b8aa54fa5fbe",
     "docs/MASK-RESONANCE.md": "1499485dc11a61052b80da257628ef9158f143c2cd4b3ecfe957094159834f41",
@@ -46,13 +46,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_mask_span.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-mask-span"
       ],
       "exit_code": 0,
-      "seconds": 3.70084637599939,
-      "log": "results/mask-span/python-replay.json",
-      "log_sha256": "894b2a9538218780627ba5b6b178ece96afa5e3a4ddc53693d418e9176f04a29",
+      "seconds": 0.31972924998262897,
+      "log": "results/mask-span/rust-replay.json",
+      "log_sha256": "8875ca5ee900e78f55f1370ee0d199bbf0baa92af0205cc7804bb029e0df1e53",
       "passed_without_warnings_or_admitted_proofs": true
     }
   ],
@@ -60,9 +64,10 @@
     "/tmp/collatz-mask-span-1btiae4b/MaskSpanBounds.olean": "967cf467ba212d034b156373854aa0a6a63484c75265bf3866ec1d08c85c573e"
   },
   "evidence_file_sha256": {
-    "results/mask-span/commands.json": "e18d5f21f82d740e2a25e24b59490cef10930ba1f45aab59e4bfbee70dc78505",
+    "results/mask-span/commands.json": "4fd638723d27722352495b0c5e9f8b3fe11ed7aec01b78f97433b23f3a4efe66",
     "results/mask-span/MaskSpanBounds.log": "7acff24d8b935b04944409e17d481e5d7093e6e94077734063721bb1d153002c",
-    "results/mask-span/python-replay.json": "894b2a9538218780627ba5b6b178ece96afa5e3a4ddc53693d418e9176f04a29"
+    "results/mask-span/python-replay.json": "894b2a9538218780627ba5b6b178ece96afa5e3a4ddc53693d418e9176f04a29",
+    "results/mask-span/rust-replay.json": "8875ca5ee900e78f55f1370ee0d199bbf0baa92af0205cc7804bb029e0df1e53"
   },
   "reused_verification": [
     {
@@ -274,5 +279,37 @@
   },
   "external_inputs_inherited_from": "results/explicit-log-gap/verification.json",
   "external_dependency_note": "The written logarithm proof uses published prime estimates; the small-period range uses the recorded Eliahou theorem and its external convergence computation. These inputs were not rerun, and no new external theorem is introduced.",
-  "all_new_checks_passed": true
+  "all_new_checks_passed": true,
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T15:02:04.988980+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record and in commands.json now name the Rust source, the Rust command and the output of the Rust run of this date; the digests of commands.json and of the note, which were changed for this, are updated; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_mask_span.py": "166495c0f6ab91d74fac82c6f986cc1635711b305d000318825f1ddd94a97b0e"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-mask-span.rs": "d4a435186521266fe8e78cc181aed222b4fd107faa486527888ef9f04f4f3039"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-mask-span"
+    ],
+    "rust_output": "results/mask-span/rust-replay.json",
+    "rust_output_sha256": "8875ca5ee900e78f55f1370ee0d199bbf0baa92af0205cc7804bb029e0df1e53",
+    "archived_python_output": "results/mask-span/python-replay.json",
+    "archived_python_output_sha256": "894b2a9538218780627ba5b6b178ece96afa5e3a4ddc53693d418e9176f04a29",
+    "comparison": "The output of the Python program, the output of the Rust program and the archived Python output are equal byte for byte after the value of the one field \"seconds\" (elapsed time) is replaced by 0.",
+    "the_section_independent_python_replay": "It is kept as written: it repeats values of the archived Python output, which the Rust output has too.",
+    "document_updated": {
+      "docs/MASK-SPAN-BOUND.md": {
+        "was": "c7e6b190c4b04c950bcb2a8b957c6cf73b3edeaa07dc8bf0b3105e0127bff2bb",
+        "now": "2e7c4b992cb99142fa38cedd5b4ba35044b28e4ec807c02a41aa180f12462a6d"
+      }
+    },
+    "parity_record": "results/mask-span/rust-parity.json",
+    "parity_record_sha256": "24832671f44af0be5ea537e14eeaa4d8aa070a5ac4c5f442c3739551a66bdd2e"
+  }
 }

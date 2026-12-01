@@ -61,7 +61,7 @@
   "sha256": {
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/DigitBlockRank.lean": "b9c50bef94b552222e929eb9436afaabd623d857a70b3d9de9f898220b096771",
-    "verify_digit_block_rank.py": "0dddbaefca8415dfbf1d69621d27c9356c4c5c78cf764e9232e3a524728a87dc",
+    "src/bin/verify-digit-block-rank.rs": "72a6a250ef134ad77d54c524d6662e6ff239f7dba167bcdd3d0f31f8cb27758a",
     "results/digit-block-rank/replay.json": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e",
     "APERIODIC-ATTEMPT.md": "3b1ad27773ee292ab67854c9c3eb58eed4d13aead8e0e3b77deedf4ec126ea80",
     "ATTEMPT.md": "6045561c81e03d12842b601df96e40a7811084951a88a6772b4f0d45eaa55021",
@@ -69,5 +69,28 @@
     "MEMORY.md": "233ba32981d23635f14699707a08af9e8968c1730c37aa53d6ffda8ef00c243d",
     "results/digit-block-rank/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/digit-block-rank/DigitBlockRank.log": "bebf0e76c3cddc7594b2ede04a0f52b522abf2a3a53c62311253531dafac4a18"
+  },
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_digit_block_rank.py": "0dddbaefca8415dfbf1d69621d27c9356c4c5c78cf764e9232e3a524728a87dc"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-digit-block-rank.rs": "72a6a250ef134ad77d54c524d6662e6ff239f7dba167bcdd3d0f31f8cb27758a"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-digit-block-rank"
+    ],
+    "rust_stdout_sha256": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/digit-block-rank/replay.json",
+    "parity_record": "results/digit-block-rank/rust-parity.json",
+    "parity_record_sha256": "958f99bf788cb97ec1f7e84719cb290be847294a33611013555765efead8c2d8"
   }
 }

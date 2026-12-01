@@ -407,7 +407,7 @@ denominator, are kernel checked in
 [RealShadowObstruction.lean](lean/RealShadowObstruction.lean).
 The real limits, the periodic-block argument, and the 2-adic limit argument
 are written deductions. The independent
-[exact replay](verify_real_shadow.py) checks 2,000 steps, the finite sum
+[exact replay](src/bin/verify-real-shadow.rs) checks 2,000 steps, the finite sum
 identity, the error inequality, and integer parity-prefix reconstruction at
 four lengths. Its finite tests are not the proof of the infinite claims.
 See the [verification record](results/real-shadow/verification.json).
@@ -584,7 +584,7 @@ prior work: a string-rewriting termination problem equivalent to Collatz
 and automated proofs for weakened systems, without a proof of Collatz.
 Their results are motivation, not dependencies of (18)–(20).
 
-The [exact replay](verify_buchi_arithmetic.py) checks 510 words of lengths
+The [exact replay](src/bin/verify-buchi-arithmetic.rs) checks 510 words of lengths
 1–8, endpoints 1–128, and repetition counts 0–5: 783,360 directional
 criterion checks, plus 2,048 forbidden extensions of all-one prefixes.
 The [verification record](results/buchi-arithmetic/verification.json)
@@ -690,7 +690,7 @@ increase the value; the sole final even step ends at \(m>n\).
 This proves the claim without assuming any behavior of the later orbit.
 
 The all-polynomial theorem is a written proof, not a Lean formalization.
-The [exact replay](verify_buchi_arithmetic.py) constructs explicit rational
+The [exact replay](src/bin/verify-buchi-arithmetic.rs) constructs explicit rational
 fixed points and positive paths for seven polynomials, including
 \(n+5\), \(n^2+1\), \(n^2+n+1\), and \((n+1)^2\), with several prime
 sets and moduli. It records the complete integer witnesses and feature
@@ -823,7 +823,7 @@ The horizon increases along with the chosen start; exchanging these
 quantifiers would be invalid. A universal coalescence proof therefore
 requires an unbounded, start-dependent search or a different global argument.
 
-[verify_coalescence.py](verify_coalescence.py) independently enumerates
+[verify-coalescence](src/bin/verify-coalescence.rs) independently enumerates
 every inverse branch through depth 24 at every permitted forward image
 of one CRT start for each horizon 1 through 24. It checks 716,286 inverse
 nodes and finds no smaller meeting start. It also checks 571,137 exact
@@ -882,7 +882,7 @@ drop, and earliest possible forward meeting with any smaller start
 all occur at 59 in this example. Coalescence cannot always avoid a long
 initial excursion by choosing a more distant inverse branch.
 
-The independent [replay](verify_coalescence_height.py) reconstructs the
+The independent [replay](src/bin/verify-coalescence-height.rs) reconstructs the
 invariant set, checks 256 bounded-size CRT witnesses, and computes exact
 minimum meeting horizons for starts 2 through 32,768. It traverses all
 smaller starts through 192 steps, stopping at the first repeat when
@@ -1132,7 +1132,7 @@ their exhaustive selection list, the progression lemmas, and the two
 power inequalities. The interpretation as inequalities over real numbers,
 logarithmic limits, bounded-below implication, and the complete rank
 obstruction above are **written bridges**, not a fully formalized Lean
-theorem. [verify_valuation_graph_rank.py](verify_valuation_graph_rank.py)
+theorem. [verify-valuation-graph-rank](src/bin/verify-valuation-graph-rank.rs)
 independently reconstructs every row from its neighbors and replays every
 certificate using integer arithmetic, without Z3. Discovery used Z3;
 verification does not depend on trusting its answer. The
@@ -1260,7 +1260,7 @@ over the real numbers. Every selection fails, proving the written theorem.
 [QuadraticValuationRank.lean](lean/QuadraticValuationRank.lean) kernel-checks
 the six universal progression feature/edge identities, all 162 finite
 certificate identities, and exhaustive selection coverage. The independent
-[Python replay](verify_quadratic_valuation_rank.py) reconstructs the
+[Rust replay](src/bin/verify-quadratic-valuation-rank.rs) reconstructs the
 polynomial feature differences and checks every weight identity without
 an SMT solver. The graph theorem for natural ranks is separately kernel
 proved. Properness over the reals, the coefficient restrictions (13.2),
@@ -1356,7 +1356,7 @@ from section 8 lie wholly outside `S` and have matching endpoint features.
 The all-polynomial feature construction remains written, not fully Lean
 formalized. This corollary does not silently remove the base hypothesis.
 
-The [independent replay](verify_graph_rank_orientation.py) constructs
+The [independent replay](src/bin/verify-graph-rank-orientation.rs) constructs
 closed orbit sets for six finite bases through 32,768 and checks 42 exact
 growing paths above their maximum values, for seven moduli. These finite
 checks validate the witness construction; the universal graph theorem is
@@ -1435,7 +1435,7 @@ explicit assumptions of that theorem. The all-width digit-count proof
 of those laws above, and the real-coefficient formulation, remain written
 bridges. No admitted proofs or native evaluation are used.
 
-[verify_digit_block_rank.py](verify_digit_block_rank.py) independently
+[verify-digit-block-rank](src/bin/verify-digit-block-rank.rs) independently
 checks the counting and doubling identities at their minimum permitted
 gaps and larger gaps, for widths 1–64. It also checks the full vector
 identity with weights `(2,1,1,1)` at three exponents per width, including
@@ -1531,7 +1531,7 @@ This refutes that uniqueness statement as written; it is **not** a
 counterexample to the weaker final counting bound or an audit of every
 possible repair. Neither version's counting theorem is adopted here.
 
-The [independent replay](verify_inverse_basin_audit.py) checks explicit
+The [independent replay](src/bin/verify-inverse-basin-audit.rs) checks explicit
 collisions for 21,846 roots through 32,768, six larger roots, 325 dyadic
 basin examples, and both
 version-specific congruence examples. The [verification record](results/inverse-basin-audit/verification.json)
@@ -1600,7 +1600,7 @@ This is not merely a collision near the known cycle: the same identity
 holds for arbitrarily large q. It says nothing about convergence of
 those arbitrary shifted targets.
 
-The [independent replay](verify_inverse_fibre_growth.py) enumerates every
+The [independent replay](src/bin/verify-inverse-fibre-growth.rs) enumerates every
 residue at depths 1–20, checking parity-weight histograms, image bounds,
 the exact weighted binomial identity, and fibre maxima. At depth 16 the
 maximum is 48; at depth 20 it is 140, attained by a weight-five fibre

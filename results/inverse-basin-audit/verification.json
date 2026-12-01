@@ -70,7 +70,7 @@
   "sha256": {
     "CollatzPacking.lean": "25d2cb4c6d8cd7e59f483ea6857b4efdd52b34eb1ea246f457dcc98220b190c7",
     "lean/InverseBasinAudit.lean": "a5d7fb3ed7db82223e1ffa21e7f946bb2ad96e3a8d7ae411004467e8784160a1",
-    "verify_inverse_basin_audit.py": "a397c79035f72dd35e57302f7281741656e0ee4de5aa5003181da6a941e94106",
+    "src/bin/verify-inverse-basin-audit.rs": "0b76951a0ef4ea01c422b656bbf033bbeef9a7584e4474e914faa2d0be23276b",
     "results/inverse-basin-audit/replay.json": "41fcccff4cd0668417e8dd27f922dec7aea0d72d31e2ab1f369fc08c464216b5",
     "APERIODIC-ATTEMPT.md": "1af1f1979eda1a2128332b067035e16425828d83e02bdc4b3e2ce95095ccdce1",
     "ATTEMPT.md": "fa109d3986f50a817500bfb73532b76ffd1b7975a8d78a258e5073b682b6fa14",
@@ -78,5 +78,28 @@
     "MEMORY.md": "8043fb443eb293d08434bb523f659afb5d361ca78742101264acefe781eec025",
     "results/inverse-basin-audit/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
     "results/inverse-basin-audit/InverseBasinAudit.log": "34a6c7a1ec915f3799ab9d89a978729d6d73234a7d1e3557350f71537e5649d3"
+  },
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_inverse_basin_audit.py": "a397c79035f72dd35e57302f7281741656e0ee4de5aa5003181da6a941e94106"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-inverse-basin-audit.rs": "0b76951a0ef4ea01c422b656bbf033bbeef9a7584e4474e914faa2d0be23276b"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-inverse-basin-audit"
+    ],
+    "rust_stdout_sha256": "41fcccff4cd0668417e8dd27f922dec7aea0d72d31e2ab1f369fc08c464216b5",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/inverse-basin-audit/replay.json",
+    "parity_record": "results/inverse-basin-audit/rust-parity.json",
+    "parity_record_sha256": "8e397e9dd9f2f25b83d4858acc71b3ceee5f2320a188e390528301c0781540ea"
   }
 }

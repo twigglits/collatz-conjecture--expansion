@@ -67,11 +67,15 @@
     },
     {
       "command": [
-        "python3",
-        "verify_coalescence_height.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-coalescence-height"
       ],
       "exit_code": 0,
-      "seconds": 0.8650920420186594,
+      "seconds": 0.5501752080162987,
       "log": "results/coalescence-height/replay.json",
       "log_sha256": "fd973d715035139aeb47807898e82482d76f472623b5df9d86fc9a6228705ec0"
     }
@@ -83,7 +87,7 @@
     "CollatzGrowth.lean": "75a1b24235cf70d73ffd7577eeb71fd3bd6631f291025f48d14da96b3e61559e",
     "lean/CoalescenceDescent.lean": "661eaa09f67e61ed65bb9ee3593b8d5a6a9c8b829e6c9efd809f19d892b2cbe7",
     "lean/CoalescenceHeight.lean": "61d1bd0cd83c9847305db785ccba9dbb04e3d355cd9f811595af180974d5f3c3",
-    "verify_coalescence_height.py": "3cfe14a522b24460a4c075519783894d9c184ff5d3aef0b9f8cc36844857f3e2",
+    "src/bin/verify-coalescence-height.rs": "58d9f599d66bf104a2eaed14254a4e075795d08435d19a0b70162a54869d7784",
     "APERIODIC-ATTEMPT.md": "001e439ffd946c629a5c88ef8dfad069fe89a738b3379529aabf39979fdadbce",
     "ATTEMPT.md": "f5a8c473d17433b676f77225a77b6e785ccb20da151710a715cb4a08a62e2344",
     "README.md": "ba69c76547f720cedbb4aa6874df0d0618c4797c3549982556e6992e0368c7dc",
@@ -185,5 +189,28 @@
     "No nontrivial positive cycle or divergent orbit has been excluded by these results alone."
   ],
   "all_checks_passed": true,
-  "conjecture_status": "Unresolved; full objective remains active."
+  "conjecture_status": "Unresolved; full objective remains active.",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_coalescence_height.py": "3cfe14a522b24460a4c075519783894d9c184ff5d3aef0b9f8cc36844857f3e2"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-coalescence-height.rs": "58d9f599d66bf104a2eaed14254a4e075795d08435d19a0b70162a54869d7784"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-coalescence-height"
+    ],
+    "rust_stdout_sha256": "fd973d715035139aeb47807898e82482d76f472623b5df9d86fc9a6228705ec0",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/coalescence-height/replay.json",
+    "parity_record": "results/coalescence-height/rust-parity.json",
+    "parity_record_sha256": "8ef8a82b33c122633a363598f12971c8e7f86f4e1d7bbb09bb5145395f8e98b2"
+  }
 }

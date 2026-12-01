@@ -31,6 +31,132 @@ row to this table and link the new part from the previous newest part.
 Keep the standing-context section at the end of this file.
 
 
+2026-12-01, EVENING: STATE AFTER THREE THINGS (read this first; the
+block "LATE: STATE AT A USAGE-LIMIT STOP" below is older, and its
+paragraph "ONLINE RESEARCH" is superseded by item A here).
+origin/main = 49db466. EVERYTHING BELOW IS UNCOMMITTED (Jean has not
+said to commit or push it).
+
+A. RESEARCH (Jean's request). Five notes in research_notes/Collatz
+conjecture routes survey/ and the report reports/Collatz conjecture
+routes survey.md. Outcome: no route to the conjecture exists in the
+literature (December 2026). Tao's black triangles ARE this lane's digit
+runs, phase for phase, but the survivor walk moves parallel to the
+triangle edges (critical slope log2 3), so the hypothesis "walk slope
+above triangle slope" of Tao's renewal argument (Goncalves-Greenfeld-
+Madrid, Theorem 1.4) fails with equality: the idea in the block below
+does NOT transfer. Every estimate of the lane is the same for 3x - 1,
+which has the survivors 1, 5 and 17 at every depth, so no bound on the
+moduli of the coefficients can show that 3x + 1 has no survivor. The
+counting results (upper ballot bound for every class, survivor count
+within a factor 30, asymptotics beyond the binary horizon) were not
+found in the literature; nearest is Winkler, arXiv:2609.22303. The
+OpenAI repository github.com/openai/math (Jean's pointer) has no Collatz
+result; its Lean results are checked with the comparator tool (challenge
+file + comparison of kernel terms + axioms + kernel replay), merged into
+Lean as `lake comparator` in 4.35.0; this repo pins 4.33.1. NOT DONE: a
+comparator-style check of the two Lean files here (would replace the
+text scan of src/lean_kernel.rs, which seven referees broke).
+
+B. NEW MILESTONE: docs/SURVIVOR-DECAY-UNIFORM.md, verifier
+src/bin/verify-survivor-decay-uniform.rs, record
+results/survivor-decay-uniform/. Found by reading the report, which said
+that the exponent 1/3 of the effective note is the lane's own loss, not
+Yu's. (So the earlier advice in this file, "do not look for a better
+rate in the random walk", was wrong.)
+(1) CUT AT THE MINIMUM (Lemma 1). Every word c is, in exactly one way,
+u v with u "descending" (every nonempty suffix has 3^ones < 2^length)
+and v a survivor word; c is a completion from a state exactly when the
+state after u is a state. Hence, exactly,
+N(s,k) = sum over A, B of [(s+A+B, k+B) is a state] * GR(A,B) *
+#G_(n-A-B, a-B), GR(A,B) = number of descending words with A zeros and
+B ones (the Lean GR A B).
+(2) ZERO LAW WITH AN ABSOLUTE CONSTANT (Lemma 2). At a state with
+a >= 1 and H >= eta + 2: N(s+1,k+1) < (2 beta/(beta-1)^2) N(s+1,k)
+< (456/49) N(s+1,k), in EVERY class. Proof: cut both sides; pair
+through the right part; left parts are descending words (A, B) against
+(A-1, B+1); the two backward ballot bounds give the ratio, because the
+descent of the second left part is H - 1 - mu >= theta' > 1. The old
+constant was rho_0(q) ~ q log q.
+(3) CONSEQUENCE (Theorems 3, 4, Corollaries 5, 6): the proofs of the
+effective note with lambda_* = 1 - (1 - 2^(-1/2)) c_*^2/(2 beta),
+c_* = 49/505, and R_t = floor(J_t/310) - 1: E_t <= 40 (R_t+1)
+(beta-1)^(R_t+1) <= exp(-log t/(1250 (log log t + 25.5))) for
+log t >= 1e7; first nontrivial length log t about 2.8e5 (was 3e10).
+Still no power saving, nothing about one orbit, same for 3x - 1. The
+rate is now the number of Yu scales times a constant; a better rate
+needs a better bound for the runs of h*3^(-n).
+(4) LEAN: both lemmas are kernel proved in lean/SurvivorBallotBounds.lean
+(new section "The cut of a word at its minimum" ... "The zero law with
+an absolute constant", about 610 lines): DescAt, SurvAt, desc_take_iff,
+surv_drop_iff, exists_cut, cut_unique, comp_of_cut, cut_of_comp,
+countP_split, cutTerm, cutSum, NC_eq_cutSum (for 2^s < 3^k; at (0,0)
+cutSum is 0 and the statement does not apply), desc_count,
+twelve_nineteen, GR_shift, zero_law_uniform. The file now has 55 roots
+(was 43); the ballot verifier pins the new digest, the 12 new
+statements, and has the kernel evaluate cutSum at 383 arguments. Its run
+now takes about two minutes. Lean techniques that worked: state the cut
+in multiplied integer form (no subtraction of exponents of 3); existence
+by exists_last_min on the weights 3^ones * 2^(length - l); counting by
+countP_le_gsum / gsum_countP_le (cover / disjoint parts) and
+countP_split (first i letters x other letters, by induction on i).
+(5) REVIEW: one independent model referee read the written note (before
+the Lean proof existed), recomputed everything, found no mathematical
+error; its ten wording findings are fixed. A second referee was asked to
+compare the Lean statements with the notes; CHECK whether its findings
+were applied (look for its report in the session, or re-run such a
+review) before trusting the sentences about Lean in the uniform note and
+the ballot note.
+(6) AFTER ANY EDIT of docs/SURVIVOR-DECAY-UNIFORM.md,
+docs/SURVIVOR-BALLOT-BOUNDS.md, docs/SURVIVOR-DECAY-EFFECTIVE.md, the
+Lean file or a verifier source: re-run the verifier that pins it.
+
+C. PYTHON FILES (Jean, 2026-12-01: "remove the .py files ... as long as
+we have a .rs paired file"). 16 of the 22 paired files were removed from
+the working tree after a fresh comparison of outputs, with the records
+results/python-removal/2026-12-01-batch-1.json (12 files) and
+-batch-2.json (4 files); their verification records and the links in
+ATTEMPT.md, APERIODIC-ATTEMPT.md and three docs now name the Rust
+programs. NOT removed, with reasons in
+results/python-removal/not-removed.json: verify_mask_resonance.py
+(parity passes, but verify_explicit_log_gap.py, which has no Rust pair,
+imports it); verify_record_residue_second_order.py (both programs abort
+on stale pins of results/record-residue-response/verification.json;
+results/record-residue-second-order/ does not exist although README
+links to it); analyze.py, verify_universal.py, verify_frontier.py,
+search_counterexample.py (the Rust ports give the same values but not
+the same output, by design; a unit test and bench/compare.py use the
+Python). These four need Jean's decision. 126 Python files have no Rust
+pair. The removals are in the working tree only; Jean runs git.
+
+2026-12-01, LATE: STATE AT A USAGE-LIMIT STOP (read this first).
+origin/main = 49db466. UNCOMMITTED on top of it (Jean has not said to
+push): the answers to the sixth and seventh referees. Seventh referee
+(checker only): the scan did not read text as Lean does
+(`instance/- -/rogue`, `0instance`, `0set_option` hid words), and
+`variable (inst : LE Nat := ..)` leaked a rogue instance. Fixed: comments
+become spaces, a word can begin after a number, `variable` may not have
+`:=` or `[`, instances are named and Lean prints their types, and
+`#synth` with pp.all must return the core instance for twelve classes
+(CORE_INSTANCES). tests/lean-hostile has 19 files. Notes reworded: the
+scan is "the program's reading, not Lean's". 30 lib tests pass, the three
+verifiers exit 0, all seven records match. NOT reviewed: these last
+changes. Sections below still say "six referees / twelve files" in
+places; the notes in docs/ are current.
+ONLINE RESEARCH (Jean's request, same day): four researchers were started
+with notes in research_notes/Collatz conjecture routes survey/. Finished:
+other_routes_and_recent_work.md. Possibly unfinished: tao_fine_scale_mixing.md,
+diophantine_digit_runs.md, stopping_time_counting.md. No report was
+written yet (reports/ is empty). The idea to test with those notes: Tao's
+proof of n^(-A) decay for Syracuse random variables has the same
+geometry as this lane (black triangles = digit runs that persist under
+multiplication by 3, a renewal process, white points give a gain) and
+seems to use only elementary input (orders of 2 mod 3^k), not Baker or
+Yu; if its triangle-separation argument transfers to runs of h*3^(-n),
+the rate exp(-(log t)^(1/3)) of the effective note might improve to a
+power of t. Unchecked. One researcher reports a Lean kernel soundness
+bug fixed in 4.32.2 (July 2026); the repo pins 4.33.1; verify the report.
+
 2026-12-01 CLAUDE LANE, SIXTH ITEM (same session, same goal):
 LEAN KERNEL PROOF OF THE TWO-SIDED BALLOT BOUNDS.
 STATUS: THE CONJECTURE REMAINS UNRESOLVED.
@@ -45,54 +171,61 @@ All 186 Lean files of the repo are core Lean, no Mathlib, no lakefile.
 Files: lean/SurvivorBallotBounds.lean (about 3220 lines, 43 roots,
 compiles in about 8 s), lean/SurvivorLocalLaw.lean (about 250 lines,
 7 roots), src/lean_kernel.rs (shared checker, unit tests),
-tests/lean-hostile/ (the referees' eleven hostile Lean files + README),
+tests/lean-hostile/ (the referees' twelve hostile Lean files + README),
 results/survivor-ballot-bounds/axioms.txt and
 results/survivor-decay-every-length/axioms.txt (Lean's output).
 Run: cargo run --release --locked --bin verify-survivor-ballot-bounds
 (about 20 s), ... --bin verify-survivor-decay-every-length (5 s),
 cargo test --release --locked --lib lean_kernel, or
 `lean lean/SurvivorBallotBounds.lean`, `lean lean/SurvivorLocalLaw.lean`.
-Commit afbff6c (pushed 2026-12-01) has the 20-root ballot file; the
-completions section, the zero law, the stricter checker and
-tests/lean-hostile came after it.
+Commits: afbff6c has the 20-root ballot file; 49db466 (pushed
+2026-12-01) has the 43-root file with completions, the zero law and the
+survivor count, the stricter checker and tests/lean-hostile (11 files).
+After 49db466: the instances of the ballot file got names, the checker
+asks Lean for the type of every instance, a twelfth hostile file, and
+the wording fixes of the sixth referee.
 
-THE CHECKER, AND WHAT NOT TO CLAIM ABOUT IT. FIVE referees each built
-hostile Lean files that passed the checks of the time (forged output
-behind a silenced warning; comment markers hidden in strings; a rogue
-`LE Nat` instance; an unexpander; an open outer namespace with `_root_`
-decoys; `instance rogue [Decidable True] : LE Nat`;
-`instance rogue : let _ : Decidable (True) := ..; LE Nat := ..`; and
-`instance rogue : Decidable (True) |> fun _ => LE Nat := ..`). Expect
-the next referee to pass the instance rule again; the notes say so. DO NOT describe
-the check as a defence against hostile Lean files, as "not trusting what
-the file prints", or state what the text rules ACHIEVE ("every instance
-is a Decidable instance", "what is declared is an instance of
-Decidable": both were called false by referees); describe each rule
-literally, as a check of the TEXT. A local instance inside a definition
-body still passes; only reading finds it. It is a check of ONE file: src/lean_kernel.rs accepts
-only the Lean file whose SHA-256 is the constant LEAN_SHA256 in the
-calling verifier, then (i) checks the Lean version against
-lean-toolchain, (ii) text checks (`static_problem`): outside comments no
-`"`, no «», no `#`, no `@[`, not the letters `native`, none of 45 words
-(sorry, axiom, set_option, import, open, local, notation, macro, syntax,
-elab, class, inductive, abbrev, _root_, ...); the header of every
-`instance` (up to the first `:=`, or to an earlier line-initial `|` not
-followed by `>`) has no bracket, brace, `|` or `;`, none of 17 words
-(let, have, fun, match, show, by, ...), balanced parentheses before
-`Decidable`, and ends in `Decidable (...)`; the word Decidable
-only occurs applied to an argument; one namespace block; footer only
-`#print axioms` lines,
-(iii) compiles a temp copy + its own `#check`,
-`set_option pp.all true in #check`, `#print axioms` per root, (iv)
-compares each statement with LEAN_ROOTS and the SHA-256 of each pp.all
-statement, (v) allows only propext / Classical.choice / Quot.sound,
-(vi) kernel-evaluated spot values (`by decide +kernel`) against native
-counts (ballot: 165 values of G, choose, GR and 383 of NC; decay: 82 of
-N; one evaluation per class and pair, so 54 and 46 distinct pairs; in
-both, "state" is the decay note's: (0,0) or 3^k > 2^s, k may exceed s;
-say exactly what is counted, the referees recount). Unit tests: the
-eleven files of tests/lean-hostile are rejected, each for its listed
-reason, and the two real Lean files pass.
+THE CHECKER, AND WHAT NOT TO CLAIM ABOUT IT. SIX referees each built
+hostile Lean files (forged output behind a silenced warning; comment
+markers hidden in strings; a rogue `LE Nat` instance; an unexpander; an
+open outer namespace with `_root_` decoys; and four ways past the text
+rule on instances: `[Decidable True] : LE Nat`, a `let` in the type,
+`Decidable (True) |> fun _ => LE Nat`, and
+`Prod.fst $ Prod.mk (LE Nat) $ Nat → Decidable (True)`). The first ones
+passed ALL the checks of the time; after the digest pin the later ones
+passed only the checks of the TEXT (say it that way; "passed the checks
+of the time" for all of them was called false). DO NOT describe the
+check as a defence against hostile Lean files, as "not trusting what the
+file prints", or state what a text rule ACHIEVES; describe each rule
+literally. A local instance inside a definition body still passes
+everything; only reading finds it.
+It is a check of ONE file: src/lean_kernel.rs accepts only the Lean file
+whose SHA-256 is the constant LEAN_SHA256 in the calling verifier, then
+(i) checks the Lean version against lean-toolchain, (ii) text checks
+(`static_problem`): outside comments no `"`, no «», no `#`, no `@[`, not
+the letters `native`, none of 45 words (sorry, axiom, set_option,
+import, open, local, notation, macro, syntax, elab, class, inductive,
+abbrev, _root_, ...); the header of every `instance` (up to the first
+`:=`, or to an earlier line-initial `|` not followed by `>`) has no
+bracket, brace, `|`, `$` or `;`, none of 17 words (let, have, fun,
+match, show, by, ...), `Decidable` once, and outside parentheses the
+shape: name, groups, `:`, groups each followed by `→`, `Decidable`, one
+last group; the word Decidable only occurs applied to an argument; one
+namespace block; footer only `#print axioms` lines, (iii) compiles a
+temp copy + its own `#check`, `set_option pp.all true in #check`,
+`#print axioms` per root, then `set_option pp.all true in #check` per
+instance, (iv) compares each statement with LEAN_ROOTS and the SHA-256
+of each pp.all statement, (v) allows only propext / Classical.choice /
+Quot.sound, (vi) requires the type Lean prints for every instance to
+end, after its last top-level arrow, in `Decidable ...` (`result_head`),
+(vii) kernel-evaluated spot values (`by decide +kernel`) against native
+counts (ballot: 165 values of G, choose, GR, 10 of GT and 383 of NC;
+decay: 82 of N; one evaluation per class and pair, so 54 and 46 distinct
+pairs; in both, "state" is the decay note's: (0,0) or 3^k > 2^s, k may
+exceed s; say exactly what is counted, the referees recount). Unit
+tests: the twelve files of tests/lean-hostile are rejected, each for its
+listed reason, and the two real Lean files pass. INSTANCES MUST BE NAMED
+(`instance decSurv (w : List Bool) : Decidable (Surv w) := ...`).
 TO CHANGE A LEAN FILE: edit it, re-read it, then run the verifier with
 --lean-constants (for example
 ./target/release/verify-survivor-ballot-bounds --lean-constants); it
@@ -120,9 +253,15 @@ effective note in the integer form described; own exact count at all
 1,859,780 qualifying states of classes with t <= 90 (largest rho/rho_0
 0.047); all eleven findings of (4) resolved; one more instance bypass
 (`|>`) and seven minor wording points, fixed.
-NOT YET READ by a referee: the survivor-count section (allWords, GT,
-survivor_count and its lemmas), the last checker change (where an
-instance header ends) and the wording fixes made in answer to (5).
+(6) the survivor-count section: proves C(s,kmin) <= s #G_s <=
+30 C(s,kmin) for every s >= 1 as described; own count for s <= 3000
+(largest ratio 21.18 at s = 2994; 21.0205 up to 2000); the eight
+findings of (5) resolved; two false sentences ("the corollaries are not
+formalised" in the Lean header and README; "passed the checks of the
+time"), three minor ones, and the `$` instance file, all fixed.
+NOT YET READ by a referee: the last checker change (strict header shape,
+instance types taken from Lean) and the wording fixes made in answer
+to (6). Every Lean section has been read by a referee.
 
 KERNEL PROVED (all lengths, natural numbers only):
 - ballot_bounds / m_unique: for j < s with 2^s < 3^j there is exactly one

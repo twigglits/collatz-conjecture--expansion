@@ -32,13 +32,17 @@
     },
     {
       "command": [
-        "python3",
-        "verify_cycle_local_lifts.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-cycle-local-lifts"
       ],
       "exit_code": 0,
-      "seconds": 1.758117678000417,
-      "log": "results/cycle-local-lifts/python-replay.json",
-      "log_sha256": "d21124fa2e33d7971c421abb84c60ca95539da308bd83352834fa72902e36cca",
+      "seconds": 0.6055155840003863,
+      "log": "results/cycle-local-lifts/rust-replay.json",
+      "log_sha256": "1e4d4711a1e80a3229917eded1a58f8df15e95e3ebfeaf9d019234b0bf460436",
       "passed_without_warnings_or_admitted_proofs": true
     }
   ]

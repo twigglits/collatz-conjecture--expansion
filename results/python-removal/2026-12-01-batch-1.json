@@ -1,0 +1,593 @@
+{
+  "date_utc": "2026-12-01T14:53:17.636699+00:00",
+  "what": "Removal of Python files that have a Rust pair with identical output, under the rule 'Python -> Rust pairing' of CLAUDE.md and AGENTS.md, at the request of the repository owner on 2026-12-01.",
+  "git": {
+    "head_at_removal": "49db46616bc241ac50db0ae5e82bba04e2d775fc",
+    "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+    "recover_with": "git show 49db46616bc241ac50db0ae5e82bba04e2d775fc:<file>",
+    "removal_is_from_the_working_tree_only": true
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "checks_before_removal": [
+    "A parity record made earlier exists for the pair, and the digests of the Python and Rust sources in it are the current ones (one earlier record, results/quadratic-valuation-rank/rust-parity.json, names an older digest of src/bin/verify-valuation-graph-rank.rs; the fresh comparison below is with the current sources)",
+    "Fresh comparison on the day of removal: stdout and stderr byte for byte, and every written file, with the listed exclusions only",
+    "No remaining Python file imports the removed file (verify_quadratic_valuation_rank.py imported verify_valuation_graph_rank.py; both are removed)",
+    "The verification record of the lane names the Rust source and command instead of the Python file, with a dated note of the change",
+    "Links and reproduction commands in ATTEMPT.md, APERIODIC-ATTEMPT.md and docs/ORBIT-PACKING-LOG.md name the Rust program"
+  ],
+  "left_as_history": [
+    "MEMORY_1.md (an archive kept verbatim) and codex-session-transcript.md still mention removed files",
+    "The earlier parity records still name the Python files and their digests: they are the evidence of the comparison"
+  ],
+  "removed": [
+    {
+      "python": "verify_budget_axiom.py",
+      "python_bytes": 4006,
+      "python_sha256": "f5c6b8b8aca0531fcaf6788271ca84aaf9aea49b025480483b0c681b05a18b63",
+      "rust_pair": "src/bin/verify-budget-axiom.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-budget-axiom.rs": "0c6b6ec6f3ac843b146a3f22cbaa4baa46fd03688c4c284f6d2d5b783001e06e"
+      },
+      "parity_record": "results/budget-axiom-audit/rust-parity.json",
+      "parity_record_sha256": "abf5c1c015c7d4e045fa35018ac071c1b6707c5b7d362447edcbc60d5c7a7bcd",
+      "fresh_comparison": {
+        "method": "Each program was run in its own scratch copy of its inputs (the Lean file, the note, lean-toolchain and its own source).",
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_budget_axiom.py"
+        ],
+        "rust_command": [
+          "target/release/verify-budget-axiom"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 566,
+        "stdout_sha256_python": "e92818b3497a7b06ea98f6f0b95edd0dee955bc7dbaf7b827132e60468a7b887",
+        "stdout_sha256_rust": "e92818b3497a7b06ea98f6f0b95edd0dee955bc7dbaf7b827132e60468a7b887",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": {
+          "replay.json": {
+            "python_sha256": "c896c1d89833e8b29954a0bb38cf331cf17de34f91c41d1c453a765f7981d91b",
+            "rust_sha256": "c896c1d89833e8b29954a0bb38cf331cf17de34f91c41d1c453a765f7981d91b"
+          },
+          "BudgetAxiomAudit.log": {
+            "python_sha256": "72f87b2d845766a15e97dc5c6aca8467f6d5da1c906ced4b62e5199de69e63d8",
+            "rust_sha256": "72f87b2d845766a15e97dc5c6aca8467f6d5da1c906ced4b62e5199de69e63d8"
+          },
+          "verification.json": {
+            "python_sha256": "45dd93a4faab3b6296aa1077ba07f359defb2f35f8df571c75397c9e24c541c0",
+            "rust_sha256": "f53d7915a667ab0b7393a808153b0542cda6e3217725fb5810806c01159d2d7d"
+          }
+        },
+        "stdout_equal_byte_for_byte": true,
+        "replay_and_log_equal_byte_for_byte_and_equal_to_the_archived_files": true,
+        "excluded_fields": [
+          {
+            "file": "results/budget-axiom-audit/verification.json",
+            "field": "verified_at_utc",
+            "reason": "time of the run"
+          },
+          {
+            "file": "results/budget-axiom-audit/verification.json",
+            "field": "command[2]",
+            "reason": "temporary build path"
+          },
+          {
+            "file": "results/budget-axiom-audit/verification.json",
+            "field": "the key of sha256 that names the program's own source, and its value",
+            "reason": "each program hashes its own source"
+          }
+        ],
+        "everything_else_in_verification_json_equal": true
+      },
+      "references_switched": [
+        "results/budget-axiom-audit/verification.json (regenerated by the Rust program, which was run in the repository after the comparison)"
+      ],
+      "mentions_left_as_history": [
+        "MEMORY_1.md"
+      ]
+    },
+    {
+      "python": "verify_coalescence_envelope.py",
+      "python_bytes": 1850,
+      "python_sha256": "d083023db0f2267040662d10af3e963c0d5b9cea5a023a56914e4381dfe60bbc",
+      "rust_pair": "src/bin/verify-coalescence-envelope.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-coalescence-envelope.rs": "ba8a6f0c27c581e420a96d549477def6a6b27d2df1340b28d59de5bd46cb3714"
+      },
+      "parity_record": "results/coalescence-envelope/rust-parity.json",
+      "parity_record_sha256": "f11ca40680e432dcc5063acbff47d164ea15c6a757f6708bef5db46449ca306b",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_coalescence_envelope.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-coalescence-envelope"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 4651,
+        "stdout_sha256_python": "20bc4ad4a1f27e4da43c5dc6c70f7d65da86308e07b0687d773e165d7cf86725",
+        "stdout_sha256_rust": "20bc4ad4a1f27e4da43c5dc6c70f7d65da86308e07b0687d773e165d7cf86725",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/coalescence-envelope/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/coalescence-envelope/verification.json"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_coalescence_height.py",
+      "python_bytes": 4054,
+      "python_sha256": "3cfe14a522b24460a4c075519783894d9c184ff5d3aef0b9f8cc36844857f3e2",
+      "rust_pair": "src/bin/verify-coalescence-height.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-coalescence-height.rs": "58d9f599d66bf104a2eaed14254a4e075795d08435d19a0b70162a54869d7784"
+      },
+      "parity_record": "results/coalescence-height/rust-parity.json",
+      "parity_record_sha256": "8ef8a82b33c122633a363598f12971c8e7f86f4e1d7bbb09bb5145395f8e98b2",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_coalescence_height.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-coalescence-height"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 41103,
+        "stdout_sha256_python": "fd973d715035139aeb47807898e82482d76f472623b5df9d86fc9a6228705ec0",
+        "stdout_sha256_rust": "fd973d715035139aeb47807898e82482d76f472623b5df9d86fc9a6228705ec0",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/coalescence-height/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/coalescence-height/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": [
+        "MEMORY_1.md"
+      ]
+    },
+    {
+      "python": "verify_digit_block_rank.py",
+      "python_bytes": 3164,
+      "python_sha256": "0dddbaefca8415dfbf1d69621d27c9356c4c5c78cf764e9232e3a524728a87dc",
+      "rust_pair": "src/bin/verify-digit-block-rank.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-digit-block-rank.rs": "72a6a250ef134ad77d54c524d6662e6ff239f7dba167bcdd3d0f31f8cb27758a"
+      },
+      "parity_record": "results/digit-block-rank/rust-parity.json",
+      "parity_record_sha256": "958f99bf788cb97ec1f7e84719cb290be847294a33611013555765efead8c2d8",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_digit_block_rank.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-digit-block-rank"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 41597,
+        "stdout_sha256_python": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e",
+        "stdout_sha256_rust": "73801be5bbf31aa615599802406a18a83147e7cf42c1d033fc74ea6a3bf1857e",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/digit-block-rank/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/digit-block-rank/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_first_passage.py",
+      "python_bytes": 2662,
+      "python_sha256": "7271df18cb0bd0ce69e7bc1a96a3293233978709db66a4a5924d5ed6be8b6366",
+      "rust_pair": "src/bin/verify-first-passage.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-first-passage.rs": "fe995ccea5c2e29df42ed57a772a98f19755668b71de5ddcc2b6f8ebe75bf683"
+      },
+      "parity_record": "results/first-passage/rust-parity.json",
+      "parity_record_sha256": "09a89354082f39c33d3fd11432c2111f4c34fd2d1e6dd16708343a720d7c8327",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_first_passage.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-first-passage"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 1353,
+        "stdout_sha256_python": "97a22b4498313df3874af553ff596b8011764efda8f618b0c34c2651ad014112",
+        "stdout_sha256_rust": "97a22b4498313df3874af553ff596b8011764efda8f618b0c34c2651ad014112",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/first-passage/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/first-passage/verification.json",
+        "docs/ORBIT-PACKING-LOG.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_graph_rank_orientation.py",
+      "python_bytes": 2234,
+      "python_sha256": "c6351febb8cd6cacd42556dfdb4adeca9fc6ec86d54a365a7bfb1174eb47ec06",
+      "rust_pair": "src/bin/verify-graph-rank-orientation.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-graph-rank-orientation.rs": "45a620987e808222cbf19a01ec48e2cc2a6f4cc235f91de2fd4309587449b3f9"
+      },
+      "parity_record": "results/graph-rank-orientation/rust-parity.json",
+      "parity_record_sha256": "7e9aecf2b5952203bd49476e637db7cc111a8da7cf944c7d5436410e347002db",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_graph_rank_orientation.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-graph-rank-orientation"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 13971,
+        "stdout_sha256_python": "34448977d7316b8fdd46593f2957540e5a393156ffddbab23d645c3abe0c43ea",
+        "stdout_sha256_rust": "34448977d7316b8fdd46593f2957540e5a393156ffddbab23d645c3abe0c43ea",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/graph-rank-orientation/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/graph-rank-orientation/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_inverse_basin_audit.py",
+      "python_bytes": 2674,
+      "python_sha256": "a397c79035f72dd35e57302f7281741656e0ee4de5aa5003181da6a941e94106",
+      "rust_pair": "src/bin/verify-inverse-basin-audit.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-inverse-basin-audit.rs": "0b76951a0ef4ea01c422b656bbf033bbeef9a7584e4474e914faa2d0be23276b"
+      },
+      "parity_record": "results/inverse-basin-audit/rust-parity.json",
+      "parity_record_sha256": "8e397e9dd9f2f25b83d4858acc71b3ceee5f2320a188e390528301c0781540ea",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_inverse_basin_audit.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-inverse-basin-audit"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 4375,
+        "stdout_sha256_python": "41fcccff4cd0668417e8dd27f922dec7aea0d72d31e2ab1f369fc08c464216b5",
+        "stdout_sha256_rust": "41fcccff4cd0668417e8dd27f922dec7aea0d72d31e2ab1f369fc08c464216b5",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/inverse-basin-audit/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/inverse-basin-audit/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_inverse_fibre_growth.py",
+      "python_bytes": 3055,
+      "python_sha256": "c3504acb94daee225e55bc5ea09aa5b5dd6da36e17aeba166de639142687a17d",
+      "rust_pair": "src/bin/verify-inverse-fibre-growth.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-inverse-fibre-growth.rs": "0f87f06c442ca1ece6fdda0cf70e32a0ec898e2f03cfaf6dc40b68d7053ae47f"
+      },
+      "parity_record": "results/inverse-fibre-growth/rust-parity.json",
+      "parity_record_sha256": "78d7a16d43ed97089d27883134cd45ab26a0b8d0859ed3fe1a0e7c05261cbac0",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_inverse_fibre_growth.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-inverse-fibre-growth"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 7908,
+        "stdout_sha256_python": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b",
+        "stdout_sha256_rust": "e7fac107e83bfddea21b37019f7456b0880eb25f57393c8db9adbd2bb8dc1c1b",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/inverse-fibre-growth/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/inverse-fibre-growth/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_quadratic_valuation_rank.py",
+      "python_bytes": 5245,
+      "python_sha256": "99f0852a3dd3be343d7230c15db3388674ff80022ccdfd85b4f7a0940cdb5638",
+      "rust_pair": "src/bin/verify-quadratic-valuation-rank.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-quadratic-valuation-rank.rs": "3f5c65aa451a216787633951bb5cdd23a959b19728406d0de89563f154017f0d",
+        "src/valuation_graph_rank.rs": "24dc1d5732bd306e391b518dd5b0f2fe4305695ba6eb4daf79203afdc252c28c"
+      },
+      "parity_record": "results/quadratic-valuation-rank/rust-parity.json",
+      "parity_record_sha256": "ad776cdf4e4cd14bfccbca09ded1806cd8b4becc1b29c26142a2430e20bf5919",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_quadratic_valuation_rank.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-quadratic-valuation-rank"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 353,
+        "stdout_sha256_python": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1",
+        "stdout_sha256_rust": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/quadratic-valuation-rank/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/quadratic-valuation-rank/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": [
+        "MEMORY_1.md"
+      ]
+    },
+    {
+      "python": "verify_real_shadow.py",
+      "python_bytes": 2519,
+      "python_sha256": "8e3c0fa799ce0688d1f99411600490388a6a5fdad9e06abfb6f76e8e28fda93a",
+      "rust_pair": "src/bin/verify-real-shadow.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-real-shadow.rs": "6cab3b25dd6a9dd51e3da505b44bf0c289cebb14929c295e957dae115ff15311"
+      },
+      "parity_record": "results/real-shadow/rust-parity.json",
+      "parity_record_sha256": "ad6bcf06acd95d7ec22fb1fa011dd362d7454942239b30f805ce56dbd224a949",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_real_shadow.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-real-shadow"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 1621,
+        "stdout_sha256_python": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938",
+        "stdout_sha256_rust": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/real-shadow/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/real-shadow/verification.json",
+        "APERIODIC-ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_tower_deposits.py",
+      "python_bytes": 1904,
+      "python_sha256": "5b137e87d27151b90013e361bec91d97fa1e9e9b7dcd804d9e3c314fcc72a919",
+      "rust_pair": "src/bin/verify-tower-deposits.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-tower-deposits.rs": "9a2bf503452c6c499f5e8d4ff08ebc9a48977704724b4b8b583fc795703ff1d8"
+      },
+      "parity_record": "results/tower-deposits/rust-parity.json",
+      "parity_record_sha256": "f3f9db6508ea9313e5e571d1d20fbabe5dfb3e07f29696c49b35378523ad894a",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_tower_deposits.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-tower-deposits"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 2271,
+        "stdout_sha256_python": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e",
+        "stdout_sha256_rust": "faf6278b1db8a140fc436705b419881e5d803653f191a7508254dc613097780e",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/tower-deposits/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/tower-deposits/verification.json",
+        "ATTEMPT.md"
+      ],
+      "mentions_left_as_history": []
+    },
+    {
+      "python": "verify_valuation_graph_rank.py",
+      "python_bytes": 4304,
+      "python_sha256": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768",
+      "rust_pair": "src/bin/verify-valuation-graph-rank.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-valuation-graph-rank.rs": "bb2143c98f6b9bf6c7387d6972d8402c2acfb4bfa4c5e1df92c6f155388c0a02",
+        "src/valuation_graph_rank.rs": "24dc1d5732bd306e391b518dd5b0f2fe4305695ba6eb4daf79203afdc252c28c"
+      },
+      "parity_record": "results/valuation-graph-rank/rust-parity.json",
+      "parity_record_sha256": "d38f80815ae35d2736291ef16a8aa58a0bb078348e51aabd58b8892aeb262c0b",
+      "fresh_comparison": {
+        "python_command": [
+          "python3",
+          "-B",
+          "verify_valuation_graph_rank.py"
+        ],
+        "rust_command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-valuation-graph-rank"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "stdout_bytes": 280,
+        "stdout_sha256_python": "f2794f11e5ef7562b6ab7901b7ab9f9a4a40db642c604dce05ccdebd20e95fca",
+        "stdout_sha256_rust": "f2794f11e5ef7562b6ab7901b7ab9f9a4a40db642c604dce05ccdebd20e95fca",
+        "stderr_bytes_python": 0,
+        "stderr_bytes_rust_program": 0,
+        "files_written": [],
+        "stdout_equal_byte_for_byte": true,
+        "equal_to_archived_replay": "results/valuation-graph-rank/replay.json",
+        "excluded_fields": []
+      },
+      "references_switched": [
+        "results/valuation-graph-rank/verification.json",
+        "APERIODIC-ATTEMPT.md",
+        "results/quadratic-valuation-rank/verification.json"
+      ],
+      "mentions_left_as_history": [
+        "MEMORY_1.md"
+      ]
+    }
+  ],
+  "not_removed": "See not-removed.json in this directory, written when the remaining pairs have been examined."
+}

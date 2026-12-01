@@ -1,0 +1,60 @@
+{
+  "date_utc": "2026-12-01T15:04:15.217625+00:00",
+  "what": "Python files that have a Rust pair by name and were NOT removed on 2026-12-01, with the reason. The rule (CLAUDE.md, 'Python -> Rust pairing') allows removal only when the outputs are identical, no remaining Python file imports the file, and every reference has been switched to the Rust program.",
+  "not_removed": [
+    {
+      "python": "verify_mask_resonance.py",
+      "python_sha256": "a601ff00bb70d3c03af1c3c06d24588a17a88322fde5a7121f6c3712d74b4700",
+      "rust_pair": "src/bin/verify-mask-resonance.rs",
+      "parity": "passes; record results/mask-resonance/rust-parity.json (stdout equal after the value of the field seconds is masked)",
+      "reason": "verify_explicit_log_gap.py, which has no Rust pair, imports catalog and require from it. The rule forbids removal while a remaining Python file imports it.",
+      "what_would_unblock_it": "A Rust pair for verify_explicit_log_gap.py, with parity."
+    },
+    {
+      "python": "verify_record_residue_second_order.py",
+      "python_sha256": "c75ed20592a296b33d5b3cf3e39e0de0b34137e9653a17fe6c35ca0304388a4f",
+      "rust_pair": "src/bin/verify-record-residue-second-order.rs",
+      "parity": "not established. Both programs stop with an error in the repository as it stands: they first check the digests pinned in results/record-residue-response/verification.json, and three of those files were changed after they were pinned (docs/RECORD-RESIDUE-RESPONSE.md, verify_record_residue_response.py, results/central-bridge-density/verification.json). With the option --checks-only, which skips that check, the two outputs are byte-identical (6,712 bytes). In a scratch copy with the three files as they were pinned, stdout and finite-checks.json are identical and verification.json differs in the time, the program's own source digest and the field commands (python3 ... against cargo run ...).",
+      "reason": "The default run of neither program succeeds, so parity of the default run cannot be shown in the repository; and the field commands is not one of the differences that the rule lists as excluded. Also results/record-residue-second-order/ does not exist, although README.md links to its verification.json.",
+      "what_would_unblock_it": "A decision by the owner: re-pin or restore the three files, and whether the field commands may be excluded."
+    },
+    {
+      "python": "analyze.py",
+      "python_sha256": "711fc32ecb918c5d9b52d3b2eeaa2fc9ce56c5cae711280b9952e290bfece693",
+      "rust_pair": "src/bin/analyze.rs",
+      "parity": "fails by design: the Python prints a text summary (1,418 bytes) and the Rust a JSON summary (306 bytes); they write to different paths; summary.md is byte-identical; the generated Lean certificates differ in one header line; analysis.json has no Python counterpart.",
+      "reason": "Outputs are not identical. A unit test in src/bin/analyze.rs runs analyze.py.",
+      "what_would_unblock_it": "A decision by the owner (see below)."
+    },
+    {
+      "python": "verify_universal.py",
+      "python_sha256": "584e2beaedb514364e5b21bf50ef8fa046264a5eaa092405c792253bcec0e4fb",
+      "rust_pair": "src/bin/verify-universal.rs",
+      "parity": "fails by design: every stdout line is worded differently; the summary files have different names and the Rust one has four more lines; the random samples differ (Mersenne Twister against SHAKE256).",
+      "reason": "Outputs are not identical.",
+      "what_would_unblock_it": "A decision by the owner (see below)."
+    },
+    {
+      "python": "verify_frontier.py",
+      "python_sha256": "62b6266f68a398af679573fa6bad651bce0939fa12afd46e4faca6f9821f513f",
+      "rust_pair": "src/bin/verify-frontier.rs",
+      "parity": "fails by design: stdout wording and the markdown summaries differ; only the density table (219 / 58,651 / 910,596) is identical; the Rust program also writes a JSON file with an elapsed time and an absolute path; the fuzz samples differ.",
+      "reason": "Outputs are not identical. The Rust program reads results/frontier_summary.md, which the Python program generates.",
+      "what_would_unblock_it": "A decision by the owner (see below)."
+    },
+    {
+      "python": "search_counterexample.py",
+      "python_sha256": "ab453f04c2d82063df96f16bc91d3f09298e3c82d965757f86023579f003c129",
+      "rust_pair": "src/main.rs",
+      "parity": "fails by design: the 1,257 result rows, the summary and the families are equal in value, but the Rust output has five more keys, a different text for integer_arithmetic, a different key order and different certificate headers.",
+      "reason": "Outputs are not identical. bench/compare.py, which has no Rust pair, loads search_counterexample.py.",
+      "what_would_unblock_it": "A decision by the owner (see below)."
+    }
+  ],
+  "decision_needed_for_the_four_original_ports": "RUST-PORT.md says that these Python sources remain as independent references and benchmark inputs, and the Rust ports were written to produce the same result values, not the same bytes. Removing them needs either Rust programs changed to reproduce the Python output exactly, or the owner's agreement that equality of the result values is enough; bench/compare.py, the unit test in src/bin/analyze.rs, RUST-PORT.md, README.md, REPORT.md and COLLATZ-EXPANSION.md would then have to be changed too.",
+  "python_files_without_a_rust_pair": {
+    "count": 126,
+    "list_with": "tools/python-rust-inventory.sh"
+  },
+  "how_this_was_established": "The comparisons of these six pairs were run on 2026-12-01 in a private copy of the repository; the captured outputs are not kept in the repository. The reasons that name imports and tests were read from the sources."
+}

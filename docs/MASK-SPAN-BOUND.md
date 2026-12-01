@@ -192,7 +192,7 @@ The block-count implication holds for any Boolean sequence and is
 kernel proved; it does not require a periodic sequence or aligned windows.
 
 The rotation argument covers every starting phase and every slope
-satisfying (9). The independent Python checks of particular slopes are
+satisfying (9). The independent finite checks of particular slopes are
 sanity checks of this argument, not a substitute for its quantifiers.
 
 ## 4. The restricted factor catalog is too small for an integer cycle
@@ -273,7 +273,7 @@ does not rerun the published convergence computation.
 Reproduce the new finite arithmetic checks from the repository root:
 
     lean lean/MaskSpanBounds.lean
-    python3 verify_mask_span.py
+    cargo run --release --locked --bin verify-mask-span
 
 The [verification record](../results/mask-span/verification.json) records
 source hashes and identifies reused evidence. The new Lean module is

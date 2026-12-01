@@ -4,7 +4,7 @@
   "source_sha256": {
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lean/RealShadowObstruction.lean": "6e095ef4a446cd4ed26f5cdc965af1d63d755caf09a79ffa37c7f7a8801a8717",
-    "verify_real_shadow.py": "8e3c0fa799ce0688d1f99411600490388a6a5fdad9e06abfb6f76e8e28fda93a",
+    "src/bin/verify-real-shadow.rs": "6cab3b25dd6a9dd51e3da505b44bf0c289cebb14929c295e957dae115ff15311",
     "APERIODIC-ATTEMPT.md": "bfdf5a2ba1379c91489a9bc20028cbf62996da28f0f851c3648c98b07c048a5a",
     "ATTEMPT.md": "c661bbbe39e43151f91721d46a9feeffebb015e68c7b6e0801b6178891c3be66"
   },
@@ -21,11 +21,15 @@
     },
     {
       "command": [
-        "python3",
-        "verify_real_shadow.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-real-shadow"
       ],
       "exit_code": 0,
-      "seconds": 0.05797341599827632,
+      "seconds": 0.3079500829917379,
       "log": "results/real-shadow/replay.json",
       "log_sha256": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938"
     }
@@ -51,5 +55,28 @@
     "conclusion": "Counterexample to identification of real and 2-adic limits and the intermediate real-irrationality inference; not a disproof of Theorem 1 itself."
   },
   "all_checks_passed": true,
-  "conjecture_status": "Unresolved; this is a symbolic pseudo-trajectory, not a positive-integer counterexample."
+  "conjecture_status": "Unresolved; this is a symbolic pseudo-trajectory, not a positive-integer counterexample.",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_real_shadow.py": "8e3c0fa799ce0688d1f99411600490388a6a5fdad9e06abfb6f76e8e28fda93a"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-real-shadow.rs": "6cab3b25dd6a9dd51e3da505b44bf0c289cebb14929c295e957dae115ff15311"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-real-shadow"
+    ],
+    "rust_stdout_sha256": "15923897a5edd6bad2a369dcbe11bd116394039c5879aad51b0a388b52127938",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/real-shadow/replay.json",
+    "parity_record": "results/real-shadow/rust-parity.json",
+    "parity_record_sha256": "ad6bcf06acd95d7ec22fb1fa011dd362d7454942239b30f805ce56dbd224a949"
+  }
 }

@@ -82,8 +82,8 @@
     "lean/ValuationGraphRank.lean": "5946eaa0ecfb36c62f424f45b80d6b7fe0468cca0b7976e66af825e3e05c772d",
     "lean/GraphRankNecessity.lean": "4a834206b2b1ef7142364bd6996a32ed1f9eb8c15e15a5e453c839d8e537732f",
     "lean/QuadraticValuationRank.lean": "c27f6561b107c236e9199ffcc9011e3c173499d31f1218f53810752b41a66f94",
-    "verify_valuation_graph_rank.py": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768",
-    "verify_quadratic_valuation_rank.py": "99f0852a3dd3be343d7230c15db3388674ff80022ccdfd85b4f7a0940cdb5638",
+    "src/valuation_graph_rank.rs": "24dc1d5732bd306e391b518dd5b0f2fe4305695ba6eb4daf79203afdc252c28c",
+    "src/bin/verify-quadratic-valuation-rank.rs": "3f5c65aa451a216787633951bb5cdd23a959b19728406d0de89563f154017f0d",
     "results/quadratic-valuation-rank/certificates.json": "9eca245e2474af8637269c91595807323b803092b2d4541f9f08b47678057c12",
     "results/quadratic-valuation-rank/replay.json": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1",
     "APERIODIC-ATTEMPT.md": "e04f1cd5fb755f8a8dbfba0c74e5d2c47b12b8796cfd0a486414534d79b705d4",
@@ -94,5 +94,30 @@
     "results/quadratic-valuation-rank/ValuationGraphRank.log": "3b2fbc2c363ccef21a26b5453cbe35ea8c9c32506ac419958b3d1ddacda0b471",
     "results/quadratic-valuation-rank/GraphRankNecessity.log": "df41dddac90427f6ce9990212a594a3a33bff605abfe3f11e1b1b63762339f94",
     "results/quadratic-valuation-rank/QuadraticValuationRank.log": "a943dc422582483de14a7add3ab41896bb88085aeb37c5b55dee7ec0831816cd"
+  },
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_valuation_graph_rank.py": "fb6aaee9edbbb1eb35163286287add0e942c2ccb197d4859a0bae08a1f3d7768",
+      "verify_quadratic_valuation_rank.py": "99f0852a3dd3be343d7230c15db3388674ff80022ccdfd85b4f7a0940cdb5638"
+    },
+    "rust_sources_sha256": {
+      "src/valuation_graph_rank.rs": "24dc1d5732bd306e391b518dd5b0f2fe4305695ba6eb4daf79203afdc252c28c",
+      "src/bin/verify-quadratic-valuation-rank.rs": "3f5c65aa451a216787633951bb5cdd23a959b19728406d0de89563f154017f0d"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-quadratic-valuation-rank"
+    ],
+    "rust_stdout_sha256": "728a7cadd3887e85df27f8434987fb7e42eac23a5c2376637cc9de792b6d5ce1",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/quadratic-valuation-rank/replay.json",
+    "parity_record": "results/quadratic-valuation-rank/rust-parity.json",
+    "parity_record_sha256": "ad776cdf4e4cd14bfccbca09ded1806cd8b4becc1b29c26142a2430e20bf5919"
   }
 }

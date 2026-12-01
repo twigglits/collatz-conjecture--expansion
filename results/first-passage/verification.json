@@ -5,8 +5,8 @@
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "CollatzPacking.lean": "25d2cb4c6d8cd7e59f483ea6857b4efdd52b34eb1ea246f457dcc98220b190c7",
     "lean/FirstPassagePacking.lean": "d9f4925df9e61708bc9c2180e16e6de56b1753b1db8f7df90180572bb85ffc68",
-    "verify_first_passage.py": "7271df18cb0bd0ce69e7bc1a96a3293233978709db66a4a5924d5ed6be8b6366",
-    "docs/ORBIT-PACKING-LOG.md": "d40890dcb14d214e565e1a0e6440c0ac2655fa27690b742fe4b24bd412aa77c0",
+    "src/bin/verify-first-passage.rs": "fe995ccea5c2e29df42ed57a772a98f19755668b71de5ddcc2b6f8ebe75bf683",
+    "docs/ORBIT-PACKING-LOG.md": "2531db83a899088e4cacf4a753aeeeffc71baa37a670ba4c189c0d84212a1d41",
     "ATTEMPT.md": "3f7c5c165da88e919bbe29af8932bc7fec21cb3f25f2a2761eb75b121efa0e73"
   },
   "environment": {
@@ -37,11 +37,15 @@
     },
     {
       "command": [
-        "python3",
-        "verify_first_passage.py"
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-first-passage"
       ],
       "exit_code": 0,
-      "seconds": 0.2551052499911748,
+      "seconds": 0.34129354200558737,
       "log": "results/first-passage/replay.json",
       "log_sha256": "97a22b4498313df3874af553ff596b8011764efda8f618b0c34c2651ad014112"
     }
@@ -82,5 +86,29 @@
   },
   "written_conclusion": "Uniform bound C*L^sigma*(1+log(1+log L))/(1+log L)^beta. In particular C_gamma*L^sigma/(1+log L)^gamma for every fixed gamma<beta, including gamma=9/10.",
   "all_checks_passed": true,
-  "conjecture_status": "Unresolved. Faster divergence and sufficiently wide cycles remain possible under these restrictions."
+  "conjecture_status": "Unresolved. Faster divergence and sufficiently wide cycles remain possible under these restrictions.",
+  "python_verifier_replaced": {
+    "date_utc": "2026-12-01T14:51:11.904739+00:00",
+    "what": "The Python verifier of this record was replaced by its Rust pair and removed from the working tree. The entries for it in this record now name the Rust source and the Rust command; the other entries are the record of the original date.",
+    "removed_python_sha256": {
+      "verify_first_passage.py": "7271df18cb0bd0ce69e7bc1a96a3293233978709db66a4a5924d5ed6be8b6366"
+    },
+    "rust_sources_sha256": {
+      "src/bin/verify-first-passage.rs": "fe995ccea5c2e29df42ed57a772a98f19755668b71de5ddcc2b6f8ebe75bf683"
+    },
+    "rust_command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-first-passage"
+    ],
+    "rust_stdout_sha256": "97a22b4498313df3874af553ff596b8011764efda8f618b0c34c2651ad014112",
+    "equal_to_python_stdout_and_to_the_archived_replay": true,
+    "archived_replay": "results/first-passage/replay.json",
+    "also_updated": "The digest of docs/ORBIT-PACKING-LOG.md, whose reproduction command now names the Rust program (it was d40890dcb14d214e565e1a0e6440c0ac2655fa27690b742fe4b24bd412aa77c0).",
+    "parity_record": "results/first-passage/rust-parity.json",
+    "parity_record_sha256": "09a89354082f39c33d3fd11432c2111f4c34fd2d1e6dd16708343a720d7c8327"
+  }
 }
