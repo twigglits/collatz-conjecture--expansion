@@ -9,7 +9,7 @@ Original MEMORY.md lines 1154-1529 (as the file was on 2026-12-01).
 
 This is historical handoff text. Words such as "latest", "top memory",
 "above" and "below" refer to the file as it was when written. Current
-status and the file index: [MEMORY.md](MEMORY.md). Older part: [MEMORY_8.md](MEMORY_8.md). Newer part: [MEMORY.md](MEMORY.md) (current).
+status and the file index: [MEMORY.md](MEMORY.md). Older part: [MEMORY_8.md](MEMORY_8.md). Newer part: [MEMORY_10.md](MEMORY_10.md).
 
 ---
 

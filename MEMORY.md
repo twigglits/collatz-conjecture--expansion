@@ -10,7 +10,9 @@ Newer entries, source files and verification records take precedence.
 
 | File | Dates | Contents |
 |---|---|---|
-| [MEMORY.md](MEMORY.md) | 2026-11-27 to 12-01 | Current status; 2026-12-01 Claude lane (Lean KERNEL PROOFS of the two-sided ballot bounds, the completions lemma and the zero law; an EFFECTIVE rate at every length from Yu's theorem, with a bound below the sieve count; decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, two milestones (digit-run lineages of h*3^-n with the subspace-theorem bound; survivor count for most lengths: record, referee, docs; new Mac build notes; pair-swap route for every-length decay); 2026-11-27 Claude lane, two milestones (survivor collision criterion with the family of additive constants; survivor binary continuation: exact structure and certified cancellation); standing context at the end |
+| [MEMORY.md](MEMORY.md) | 2026-11-30 to 12-02 | Current status; 2026-12-02 the removal of the Python verifiers (Rust pairs, shared modules, what blocks the switch); 2026-12-01 Claude lane (Lean KERNEL PROOFS of the two-sided ballot bounds, the completions lemma and the zero law; an EFFECTIVE rate at every length from Yu's theorem, with a bound below the sieve count; decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, second milestone (digit-run lineages of h*3^-n with the subspace-theorem bound); standing context at the end |
+| [MEMORY_11.md](MEMORY_11.md) | 2026-11-30 | The first 2026-11-30 block of the Claude lane (Opus 5.5): the survivor count for most lengths, finished and refereed |
+| [MEMORY_10.md](MEMORY_10.md) | 2026-11-27 | The two 2026-11-27 blocks of the Claude lane (Fable 5.2): its first and second milestones |
 | [MEMORY_9.md](MEMORY_9.md) | 2026-11-21 | The last 2026-11-21 blocks: concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review) and the Codex milestone central record residue response |
 | [MEMORY_8.md](MEMORY_8.md) | 2026-11-21 | Previous 2026-11-21 milestones: fair record transfer back to first-passage distortion without a time cap |
 | [MEMORY_7.md](MEMORY_7.md) | 2026-11-20 to 11-21 | Superseded headers: central-moment barrier back to profinite ergodicity |
@@ -29,6 +31,363 @@ verbatim into a new archive with the next number (MEMORY_9.md, then
 MEMORY_10.md, ...), so existing archive numbers never change. Then add a
 row to this table and link the new part from the previous newest part.
 Keep the standing-context section at the end of this file.
+
+
+2026-12-01 NIGHT TO 2026-12-02 MORNING (UTC): PYTHON REMOVAL, WHERE IT
+STANDS AND WHAT BLOCKS IT (read this first; the block below is older).
+GIT: df37e42 is a commit that JEAN made and pushed ("deleted some older
+python files, as we have replaced them with the Rust equivalents"; it
+holds batches 5 and 6). On 2026-12-02 about 07:50 UTC Jean said: "you
+can go ahead and commit the work you've done up till now , and push it
+up to main branch". On top of df37e42, committed and pushed to main at
+that point: a9df3f0 (the Python-compatible helpers and the two tools),
+e833fb8 (batches 7 and 8: five Python files removed), 4d38252 (62 Rust
+pairs with their shared modules and comparison records), and one commit
+with these notes. That consent covers the work up to then; whatever
+this file describes after that point is uncommitted until Jean says so.
+
+STATE (2026-12-02, about 07:45 UTC): 115 Python files left. 51 have no
+Rust file; 64 have a Rust pair that waits (PAIRS WAITING below; the
+first of them was verify_uniform_inverse_branching.py: 61 records
+downstream). Seven of the 64 were compared on rewritten records. One of
+them, verify_record_residue_second_order.py (a port of an earlier
+session), differs in ONE more line: under "commands" the Python writes
+"python3 verify_record_residue_second_order.py" and the Rust "cargo run
+--release --locked --bin verify-record-residue-second-order". That is
+not a difference the rule lists; its pair record flags it and it needs
+Jean's word. (The other record_* pairs write the Python text.)
+OF THE 51 WITHOUT A RUST FILE: 14 pass on rewritten records and are
+being ported in two chains, each link needing the shared module of the
+one before: record_stationarity (exports compositions, first_drop),
+then record_height_transport (actual_records) and record_fair_transfer
+(COMMIT, tail_moment), then record_scale_mixing (shape_recurrence) and
+record_residue_response, then record_tilt_singularity; and
+minimum_seventeen_separation (affine_seed, separated_windows,
+paired_stream, weight; with an agent), minimum_seventeen_fourth
+(SECOND_BRIDGE, endpoint, FOURTH_BRIDGE, full_meeting, weight),
+minimum_seventeen_phase (coordinates, four_windows, secondary_window),
+minimum_five_transition (N_BRIDGE, S_BRIDGE, FIVE_CYCLE),
+minimum_five_predecessor (weight, coordinates),
+minimum_five_inverse_cone (forward_check), minimum_five_odd_exit
+(replay_word), minimum_five_even_exit. One is natural_density (not
+started, see below). 32 stop either way and 4 have no record: nothing
+can be compared for those on this Mac.
+Removed in eight batches (results/python-removal/): on 2026-12-01
+16 + 2 + 2, then the four original ports and bench/compare.py on Jean's
+"same values is enough" (value comparison:
+results/rust-port-validation/value-parity-2026-12-01.json; the test in
+src/bin/analyze.rs reads tests/fixtures/analyze-python-reference/), then
+verify_first_slope_budget.py, verify_parity_survival.py and
+verify_mask_rank_arithmetic.py; on 2026-12-02 (batch 7, commit e833fb8)
+verify_first_passage_count.py,
+verify_gradient_orlicz_obstruction.py and verify_killed_operator_bounds.py;
+then (batch 8, commit e833fb8) verify_basin_residue_shadow.py and
+verify_residue_shadow_cost.py together: the second imported power_lift
+and trace from the first; these are now in src/basin_residue_shadow.rs,
+which both binaries include with #[path]. The cost record lists the
+module in the place of the imported script; the basin record lists only
+the binary (at first it also listed the module as one added line; taken
+out the same day, see SHARED MODULES). I wrote these two ports in the
+main session.
+With batch 8 every verifier that runs today and that nothing depends on
+has a Rust pair; what is left needs Jean's decisions (points 1 to 3).
+PAIRS WAITING (results/python-removal/rust-pairs-waiting.json): for
+verifiers that run today but whose record others depend on, the Rust
+pair is written and compared in a private copy, the .rs is added, and
+NOTHING else is touched (Python kept, record and documents as they are;
+comparison records under results/python-removal/pairs/). So far:
+verify_exit_certificate_budget, verify_density_branch_leakage,
+verify_uniform_predecessor_approximation, verify_minimum_critical_clock_lift,
+verify_coalescence_tail, verify_survivor_exit_mass,
+verify_equal_weight_fibres, verify_prefix_coalescence,
+verify_coalescence_grades, verify_fibre_prefix_bound,
+verify_minimum_root_predecessors, verify_minimum_clock_barrier,
+verify_finite_path_packing, verify_minimum_first_target,
+verify_minimum_return_ladder, verify_minimum_population_majorant,
+verify_minimum_root_spine, verify_clocked_progression_mixing,
+verify_minimum_mixed_ancestry, verify_cutoff_descent,
+verify_marked_preimage_audit, verify_minimum_inverse_escape,
+verify_minimum_negative_cycle (also compared with --lean),
+verify_clocked_minimum (also compared with --reuse-build-dir, on a
+prepared directory), verify_density_time_truncation (the same),
+verify_reversal_persistence and verify_annulus_height_coupling (both
+write floats: see FLOATS below), then seven with shared modules (see
+SHARED MODULES): verify_weighted_survivors, verify_weighted_basin_barrier,
+verify_syracuse_collision, verify_syracuse_energy,
+verify_syracuse_diagonal, verify_horizon_transfer,
+verify_minimum_inverse_locality (the syracuse ones and inverse_locality
+also compared with --lean and --threads), then eleven more, each also
+compared with its options: verify_minimum_ladder_exit,
+verify_minimum_ladder_block_exit (shared module), verify_minimum_ladder_window,
+verify_minimum_ladder_cover, verify_minimum_ladder_complement,
+verify_minimum_double_ladder, verify_central_moment_barrier,
+verify_central_bridge_density (it writes the line "python3
+verify_central_bridge_density.py ..." under "commands"; the Rust pair
+writes the same text so that the outputs are identical; change it at the
+switch), verify_coefficient_stopping (--cache compared on a fresh
+directory per program and on the reuse path), verify_record_minimum_transfer
+(random numbers through python_random), verify_weighted_dissipation
+(shared module; its branch for the optional file
+/tmp/collatz-tao-basin-densities.tex was not exercised: the file is not
+on this machine), then five more: verify_prearrival_deficit_transfer,
+verify_deficit_limit_law, verify_return_slope_occupation,
+verify_density_countermodel (also with --reuse-build-dir),
+verify_integer_horizon_transition (also with --max-height 16; it uses
+erf), then verify_deficit_tail_profile, verify_deficit_clock_moment,
+verify_conditional_fourier (three invocations),
+verify_all_return_lower_energy, verify_lower_return_clock_moments,
+verify_power_saving_descent (floats from log2, ln and pow; three
+invocations), and, COMPARED ON REWRITTEN RECORDS (see THE RUN IN
+DEPENDENCY ORDER; their pair records say so),
+verify_uniform_minimum_bootstrap, verify_record_correction_tail,
+verify_record_residue_second_order, verify_record_waiting_law,
+verify_record_renewal, verify_minimum_phase_cover (also with a filled
+--cache) and verify_minimum_seventeen_transition; and from batch 4
+verify_uniform_inverse_branching.
+64 pairs wait; 51 Python files have no Rust file. The record_* family
+writes "python3 verify_record_x.py ..." under "commands"; the Rust pairs
+write the same text (as verify-central-bridge-density does).
+RUST PAIRS THAT STILL NAME A PYTHON FILE in what they write, so that the
+output is identical today; each must change when that Python file goes:
+verify-prearrival-deficit-transfer hashes verify_gradient_clock_obstruction.py,
+verify_known_basin_nonfusion_trace.py, verify_dyadic_coalescence_defects.py
+and verify_annulus_time_budgets.py (the import chain of a script it
+imported from); verify-syracuse-collision and
+verify-integer-horizon-transition hash verify_profinite_ergodicity.py;
+verify-return-slope-occupation hashes verify_return_affine_budget.py;
+verify-central-bridge-density writes "python3
+verify_central_bridge_density.py ..." under "commands".
+STILL TO PAIR (recounted 2026-12-02 from the as-is run of every
+verifier; an earlier count of "ten left" was wrong, it came from a
+listing that dropped scripts silently): 1 Python verifier passes today
+as it stands and has no Rust file: natural_density. It is NOT started:
+it is floating
+point throughout (complex exponentials, Python's own lgamma, Python's
+compensated sum() of floats and of complex numbers, hypot, random); a
+bit-for-bit port would mean rewriting those CPython routines, and the
+script itself says its roundoff is not certified. That is a question
+for Jean (port it bit for bit, accept agreement to a tolerance, or
+retire it); 56 records are downstream of its record.
+THE RUN IN DEPENDENCY ORDER (results/python-removal/2026-12-02-order-run.json;
+cargo run --release --locked --bin reverify-records -- --copy DIR
+--mode order-repin): 20 Python verifiers that stop today PASS once the
+records above them are rewritten (the minimum_five_* and
+minimum_seventeen_* families and minimum_phase_cover, 70 to 240 seconds
+each; nine record_* verifiers; uniform_minimum_bootstrap): a Rust pair
+for them can be compared in such a rewritten copy (scratch scripts:
+PAIR_BASE=<that copy>). 32 stop either way, and 8 that pass today stop
+after the rewrite (seven Python ones and the Rust
+verify-gradient-orlicz-obstruction): a record that could not be
+rewritten still pins the old digest of one that was. All of it goes
+back to the four programs that cannot run on this Mac
+(verify_dyadic_coalescence_defects and verify_sparse_collatz_perturbation
+need /private/tmp/collatz-density-audit/assembled, verify_two_coordinate_review
+needs the sibling folder, verify_profinite_ergodicity needs numpy). So
+a rewrite of ALL records cannot succeed until Jean restores those inputs
+or retires those verifiers. 52 more stop today (stale
+pins of other records, files of the old machine, numpy): for those the
+two programs can only be compared after the records are written again,
+or in a private copy where that was done. Four have no record
+(search_graph_ranks, verify_predecessor_density_archives,
+verify_predecessor_density_source, verify_predecessor_flow).
+IMPORTS: 45 of the Python files import functions or constants from
+another verifier (a first count of "two" was a bug in my scratch
+script). Of the 12 above, two neither import nor are imported:
+natural_density, power_saving_descent. The deficit family
+(deficit_limit_law, deficit_clock_moment, deficit_tail_profile) imports
+from prearrival_deficit_transfer; conditional_fourier from
+integer_horizon_transition; the return family (return_slope_occupation,
+all_return_lower_energy, lower_return_clock_moments) imports constants
+or functions from verifiers that stop today (return_slope_tilt,
+lower_return_energy, return_affine_budget): port the imported names
+into a shared module with the importer (a list of sources is found by
+python3 -B -c "import verify_x as m; print(m.SOURCES)").
+src/lib.rs, src/verify_helpers.rs, Cargo.toml and Cargo.lock are pinned
+by no record.
+SHARED MODULES (rule in CLAUDE.md: imported Python helpers go into a
+shared Rust module under src/): the names that other scripts imported
+from verify_x.py are in src/x.rs, included by each binary with
+#[path = "../x.rs"] mod x; (not in src/lib.rs). So far:
+src/basin_residue_shadow.rs, src/weighted_survivors.rs,
+src/syracuse_collision.rs (with the exact rational type Frac),
+src/minimum_inverse_locality.rs (digest, save, step, ordinary, paired,
+inverse_tree), src/minimum_ladder_block_exit.rs (Counts, inverse,
+shortcut, factor, lift, seed), src/weighted_dissipation.rs (ordinary,
+path_to_one), src/prearrival_deficit_transfer.rs (Deficits, ratio,
+enclose, step, prearrival), src/signed_arrival_windows.rs (SOURCES),
+src/deficit_limit_law.rs (independent_path), src/return_slope_occupation.rs
+(log_precision, ln2_lo, ln2_hi, log2_bounds, step, v2),
+src/return_slope_tilt.rs (SOURCES, solve_walk), src/density_countermodel.rs
+(step, spine, spine_index), src/integer_horizon_transition.rs (sha,
+shortcut, parity_code, uniform_distance, authenticate),
+src/return_affine_budget.rs (precision, integer_root, power_bounds),
+src/lower_return_energy.rs (SOURCES, power; uses the previous one),
+src/all_return_lower_energy.rs (SOURCES). Where a script
+imported from a verifier that cannot run today, the imported names
+were ported with the importer (a list of sources is found by python3
+-B -c "import verify_x as m; print(m.SOURCES)"). A shared module may
+use another through crate::other; the binary then includes both. In the record of the Rust run the script's own entry under
+sha256 becomes the binary's entry, and NOTHING is added: the record
+corresponds to the Python one line for line. Where an importer's record
+listed the imported script, the Rust record lists the shared module in
+the same position. (Until 08:00 UTC on 2026-12-02 the binaries that own
+a shared module also listed it, as one added line. A port then showed
+that some verifiers print or record the NUMBER of manifest entries, of
+their own record and of the records they build on, so an added line
+changes values. I took the line out of all thirteen binaries and redid
+their comparisons; the scratch comparison no longer accepts an added
+line.)
+A shared module must not change once a pair record
+pins it: if it has to, re-run the comparison of every pair that uses it
+(I added numerator() and denominator() to Frac that way).
+HELPERS IN THE LIBRARY CRATE (mine, with tests against values recorded
+from Python 3.15.2; no record pins them): collatz_search::python_float
+(quotient = int / int and float(Fraction), round, repr, PyFloat for
+JSON), python_decimal (quotient_text = str(Decimal(n)/Decimal(d)) at a
+given precision), python_random (PyRandom: random.Random(int seed),
+getrandbits, random, randbelow, randrange), python_fraction (Fraction:
+exact, reduced, str as Python's, floor, ceil, pow, to_f64, all four
+operations; its gcd is Lehmer's, because with plain Euclid one port
+took two minutes where Python took seven seconds), python_dict (Counter
+and OrderedMap, written to JSON in order of first use), and
+python_float::erf (the C library's erf, which math.erf calls; a test
+records that erf, ln, log2, powf and exp give Python's bits on this
+machine). Tell port agents to use them and not to write their own.
+A second agent stalled after its first matching run (density_countermodel)
+and a third before any run (deficit_clock_moment); I stopped them, took
+their files and compared them myself: both matched as written.
+MY OWN MISTAKE (2026-12-02): the scratch comparison script removes the
+Rust file it added when a comparison fails. Run on a pair whose Rust
+file was ALREADY TRACKED (verify-record-residue-second-order.rs), it
+deleted that file. I restored it at once from a copy made before the
+run; git shows it identical to the commit. The script now puts back a
+file that existed before instead of removing it. A connection outage
+that morning also killed one agent mid-run (minimum_seventeen_transition);
+I took its files over.
+COMPARISONS AT THE SAME TIME: the scratch comparison scripts take
+PAIR_COPY=<dir> so that several can run at once, each in its own copy.
+The first time I did that, the with-options comparisons reported
+"different new files": one comparison had added a pair record to the
+repository between the two runs of another. The check now measures a
+run's new files against the repository as it is at that moment; the
+three affected comparisons were redone one at a time and pass.
+EXIT STATUS: where a Python verifier stops with status 1 (an assertion),
+most Rust pairs stop with 101 (a panic); both are failures. Standard
+output and the files written up to that point agree as far as compared
+(only successful runs were compared).
+WHAT WENT WRONG WITH AGENTS on 2026-12-02, each caught by my own
+comparison and not by the agent's report: a test that needed an
+environment variable and failed under plain cargo test (reported as
+"inert"); digests in a report copied from one run to another; one agent
+stalled after its first matching run and left two JSON keys with the
+wrong letter case (materialized_K_interval, first_nonanchor_R_at_r_1).
+With --lean "$(which lean)" both programs fail in the syracuse family
+(the elan proxy needs HOME, and the audit step clears the environment):
+compare options with ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean.
+A scratch helper compares a pair once more WITH ARGUMENTS and appends
+the outcome to the pair's record ("further_invocations").
+FLOATS: where a script writes floats, the brief must say: float(Fraction)
+is the correctly rounded quotient (do it over big integers); math.log is
+the C library's log, which f64::ln also calls on this machine (a
+property of the machine: say so); same order of operations, no mul_add;
+Python's repr differs from Rust's shortest formatting in the exponent
+layout AND on ties between two equally short digit strings (Python
+rounds to even, Rust up); the agent must test its formatter against
+Python on thousands of cases. Both float ports of 2026-12-02 met the tie
+case and fixed it.
+OVERFLOW: Rust release builds wrap silently where Python integers do
+not. All seventy-five Rust programs of 2026-12-01/02 were rebuilt with
+RUSTFLAGS="-C overflow-checks=on" and run once: no overflow
+(results/python-removal/2026-12-02-overflow-check.json). Casts with `as`
+are not caught by that; tell port agents to use try_from and checked_*
+or BigUint. One port agent hung after writing a correct file; if an
+agent runs far past five minutes, look in its work folder and take over.
+Candidates for more: the stand-alone scripts of the class "runs today
+and after everything upstream is written again" in the experiments
+record (about 30 left; the scratch helper pair_only.py did the
+comparison and may be gone: it is the integration procedure without the
+switch).
+
+HOW THE PORTS WERE MADE (it works; twelve files so far): one Sonnet
+agent per verifier, in its own copy of the repo (rsync without target/
+and .git/), told to make stdout and every written file byte-identical
+apart from the time, elapsed seconds, the temporary path and the entry
+for the program's own source, and to deliver only the .rs file; about
+70k to 95k tokens and 2 to 4 minutes each (the larger scripts cost
+more), identical on first delivery every time. Then, in the repo: build, run Python and Rust one after the other,
+compare, write results/<lane>/rust-parity.json, switch the documents,
+re-run the Rust program if its record pins a switched document, record
+the batch, rm the .py. Before switching a document, check that no other
+record pins it (point 4).
+
+WHAT BLOCKS THE REST (found by experiment, not yet decided by Jean):
+1. RECORDS PIN RECORDS, and a regenerated record has a new digest (time,
+   temporary path). `cargo run --release --locked --bin
+   record-dependencies` shows the web: 158 records, 112 name another, 26
+   have a stale pin of another already, no cycles; it also lists pins of
+   records in other JSON files: only
+   results/density-to-pointwise/written-review.json (three pins, written
+   by hand, current today). Only verifiers whose record nothing depends
+   on can be switched alone. After batch 6 the stand-alone ones that
+   still run are the three stopped above; three more fail today (next
+   point).
+2. THREE EXPERIMENTS in private copies on this Mac (scratch drivers, not
+   in the repo; results in results/python-removal/
+   2026-12-02-state-of-the-verifiers.json, which lists every file):
+   - Each of the 120 Python files as the repo stands: 64 run, 56 stop
+     (50 on a stale pin in a record they check, 3 on files of the old
+     machine, 2 need input files as arguments, 1 needs numpy).
+   - Every record's program in dependency order: 100 of 146 pass, and the
+     stale pins between records go from 34 to 37.
+   - The same with hand-written pins updated as a person would
+     (written-review.json and the like): 106 of 146 pass. FOUR stop for a
+     reason of their own and 36 stop behind them:
+     verify_profinite_ergodicity.py (numpy),
+     verify_two_coordinate_review.py (sibling folder
+     ../collatz-two-coordinate-obstruction),
+     verify_dyadic_coalescence_defects.py and
+     verify_sparse_collatz_perturbation.py (they check the external Lean
+     project of 389 modules under /private/tmp/collatz-density-audit/
+     assembled, which was on the old machine and is not in the repo; see
+     docs/PREDECESSOR-DENSITY-REVIEW.md).
+   - Of the 115 Python verifiers that are the program of a record: 54 run
+     today and after everything upstream is written again; 21 are stopped
+     today only by stale pins and run after that; 8 run today but stop
+     once upstream is written again (a record they check cannot be
+     written again); 32 stop either way.
+   So writing everything again in order does NOT make the records
+   consistent on this machine unless the old machine's inputs come back.
+   TOOL: `cargo run --release --locked --bin reverify-records -- --copy
+   DIR --mode as-is|order|order-repin` (src/bin/reverify-records.rs, Rust
+   only) does the three experiments in a private copy DIR. Its as-is mode
+   was run once after batch 7: 146 programs, 94 pass (60 of 112 Python,
+   all 34 Rust); it agrees with the scratch run. The two order modes of
+   the tool have not been run.
+3. So the remaining removal needs a decision of Jean's about the records
+   themselves: either the whole web is regenerated once in order (records
+   then carry today's date and this machine; hand-written pins are
+   updated by hand; the three verifiers of (a) to (c) need numpy or their
+   missing inputs, or are retired with their records kept as history),
+   or another scheme. Until then: port only verifiers that nothing
+   depends on, and do not regenerate records that others pin.
+
+4. A MISTAKE OF MINE, REPAIRED (results/python-removal/
+   2026-12-02-pin-repair.json). For batch 3 I changed
+   docs/EXPLICIT-LOG-GAP.md. The coefficient-stopping record pinned that
+   document, so verify_central_moment_barrier.py, which checks that
+   record's pins, stopped. Repaired on 2026-12-02 by running, in the
+   repo and in order, verify_coefficient_stopping.py,
+   verify_central_moment_barrier.py and verify_central_bridge_density.py
+   (three records written again; the stale pins between records are the
+   same 34 in 26 records as before). RULE FROM NOW ON: before editing
+   any document or source, run `cargo run --release --locked --bin
+   record-dependencies -- --pinned-by PATH`; every record that pins it
+   with a current digest has to be written again, in order, after the
+   edit. (README.md, ATTEMPT.md and MEMORY.md are pinned by many records,
+   none current, so editing them breaks nothing more.)
+
+The positive-integer Collatz conjecture remains unresolved; none of this
+bears on it.
 
 
 2026-12-01, LATE EVENING (UTC): THE LEAN COMPARISON, A NEW LEAN THEOREM,
@@ -860,582 +1219,6 @@ explanatory statements plus minor issues. All fixed; the last fixes were
 not re-read. Nine lineages begin in column 0 (h = 5, 11, 13, 17, 19, 21,
 23, 27, 29); their recorded widths are one short.
 
-
-2026-11-30 CLAUDE LANE (Opus 5.5, user goal "solve the conjecture"):
-SURVIVOR COUNT FOR MOST LENGTHS, FINISHED AND REFEREED.
-STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
-
-MACHINE: the repo is now on a Mac (macOS 26.6, arm64, 10 cores, 16 GB).
-Rust 1.100.1 via Homebrew (installed 2026-11-30). EVERY cargo command
-needs `export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk`
-(the default 27.0 SDK has .tbd stubs the CLT linker rejects). Lean/elan
-NOT installed; Jean prefers to run installs himself: give him the
-commands (`brew install elan-init`, then
-`elan toolchain install leanprover/lean4:v4.33.1`).
-
-The previous session had left docs/SURVIVOR-COUNT-MOST-LENGTHS.md and
-src/bin/verify-survivor-count-most-lengths.rs committed but unrun, with
-Section 5 a placeholder and no README/ATTEMPT/MEMORY entry. Done now:
-- verifier extended: bound for L=1 checked below one at T=2^j for EVERY
-  43<=j<=400 and >=1 for 4<=j<=42 (previously only the least j).
-- record results/survivor-count-most-lengths/{finite-checks.json,
-  verification.json} written (about 3 s, 36 MB on this Mac).
-- Section 5 filled from the record (scratch script, not in repo): exact
-  M(t,L), 16<=t<=36, L<=8; max (M-P)^2/P = 0.708027 at (21,8), so
-  |M-P| < 0.8415 sqrt(P) in all 168 cases. NOT smaller than random:
-  at (17,1) the deviation is about one binomial s.d. Eight lengths give
-  M(t,1)=P exactly (kmin(t+1)=kmin(t)). Window 16..31 mean squares <=
-  2^-18, 2^-17, 2^-16 (L=1,2,3), <= 2^-14 (L<=8).
-- independent model referee (Opus, 38 tool runs, brute force t<=20):
-  NO ERROR, NO GAP in Sections 1-4, 6, nor in continuation-note Lemmas
-  1, 2, 3, 9 and the proof of Theorem 10, nor in the Section 7.4 lower
-  bound #G_s >= 2^(gamma s)/(4 s^2). Seven MINOR findings, all fixed:
-  T^(-0.95) -> T^(-gamma) (gamma=0.94995 < 0.95; also in the continuation
-  note summary and README row), O(X^(1-kappa)), the unstated step "only
-  k'<=t'<2T carry mass" (both notes), Lemma 6 now names ONE boundary set
-  B_(t,r) for all f, the 2^43 claim is only for L=1 at T=2^j, Section 6
-  wording (each k' serves <=2(J+1) lengths; E_t within 0.03..6 times
-  classes/#G_t in the referee's float runs).
-- continuation note re-verified after its edits (see record timestamp).
-- README row, ATTEMPT block before "## Reproduction", reproduction line.
-
-STRATEGIC NOTES (reasoning this session, not new theorems):
-- Under external PLD (Mazur, replayed), no divergent orbit <=> the set of
-  starts with unbounded orbits has lower density 0, and Collatz <=> p_1=1.
-  But PLD's constant is astronomically small (c_a ~ 3^-(132 r C), r >=
-  16^(2^80)), so explicit-constant comparisons are hopeless, and
-  SPARSE-COLLATZ-PERTURBATION shows a sparse change of C keeps PLD and the
-  inverse structure yet has a divergent orbit: density arguments alone
-  cannot exclude divergence.
-- Digit runs of h*3^-n (the obstruction to decay at every length): a run
-  [a,b] in column n gives 3^n q = h mod 2^(b+1), |q|<=2^a. Hence
-  (elementary) b-a <= n*log2(3)+log2(h)+1; (elementary REPULSION) runs of
-  different lineages (q1 != 3^(n2-n1) q2) in columns n1<=n2 overlap in
-  depth by at most (n2-n1)log2(3); (p-adic subspace theorem, ineffective)
-  all but finitely many runs have b-a <= eps(n log2 3 + a) + log2 h + eps.
-  Scratch check (not in repo): repulsion held for ~3.7e8 pairs, h in
-  {1,3,5,7,11}, n<=200, 360 digits, never within 1 of the bound.
-- A qualitative "S_t(h;L) -> 0 at EVERY t" proof outline exists (Ridout
-  bounds lineage widths by eps*t; at each lineage exit the walk gains with
-  probability >= c; jumps out of quiet runs gain ~1/G; the run-distance r
-  is a driftless walk inside a lineage, so jump exits from level r cost
-  ~ r rho^r). The renewal/conditioning details are NOT written; hardest
-  part: uniform gap probabilities need the walk away from the barrier.
-- BETTER ROUTE FOR THE PROBABILISTIC HALF (worked out 2026-11-30, NOT
-  written in any note, NOT refereed; write it next):
-  Pair swaps. Condition on the unordered content c_j in {0,1,2} of the
-  letter pairs (2j,2j+1). A pair with content 1 can be 01 or 10; the
-  choice changes k_i only at i=2j+1, so given the contents the swaps are
-  independent, and 01 is allowed iff 3^(k_2j) > 2^(2j+1) (height > 1).
-  Hence EXACTLY |F_(t,k)|/#G_(t,k) <= E_mu prod over free swappable j of
-  gamma_j, gamma_j = |omega(n,D)+omega(n,D+1)|/2 with n = k_2j+1,
-  D = t+L-2j-1, and gamma_j <= 1/sqrt2 iff digits D, D-1 of Y_n differ,
-  i.e. the point (n,D) is the BOTTOM of a run of column n.
-  The walk (n_j,D_j) moves by depth -2 and column +c_j in {0,1,2}:
-  bounded steps, so it cannot jump over a run boundary and (P3) of the
-  lineage note is NOT needed. Inside a lineage r = D - bottom changes by
-  -2 + (drop of the bottom over c_j columns, 1 or 2 per column; never
-  three 2s in a row); from r>=3 the next r>=1; the walk spends at most
-  about (W*beta+2W)/2 = 1.8W steps in a lineage of width W; it leaves
-  only via the right side (next column alternates: every position there
-  is a run bottom) or within 2 of the bottom. So every walk has, per
-  1.8*eps*t+O(1) steps, a "favourable" time from which a specific pattern
-  of <= 4 contents produces a gain. Needed hypothesis (Q): at bulk
-  states (height in [s0, t^(2/3)]) each content 0,1,2 has conditional
-  probability >= c, and the walk is in the bulk on the middle third with
-  probability -> 1. With (Q) and Corollary 6 of the lineage note the
-  number of gains dominates a binomial with ~1/(10 eps) trials, giving
-  S_t(h;L) -> 0 at EVERY t (qualitative).
-  About (Q): with N(k,s) = number of survivor completions from k ones at
-  time s, P(next=1 | s,k) >= (remaining ones)/(remaining length) EXACTLY
-  by the injection "change a one of the completion to a zero" (valid:
-  counts only go up). The reverse (P(next=0) >= c) is the hard half:
-  rho(s,k) = N(k+1,s)/N(k,s) must be bounded ABOVE; injections that
-  change a zero to a one are (run length)-to-one or need the path to
-  stay above beta for a macroscopic time, i.e. (P1)-type information.
-  Exact facts found: from a state of height >= m+1 the next m letters
-  are EXCHANGEABLE; rho(s,k) = rho(s+1,k)(1+rho(s+1,k+1))/(1+rho(s+1,k)).
-  The survivor measure is the Vervaat-type re-rooting of the free bridge
-  at a good rotation index (cycle lemma), so (P1) would follow from a
-  two-sided ballot bound #G_(s,k) <= C(eta+1) binom(s,k)/s; the upper
-  bound is NOT proved (good rotation indices can cluster because
-  a*beta-b can be small; worst case uses the irrationality measure).
-- REFINEMENT OF THE BETTER ROUTE (same day, also unwritten, unrefereed;
-  the pair-swap inequality itself was brute-force checked in scratch for
-  all 648 classes with t<=16, L<=3, h in {1,3,5,7}: holds, and factors
-  are <= 0.690 < 1/sqrt2 wherever the two digits differ):
-  (a) ADAPTIVE pairing: the rule that decides, at time s, whether to pair
-  (s,s+1) or to leave letter s unpaired may depend on the swap-invariant
-  past (contents of earlier pairs, earlier unpaired letters). The product
-  structure survives. An unpaired letter 0 moves the walk one position
-  down in the same column, so from r <= R0 above a run bottom the walk
-  reaches the bottom with probability >= c^R0, then gains with
-  probability >= c. Hence: the walk is either "close" (r <= R0, R0 = 3
-  suffices) or "deep" inside ONE lineage; leaving the deep zone through
-  the bottom passes the close zone (r changes by at most -2), and through
-  the right side lands in the alternating column or the no-four-equal
-  column, where every position of [a_R+1,b] is within 2 of a bottom. No
-  "fourth exit", no (P3). (The referee's fourth exit of the lineage note
-  exists only for the fixed even/odd splitting.) To use r = 3 at a
-  lineage end one wants alternation on [a,b], not only [a+1,b]: true for
-  odd h (|q| < 2^a for a >= 1, and -1/3 alternates from position 0); the
-  note states [a+1,b] only.
-  (b) So every-length decay <= Corollary 6 + (Q'): at bulk states the next
-  letter is 0 with conditional probability >= c, and the walk is in the
-  bulk on the middle third with probability -> 1. P(next=1) >= c is the
-  proved injection bound.
-  (c) EXACT IDENTITY for the hard half: for a state (s,k) of positive
-  height, N(k+1,s)/N(k,s) = E[R], R = length of the initial run of ones
-  of a uniform completion from (s,k). Proof: "change the first zero of a
-  completion from (s,k+1) to a one" maps onto the completions from (s,k)
-  that start with a one, and the fibre of v has exactly R(v) elements
-  (u_i = 1^i 0 1^(R-1-i) rest, all valid). In the free model both sides
-  are a/(z+1). Consequently P(next=0 | s,k) = 1/(1+E_(s+1,k)[R]) and
-  E[R] = sum_r prod_(i<r) P(next=1 | s+1+i, k+i): the bound at (s,k)
-  follows from the same bound at the LATER, HIGHER states on the
-  diagonal. A backward induction from the end fails naively because near
-  time t the local laws degenerate. Other attempts that gave only
-  trivial identities: pair-counting with exchangeability, early-window
-  surgery. A two-sided ballot bound for slope log2(3)-1 (Takacs-type,
-  irrational slope) or the local limit theorems for conditioned walks
-  would give it; neither is done.
-- KEY NEW TOOL (found 2026-12-01, scratch-verified, NOT yet in a note):
-  TWO-SIDED BALLOT BOUNDS FOR SURVIVOR CLASSES. For 1 <= j < s with
-  3^j > 2^s, beta = log2 3, eta = j*beta - s and
-  m = floor(eta/(beta-1)) + 1 (the largest m with 3^(j+1-m) > 2^(s+1-m)):
-      m * C(s,j) / s  <=  #G_(s,j)  <=  m * C(s,j) / (j+1).
-  So the proportion of words with j ones that are survivors lies between
-  m/s and m/(j+1): pinned within the factor s/(j+1) < beta. (For j = s
-  the class has one word.)
-  Proof (cycle lemma, both directions). For a word v with j ones let
-  S_i be its heights, extended periodically (S_(i+s) = S_i + eta). An
-  index g is good iff S_i > S_g for all i > g iff the rotation starting
-  after g is a survivor. Good indices have strictly increasing heights,
-  rising by exactly eta over a period. From a good g the next step is up.
-  If g+1 is good the gap is exactly beta-1; otherwise the next good index
-  is the last future minimum after g+1, with gap < beta-1. So (i) every
-  gap is <= beta-1, hence every word has >= eta/(beta-1) good rotations
-  (LOWER bound, summing over words: s*#G_(s,j) >= m*C(s,j)); (ii) a good
-  index entered by an up-step makes its predecessor good with gap exactly
-  beta-1, so each word has <= eta/(beta-1) good rotations that END in a
-  one, hence #{survivors of class (s,j) ending in 1} <= C(s,j) eta /
-  ((beta-1) s); and survivors of class (s+1,j+1) ending in 1 are exactly
-  G_(s,j) followed by a one (UPPER bound).
-  Scratch checks (Python, not in repo): both inequalities for all 2,620
-  classes with j < s <= 120 (equality is frequent); the per-word
-  statements (i), (ii) for all 6,332 words with s <= 14.
-  The same argument works for any up-step u and down-step d (gaps <= u),
-  in particular for the time-reversed walk (up 1, down beta-1).
-- EXACT MARTINGALE IDENTITY (scratch-verified at every state for
-  t = 20, 40, 60, 90): with N(k,s) = number of survivor completions from
-  k ones at time s to the class endpoint, rho(s,k) = N(k+1,s)/N(k,s)
-  satisfies rho(s,k) = P(0)rho(s+1,k) + P(1)rho(s+1,k+1) when both
-  letters are possible and rho(s,k) = 1 + rho(s+1,k+1) when a zero is
-  impossible, and rho = 0 at the end. Hence
-      N(k+1,s)/N(k,s) = E[number of forced-one steps in a uniform
-      completion from (s,k)]
-  (barrier contacts plus the final run of ones). Observed max about 5.
-  And P(next=0 | s,k) = 1/(1+rho(s+1,k)).
-- PLAN FOR THE PROBABILISTIC HALF, now apparently elementary: with the
-  ballot bounds (for the walk and its reversal) the counts of paths with
-  one endpoint near the barrier are known up to constants; then
-  E[barrier contacts from a bulk state] <= C sum_i P_hyp(i) * n/(x_i y_i)
-  with P_hyp a hypergeometric point probability <= 1/sqrt(1+variance)
-  (log-concave), giving sum_i (n/(x_i y_i))^(3/2) = O(1): this is (Q').
-  The same computation gives (P1): P(height <= s0 somewhere in the middle
-  third) <= C(s0,eta)/sqrt(t), which matches the recorded walk data
-  (0.727, 0.535, 0.404, 0.329 times sqrt(t) is about 5.7 at t = 60, 120,
-  200, 300). Class masses decay geometrically with absolute constants,
-  so finitely many classes (eta = O(1)) carry all but delta of G_t and
-  the log t window J is not needed. With the pair-swap inequality
-  (adaptive pairing), Lemma 3 and Corollary 6 of the lineage note this
-  should give S_t(h;L) -> 0 at EVERY length (ineffective). NOT WRITTEN.
-- COMPLETE PROOF PLAN FOR DECAY AT EVERY LENGTH (2026-12-01; simplified;
-  NOT yet written as a note; write docs/SURVIVOR-DECAY-EVERY-LENGTH.md):
-  Claim: for odd h and L >= 1, |F_(t,k)(h;L)|/#G_(t,k) -> 0 uniformly over
-  the classes k = kmin(t)+r, r <= R (which carry all but delta(R) of G_t by
-  Corollary 3 of the ballot note), hence E_t(h;L) -> 0, S_t(h;L) -> 0 and
-  M(t,L)/P(t,L) -> 1 for fixed L. Ineffective (subspace theorem).
-  (1) GENERAL BALLOT BOUNDS: for up-step u, down-step d, u/d irrational,
-  A ups, B >= 1 downs, theta = A u - B d > 0: the number W(A,B) of words
-  with all prefixes of positive height satisfies
-  ceil(theta/u) C(A+B,A)/(A+B) <= W <= ceil(theta/u) C(A+B,A)/(A+1).
-  Same proof as Theorem 1 of the ballot note. Forward walk: u = beta-1,
-  d = 1. REVERSED walk: u = 1, d = beta-1 (ups are the zeros).
-  (2) COMPLETIONS N(s,k) from height H to the class end height eta (n =
-  t-s letters, a ones, z zeros): reversed paths from eta to H staying
-  positive. Lower: N >= (floor(H-eta)+1) C(n,a)/n (reversed survivors
-  shifted up by eta). Upper: prepend q = ceil(eta) reversed up-steps:
-  N <= (floor(q+H-eta)+1) C(n+q,a)/(z+q+1). So N is known up to C_R(H+1)
-  factors, and rho(s,k) = N(s,k+1)/N(s,k) <= C_R when H >= 2 eta+1 and
-  z >= c n. Hence P(next=0 | s,k) = 1/(1+rho(s+1,k)) >= c0(R) at bulk
-  states; P(next=1) >= a/n by the injection "turn a one into a zero".
-  No martingale needed (the martingale identity is true but unnecessary).
-  (3) BULK: mu(state (s,k)) = #G_(s,k) N(s,k)/#G_(t,K) <= C_R (H+2)^2
-  P_hyp(k) t/(s n); P_hyp <= C sqrt(t/(s n)) near the mean (Robbins'
-  Stirling bounds); so mu(height < H0 at some middle-third time) <=
-  C_R H0^3 / sqrt(t). Upper side (height > n/2): Hoeffding for the
-  hypergeometric law.
-  (4) PAIRING: exact inequality |F|/#G <= E prod gamma over free
-  swappable pairs, for ANY rule that decides "single letter" or "pair"
-  from the symbols revealed so far (letters of singles, unordered
-  contents of pairs). Given the symbols the future is uniform over
-  completions. A pair at time p with content 1 and height > 1 gains
-  (gamma <= 1/sqrt2) iff the point (n,D) = (k_p+1, t+L-p-1) is the bottom
-  of a run of Y_n. RULE: pair iff the current point is a run bottom,
-  else reveal one letter. Then with r = D - bottom: r = 1 and letter 0
-  -> bottom; r >= 2: letter 0 -> r-1 same run; letter 1 -> successor run
-  with r' >= r, or (lineage ends) the next column alternates on [a,b]
-  so the new point is a bottom. This needs alternation on the FULL range
-  [a,b] (true for odd h: |q| < 2^a for a >= 1; the lineage note states
-  [a+1,b] only; prove and check it). So a deep stretch (r >= 2) stays in
-  one lineage and ends at a close time (r <= 1); depth drops by one per
-  step, so it has at most (run length)+1 <= eps t steps by Theorem 5 of
-  the lineage note (the points lie in the corridor region).
-  (5) Trials at close times (spaced by 3 steps) succeed with conditional
-  probability >= c0*c1 in the bulk; at least about 1/(21 eps) trials in
-  the middle third; binomial domination; conclude.
-  Verifier ideas: reversed ballot bounds (exact, classes and words);
-  completion sandwich (exact) at t <= 300; the product structure of
-  profiles as an exact identity in Z/2^(t+L); the gain criterion in exact
-  integers; the deep/close transition table on a digit grid; alternation
-  on [a,b]; minima of P(0|state) and P(content 1|state) over bulk states.
-- Cheap corollary not yet written: Theorem 1 holds on windows
-  [T,T+W) with W >= (log T)^(1/gamma+delta), using l = log2(W+J)+2
-  (needs W+J+1 <= T). Numerically vacuous until about W = 2^43 at
-  T = 2^1000 (scratch evaluation), so it was not added.
-- SOURCE AUDIT DONE: the C1, C2, C3, W1 findings on
-  docs/NATURAL-DENSITY-ALMOST-BOUNDED.md (2026-11-21 Claude block, "NEXT
-  SOURCE AUDIT") are already applied in the committed note (grep
-  2026-11-30: Tao's (6.2) at line 117, "Tao's Lemma 2.2(i)" at 154,
-  "Vaaler's Theorem 20" at 199, a Wu-Wang two-sided logarithm bound; the
-  unsupported "mu<=5.2" sentence is gone). Do not redo it.
-
-2026-11-27 CLAUDE LANE, SECOND MILESTONE (Fable 5.2, same goal):
-SURVIVOR COLLISION CRITERION AND THE FAMILY OF ADDITIVE CONSTANTS.
-STATUS: THE CONJECTURE REMAINS UNRESOLVED. Nothing staged or committed.
-No Python in the repo, no new crate (Cargo.lock unchanged).
-
-Files: docs/SURVIVOR-COLLISION-CRITERION.md,
-  src/bin/verify-survivor-collision-criterion.rs,
-  results/survivor-collision-criterion/{finite-checks.json,verification.json},
-  one README row, one ATTEMPT block (seven paragraphs before "## Reproduction")
-  and one reproduction line.
-  Run: cargo run --release --locked --bin verify-survivor-collision-criterion
-  (about 60 s on 16 cores, about 6.1 GB; --quick PATH and --checks-only PATH
-  as in the other verifiers). Record regenerated 2026-11-27T17:57Z; its
-  three pinned hashes matched then. Re-run after ANY edit of the note or of
-  the verifier. Sections 5 and 7 of the note were generated from
-  finite-checks.json by scratch scripts that are not in the repo. If a
-  number changes, edit those sections by hand from the record.
-
-WRITTEN (elementary; referees below): v_w = T^t(N_w), C_(t,k)(L) = number
-of ordered pairs in G_(t,k) with v_w = v_w' mod 2^L, diagonal included.
-- Lemma 1: 2^t v_w = 3^k N_w + c_w, 0 < c_w < (k/3)3^k, 0 <= v_w < 3^k.
-- Lemma 2: fibres of w -> v_w have at most ceil(k/3) words;
-  C <= ceil(k/3) ceil(3^k/2^L) #G_(t,k).
-- Prop 3: for w != w' with common prefix p, delta = (N_w'-N_w)/2^p,
-  q = c_x - c_x': collision mod 2^L iff 2^(t-p+L) | 3^k delta - q (a run of
-  L equal digits in q*3^-k).
-- Prop 4: common suffix with n ones outside it and 3^n <= 2^(L-1): a
-  collision mod 2^L forces EQUAL images, so |N_w - N_w'| < m_1/3.
-- Theorem 5: M(t,L) <= sum_k sqrt(|A_(t,k)(L)| C_(t,k)(L)). Under the
-  collision hypothesis CH(P): C <= P(n^2/2^L + n) for all k, Corollary 6:
-  M(t, floor(gamma t)) <= sqrt(P)(3+2 sqrt t) 2^(gamma(1+gamma)t/2),
-  exponent 0.9262 against 0.9500. CH IS NOT PROVED.
-- Section 7, the family T_D(n) = n/2, (3n-D)/2 over odd D (D = -1 is 3x+1,
-  D = 1 is 3x-1), with -T_D(n)/D = T(-n/D). Parity words, the sieve bound
-  #G_s, Theorem 5 and Corollary 6 are the same for every D.
-  Prop 7: D = 3^k - 2^t > 0: every w in G_(t,k) gives the periodic point c_w
-  with parity word w repeated. Prop 8: D = 3^k: every w in G_(s,k) gives
-  the start 2^s + c_w, which follows w and then sits at the fixed point 3^k.
-  For both, the exponent gamma is attained and the analogue of CH fails by
-  2^(gamma(1-gamma)t). For D = 3^k even the fibre bound fails.
-  Identity (7.2): the mean of M_D(t,L) over ALL odd D mod 2^(t+L) is exactly
-  the density prediction #G_(t+L)/2^L.
-  Theorem 9: if 0 <= e <= t and 2^(gamma e) #G_(t+L) >= 11*2^(L+gamma t),
-  then for each sign the sum of M_(+-D)(t,L) over odd 0 < D < 2^(L+e) is at
-  most 12*2^e #G_(t+L), i.e. the mean is at most 24 times the density
-  prediction. The range is 2^(L/gamma) t^O(1), below 2^t for L < gamma t.
-  Proof: for each survivor residue x = N_u count lattice points (n,D) with
-  n + xD = 0 mod 2^(t+L) in the box [0,2^t) x (0,A); residues with a short
-  lattice vector are 2-adically close to a fraction m/E of small height,
-  and those are counted by the sieve bound for T_E.
-  Corollary 10: for all but 1/t of the odd |D| < 2^(ct/gamma) t^O(1),
-  M_D(t, ct) <= 2^((gamma-(1-gamma)c)t + O(log t)); exponent -> gamma^2.
-  The exceptional set depends on t.
-  Theorem 11 (no hypothesis besides 0 <= e <= t): the mean over odd
-  0 < D < 2^(L+e) of M_(+-D)(t,L) differs from #G_(t+L)/2^L by at most the
-  relative error 87 rho^(1/(1+gamma)), rho = 10.4*2^(L+gamma t) /
-  (2^(gamma e) #G_(t+L)). So the mean is ASYMPTOTIC to the prediction once
-  A >= 2^(L/gamma) T^3. Proof: lattice count with error
-  |#(Lambda cap R) - XY/Delta| <= 2/lambda + 2 lambda XY/Delta + 1, the odd
-  D via the index-2 sublattice, Minkowski, and the same bad-set bound.
-  THESE ARE AVERAGES OVER THE CONSTANT. NOTHING IS PROVED FOR D = -1.
-  Prop 12 (bounded constants): the least start under T_(-D) is 2^t minus
-  the one under T_D and its image is 3^k minus that image, so the collision
-  counts for D and -D are EQUAL (3x+1 and 3x-1 have the same counts). For
-  D >= 1 the image is 3^k ceil(D N_w/2^t) - D v_w, hence
-  C/|D| <= C^D <= |D| C. CH is one statement for all bounded constants.
-  Prop 13: for 2^(t-1) < 3^k < 2^t and D' = 2^t - 3^k, every w' in
-  G_(t-1,k) gives the periodic point c_w' of 3x + D' with word w'0
-  repeated (NOT a survivor); least-start image 2c_w' - 3^k j, j < k.
-  Corollary 14: let |3^k - 2^t| < 2^(t-1), t >= 9, t_0 = t or t-1 so that
-  k = kmin(t_0), n = #G_(t_0,k), L = floor(log2 n). If C_(t_0,k)(L) <=
-  P(n^2/2^L + n) for T, then |3^k - 2^t| >= 2^(gamma(1-gamma)t)/(6 t^1.11 P),
-  gamma(1-gamma) = 0.0475. Proof: under D = 3^k - 2^t, words with the same
-  shift j and the same first L letters collide, so C^D >= n^2/(k #G_L);
-  Prop 12 gives C^D <= |D| C. CH as defined (L' = floor(gamma t_0)) gives
-  the same with 48 t^3.11 P, since C(L) <= 2^(L'-L) C(L') and
-  2^(L'-L) <= 8 t^2. So A PROOF OF CH WOULD YIELD AN EXPONENTIAL LOWER
-  BOUND FOR |3^k - 2^t|. Such bounds are known by Diophantine
-  approximation: |3^k - 2^t| >= 2^k ||(3/2)^k||, and Zudilin 2007 gives
-  ||(3/2)^k|| > 0.5803^k for large k (abstract checked by the referee),
-  i.e. more than 1.16^k; also Baker, Rhin, Beukers, Ridout (recalled). No
-  elementary proof known. This is an implication, not evidence against CH.
-
-CERTIFIED (exhaustive, every length 20..36, 527,682,754 survivors at 36):
-ratio C/(n^2/2^L+n) <= 1.230770 over every class and every L>=1 (worst is
-a 23-word class at t=25); below 1.013083 in classes with >= 10% share, and
-below 1.002466 for t = 27..36. Deviations are structural, not noise.
-M(36,L) 2^L/#G_(36+L) within 0.11% for tabulated L <= 96. (4.1) with exact
-counts at t=36 is smallest at L=23: 262,750,387 vs M = 132,094,330.
-Equal images: 10, 40, 100 ordered pairs at t = 34, 35, 36, all with starts
-differing by 4. Prop 7 for ten (t,k) up to (30,19), part 3 for every
-L <= t, class collision ratios up to 21.8 at (30,19), L=16. Prop 8 for
-k in {2,4,7,11,12,16,19}. Direct counts: under D = 7153 (t=19) 10,180
-starts below 2^22 survive 4000 further steps, under T none survive 256;
-under D = 3^12, 61,727 of the 93,222 survivor classes mod 2^22 do.
-M_D(t,L) for EVERY odd D mod 2^(t+L) at (10,8), (10,12), (12,12), (14,10):
-mean exactly the prediction, variance within 1% of independent indicators,
-3x+1 and 3x-1 within 1.5 sd, largest counts at 3^6 and 3^7 (about twice
-the mean), partial means over |D| < 2^j within 12% for j >= 6.
-4T^2 #G_T >= 2^ceil(0.949957 T) for 8 <= T <= 4136.
-Theorem 9 beats the sieve bound only when 24 #G_(t+L) < 2^L #G_t; least
-such L: 47 (t=14), 50 (20), 60 (36), 73 (100), 88 (1000). So the record
-cannot test Theorems 9 and 11 themselves. It tests the steps of their
-proofs for (t,L) = (8,6), (10,8), every survivor residue, both signs, every
-e: lambda <= 2^(-e/2), both per-residue inequalities, the bad-set bound,
-and agreement with M_D counted by direct iteration for A <= 2^14.
-Prop 12 by direct iteration at t = 12, 16 for fifteen constants each
-(largest C^D/C is 46.2 at D = 3^7). Prop 13 for every word at (t,k) =
-(8,5), (13,8), (16,10), (21,13), (27,17). Prop 7 now for sixteen (t,k).
-The chain of Corollary 14, n^2/(k #G_L) <= C^D <= |D| C at
-L = floor(log2 n), in both families (fourteen instances of the corollary
-up to t = 30); the class collision ratio there reaches 22.0 at (30,19)
-and 21.0 at (27,17).
-
-REFEREES (independent model agents; no human review):
-(1) re-derived Sections 1-4 and reproduced the record by brute force;
-three false side statements, one proof gap and several overstatements,
-all fixed. (2) reviewed Prop 7, the remarks and every table: two errors
-(the meaning of s in the Section 7 table; Remark 3 again, which needs 2^t
-in place of 3^k), one gap (which statements carry over to T_D), wording;
-all fixed. (3) reviewed Prop 8, the first lattice lemma, Theorem 9,
-Corollary 10 and Section 7 with 62 tool runs of independent brute force:
-NO ERROR IN ANY PROOF STEP; two minor errors in descriptive sentences
-("L near one hundred", "fall onto the same cycles") and wording, all
-fixed. Its follow-up (38 more tool runs) covered Theorem 11, the lattice
-lemma with error, Props 12 and 13 and Corollary 14: NO ERROR; one missing
-line (Corollary 14 used the modulus floor(log2 n), not the floor(gamma t)
-of the stated hypothesis; fixed with the factor 8t^2), wording ("has to
-contain" -> "would yield"; literature sentence) and notes, all applied.
-Every statement of the note has now been through an independent model
-referee. The final texts of the fixes were not re-read by a referee.
-Also: I re-derived SURVIVOR-BINARY-CONTINUATION Sections 2-9 by hand
-(model self-review), no error found; Prop 7 there not re-derived.
-
-DO NOT CLAIM OR RETRY:
-- CH is open. One-sided (only 3-adic or only 2-adic) counting gives
-  exactly gamma. A saving over Lemma 2 helps only beyond the power
-  1-gamma. Large sieve, Parseval, transfer operators give nothing for
-  frequencies below 2^L. Averaging over lengths (Host-type, Theorem 10)
-  gives at most polynomial savings and L <= c log t.
-- Any argument that works for every odd additive constant cannot beat
-  gamma (Props 7, 8). CH does not follow from the affine branch structure,
-  the fibre bound or the divisibility criterion. A proof must use a
-  property of the constant 1 that 3^k - 2^t and 3^k lack; the only part
-  that does not carry over to T_D is |N_w - N_w'| < m_1/3 for equal images.
-- Averaging over D proves nothing for one D. Exceptional constants are
-  2-adically open sets around the constants of Props 7, 8 (example
-  -13085 = 3^9 - 2^15 at t=14, L=10).
-- For D < 0 (the 3x+|D| maps) every rational point of the forever-survivor
-  set is excluded by sign: eventually periodic survivor words give negative
-  2-adic rationals. Forever-survivors for D < 0 would be divergent orbits.
-  This is a remark, not in the note.
-- Constant-factor gains from finite certificates do not compound across
-  scales. Swap-pair collisions are abc / Subspace-type; nothing
-  unconditional and effective is known.
-- Lagarias citations (1985 Theorem D and companion; 1990 rational cycles)
-  are recalled, not re-read.
-
-NEXT IDEAS: (a) DONE as Theorem 11; (b) a second moment over D, to get
-M_D ~ prediction for almost all D (needs a multiplicative-energy type
-bound for the survivor residues; not attempted); (b') the range
-2^(L/gamma) cannot be improved by bootstrapping Theorem 9 inside the
-bad-set bound: the recursion needs the theorem below its own range;
-(c) class-resolved window version of Theorem 10 and the count
-theorem M(t,L) ~ #G_(t+L)/2^L for most t in every window, L <= 0.45 log2 W
-(sketched only); (d) qualitative S_t(h) -> 0 for fixed h via Ridout plus a
-uniform site-probability bound; (e) Lean proofs of Lemmas 1, 2, Prop 3,
-Theorem 5 and the lattice lemma.
-
-
-2026-11-27 CLAUDE LANE (Fable 5.2, user goal "solve the conjecture"):
-SURVIVOR BINARY CONTINUATION. Inserted above the Codex header, which is
-unchanged. STATUS: THE CONJECTURE REMAINS UNRESOLVED. This turn is
-progress on the horizon barrier only: exact structure, one unconditional
-written theorem on average over lengths, certified finite cancellation,
-one conjecture. Nothing is kernel checked.
-
-Files of this milestone (Claude lane; no Python, no Lean, no new crate):
-  docs/SURVIVOR-BINARY-CONTINUATION.md
-  src/bin/verify-survivor-binary-continuation.rs
-  results/survivor-binary-continuation/{finite-checks.json,verification.json}
-  plus one README row, one ATTEMPT block before "## Reproduction" and one
-  reproduction line. Run: cargo run --release --locked --bin
-  verify-survivor-binary-continuation (about 12 minutes on 16 cores;
-  `--quick PATH` is a one-second smoke test on a reduced grid and never
-  writes the record; `--checks-only PATH` is the full grid, no manifest).
-
-Question answered at finite range: CONDITIONAL-FOURIER-OBSTRUCTION left
-open whether the binary continuation of coefficient survivors mixes.
-Setting: shortcut map, parity words w of length t, ones at positions
-tau_0<...<tau_(k-1), G_t = {3^(k_i) > 2^i for 1<=i<=t}.
-
-EXACT (written, elementary, checked on every survivor through t=20):
-- X_w = -sum_i 2^(tau_i)/3^(i+1) in Z_2 has parity sequence w then zeros.
-  So N_(w 0^L) = X_w mod 2^(t+L), and the next L parities of the least
-  start N_w are a k-dependent bijective image of bits t..t+L-1 of X_w
-  (L=1: next parity = bit t of X_w). Fair continuation is therefore
-  archimedean equidistribution of the points X_w/2^(t+L).
-- F_(t,k)(h;L) = sum over G_(t,k) of e(h X_w/2^(t+L)) obeys
-  Psi_s(k) = [3^k>2^s](Psi_(s-1)(k) + omega(k,t+L-s+1) Psi_(s-1)(k-1)),
-  omega(n,D) = e(-(h 3^-n mod 2^D)/2^D), omega(n,D-1)=omega(n,D)^2.
-  Phases are read from the binary digits of h*3^(-n).
-- Reciprocity (2^-D mod 3^n)2^D + (3^-n mod 2^D)3^n = 1 + 2^D 3^n turns
-  these into Tao-type characteristic functions at ternary frequencies
-  h*2^(-L) mod 3^k. The obstruction note's frequency 2^t is the image of
-  the trivial binary character h=2^(t+L).
-- For odd h, F_(t+1)(h;0) = -(sum over forced w in G_t); mean square of
-  |S_t(h;1)| over all odd h is exactly 1/#G_t.
-
-CERTIFIED (Rust, fixed point with exact integer error bounds; recursion
-agrees with direct sums at t=10,14; independent float and mpmath scratch
-scripts agreed inside the enclosures):
-- h in {1,3,5,7}, t in {64,...,2048}: 2^(-t/2-5) < |S_t(h;1)| < 2^(-t/2+14).
-  At t=2048, #G_t has 1933 bits and log2|S| is in [-1015.75,-1010.88]:
-  45 to 49 bits BELOW the root-mean-square level (#G_t)^(-1/2).
-- Given Erdos-Turan in the weak form D <= 6/(m+1) + 6 sum |S_h|/h:
-  t=400 (m=16383): every L-block of next parities, L=1,4,8, has
-  probability within 6/16384+2^-33 of 2^-L; t=1000 (m=4095): L=1,4 within
-  6/4096+2^-33. Number M(t,L) of starts below 2^t that survive L more
-  steps equals #G_(t+L)/2^L up to relative error 12/16384 (t=400,L=1),
-  96/16384 (L=4), 1536/16384 (L=8), 12/4096 and 96/4096 (t=1000).
-  Main term over #G_t: 0.919, 0.872, 0.739 (t=400); 0.961, 0.855 (t=1000).
-- Exact rational splitting bound (no trig): log2|S_1024(1;1)| <= -45.38,
-  rate about -0.043 t on 64..1024.
-- Digit-run rule (Prop 7) on 15,449 runs; longest run 17.
-
-WRITTEN THEOREM, UNCONDITIONAL (Theorem 10, Corollary 11 of the note):
-for odd h, L>=1, T>=16, l=ceil(log2 T)+2, J=ceil(4.1 log2 T)+8,
-  sum_{T<=t<2T} |S_t(h;L)|^2 <= 2(J+1)(l(l+3)/2+1) 2^(l+L)/#G_l + 1,
-so the mean square over lengths is T^(-0.95+o(1)); the mean-square parity
-bias of survivors over T<=t<2T is <= 12/#G_r^2 + 2(1+ln T)^2 M_T + T^-2,
-r=floor(log2(T)/2)-1. Proof: X_(w'u) = X_w' + 2^t' 3^-k' X_u splits F_t
-into suffix sums Phi_A(h 3^-k' mod 2^(l+L)); Parseval for each of the
-<= l(l+3)/2+1 admissible suffix sets A (each contains G_l); the residues
-h 3^-k', k'<2T, are distinct; cycle lemma #G_(s,k) >= binom(s,k)/s and
-binom ratio <= 3/5 confine the mass to J classes. Explicit: mean square
-coefficient < 2^-28 and parity < 2^-13 at T=2^60; < 2^-339 and < 2^-318
-at T=2^400. Vacuous below about T=2^50. Says nothing about one length.
-Not written out: class weights zeta^k give L-step continuations too.
-
-WRITTEN, UNREVIEWED: splitting inequality (Prop 6: an odd-indexed site is
-conditionally uniform on an interval, so Tao's pair splitting survives
-survival conditioning; a factor gains where digits D and D-1 of
-h*3^-(i+1) differ); digit runs are triangles of slope log2 3 (Prop 7);
-the survivor walk is PARALLEL to them, the critical case of Tao's
-transversal argument; Prop 8 turns class-wise decay into two-sided counts
-of least starts surviving beyond the horizon.
-
-SCRATCH ONLY, floats, NOT in any record (/tmp, not kept): |S_t(h;L)| is
-2^(-t/2 +- 16) for t<=2000, also for h up to 65537, h=3^j, L up to 20,
-and at t=400 for random h~2^L with L up to 300. The unconstrained
-ensemble (all words) has typical |F| about 2^(0.47t), below its RMS
-2^(t/2), so the exponent 1/2 for survivors may not be exact. The splitting
-bound with exact local factors decays like 2^(-0.15t).
-
-DO NOT CLAIM OR RETRY:
-- Decay at EVERY t is NOT proved at any rate (only the mean square over
-  lengths above). Exponential decay for all t needs Diophantine control
-  of digit runs of 3^-n (2-adic closeness of 3^n to rationals of small
-  height). Ridout would give a qualitative statement, 2-adic linear forms
-  a very slow rate; neither is written. Longer suffixes do not help the
-  averaging argument: with l = C log2 T the Parseval total 2^(0.05 l)
-  grows, so l = log2 T is optimal and the rate stays polynomial.
-- L2 / large sieve / Parseval give only trivial bounds at low frequency.
-  The length recursion does not close on finitely many frequencies.
-- No every-orbit consequence. With 2^(0.95t) points at most about 0.95t
-  continuation bits can be controlled; the density heuristic needs about
-  19t more steps to expect no survivor below 2^t.
-- 3x-1 gives complex-conjugate coefficients: no separation.
-- The Erdos-Turan constants were not re-verified online; the verifier
-  uses the weak form above (implied by Kuipers-Niederreiter Ch. 2 Thm 2.5).
-
-NEXT, if this lane continues: (a) write the uniform lower bound for the
-probability that an odd site sits at a digit change (survivor measure is
-a nearest-neighbour Gibbs measure in the site index), then combine with
-Ridout for S_t -> 0; (b) per-class decay uniform for h <= t*2^L with
-L=c't would give a power saving beyond the horizon exponent via Prop 8;
-(c) explain the exponent; (d) optional Lean core proofs of Lemma 1, 2, 4.
-
-REVIEW STATUS: an independent model referee was started on Sections 1-8
-of the note and on the verifier, but the session hit its usage limit and
-the referee was stopped before reporting. NO referee result exists.
-Section 9 (Theorem 10, Corollary 11) was never sent for review. First
-task of the next session in this lane: referee the whole note, Section 9
-first. The record on disk is from the final run (2026-11-27T00:29Z) and
-its three pinned hashes matched at that time.
-
-Process notes: `pkill -f <pattern>` kills its own shell when the pattern
-appears in the command line; wait with `tail --pid`. Observed, not
-touched: results/record-residue-second-order/ is absent although
-docs/RECORD-RESIDUE-SECOND-ORDER.md, its Rust binary and its Python file
-are present and untracked.
-
-
-Last updated: 2026-11-21 local time (Africa/Johannesburg), by Codex,
-after bounding the signed residue response's variation linearly in depth,
-in addition to sublinear-depth central residue control and the bias obstruction.
-
-STATUS: ACTIVE. The full goal remains to prove or disprove the
-positive-integer Collatz conjecture. IT REMAINS UNRESOLVED. Previous
-turn and this turn: progress. WRITTEN results now control the central
-actual residue law on every m=o(n) ternary digits at O((m+1)/n),
-without Tao or (J). At fixed depth its normalized signed correction
-is explicit and nonzero, so the 1/n rate is sharp. A nearby geometric
-gap bias cannot absorb that correction modulo nine. These statements
-concern canonical word populations, not every deterministic orbit.
-Fine uniformity, a suitable integer-scale restart and individual
-convergence remain unresolved. All probability limits are WRITTEN. New refinement this turn: the signed
-response obeys ||Gamma_m||_1<=8*(m+3/4*sqrt(2m)+13), and combining
-its explicit cutoff remainder with M=floor(sqrt(n)/4) yields
-||nu_n^[m]-sigma^[m]-Gamma_m/n||_1=o(1/n) whenever m=o(n^(1/4)).
-This is still far below integer-scale depth. The attempted verifier replay
-was blocked before tests: authenticated parent hash mismatch for
-'docs/NATURAL-DENSITY-ALMOST-BOUNDED.md' in central-bridge-density;
-no verification manifests were rewritten. Python compilation and diff
-whitespace checks pass. Next, seek centered-moment cancellation in the
-likelihood remainder (the current crude O(m^4/n^2) suggests the n^(1/4)
-cutoff may be nonoptimal), then determine if any strengthening helps a
-restart. It does not establish individual convergence.
-Concurrent work now has an end-to-end KERNEL finite first-passage
-bound; read the separate handoff below. Its review also flags older
-density-note citation cleanup, queued as the next source audit.
-All this turn's verification jobs are terminal; no live handle remains.
-
----
 
 ## Standing context (moved here from the 2026-10-08 base memory)
 
