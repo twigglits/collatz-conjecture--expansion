@@ -37,7 +37,7 @@ Keep the standing-context section at the end of this file.
 STANDS AND WHAT BLOCKS IT (read this first; the block below is older).
 GIT: df37e42 is a commit that JEAN made and pushed ("deleted some older
 python files, as we have replaced them with the Rust equivalents"; it
-holds batches 5 and 6). On 2026-12-02 about 07:50 UTC Jean said: "you
+holds batches 5 and 6). On 2026-12-02 about 07:40 UTC Jean said: "you
 can go ahead and commit the work you've done up till now , and push it
 up to main branch". On top of df37e42, committed and pushed to main at
 that point: a9df3f0 (the Python-compatible helpers and the two tools),
@@ -45,6 +45,57 @@ e833fb8 (batches 7 and 8: five Python files removed), 4d38252 (62 Rust
 pairs with their shared modules and comparison records), and one commit
 with these notes. That consent covers the work up to then; whatever
 this file describes after that point is uncommitted until Jean says so.
+
+AFTER THE PUSH (2026-12-02, about 07:50 to 08:45 UTC; a usage limit ended
+the session, so this is where to pick up). UNCOMMITTED:
+- Four more pairs, each compared by me on rewritten records (default
+  run and --lean ... --threads 4): verify_minimum_seventeen_separation
+  (module src/minimum_seventeen_separation.rs),
+  verify_record_stationarity (src/record_stationarity.rs: compositions,
+  first_drop), verify_record_height_transport
+  (src/record_height_transport.rs: actual_records),
+  verify_record_fair_transfer (src/record_fair_transfer.rs: COMMIT,
+  GEOM, r, comb, tail_moment). The three record_* ones were also run
+  with overflow checks; seventeen_separation was NOT yet. Their pair
+  records are in results/python-removal/pairs/. The scratch bookkeeping
+  (book.py) was NOT run for them: rust-pairs-waiting.json, the overflow
+  record and the counts in not-removed.json still say 64 pairs, and
+  these pair records still hold a home path under "arguments" (book.py
+  replaces it). Do that first; do not commit them as they are.
+- src/bin/verify-minimum-seventeen-fourth.rs with
+  src/minimum_seventeen_fourth.rs is in the working tree as an agent
+  delivered it. MY comparison of it was still running when the session
+  ended, and so were --cache comparisons of seventeen_transition and
+  seventeen_separation. If results/python-removal/pairs/
+  verify-minimum-seventeen-fourth.json exists with status "passed", it
+  held; if the two files are gone, it failed and the script removed
+  them. Read the records, do not assume.
+- Three ports were with agents that I stopped at the limit:
+  record_scale_mixing (exports shape_recurrence),
+  record_residue_response (no module), minimum_seventeen_phase (exports
+  coordinates, four_windows, secondary_window). Nothing of theirs is in
+  the repository; start them again. After them:
+  record_tilt_singularity, then minimum_five_transition,
+  five_predecessor, five_inverse_cone, five_odd_exit, five_even_exit.
+- --cache had been compared only for minimum_phase_cover; compare it
+  for every later verifier of that family (a filled cache directory is
+  the Lean objects of the prior record's sources; make it again if the
+  scratch folder is gone).
+verify_natural_density.py, MEASURED on this Mac (Homebrew Python 3.15.2,
+clang, arm64) for a bit-for-bit port; nothing is written yet:
+complex*complex is the plain unfused formula; complex*float and
+complex/float work on each part; sum() of floats and of complex is
+compensated (start 0 + first item); abs(complex) is the C library's
+hypot, NOT math.hypot (12% of random cases differ); cmath.exp(iy)
+differs from (math.cos, math.sin) in 0.24% of random cases, so it is
+probably the paired C routine (__sincos_stret) and must be called as
+such; math.lgamma is CPython's Lanczos routine WITH fused multiply-adds,
+in the Horner loop for x < 5 and in the final
+"r += (x - 0.5) * (log(x + g - 0.5) - 1)": that variant matched all
+139,997 test inputs and each of the three other variants failed. So a
+port that matches on this machine looks possible, but it leans on how
+this one Python was compiled; whether to do that, accept a tolerance or
+retire the verifier is still Jean's choice.
 
 STATE (2026-12-02, about 07:45 UTC): 115 Python files left. 51 have no
 Rust file; 64 have a Rust pair that waits (PAIRS WAITING below; the
