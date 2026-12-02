@@ -3,6 +3,11 @@ use serde::{Serialize, Serializer};
 
 pub mod certificates;
 pub mod lean_kernel;
+pub mod python_decimal;
+pub mod python_dict;
+pub mod python_float;
+pub mod python_fraction;
+pub mod python_random;
 pub mod residue;
 pub mod search;
 pub mod seeds;

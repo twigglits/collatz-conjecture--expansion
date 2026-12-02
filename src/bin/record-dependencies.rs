@@ -11,8 +11,13 @@
 //! Prints a JSON report: for every record its program (Python, Rust or none found), the
 //! records it depends on, the number of records that depend on it directly or through other
 //! records, and its stale and missing pins by kind; then an order in which every record comes
-//! after the records it depends on. With `--stale` the exit status is 1 if a record pins
-//! another record with a digest that the other record does not have today. No Collatz proof.
+//! after the records it depends on; then the pins of records in the other JSON files under
+//! `results/` (written reviews, parity records and the like), which no program regenerates.
+//! With `--stale` the exit status is 1 if a record pins another record with a digest that the
+//! other record does not have today. With `--pinned-by PATH` it prints instead the records that
+//! pin the file PATH and whether each pin is current: look at this before a pinned document or
+//! source is edited, because the edit makes those pins stale and the verifiers that check them
+//! stop. No Collatz proof.
 
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
@@ -79,6 +84,9 @@ fn kind(path: &str) -> &'static str {
 fn main() {
     let root = root();
     let stale_flag = std::env::args().any(|a| a == "--stale");
+    let arguments: Vec<String> = std::env::args().collect();
+    let pinned_by = arguments.iter().position(|a| a == "--pinned-by").and_then(|i| arguments.get(i + 1)).cloned();
+    let mut pinning: Vec<Value> = Vec::new();
     let mut records: Vec<String> = std::fs::read_dir(root.join("results"))
         .expect("read results")
         .filter_map(|e| e.ok())
@@ -110,6 +118,9 @@ fn main() {
         let deps: BTreeSet<String> = strings.iter().filter(|s| *s != record && set.contains(s)).cloned().collect();
         let (mut stale, mut missing): (BTreeMap<&str, Vec<String>>, Vec<String>) = (BTreeMap::new(), Vec::new());
         for (path, pinned) in &pins {
+            if pinned_by.as_deref() == Some(path.as_str()) {
+                pinning.push(json!({"record": record, "current": digest_of(path).is_some_and(|now| &now == pinned)}));
+            }
             match digest_of(path) {
                 None => missing.push(path.clone()),
                 Some(now) if &now != pinned => stale.entry(kind(path)).or_default().push(path.clone()),
@@ -128,6 +139,10 @@ fn main() {
         };
         report.insert(record.clone(), json!({"program": program, "pins": pins.len(), "stale_pins": stale, "missing_pins": missing, "depends_on": deps}));
         depends.insert(record.clone(), deps);
+    }
+    if let Some(path) = &pinned_by {
+        println!("{}", serde_json::to_string_pretty(&json!({"file": path, "pinned_by": pinning})).unwrap());
+        return;
     }
     // the records downstream of each record
     let mut dependents: BTreeMap<&String, Vec<&String>> = BTreeMap::new();
@@ -166,6 +181,42 @@ fn main() {
         ready.sort_by(|x, y| y.cmp(x));
     }
     let in_cycles: Vec<&String> = left.iter().filter(|(b, n)| **n > 0 && !order.contains(*b)).map(|(b, _)| *b).collect();
+    // pins of records in the other JSON files under results/
+    let mut other_files: Vec<PathBuf> = Vec::new();
+    let mut stack = vec![root.join("results")];
+    while let Some(dir) = stack.pop() {
+        for entry in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                stack.push(path);
+            } else if path.extension().is_some_and(|e| e == "json") && path.file_name().is_some_and(|n| n != "verification.json") {
+                other_files.push(path);
+            }
+        }
+    }
+    other_files.sort();
+    let mut outside = Vec::new();
+    for path in &other_files {
+        let relative = path.strip_prefix(&root).unwrap().to_string_lossy().to_string();
+        if relative.starts_with("results/python-removal/") {
+            continue;
+        }
+        let Ok(bytes) = std::fs::read(path) else { continue };
+        if bytes.len() > 20_000_000 {
+            continue;
+        }
+        let Ok(value) = serde_json::from_slice::<Value>(&bytes) else { continue };
+        let (mut pins, mut strings) = (Vec::new(), Vec::new());
+        walk(&value, &mut pins, &mut strings);
+        pins.sort();
+        pins.dedup();
+        for (pinned_path, pinned) in pins {
+            if set.contains(&pinned_path) {
+                let current = digest_of(&pinned_path).is_some_and(|now| now == pinned);
+                outside.push(json!({"file": relative, "record": pinned_path, "current": current}));
+            }
+        }
+    }
     let with_stale_record_pin = report.values().filter(|v| v["stale_pins"].get("record").is_some()).count();
     let out = json!({
         "records": records.len(), "unreadable": unreadable,
@@ -173,6 +224,7 @@ fn main() {
         "records_with_a_stale_pin_of_another_record": with_stale_record_pin,
         "stale_pins_of_records": stale_record_pins,
         "order": order, "records_in_dependency_cycles": in_cycles,
+        "pins_of_records_in_other_json_files": outside,
         "by_record": Value::Object(report)});
     println!("{}", serde_json::to_string_pretty(&out).unwrap());
     if stale_flag && stale_record_pins > 0 {
