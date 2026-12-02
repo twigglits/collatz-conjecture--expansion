@@ -3,7 +3,7 @@
   "collatz_status": "unresolved",
   "scope": "Finite exact checks for a written arbitrary-target transfer obstruction. The real moment proof and the asymptotic theorem are not kernel formalized.",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 10,
     "axioms": {
       "scale_margins": [
@@ -33,7 +33,7 @@
       "explicit_polynomial_failure": []
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.844
+    "elapsed_seconds": 1.979
   },
   "authenticated_context_records": {
     "power-saving-descent": 8,
@@ -296,7 +296,7 @@
       }
     ]
   },
-  "verified_at_utc": "2026-11-21T13:15:08.049439+00:00",
+  "verified_at_utc": "2026-12-02T00:12:29.642962+00:00",
   "sha256": {
     "lean/CentralMomentBarrier.lean": "a2dbe9521c47e63a3a5e456c477e898c04128d5e645d7ef9cc580ade7160cab3",
     "verify_central_moment_barrier.py": "9d07a0ef0e17df7b7142f9558f453560ff35b8d7f859fe884d28d8b55b94b883",
@@ -305,6 +305,6 @@
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b",
-    "results/coefficient-stopping/verification.json": "743ac75022262c93727f3ddf1828a65da3ef6986ce6ffdac0c00249d25d0efb4"
+    "results/coefficient-stopping/verification.json": "bfde9e33ba9afebd382149206bf61b24a84a8f20770ea0bdcc6a337abc6a9737"
   }
 }

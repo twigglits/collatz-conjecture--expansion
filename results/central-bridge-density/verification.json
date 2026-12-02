@@ -1,9 +1,9 @@
 {
-  "verified_at_utc": "2026-11-21T13:15:18.876984+00:00",
+  "verified_at_utc": "2026-12-02T00:13:13.791525+00:00",
   "status": "passed",
   "conjecture_status": "unresolved",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 17,
     "axioms": {
       "geometric_letter_relation": [
@@ -93,12 +93,12 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.459
+    "elapsed_seconds": 3.877
   },
   "authenticated_inputs": {
     "central-moment-barrier": {
       "files": 8,
-      "record_sha256": "86242f16468cdda34d0bf8a0a41a9c515b9575e8ddd3ffec576ba2a8b8314a96"
+      "record_sha256": "e765d9f6b085c211f651ae4fb9cef19eb1fabd4a74751b0e697f7dacf3c1a24e"
     },
     "integer-horizon-transition": {
       "files": 9,
@@ -161,7 +161,7 @@
     "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
     "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
-    "results/central-moment-barrier/verification.json": "86242f16468cdda34d0bf8a0a41a9c515b9575e8ddd3ffec576ba2a8b8314a96",
+    "results/central-moment-barrier/verification.json": "e765d9f6b085c211f651ae4fb9cef19eb1fabd4a74751b0e697f7dacf3c1a24e",
     "results/integer-horizon-transition/verification.json": "d127b48c00ffc2528bec1d79bcd1ad0017852937373eefbc2a536e40592cd506",
     "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
   }

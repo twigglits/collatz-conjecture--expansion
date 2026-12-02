@@ -243,7 +243,7 @@ that this limit is zero is still the missing Collatz assertion.
 
 ## 6 Verification and the remaining estimate
 
-Run `python3 verify_killed_operator_bounds.py` for sequential Lean builds
+Run `cargo run --release --locked --bin verify-killed-operator-bounds` for sequential Lean builds
 and independent exact replay. The replay reconstructs complete killed
 fibres by both inverse branching and canonical affine lifting, tests the
 high-target comparison and norm bounds with directed square-root

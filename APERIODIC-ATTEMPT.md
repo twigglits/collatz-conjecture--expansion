@@ -1893,7 +1893,7 @@ certificate must supply size control or strict progress in addition to
 residue compatibility; the construction does not rule out such a
 certificate.
 
-The [independent replay](verify_basin_residue_shadow.py) constructs
+The [independent replay](src/bin/verify-basin-residue-shadow.rs) constructs
 3,276 ancestors across all classes with 0≤A≤5 and 0≤B≤2, for four
 unit roots including `2^128+1`. It checks exact parity prefixes, residues,
 and the endpoint before the pure-halving tail. It also checks 2,184
@@ -2015,7 +2015,7 @@ Thus infinitely many odd roots have no smaller value anywhere along
 this particular ancestor-to-root path. This does not assert anything
 about the later forward orbit from a, or other paths leading to a.
 
-The [independent replay](verify_residue_shadow_cost.py) checks 42,532
+The [independent replay](src/bin/verify-residue-shadow-cost.rs) checks 42,532
 ancestor constructions for 343 odd unit roots in 124 cylinders, verifies
 injectivity within each cylinder, and checks 248 witnesses in the
 worst-exponent classes including their entire paths. Four fresh Lean

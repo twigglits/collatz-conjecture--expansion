@@ -219,7 +219,7 @@ and the corresponding stronger density estimate, remain unproved.
 
 ## 6. Verification boundary
 
-Run `python3 verify_gradient_orlicz_obstruction.py`. The
+Run `cargo run --release --locked --bin verify-gradient-orlicz-obstruction`. The
 [verification record](../results/gradient-orlicz-obstruction/verification.json)
 separates eight new kernel roots, independent exact finite returned-
 gradient checks, and the written norm and conjugate deductions.

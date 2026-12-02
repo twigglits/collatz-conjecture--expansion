@@ -170,7 +170,7 @@ and `ten_thousand_bits` also use `Classical.choice`. In
 integers of about 11,700 bits, using its built-in arithmetic on
 numerals; the verifier repeats that comparison in Python.
 
-The [verifier](../verify_first_passage_count.py) rebuilds the file,
+The [verifier](../src/bin/verify-first-passage-count.rs) rebuilds the file,
 records the axioms of every theorem, authenticates the record of the
 power-saving note, and replays intermediate statements on actual
 integers: `class_count` at every time up to the first passage and
@@ -192,7 +192,7 @@ The theorem (1) itself cannot be replayed: its right side exceeds
 instances. Their support is the kernel proof.
 
 ```sh
-python3 verify_first_passage_count.py --threads 16
+cargo run --release --locked --bin verify-first-passage-count --threads 16
 ```
 
 The record is

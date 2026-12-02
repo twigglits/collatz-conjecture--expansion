@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T07:21:42.891618+00:00",
+  "pair": {
+    "python": "verify_basin_residue_shadow.py",
+    "rust": "src/bin/verify-basin-residue-shadow.rs",
+    "rust_binary": "verify-basin-residue-shadow",
+    "shared_rust_module": "src/basin_residue_shadow.rs",
+    "python_imports": "none; verify_residue_shadow_cost.py imported power_lift and trace from this file, and in Rust these are in src/basin_residue_shadow.rs",
+    "shared_rust_module_note": "It holds power_lift and trace, which verify_residue_shadow_cost.py imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list the module; the record of verify-residue-shadow-cost lists the module in the place of the imported script."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_basin_residue_shadow.py": "67384df66c625abefdbda7dca59bd3af61ac83c2f6cfa102c9e7511635512a4d",
+    "src/bin/verify-basin-residue-shadow.rs": "d213a6f962634a11697ab41df585a26e1dbe2b929657d5b4603dbf1473db8c46",
+    "src/basin_residue_shadow.rs": "9754dcee7871b9cebb3b01e2a15ccd2c5dc2264eae6379376cb7c046c89b9752",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_basin_residue_shadow.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.8,
+      "stdout_bytes": 306,
+      "stdout_sha256": "cbc308d4f50473465b0db711a23a6857a8cbc20fbc0e7d3573bf4b2e040bfaa8",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-basin-residue-shadow"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.4,
+      "stdout_bytes": 306,
+      "stdout_sha256": "cbc308d4f50473465b0db711a23a6857a8cbc20fbc0e7d3573bf4b2e040bfaa8",
+      "stderr_bytes": 0,
+      "built_with": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-basin-residue-shadow"
+      ],
+      "same_as": "cargo run --release --locked --bin verify-basin-residue-shadow"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "files_written_by_both": {
+    "BasinResidueShadow.log": {
+      "python_sha256": "dc03786fbbfad0e527ea057ec735463bdd48a751e2075e37847d7a0876731a79",
+      "rust_sha256": "dc03786fbbfad0e527ea057ec735463bdd48a751e2075e37847d7a0876731a79",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "InverseFibreGrowth.log": {
+      "python_sha256": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",
+      "rust_sha256": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "6c47e6fb9876c819d6ff6ded7a7f011114be931effa74b87dda2d97cef318a08",
+      "rust_sha256": "6c47e6fb9876c819d6ff6ded7a7f011114be931effa74b87dda2d97cef318a08",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "b79d1a47c638ee39e1a854e42371011478e8a9ed50d1699b2d3f2817c82bcdbf",
+      "rust_sha256": "bddb8655e991f40a038afa6de3df8a8c5879a44e9e74d0ecf7e02bbd12e0a574",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each of these files has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1
+  },
+  "excluded_fields": [
+    {
+      "field": "verified_at_utc",
+      "reason": "time of the run"
+    },
+    {
+      "field": "the path of the temporary directory inside commands[].command",
+      "reason": "a temporary path, different in every run (prefix collatz-residue-shadow-)"
+    },
+    {
+      "field": "the entry for the program's own source under sha256",
+      "reason": "the key verify_basin_residue_shadow.py with its digest is replaced, in the same position, by the key src/bin/verify-basin-residue-shadow.rs with its digest"
+    }
+  ],
+  "run_order": "This comparison was made on 2026-12-02 in a private copy of the repository, with the Python file taken from commit df37e42ebf02c7c3e17b30763afb6797210aa547 (it had been removed from the working tree in batch 8): the Python first and the Rust second, results/ put back between the two. After it the Rust program was run in the repository, and its files are the ones in results/basin-residue-shadow.",
+  "prepared_by": "The Rust files were written in the main session, not by a separate agent.",
+  "history": "First compared and switched earlier on 2026-12-02 (batch 8), when the Rust record listed the shared module as one added line after the binary. That line was taken out the same day, so that the two records correspond line for line; this record is from the comparison after that change."
+}

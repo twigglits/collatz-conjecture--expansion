@@ -1,0 +1,237 @@
+{
+ "date_utc": "2026-12-02T01:28:31.949632+00:00",
+ "what": "Seventh batch: Rust pairs for the three remaining verifiers that run today and whose records no other record depends on, written by separate model agents in private copies of the repository and compared again in the repository.",
+ "git": {
+  "head_at_removal": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+  "recover_with": "git show df37e42ebf02c7c3e17b30763afb6797210aa547:<file>",
+  "removal_is_from_the_working_tree_only": true
+ },
+ "checks_before_removal": "Each file tracked and unmodified at HEAD; no remaining Python file imports it; fresh comparison in the repository (Python first, then Rust): stdout equal byte for byte, every written file equal byte for byte except verification.json, which has the same number of lines and differs only in the time, in elapsed seconds, in the path of the temporary directory and in the entry for the program's own source. The documents that named the script were looked up first with record-dependencies --pinned-by: each is pinned, with a current digest, only by the record of its own lane, and that record was written again by the Rust program after the document was changed. No other record names the record of any of the three lanes.",
+ "note_on_floating_point": "verify-first-passage-count writes two numbers computed with floating-point logarithms and powers. They came out the same in the Python and the Rust run on this machine; both call the system's mathematics library.",
+ "removed": [
+  {
+   "python": "verify_first_passage_count.py",
+   "python_bytes": 16175,
+   "python_sha256": "80ae4ceda4c17926fe160f469d7b15afd769d1270e440af42d2045f67d00d5f0",
+   "rust_pair": "src/bin/verify-first-passage-count.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-first-passage-count.rs": "387e0a1104dcd648865101e8926fca0dd879612b540791e2c06f37fbc0b05bec"
+   },
+   "parity_record": "results/first-passage-count/rust-parity.json",
+   "parity_record_sha256": "63bd2c42873efb32d1578ccce9489d49f4c254f670ae0a0186c45e407c797dc8",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_first_passage_count.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-first-passage-count"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 109,
+    "stdout_equal_byte_for_byte": true,
+    "stdout_equal_apart_from_elapsed_seconds": true,
+    "files_written": [
+     "axioms.txt",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "axioms.txt"
+    ],
+    "files_that_differ": [
+     "verification.json"
+    ],
+    "lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 0,
+     "own_source": 1,
+     "elapsed_seconds": 1
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/first-passage-count/verification.json",
+   "manifest_sha256": "0d70dcf561a488240c5d76c5409fa81c2beffc12f1599e019de5668e9227c415",
+   "rust_program_run_again_after_the_documents_were_switched": true,
+   "references_switched": [
+    "ATTEMPT.md",
+    "docs/FIRST-PASSAGE-COUNT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY.md",
+    "MEMORY_9.md"
+   ],
+   "other_mentions": []
+  },
+  {
+   "python": "verify_gradient_orlicz_obstruction.py",
+   "python_bytes": 11919,
+   "python_sha256": "ce8dcfdd9e4b305f34bf4cbda5718db2d70ff4e44901772ed3c0b5be2df9de4e",
+   "rust_pair": "src/bin/verify-gradient-orlicz-obstruction.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-gradient-orlicz-obstruction.rs": "3477dd2343fdb0c8866caf0de5efec688cab816e09aeb62e82dd1da6b37d313a"
+   },
+   "parity_record": "results/gradient-orlicz-obstruction/rust-parity.json",
+   "parity_record_sha256": "1cf2ad17f61e7b10dac388a60b81dcd7f095103f8dab405d66034b92fd519e77",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_gradient_orlicz_obstruction.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-gradient-orlicz-obstruction"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 758,
+    "stdout_equal_byte_for_byte": true,
+    "stdout_equal_apart_from_elapsed_seconds": true,
+    "files_written": [
+     "CoalescenceTail.log",
+     "CollatzAffine.log",
+     "CountReturnClock.log",
+     "CountReturnControl.log",
+     "EscapeWeightRefinements.log",
+     "GradientOrliczObstruction.log",
+     "OrderedWeightDrift.log",
+     "ReturnCorrectionMoments.log",
+     "ReturnImageBounds.log",
+     "ReturnOccupationDensity.log",
+     "ReversalPersistence.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "CoalescenceTail.log",
+     "CollatzAffine.log",
+     "CountReturnClock.log",
+     "CountReturnControl.log",
+     "EscapeWeightRefinements.log",
+     "GradientOrliczObstruction.log",
+     "OrderedWeightDrift.log",
+     "ReturnCorrectionMoments.log",
+     "ReturnImageBounds.log",
+     "ReturnOccupationDensity.log",
+     "ReversalPersistence.log",
+     "replay.json"
+    ],
+    "files_that_differ": [
+     "verification.json"
+    ],
+    "lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 11,
+     "own_source": 1,
+     "elapsed_seconds": 11
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/gradient-orlicz-obstruction/verification.json",
+   "manifest_sha256": "b91078a57e6e85fa696c86272930018a81230eb3a15fcdaa1b8ac1f6e3267b2d",
+   "rust_program_run_again_after_the_documents_were_switched": true,
+   "references_switched": [
+    "ATTEMPT.md",
+    "docs/GRADIENT-ORLICZ-OBSTRUCTION.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY.md",
+    "MEMORY_3.md"
+   ],
+   "other_mentions": []
+  },
+  {
+   "python": "verify_killed_operator_bounds.py",
+   "python_bytes": 16992,
+   "python_sha256": "06ff126f02eb1432b7041ef51473ed2dcffe57e89cd7019209abe769720c05dc",
+   "rust_pair": "src/bin/verify-killed-operator-bounds.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-killed-operator-bounds.rs": "0113fd6c847ec706fcd30e8d50fb93e4a1dc9247cb14edfa32237a1fa2f15a60"
+   },
+   "parity_record": "results/killed-operator-bounds/rust-parity.json",
+   "parity_record_sha256": "9fd8204602820a62a59b53ba4f6413a3a0f160777e461683085c060fea07739f",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_killed_operator_bounds.py"
+    ],
+    "rust_command": [
+     "cargo",
+     "run",
+     "--release",
+     "--locked",
+     "--bin",
+     "verify-killed-operator-bounds"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 1330,
+    "stdout_equal_byte_for_byte": true,
+    "stdout_equal_apart_from_elapsed_seconds": true,
+    "files_written": [
+     "CollatzContradiction.log",
+     "CollatzGrowth.log",
+     "CollatzPacking.log",
+     "EqualWeightFibres.log",
+     "FinitePathPacking.log",
+     "FirstPassagePacking.log",
+     "KilledOperatorBounds.log",
+     "WeightedBasinBarrier.log",
+     "WeightedSurvivors.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "CollatzContradiction.log",
+     "CollatzGrowth.log",
+     "CollatzPacking.log",
+     "EqualWeightFibres.log",
+     "FinitePathPacking.log",
+     "FirstPassagePacking.log",
+     "KilledOperatorBounds.log",
+     "WeightedBasinBarrier.log",
+     "WeightedSurvivors.log",
+     "replay.json"
+    ],
+    "files_that_differ": [
+     "verification.json"
+    ],
+    "lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 9,
+     "own_source": 1,
+     "elapsed_seconds": 0
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/killed-operator-bounds/verification.json",
+   "manifest_sha256": "01147c774e322e2627a30102e5025897e71955b060ff782f196c40ec43d326b7",
+   "rust_program_run_again_after_the_documents_were_switched": true,
+   "references_switched": [
+    "docs/KILLED-OPERATOR-BOUNDS.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY.md",
+    "MEMORY_1.md"
+   ],
+   "other_mentions": []
+  }
+ ],
+ "excluded_from_every_comparison": "In verification.json: the value of verified_at_utc; the values of elapsed_seconds; the path of the temporary directory in the Lean commands; the entry for the program's own source under sha256 (key and digest). Nothing else."
+}

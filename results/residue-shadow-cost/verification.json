@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-08T14:23:57.041337+00:00",
+  "verified_at_utc": "2026-12-02T04:04:12.099829+00:00",
   "conjecture_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_scope": [
@@ -35,7 +35,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-shadow-cost-snrn8ns8/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-shadow-cost-yo2mo7_1/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
@@ -45,7 +45,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-shadow-cost-snrn8ns8/InverseFibreGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-shadow-cost-yo2mo7_1/InverseFibreGrowth.olean",
         "lean/InverseFibreGrowth.lean"
       ],
       "returncode": 0,
@@ -55,7 +55,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-shadow-cost-snrn8ns8/BasinResidueShadow.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-shadow-cost-yo2mo7_1/BasinResidueShadow.olean",
         "lean/BasinResidueShadow.lean"
       ],
       "returncode": 0,
@@ -65,7 +65,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-shadow-cost-snrn8ns8/ResidueShadowCost.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-shadow-cost-yo2mo7_1/ResidueShadowCost.olean",
         "lean/ResidueShadowCost.lean"
       ],
       "returncode": 0,
@@ -77,8 +77,8 @@
     "lean/InverseFibreGrowth.lean": "c7f0714c03dcfa56aec4c6753442c8b7757bf701ed00f71fe2b40ffbb36f73cc",
     "lean/BasinResidueShadow.lean": "828f6505b38cfd3dde3b0263fc1d95290f23b8b04dcb8a6cb43e7cbab6fb297f",
     "lean/ResidueShadowCost.lean": "13fb5b3a2dec8ef0a09d69f3adc15417de5de4c97b9b02f58d5d7fcf8b947dc0",
-    "verify_residue_shadow_cost.py": "f18dbbbc367b080f8f2485c4e3ab79dbe6c9b5b877c35eb7049d9e1881fe200c",
-    "verify_basin_residue_shadow.py": "67384df66c625abefdbda7dca59bd3af61ac83c2f6cfa102c9e7511635512a4d",
+    "src/bin/verify-residue-shadow-cost.rs": "d3d0bd0313951d47fbaf321c35f877a487663321ed79e7be1c2499afed324ba6",
+    "src/basin_residue_shadow.rs": "9754dcee7871b9cebb3b01e2a15ccd2c5dc2264eae6379376cb7c046c89b9752",
     "results/residue-shadow-cost/replay.json": "3847e001ba3c7af759d578ac1befcb23a8b0a70489d97eb088bb9165fd4184b5",
     "results/residue-shadow-cost/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/residue-shadow-cost/InverseFibreGrowth.log": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",

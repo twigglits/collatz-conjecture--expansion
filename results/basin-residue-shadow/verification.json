@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-08T14:10:42.213697+00:00",
+  "verified_at_utc": "2026-12-02T07:21:42.794026+00:00",
   "conjecture_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_scope": [
@@ -41,7 +41,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-residue-shadow-4g9eokw9/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-residue-shadow-vvasufjn/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
@@ -51,7 +51,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-residue-shadow-4g9eokw9/InverseFibreGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-residue-shadow-vvasufjn/InverseFibreGrowth.olean",
         "lean/InverseFibreGrowth.lean"
       ],
       "returncode": 0,
@@ -61,7 +61,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-residue-shadow-4g9eokw9/BasinResidueShadow.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-residue-shadow-vvasufjn/BasinResidueShadow.olean",
         "lean/BasinResidueShadow.lean"
       ],
       "returncode": 0,
@@ -72,7 +72,7 @@
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/InverseFibreGrowth.lean": "c7f0714c03dcfa56aec4c6753442c8b7757bf701ed00f71fe2b40ffbb36f73cc",
     "lean/BasinResidueShadow.lean": "828f6505b38cfd3dde3b0263fc1d95290f23b8b04dcb8a6cb43e7cbab6fb297f",
-    "verify_basin_residue_shadow.py": "67384df66c625abefdbda7dca59bd3af61ac83c2f6cfa102c9e7511635512a4d",
+    "src/bin/verify-basin-residue-shadow.rs": "d213a6f962634a11697ab41df585a26e1dbe2b929657d5b4603dbf1473db8c46",
     "results/basin-residue-shadow/replay.json": "6c47e6fb9876c819d6ff6ded7a7f011114be931effa74b87dda2d97cef318a08",
     "results/basin-residue-shadow/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/basin-residue-shadow/InverseFibreGrowth.log": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",

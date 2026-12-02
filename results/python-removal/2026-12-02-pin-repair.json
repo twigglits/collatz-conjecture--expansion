@@ -1,0 +1,19 @@
+{
+ "date_utc": "2026-12-02T00:13:49.843287+00:00",
+ "what": "Repair of a pin that the removal of 2026-12-01 (batch 3) made stale.",
+ "cause": "For that removal the reproduction command and two sentences of docs/EXPLICIT-LOG-GAP.md were changed. results/coefficient-stopping/verification.json pinned that document, and verify_central_moment_barrier.py, which checks the pins of that record, stopped with an assertion on the document. The check made before the removal looked only at records that pinned the Python files and at the records of the lanes themselves, not at records that pinned the edited documents.",
+ "repair": "The three verifiers concerned were run again in the repository, in order: verify_coefficient_stopping.py, verify_central_moment_barrier.py, verify_central_bridge_density.py. Each passed and wrote its record again; only the verification.json of each lane changed.",
+ "commands": [
+  "python3 -B verify_coefficient_stopping.py",
+  "python3 -B verify_central_moment_barrier.py",
+  "python3 -B verify_central_bridge_density.py"
+ ],
+ "records_written_again_sha256": {
+  "results/coefficient-stopping/verification.json": "bfde9e33ba9afebd382149206bf61b24a84a8f20770ea0bdcc6a337abc6a9737",
+  "results/central-moment-barrier/verification.json": "e765d9f6b085c211f651ae4fb9cef19eb1fabd4a74751b0e697f7dacf3c1a24e",
+  "results/central-bridge-density/verification.json": "2b7c114846a1cfac128b2afa05aae075a5542a7f005fe2345ff3ee73fa6ba8ad"
+ },
+ "effect": "Before and after, 26 records have a stale pin of another record (34 such pins), the same ones; the stale pin of docs/EXPLICIT-LOG-GAP.md in the coefficient-stopping record is gone (cargo run --release --locked --bin record-dependencies).",
+ "why_it_stops_there": "The records that pin results/central-bridge-density/verification.json (record-correction-tail, record-fair-transfer, record-residue-response) already had stale pins of it before 2026-12-01.",
+ "lesson": "Before a document or source file is edited, list the records that pin it (record-dependencies --pinned-by PATH); they have to be written again, in order, after the edit. The other documents edited on 2026-12-01 were checked afterwards: none of their earlier versions is pinned by a record other than the record of its own lane, which was written again at the time."
+}

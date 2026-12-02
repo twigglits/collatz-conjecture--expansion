@@ -4256,7 +4256,7 @@ python3 verify_count_return_clock.py
 python3 verify_return_image_bounds.py
 python3 verify_return_correction_moments.py
 python3 verify_return_occupation_density.py
-python3 verify_gradient_orlicz_obstruction.py
+cargo run --release --locked --bin verify-gradient-orlicz-obstruction
 python3 verify_binary_image_energy.py
 python3 verify_annulus_time_budgets.py
 python3 verify_return_affine_budget.py
@@ -4325,7 +4325,7 @@ python3 verify_conditional_fourier.py --threads 16
 python3 verify_coefficient_stopping.py --threads 16
 python3 verify_central_moment_barrier.py --threads 16
 python3 verify_power_saving_descent.py --threads 16
-python3 verify_first_passage_count.py --threads 16
+cargo run --release --locked --bin verify-first-passage-count --threads 16
 python3 verify_record_minimum_transfer.py --threads 16
 python3 verify_uniform_minimum_bootstrap.py --threads 16
 python3 verify_central_bridge_density.py --threads 16

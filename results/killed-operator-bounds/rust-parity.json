@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T01:27:50.753162+00:00",
+  "pair": {
+    "python": "verify_killed_operator_bounds.py",
+    "rust": "src/bin/verify-killed-operator-bounds.rs",
+    "rust_binary": "verify-killed-operator-bounds"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_killed_operator_bounds.py": "06ff126f02eb1432b7041ef51473ed2dcffe57e89cd7019209abe769720c05dc",
+    "src/bin/verify-killed-operator-bounds.rs": "0113fd6c847ec706fcd30e8d50fb93e4a1dc9247cb14edfa32237a1fa2f15a60",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_killed_operator_bounds.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.1,
+      "stdout_bytes": 1330,
+      "stdout_sha256": "02339530212ed24ddafcd77a0fb5fa2eb23830faac1997100b0a6e14afc9b18e",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-killed-operator-bounds"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.9,
+      "stdout_bytes": 1330,
+      "stdout_sha256": "02339530212ed24ddafcd77a0fb5fa2eb23830faac1997100b0a6e14afc9b18e",
+      "stderr": "the messages of cargo only"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CollatzGrowth.log": {
+      "python_sha256": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",
+      "rust_sha256": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "EqualWeightFibres.log": {
+      "python_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "rust_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "equal_byte_for_byte": true
+    },
+    "FinitePathPacking.log": {
+      "python_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "rust_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "equal_byte_for_byte": true
+    },
+    "FirstPassagePacking.log": {
+      "python_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "rust_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "equal_byte_for_byte": true
+    },
+    "KilledOperatorBounds.log": {
+      "python_sha256": "d8698e19ab9d80859a33a0e4d2c3d19e40cab9a0a9f7e98c02f9d7365c288f1e",
+      "rust_sha256": "d8698e19ab9d80859a33a0e4d2c3d19e40cab9a0a9f7e98c02f9d7365c288f1e",
+      "equal_byte_for_byte": true
+    },
+    "WeightedBasinBarrier.log": {
+      "python_sha256": "abfb036442fa6abd24e2346addacc06b0aec440a22487d1a50e027ea0351a78a",
+      "rust_sha256": "abfb036442fa6abd24e2346addacc06b0aec440a22487d1a50e027ea0351a78a",
+      "equal_byte_for_byte": true
+    },
+    "WeightedSurvivors.log": {
+      "python_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "rust_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "d495f8a8b5f555940e05a07176cc896c0c5135a6889d7b978b0037b9330dc31c",
+      "rust_sha256": "d495f8a8b5f555940e05a07176cc896c0c5135a6889d7b978b0037b9330dc31c",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "ff247ee0b59912392edd60464f71b3665e5c6db38ffa766935cfd5cf0bd0e254",
+      "rust_sha256": "5c1f29bc6cde8732621782309553dfe8e64ba40c794e40c283b05829bebcf839",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each of these files has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 9,
+    "own_source": 1,
+    "elapsed_seconds": 0
+  },
+  "excluded_fields": [
+    {
+      "field": "verified_at_utc",
+      "reason": "time of the run"
+    },
+    {
+      "field": "the path of the temporary directory inside commands[].command",
+      "reason": "a temporary path, different in every run (prefix collatz-killed-operator-)"
+    },
+    {
+      "field": "the entry for the program's own source under sha256",
+      "reason": "the key verify_killed_operator_bounds.py with its digest is replaced, in the same position, by the key src/bin/verify-killed-operator-bounds.rs with its digest"
+    },
+    {
+      "field": "elapsed_seconds, where a program writes it",
+      "reason": "elapsed time of a step"
+    }
+  ],
+  "run_order": "Both programs were run in the repository, the Python first and the Rust second; the files of the Rust run are the ones left in results/killed-operator-bounds.",
+  "prepared_by": "The Rust file was written and first compared in a private copy of the repository by a separate model agent; this record is from the repetition in the repository."
+}

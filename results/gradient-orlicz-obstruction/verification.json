@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-13T18:50:44.028881+00:00",
+  "verified_at_utc": "2026-12-02T01:27:17.754882+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.361,
+      "elapsed_seconds": 0.667,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.446,
+      "elapsed_seconds": 0.474,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.49,
+      "elapsed_seconds": 0.535,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/CountReturnControl.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/CountReturnControl.olean",
         "lean/CountReturnControl.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.308,
+      "elapsed_seconds": 0.306,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/CountReturnControl.log",
@@ -79,11 +79,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/CountReturnClock.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/CountReturnClock.olean",
         "lean/CountReturnClock.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.537,
+      "elapsed_seconds": 1.166,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/CountReturnClock.log",
@@ -96,11 +96,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/ReturnCorrectionMoments.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/ReturnCorrectionMoments.olean",
         "lean/ReturnCorrectionMoments.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.347,
+      "elapsed_seconds": 0.351,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/ReturnCorrectionMoments.log",
@@ -113,11 +113,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/OrderedWeightDrift.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/OrderedWeightDrift.olean",
         "lean/OrderedWeightDrift.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.615,
+      "elapsed_seconds": 0.657,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/OrderedWeightDrift.log",
@@ -130,11 +130,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/ReversalPersistence.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/ReversalPersistence.olean",
         "lean/ReversalPersistence.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.347,
+      "elapsed_seconds": 0.367,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/ReversalPersistence.log",
@@ -147,11 +147,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/ReturnImageBounds.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/ReturnImageBounds.olean",
         "lean/ReturnImageBounds.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.275,
+      "elapsed_seconds": 0.283,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/ReturnImageBounds.log",
@@ -164,11 +164,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/ReturnOccupationDensity.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/ReturnOccupationDensity.olean",
         "lean/ReturnOccupationDensity.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.479,
+      "elapsed_seconds": 0.519,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/ReturnOccupationDensity.log",
@@ -181,11 +181,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-gradient-orlicz-qws7oa5n/GradientOrliczObstruction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-gradient-orlicz-deb118ed4b7e38c96870/GradientOrliczObstruction.olean",
         "lean/GradientOrliczObstruction.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.307,
+      "elapsed_seconds": 0.312,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/gradient-orlicz-obstruction/GradientOrliczObstruction.log",
@@ -237,8 +237,8 @@
     "lean/ReturnImageBounds.lean": "25552ef1e63d0acdf41f1b9e53846afe6588a5b97ea24280f4858c5413caa799",
     "lean/ReturnOccupationDensity.lean": "75211a55f8f02054fbe70aaf16c8d2f1369fae82ca9e713c8bfb18042a14cf67",
     "lean/GradientOrliczObstruction.lean": "4d11a1907187e25d46ce2512272376642c200f99268370645b3893cab2e01db0",
-    "verify_gradient_orlicz_obstruction.py": "ce8dcfdd9e4b305f34bf4cbda5718db2d70ff4e44901772ed3c0b5be2df9de4e",
-    "docs/GRADIENT-ORLICZ-OBSTRUCTION.md": "d4e49eb4ebeb747875eab59ccc2a80ac5f5e5c9e6f7e1fdad253524636885531",
+    "src/bin/verify-gradient-orlicz-obstruction.rs": "3477dd2343fdb0c8866caf0de5efec688cab816e09aeb62e82dd1da6b37d313a",
+    "docs/GRADIENT-ORLICZ-OBSTRUCTION.md": "534ac64c141e1dc9167843abdb676dc938edcd61843866f7b12ee0c55831c6b9",
     "docs/RETURN-OCCUPATION-DENSITY.md": "3be18b4d874750df871c4e186d0d33b5feb27ecec10bf65fa7769fde0a6e3b20",
     "docs/REVERSAL-PERSISTENCE.md": "5777bd39fd2c1ba3a149918864ff3d9a702fd2b85ace3256c3ec44cf5313fe11",
     "results/return-occupation-density/verification.json": "9a60b43b7d1201977627fb21c2bc3a968b4991a8ae0cec0ef0ebaa0c16f7a072",

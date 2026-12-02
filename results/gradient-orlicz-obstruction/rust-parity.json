@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T01:26:55.931939+00:00",
+  "pair": {
+    "python": "verify_gradient_orlicz_obstruction.py",
+    "rust": "src/bin/verify-gradient-orlicz-obstruction.rs",
+    "rust_binary": "verify-gradient-orlicz-obstruction"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_gradient_orlicz_obstruction.py": "ce8dcfdd9e4b305f34bf4cbda5718db2d70ff4e44901772ed3c0b5be2df9de4e",
+    "src/bin/verify-gradient-orlicz-obstruction.rs": "3477dd2343fdb0c8866caf0de5efec688cab816e09aeb62e82dd1da6b37d313a",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_gradient_orlicz_obstruction.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.4,
+      "stdout_bytes": 758,
+      "stdout_sha256": "33c2a04577cd9c98b6be8268c6c20b876f9221502594c4f67317fa7fd0101d42",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-gradient-orlicz-obstruction"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.9,
+      "stdout_bytes": 758,
+      "stdout_sha256": "33c2a04577cd9c98b6be8268c6c20b876f9221502594c4f67317fa7fd0101d42",
+      "stderr": "the messages of cargo only"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "GradientOrliczObstruction.log": {
+      "python_sha256": "07a669f785374398cf4245160e55bb7deb575f6502591fcc0160455f31bae056",
+      "rust_sha256": "07a669f785374398cf4245160e55bb7deb575f6502591fcc0160455f31bae056",
+      "equal_byte_for_byte": true
+    },
+    "OrderedWeightDrift.log": {
+      "python_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "rust_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "equal_byte_for_byte": true
+    },
+    "ReturnCorrectionMoments.log": {
+      "python_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "rust_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "equal_byte_for_byte": true
+    },
+    "ReturnImageBounds.log": {
+      "python_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
+      "rust_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
+      "equal_byte_for_byte": true
+    },
+    "ReturnOccupationDensity.log": {
+      "python_sha256": "f62d2f8dbf120876b85b37dbdbf8b716b1b0ab67d5b34f55f5140a6cc6eb8aeb",
+      "rust_sha256": "f62d2f8dbf120876b85b37dbdbf8b716b1b0ab67d5b34f55f5140a6cc6eb8aeb",
+      "equal_byte_for_byte": true
+    },
+    "ReversalPersistence.log": {
+      "python_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "rust_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "0beca30b8928a8ff666d13ff2fb91f54d7d4c6d43bfb4971303f57c2402f9663",
+      "rust_sha256": "0beca30b8928a8ff666d13ff2fb91f54d7d4c6d43bfb4971303f57c2402f9663",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "4bc32804ffe3c8453584cdebdca94613bb687bdf5fca137af32c078f91a3a73c",
+      "rust_sha256": "a969cb0219b2b490c7db400e9efd2c7984b8ab10aa324b86a9d16eeb0564bba3",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each of these files has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 11,
+    "own_source": 1,
+    "elapsed_seconds": 11
+  },
+  "excluded_fields": [
+    {
+      "field": "verified_at_utc",
+      "reason": "time of the run"
+    },
+    {
+      "field": "the path of the temporary directory inside commands[].command",
+      "reason": "a temporary path, different in every run (prefix collatz-gradient-orlicz-)"
+    },
+    {
+      "field": "the entry for the program's own source under sha256",
+      "reason": "the key verify_gradient_orlicz_obstruction.py with its digest is replaced, in the same position, by the key src/bin/verify-gradient-orlicz-obstruction.rs with its digest"
+    },
+    {
+      "field": "elapsed_seconds, where a program writes it",
+      "reason": "elapsed time of a step"
+    }
+  ],
+  "run_order": "Both programs were run in the repository, the Python first and the Rust second; the files of the Rust run are the ones left in results/gradient-orlicz-obstruction.",
+  "prepared_by": "The Rust file was written and first compared in a private copy of the repository by a separate model agent; this record is from the repetition in the repository."
+}

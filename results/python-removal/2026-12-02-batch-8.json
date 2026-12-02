@@ -1,0 +1,145 @@
+{
+ "date_utc": "2026-12-02T04:04:05.905529+00:00",
+ "what": "Eighth batch: the two residue-shadow verifiers. verify_residue_shadow_cost.py imported two functions from verify_basin_residue_shadow.py, so the two were replaced together; no other record depends on the records of these two lanes, and no other Python file imported either script.",
+ "git": {
+  "head_at_removal": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+  "recover_with": "git show df37e42ebf02c7c3e17b30763afb6797210aa547:<file>",
+  "removal_is_from_the_working_tree_only": true
+ },
+ "checks_before_removal": "Each file tracked and unmodified at HEAD; no Python file outside these two imports either; fresh comparison in the repository (Python first, then Rust): stdout equal byte for byte, every written file equal byte for byte except verification.json, which differs only in the lines listed under excluded_from_every_comparison; every digest in the regenerated records is current and names no Python file; the one document that linked the scripts was switched to the Rust files, after checking that no record pins it with a current digest.",
+ "note_on_the_shared_module": "The functions power_lift and trace, which the second script imported from the first, are in src/basin_residue_shadow.rs; both binaries include it with #[path]. The record of verify-residue-shadow-cost lists it in the place of the imported script; the record of verify-basin-residue-shadow lists only the binary in the place of the Python script.",
+ "removed": [
+  {
+   "python": "verify_basin_residue_shadow.py",
+   "python_bytes": 6001,
+   "python_sha256": "67384df66c625abefdbda7dca59bd3af61ac83c2f6cfa102c9e7511635512a4d",
+   "rust_pair": "src/bin/verify-basin-residue-shadow.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-basin-residue-shadow.rs": "d213a6f962634a11697ab41df585a26e1dbe2b929657d5b4603dbf1473db8c46",
+    "src/basin_residue_shadow.rs": "9754dcee7871b9cebb3b01e2a15ccd2c5dc2264eae6379376cb7c046c89b9752"
+   },
+   "parity_record": "results/basin-residue-shadow/rust-parity.json",
+   "parity_record_sha256": "d43cda3477ca2dc0962f43eb25b905a50ff9504bb60b7cf468ac6daee0adca9a",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_basin_residue_shadow.py"
+    ],
+    "rust_command": [
+     "target/release/verify-basin-residue-shadow"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 306,
+    "stdout_equal_byte_for_byte": true,
+    "files_written": [
+     "BasinResidueShadow.log",
+     "CollatzAffine.log",
+     "InverseFibreGrowth.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "BasinResidueShadow.log",
+     "CollatzAffine.log",
+     "InverseFibreGrowth.log",
+     "replay.json"
+    ],
+    "files_that_differ": [
+     "verification.json"
+    ],
+    "lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 3,
+     "own_source": 1
+    },
+    "note": "From the comparison after the shared-module line was taken out of the Rust record (see update_same_day)."
+   },
+   "manifest_regenerated_by_the_rust_run": "results/basin-residue-shadow/verification.json",
+   "manifest_sha256": "e76be11d0143554c8caf1547e4acfb71ca685fad39d4114b7c3c596549b69e46",
+   "rust_program_run_again_after_the_documents_were_switched": false,
+   "references_switched": [
+    "APERIODIC-ATTEMPT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md",
+    "results/python-removal/2026-12-02-state-of-the-verifiers.json"
+   ],
+   "other_mentions": []
+  },
+  {
+   "python": "verify_residue_shadow_cost.py",
+   "python_bytes": 6671,
+   "python_sha256": "f18dbbbc367b080f8f2485c4e3ab79dbe6c9b5b877c35eb7049d9e1881fe200c",
+   "rust_pair": "src/bin/verify-residue-shadow-cost.rs",
+   "rust_sources_sha256": {
+    "src/bin/verify-residue-shadow-cost.rs": "d3d0bd0313951d47fbaf321c35f877a487663321ed79e7be1c2499afed324ba6",
+    "src/basin_residue_shadow.rs": "9754dcee7871b9cebb3b01e2a15ccd2c5dc2264eae6379376cb7c046c89b9752"
+   },
+   "parity_record": "results/residue-shadow-cost/rust-parity.json",
+   "parity_record_sha256": "5934cc7cea50d006da6e7f4281e107ef03e0520c4f27d056093bf6874340890c",
+   "fresh_comparison": {
+    "python_command": [
+     "python3",
+     "-B",
+     "verify_residue_shadow_cost.py"
+    ],
+    "rust_command": [
+     "target/release/verify-residue-shadow-cost"
+    ],
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stdout_bytes": 243,
+    "stdout_equal_byte_for_byte": true,
+    "files_written": [
+     "BasinResidueShadow.log",
+     "CollatzAffine.log",
+     "InverseFibreGrowth.log",
+     "ResidueShadowCost.log",
+     "replay.json",
+     "verification.json"
+    ],
+    "files_equal_byte_for_byte": [
+     "BasinResidueShadow.log",
+     "CollatzAffine.log",
+     "InverseFibreGrowth.log",
+     "ResidueShadowCost.log",
+     "replay.json"
+    ],
+    "files_that_differ": [
+     "verification.json"
+    ],
+    "lines_excluded": {
+     "timestamp": 1,
+     "temp_path": 4,
+     "own_source": 1,
+     "imported_source": 1
+    }
+   },
+   "manifest_regenerated_by_the_rust_run": "results/residue-shadow-cost/verification.json",
+   "manifest_sha256": "1e2308146fd0502fe474699ee724848f0f261299169233dac61bdc1353c1d5a7",
+   "rust_program_run_again_after_the_documents_were_switched": false,
+   "references_switched": [
+    "APERIODIC-ATTEMPT.md"
+   ],
+   "mentions_left_as_history": [
+    "MEMORY_1.md",
+    "results/python-removal/2026-12-02-state-of-the-verifiers.json"
+   ],
+   "other_mentions": [
+    "results/basin-residue-shadow/rust-parity.json"
+   ]
+  }
+ ],
+ "excluded_from_every_comparison": "In verification.json: the value of verified_at_utc; the path of the temporary directory in the Lean commands; the entry for the program's own source under sha256 (Python file name and digest replaced by the Rust file name and digest); for residue-shadow-cost the entry for the imported script, replaced in the same position by the entry for src/basin_residue_shadow.rs. These programs write no elapsed times. Both records have the same number of lines as the Python ones.",
+ "update_same_day": {
+  "date_utc": "2026-12-02T07:21:42.891618+00:00",
+  "what": "When first switched, the record of verify-basin-residue-shadow listed the shared module as one added line. A later port showed that an added line changes counts that some verifiers print (the number of manifest entries), so the line was taken out: the binary was changed (one list entry), compared again with the Python file from the commit in a private copy, and its record was written again. Nothing depends on that record."
+ }
+}

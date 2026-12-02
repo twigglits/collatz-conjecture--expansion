@@ -3,7 +3,7 @@
   "collatz_status": "unresolved",
   "scope": "Kernel proofs of the first-passage transfer, the one-stage lemma, the chain and an explicit descent count, with exact replays of the intermediate statements on actual integers. The explicit count is vacuous at every enumerable height and is not replayed. The asymptotic corollaries are written mathematics.",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 77,
     "main_roots": [
       "class_count",
@@ -339,47 +339,59 @@
     },
     "native_evaluation": false,
     "definitions_probed": 12,
-    "elapsed_seconds": 4.735
+    "elapsed_seconds": 1.781
   },
   "classes": {
-    "max_height": 8,
-    "classes": 8913,
-    "target_horizon_pairs": 603
+    "max_height": 13,
+    "classes": 763170,
+    "target_horizon_pairs": 30058
   },
   "stages": {
-    "max_length": 8,
-    "starts": 510,
+    "max_length": 15,
+    "starts": 65534,
     "pascal_lengths": 65
   },
   "chains": {
-    "max_height": 8,
-    "chains": 2,
+    "max_height": 15,
+    "chains": 12,
     "rows": [
       {
         "zeta": "1/100",
         "stages": [
           [
-            8,
-            3
+            15,
+            7
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            10,
+            4
           ]
         ],
-        "bottom": 7,
-        "horizon": 7,
-        "survivors": 19,
-        "bound": 64
+        "bottom": 9,
+        "horizon": 47,
+        "survivors": 2110,
+        "bound": 27403340
       },
       {
         "zeta": "1/20",
         "stages": [
           [
-            8,
-            3
+            15,
+            7
           ]
         ],
-        "bottom": 7,
-        "horizon": 7,
-        "survivors": 19,
-        "bound": 64
+        "bottom": 14,
+        "horizon": 14,
+        "survivors": 1214,
+        "bound": 6476
       }
     ]
   },
@@ -410,10 +422,10 @@
   },
   "sha256": {
     "lean/FirstPassageCount.lean": "c7cdefd5f918fd12b1c63dcddec1389fc69934cdc3c0e7b7d500ee5fe3e39306",
-    "verify_first_passage_count.py": "80ae4ceda4c17926fe160f469d7b15afd769d1270e440af42d2045f67d00d5f0",
-    "docs/FIRST-PASSAGE-COUNT.md": "cbbfef987c3fcf961d4ebdc86b47c75cd8e616f09e3b8ef682cdfee5a44ea29c",
+    "src/bin/verify-first-passage-count.rs": "387e0a1104dcd648865101e8926fca0dd879612b540791e2c06f37fbc0b05bec",
+    "docs/FIRST-PASSAGE-COUNT.md": "6de795366e801b833f00e53d47bccdd6f466fcc16541ab3e7ae7efb656e936ae",
     "results/first-passage-count/axioms.txt": "78e4761ef705c401bc4a6498f13012e2e93ffb5cebed6d23ab91e76c3f801610",
     "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b"
   },
-  "verified_at_utc": "2026-11-21T06:58:42.387372+00:00"
+  "verified_at_utc": "2026-12-02T01:26:44.145901+00:00"
 }
