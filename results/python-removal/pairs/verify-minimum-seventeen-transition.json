@@ -556,7 +556,7 @@
       "date_utc": "2026-12-02T08:08:56.115167+00:00",
       "arguments": [
         "--cache",
-        "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/ports/verify-minimum-phase-cover/cache-fill"
+        "<a prepared directory outside the repository>"
       ],
       "runs": {
         "python": {
@@ -565,7 +565,7 @@
             "-B",
             "verify_minimum_seventeen_transition.py",
             "--cache",
-            "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/ports/verify-minimum-phase-cover/cache-fill"
+            "<a prepared directory outside the repository>"
           ],
           "exit_code": 0,
           "wall_seconds": 139.5,
@@ -577,7 +577,7 @@
           "command": [
             "target/release/verify-minimum-seventeen-transition",
             "--cache",
-            "/private/tmp/claude-501/-Users-jeannaude-Personal-collatz-conjecture--expansion/392af0ff-969b-42e3-a3be-d77725aa1058/scratchpad/ports/verify-minimum-phase-cover/cache-fill"
+            "<a prepared directory outside the repository>"
           ],
           "exit_code": 0,
           "wall_seconds": 36.6,
@@ -806,7 +806,9 @@
         "digest_of_a_file_that_differs_only_in_such_lines": 0,
         "imported_source": 2
       },
-      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs."
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_directories": "A directory given as an argument was a prepared scratch directory outside the repository (a cache of Lean build objects, read by both programs); its path is replaced by a description in this record.",
+      "note_on_paths": "The home directory is written as ~ in this record."
     }
   ]
 }

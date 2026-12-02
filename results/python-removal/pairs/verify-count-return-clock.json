@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:10:11.499675+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_count_return_clock.py",
+    "rust": "src/bin/verify-count-return-clock.rs",
+    "rust_binary": "verify-count-return-clock"
+  },
+  "state": "The Python file is kept and is still the program of results/count-return-clock/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_count_return_clock.py": "04ae0f5107686bc8264c2d7a556b64de6922f3361340213d7f9c516673b3b455",
+    "src/bin/verify-count-return-clock.rs": "857e8f1a95e8c4bd9f162d4016edcbe1157a1085701ccf0f1dbf43d04bbcca2b",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_count_return_clock.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.8,
+      "stdout_bytes": 324,
+      "stdout_sha256": "bf8065f09c3bfcb1f4a7988bc8864922538392b4d342eded2f89aa335bb0d532",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-count-return-clock"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.6,
+      "stdout_bytes": 324,
+      "stdout_sha256": "bf8065f09c3bfcb1f4a7988bc8864922538392b4d342eded2f89aa335bb0d532",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "840f12bbfd4e405d6478177fda585ff0bfa3f69ce92c4b77ed999486395cbe54",
+      "rust_sha256": "840f12bbfd4e405d6478177fda585ff0bfa3f69ce92c4b77ed999486395cbe54",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "0df65634ad5a63c2ac7297438a19b6cccd3d30d189c5bbb91c5d0a0e4184baa2",
+      "rust_sha256": "55a3c4306915b76dd9b566d888baa5c2f40a09337ea9c901518940af4cb1a31b",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 1,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-count-return-clock-)",
+    "the entry for the program's own source under sha256: verify_count_return_clock.py in the Python run, src/bin/verify-count-return-clock.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

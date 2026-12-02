@@ -1,0 +1,327 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:48:35.671203+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_censored_progression_transport.py",
+    "rust": "src/bin/verify-censored-progression-transport.rs",
+    "rust_binary": "verify-censored-progression-transport"
+  },
+  "state": "The Python file is kept and is still the program of results/censored-progression-transport/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_censored_progression_transport.py": "7e31871f205eb497a3970274c66de3633ee1e74ecdf8a7453996af361ad3f988",
+    "src/bin/verify-censored-progression-transport.rs": "a25239e5ac3e01075211604d5fb77c4314d6767cfcef900dea01c61136efcbc8",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy in which every record had been written again in dependency order (reverify-records, mode order-repin), because with the repository's records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_censored_progression_transport.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 27.0,
+      "stdout_bytes": 881,
+      "stdout_sha256": "48f4d046421ce9cbf1debd89d63641c43ac38c86f4ebe650559add7e890c3b97",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-censored-progression-transport"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 15.2,
+      "stdout_bytes": 881,
+      "stdout_sha256": "48f4d046421ce9cbf1debd89d63641c43ac38c86f4ebe650559add7e890c3b97",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CensoredProgressionCertificates.log": {
+      "python_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
+      "rust_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
+      "equal_byte_for_byte": true
+    },
+    "CensoredProgressionTransport.log": {
+      "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "equal_byte_for_byte": true
+    },
+    "census.json": {
+      "python_sha256": "240ad7b8f11d07da195cadbbcf2572c53478762037692eaa63064751d2217b42",
+      "rust_sha256": "c5cdcf2f640524edc65d871980aa847970f3a8bb5756ec09d77d53d62b706d1a",
+      "equal_byte_for_byte": false
+    },
+    "independent-k17.json": {
+      "python_sha256": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
+      "rust_sha256": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
+      "equal_byte_for_byte": true
+    },
+    "native-k17-provenance.json": {
+      "python_sha256": "162bcc6f25d0e766d5e957545c085550ddf79dbe4b255f49bb9cd24ad18fbb60",
+      "rust_sha256": "856d357a5dda6049c88d19c699c30a0d2f3ef101c96f2d6490fd2ac9411f2c57",
+      "equal_byte_for_byte": false
+    },
+    "native-k17.json": {
+      "python_sha256": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
+      "rust_sha256": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
+      "equal_byte_for_byte": true
+    },
+    "native-k20-provenance.json": {
+      "python_sha256": "b3c1588be4186f867710f6aa345266c7624b27d917ee4f2cd2e8a352a7cc5604",
+      "rust_sha256": "b88fc3b49089126bc89ffa89ba8467688df50dd53c0e7d5fa12e572dc109bf35",
+      "equal_byte_for_byte": false
+    },
+    "native-k20.json": {
+      "python_sha256": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
+      "rust_sha256": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+      "rust_sha256": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "9a91fdf66c2b661089118c883381cde98a086c650b69d51e00581099b5e3a43d",
+      "rust_sha256": "0174ebdcc2e2a7e7d7646f7b8bc5d3ee41bf1608d3ba3f70efaa31c3db4d6e3b",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "census.json",
+    "native-k17-provenance.json",
+    "native-k20-provenance.json",
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 5,
+    "temp_path": 6,
+    "own_source": 2,
+    "elapsed_seconds": 5,
+    "digest_of_a_file_that_differs_only_in_such_lines": 5,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-censored-progression-)",
+    "the entry for the program's own source under sha256: verify_censored_progression_transport.py in the Python run, src/bin/verify-censored-progression-transport.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T12:56:06.528156+00:00",
+      "arguments": [
+        "--census-only"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_censored_progression_transport.py",
+            "--census-only"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 24.0,
+          "stdout_bytes": 447,
+          "stdout_sha256": "93cf21cd487cd6b6dba58e30165bb977ebc7554557e23f676fc6a60da9b9e966",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-censored-progression-transport",
+            "--census-only"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 9.3,
+          "stdout_bytes": 447,
+          "stdout_sha256": "93cf21cd487cd6b6dba58e30165bb977ebc7554557e23f676fc6a60da9b9e966",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "CensoredProgressionCertificates.log": {
+          "python_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
+          "rust_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
+          "equal_byte_for_byte": true
+        },
+        "CensoredProgressionTransport.log": {
+          "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+          "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+          "equal_byte_for_byte": true
+        },
+        "census.json": {
+          "python_sha256": "1edd500ece8c8a1b69b2926b2f9123ebf6b087b8713478249b088c61186a855b",
+          "rust_sha256": "e9440e0b43e8a5ea9c4713a2b7670b56c4c01340c452ed8fcb35b5be93620637",
+          "equal_byte_for_byte": false
+        },
+        "independent-k17.json": {
+          "python_sha256": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
+          "rust_sha256": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
+          "equal_byte_for_byte": true
+        },
+        "native-k17-provenance.json": {
+          "python_sha256": "9398b9d3de45c01d65766280d776e01c88b635ff701fe65cb7e831efa55c7a38",
+          "rust_sha256": "aa5336e50167b7e3f378dffeda64e2c4eec7b29dd8d903d9d71a3ffee25e408e",
+          "equal_byte_for_byte": false
+        },
+        "native-k17.json": {
+          "python_sha256": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
+          "rust_sha256": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
+          "equal_byte_for_byte": true
+        },
+        "native-k20-provenance.json": {
+          "python_sha256": "2ca73a84ae4bd0f0bf3aa0da1ed4200bde0affbfa0e51c8189c4cba1c65ef564",
+          "rust_sha256": "8ee0fd958f8cc5aaf972dcb984febd5c903a8b588e60b4d84f25efdc582d0c1d",
+          "equal_byte_for_byte": false
+        },
+        "native-k20.json": {
+          "python_sha256": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
+          "rust_sha256": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
+          "equal_byte_for_byte": true
+        },
+        "replay.json": {
+          "python_sha256": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+          "rust_sha256": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "8ebd30de0218c3e20a2bc240c88dea509fe63e284e8cc27d943c11b5f2f959ff",
+          "rust_sha256": "8ebd30de0218c3e20a2bc240c88dea509fe63e284e8cc27d943c11b5f2f959ff",
+          "equal_byte_for_byte": true
+        }
+      },
+      "files_that_differ": [
+        "census.json",
+        "native-k17-provenance.json",
+        "native-k20-provenance.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 3,
+        "temp_path": 4,
+        "own_source": 1,
+        "elapsed_seconds": 3,
+        "digest_of_a_file_that_differs_only_in_such_lines": 2,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs."
+    },
+    {
+      "date_utc": "2026-12-02T12:56:21.616920+00:00",
+      "arguments": [
+        "--reuse-census"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_censored_progression_transport.py",
+            "--reuse-census"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.8,
+          "stdout_bytes": 499,
+          "stdout_sha256": "02d9e65357ca1018280ba941b18b156f12226be6887ce1bf079bdd4524340307",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-censored-progression-transport",
+            "--reuse-census"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 6.9,
+          "stdout_bytes": 499,
+          "stdout_sha256": "02d9e65357ca1018280ba941b18b156f12226be6887ce1bf079bdd4524340307",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "CensoredProgressionCertificates.log": {
+          "python_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
+          "rust_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
+          "equal_byte_for_byte": true
+        },
+        "CensoredProgressionTransport.log": {
+          "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+          "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+          "equal_byte_for_byte": true
+        },
+        "census.json": {
+          "python_sha256": "8c0a3f4a8aaa3119e42a96844fbc89600eee3ba81a3324bba3d8b7d92c88a5b0",
+          "rust_sha256": "8c0a3f4a8aaa3119e42a96844fbc89600eee3ba81a3324bba3d8b7d92c88a5b0",
+          "equal_byte_for_byte": true
+        },
+        "independent-k17.json": {
+          "python_sha256": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
+          "rust_sha256": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
+          "equal_byte_for_byte": true
+        },
+        "native-k17-provenance.json": {
+          "python_sha256": "61df0351f2e7ea9ac119d4443ef87375f5cb4c308f20573dc93e38e7a2a5231d",
+          "rust_sha256": "61df0351f2e7ea9ac119d4443ef87375f5cb4c308f20573dc93e38e7a2a5231d",
+          "equal_byte_for_byte": true
+        },
+        "native-k17.json": {
+          "python_sha256": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
+          "rust_sha256": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
+          "equal_byte_for_byte": true
+        },
+        "native-k20-provenance.json": {
+          "python_sha256": "96eaf6250af0f412da83616fbc0c56bb0ba05a08fdcb430d1e5a07360643f175",
+          "rust_sha256": "96eaf6250af0f412da83616fbc0c56bb0ba05a08fdcb430d1e5a07360643f175",
+          "equal_byte_for_byte": true
+        },
+        "native-k20.json": {
+          "python_sha256": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
+          "rust_sha256": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
+          "equal_byte_for_byte": true
+        },
+        "replay.json": {
+          "python_sha256": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+          "rust_sha256": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "800b1206ffded770cbb8c134937f490c1969483af01f62f368dd23b6a9f573b7",
+          "rust_sha256": "2274adab6bb5b7d711d133ec7775bf9490ab0f58e63089f491380c53767371a8",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs."
+    }
+  ]
+}

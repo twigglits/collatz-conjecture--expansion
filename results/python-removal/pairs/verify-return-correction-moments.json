@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:21:52.191920+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_return_correction_moments.py",
+    "rust": "src/bin/verify-return-correction-moments.rs",
+    "rust_binary": "verify-return-correction-moments"
+  },
+  "state": "The Python file is kept and is still the program of results/return-correction-moments/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_return_correction_moments.py": "4d0210e52bdf7c488751cbc03256cdc8cf3c389d4381b33a4b2f7f1c7e5f4002",
+    "src/bin/verify-return-correction-moments.rs": "06540645d639324c34af1fd41b45777bfc15cb26597df0de362560cb1c9dacb3",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_return_correction_moments.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 33.3,
+      "stdout_bytes": 535,
+      "stdout_sha256": "64106dd3d425f0b657d103e31f0749030abd8400174074ddebb18194ebc60d99",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-return-correction-moments"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 21.6,
+      "stdout_bytes": 535,
+      "stdout_sha256": "64106dd3d425f0b657d103e31f0749030abd8400174074ddebb18194ebc60d99",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "ReturnCorrectionMoments.log": {
+      "python_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "rust_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "09c464501c51eebd83a75fdd82677de9bc9f7c9385565191017fe109fcd0792e",
+      "rust_sha256": "09c464501c51eebd83a75fdd82677de9bc9f7c9385565191017fe109fcd0792e",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "374bb17d39b9fce4764edd9d5cad061ebbe80f7550a4645db829592994529166",
+      "rust_sha256": "0216216e5bb0e30126d6225b4cddf87e54951c3d7a22090b8ae81627a6cca611",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 6,
+    "own_source": 1,
+    "elapsed_seconds": 6,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-return-correction-)",
+    "the entry for the program's own source under sha256: verify_return_correction_moments.py in the Python run, src/bin/verify-return-correction-moments.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:18:49.024909+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_annulus_time_budgets.py",
+    "rust": "src/bin/verify-annulus-time-budgets.rs",
+    "rust_binary": "verify-annulus-time-budgets",
+    "shared_rust_module": "src/annulus_time_budgets.rs",
+    "shared_rust_module_note": "It holds the names that other Python verifiers imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list this module, so the two records correspond line for line; the records of the verifiers that imported from the script list the module in the place of the script."
+  },
+  "state": "The Python file is kept and is still the program of results/annulus-time-budgets/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_annulus_time_budgets.py": "791ef6cc9a308d391c02ac01cadf79a2c8f174f80cce3a37729aa5cae378aca7",
+    "src/bin/verify-annulus-time-budgets.rs": "a6de911ee53852be786c72066d869c9a053f5582a7b6dc898ebcb1711f529902",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/annulus_time_budgets.rs": "4bd80860a26cb429017b89e1a49453b397343da39954305f6cb44d255c021fa8"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_annulus_time_budgets.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 50.8,
+      "stdout_bytes": 2273,
+      "stdout_sha256": "ce5ec853c2b9a8325f07114abdf3f10fcbaa9968a090bcfeb4260b550f63525a",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-annulus-time-budgets"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 41.5,
+      "stdout_bytes": 2273,
+      "stdout_sha256": "ce5ec853c2b9a8325f07114abdf3f10fcbaa9968a090bcfeb4260b550f63525a",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "AnnulusTimeBudgets.log": {
+      "python_sha256": "efeee072be7b563fdb30eca89e9b9df5fc8556b0f3be157499810b912bbfd76a",
+      "rust_sha256": "efeee072be7b563fdb30eca89e9b9df5fc8556b0f3be157499810b912bbfd76a",
+      "equal_byte_for_byte": true
+    },
+    "BinaryConePredecessors.log": {
+      "python_sha256": "56fe8b0bd87b5919848533fadffbb033a9d35fcb36ec0febaa04bf661470525a",
+      "rust_sha256": "56fe8b0bd87b5919848533fadffbb033a9d35fcb36ec0febaa04bf661470525a",
+      "equal_byte_for_byte": true
+    },
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "InverseFibreGrowth.log": {
+      "python_sha256": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",
+      "rust_sha256": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",
+      "equal_byte_for_byte": true
+    },
+    "UniformInverseBranching.log": {
+      "python_sha256": "39f2f31f1c8be1a4f3e1e43db50cdd804e4150031ca2350a752891bb4a2c1663",
+      "rust_sha256": "39f2f31f1c8be1a4f3e1e43db50cdd804e4150031ca2350a752891bb4a2c1663",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "56ebf1514155ef13f27a7777fc0d2af4214e566673943be035c46fe9b5043c8f",
+      "rust_sha256": "56ebf1514155ef13f27a7777fc0d2af4214e566673943be035c46fe9b5043c8f",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "b6e224e546a756c0c364318f9c31b96aa470cddd2a697a5ae1cfe7b4882670c2",
+      "rust_sha256": "95e77460c8bba34930b64a485c964f48d3a19c312a36e9e3cd3d3c1c680c7537",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 7,
+    "own_source": 1,
+    "elapsed_seconds": 7,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-annulus-time-)",
+    "the entry for the program's own source under sha256: verify_annulus_time_budgets.py in the Python run, src/bin/verify-annulus-time-budgets.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:28:37.918207+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_harmonic_return_trace.py",
+    "rust": "src/bin/verify-harmonic-return-trace.rs",
+    "rust_binary": "verify-harmonic-return-trace"
+  },
+  "state": "The Python file is kept and is still the program of results/harmonic-return-trace/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_harmonic_return_trace.py": "2845b88293026ce6dcb9823547ba770764f59dc5eaeb22a15cd878e48092e31e",
+    "src/bin/verify-harmonic-return-trace.rs": "a3c0cc4465d608e57e6fd7a94053fdcd164a89195ebefca7041eef9d2e1006f4",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_harmonic_return_trace.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.7,
+      "stdout_bytes": 868,
+      "stdout_sha256": "0fcae96896b6992d4023ec1c21ad00e8ec655322e21c26f2fae1311277655e43",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-harmonic-return-trace"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 15.8,
+      "stdout_bytes": 868,
+      "stdout_sha256": "0fcae96896b6992d4023ec1c21ad00e8ec655322e21c26f2fae1311277655e43",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "HarmonicReturnTrace.log": {
+      "python_sha256": "82cc808a04187a248a6816ce22dc1ecc2e012a8416d83d84144ed756b5d9eb03",
+      "rust_sha256": "82cc808a04187a248a6816ce22dc1ecc2e012a8416d83d84144ed756b5d9eb03",
+      "equal_byte_for_byte": true
+    },
+    "IntegerReturnCesaro.log": {
+      "python_sha256": "f275e98c070c3120938234bd9c89a609f8396d6a3687f4df5846c150f6f085cb",
+      "rust_sha256": "f275e98c070c3120938234bd9c89a609f8396d6a3687f4df5846c150f6f085cb",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "37c378e1730bc98dbe0fd520efd313fd0148e0dd6e14faa96b5832e90f04e87d",
+      "rust_sha256": "37c378e1730bc98dbe0fd520efd313fd0148e0dd6e14faa96b5832e90f04e87d",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "e184c434781f582e7027df87fa07153e21257c003c7a227ca48f36456c8c27a7",
+      "rust_sha256": "15b2fea3a3481056a8c5d5c7b33793c2709bf7d2ec1a9f480af85caf597a1af6",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 5,
+    "own_source": 1,
+    "elapsed_seconds": 5,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-harmonic-trace-)",
+    "the entry for the program's own source under sha256: verify_harmonic_return_trace.py in the Python run, src/bin/verify-harmonic-return-trace.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

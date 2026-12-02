@@ -31,7 +31,7 @@
   ],
   "decision_needed_for_the_four_original_ports": "RESOLVED on 2026-12-01: the owner said \"same values is enough\". The four programs and bench/compare.py were removed; see 2026-12-01-batch-5.json and results/rust-port-validation/value-parity-2026-12-01.json.",
   "python_files_without_a_rust_pair": {
-    "count": 51,
+    "count": 10,
     "list_with": "tools/python-rust-inventory.sh"
   },
   "how_this_was_established": "The comparisons of these six pairs were run on 2026-12-01 in a private copy of the repository; the captured outputs are not kept in the repository. The reasons that name imports and tests were read from the sources.",
@@ -61,8 +61,8 @@
     "what": "verify_first_passage_count.py, verify_gradient_orlicz_obstruction.py and verify_killed_operator_bounds.py were removed (2026-12-02-batch-7.json). The count of Python files without a Rust pair went from 118 to 115. What blocks the rest is described in 2026-12-02-state-of-the-verifiers.json."
   },
   "update_pairs_waiting": {
-    "date_utc": "2026-12-02T07:40:42.270230+00:00",
-    "what": "64 Python verifiers have a Rust pair with a recorded comparison but are not replaced yet (the first of them is verify_uniform_inverse_branching.py); they are listed in rust-pairs-waiting.json. 115 Python files remain; 51 of them have no Rust pair. Of those 51, 1 pass today as they stand and can be compared with a Rust pair now; the others stop today (stale pins of other records, files of the old machine, numpy) or have no record."
+    "date_utc": "2026-12-02T14:08:23.397465+00:00",
+    "what": "105 Python verifiers have a Rust pair with a recorded comparison but are not replaced yet (the first of them is verify_uniform_inverse_branching.py); they are listed in rust-pairs-waiting.json. 115 Python files remain; 10 of them have no Rust pair. Of those 10, 0 pass today as they stand and can be compared with a Rust pair now; the others stop today (stale pins of other records, files of the old machine, numpy) or have no record."
   },
   "update_batch_8": {
     "date_utc": "2026-12-02T04:06:09.050921+00:00",

@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:42:18.613409+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_critical_clock_window.py",
+    "rust": "src/bin/verify-critical-clock-window.rs",
+    "rust_binary": "verify-critical-clock-window"
+  },
+  "state": "The Python file is kept and is still the program of results/critical-clock-window/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_critical_clock_window.py": "c69883d4e41ada0f94b9d20acf029e049e5f8af8c629acb67d238de06264937f",
+    "src/bin/verify-critical-clock-window.rs": "6da927809bc26f6d0efc748cd952846d7fb308f6966cd10d02b008322067f2c3",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_critical_clock_window.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.2,
+      "stdout_bytes": 1349,
+      "stdout_sha256": "eeb32e7ec9e1015d821d5b666c6fbddae3a494066b4de9e5d8edd8179c6ae0ac",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-critical-clock-window"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.0,
+      "stdout_bytes": 1349,
+      "stdout_sha256": "eeb32e7ec9e1015d821d5b666c6fbddae3a494066b4de9e5d8edd8179c6ae0ac",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CensoredProgressionTransport.log": {
+      "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "equal_byte_for_byte": true
+    },
+    "CriticalClockWindow.log": {
+      "python_sha256": "477d68536a17fc3bf28473328c73274a9eb64b356f5e9bc9b79627c953fef4f4",
+      "rust_sha256": "477d68536a17fc3bf28473328c73274a9eb64b356f5e9bc9b79627c953fef4f4",
+      "equal_byte_for_byte": true
+    },
+    "CutoffDescent.log": {
+      "python_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "rust_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "6d0066bfeff76ef05b2a4d264a6e4627fea03c4dd1adb258a736dcfff7a1e9e8",
+      "rust_sha256": "6d0066bfeff76ef05b2a4d264a6e4627fea03c4dd1adb258a736dcfff7a1e9e8",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "ed08fccc113d1139aec31762397f4ed940a40cf6a7a96ae555f2ddc716469d2b",
+      "rust_sha256": "200d0b7d7a366e4a018c993536ae02208c4a0dfebf34e597f88273a5dfd40625",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1,
+    "elapsed_seconds": 3,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-critical-clock-)",
+    "the entry for the program's own source under sha256: verify_critical_clock_window.py in the Python run, src/bin/verify-critical-clock-window.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

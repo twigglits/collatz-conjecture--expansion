@@ -1,0 +1,176 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T08:01:35.711445+00:00",
+  "repository_commit": "8b12ed059d0ed7daad5d62475630c703fefe0fc4",
+  "pair": {
+    "python": "verify_record_height_transport.py",
+    "rust": "src/bin/verify-record-height-transport.rs",
+    "rust_binary": "verify-record-height-transport",
+    "shared_rust_module": "src/record_height_transport.rs",
+    "shared_rust_module_note": "It holds the names that other Python verifiers imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list this module, so the two records correspond line for line; the records of the verifiers that imported from the script list the module in the place of the script.",
+    "python_imports": {
+      "verify_record_waiting_law.py": "src/record_waiting_law.rs",
+      "verify_record_stationarity.py": "src/record_stationarity.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "state": "The Python file is kept and is still the program of results/record-height-transport/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_record_height_transport.py": "f940b0d58a96ad53d338efdc9b871e9bc05d6c83157ac42bbbc228ae0d0eec76",
+    "src/bin/verify-record-height-transport.rs": "c26164a34963a9d5b191b96f44c25668785fa37adc63eb877f40724b1539e7d6",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/record_height_transport.rs": "74a33d62b2c365eaa81a5d024d7f6b1d24508904e9c0afcc27d852b10945ec57",
+    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "src/record_waiting_law.rs": "7d22fe7083f3b9b43b453a99f2b1b776d94773284b7f7fced14667af124340b6",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "src/record_stationarity.rs": "c873fe02800bfb6c59ab41db3f7cb4984a216386262b4e99af06c804c7b15694"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy in which every record had been written again in dependency order (reverify-records, mode order-repin), because with the repository's records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_record_height_transport.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.4,
+      "stdout_bytes": 641,
+      "stdout_sha256": "b97f66f4d8c364770a4c4305df5eb5b201d3385fae7ca1192290660416677c41",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-record-height-transport"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.5,
+      "stdout_bytes": 641,
+      "stdout_sha256": "b97f66f4d8c364770a4c4305df5eb5b201d3385fae7ca1192290660416677c41",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "d7de78229faeb97055b94764e417cd24a81ad192cec8a05d9248dc4d8bc4b26d",
+      "rust_sha256": "d7de78229faeb97055b94764e417cd24a81ad192cec8a05d9248dc4d8bc4b26d",
+      "equal_byte_for_byte": true
+    },
+    "finite-checks.json": {
+      "python_sha256": "68dc5518258399a5805b0fbf7d160dd95566019115d7a8642e40b18134c34499",
+      "rust_sha256": "68dc5518258399a5805b0fbf7d160dd95566019115d7a8642e40b18134c34499",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "2ecf047bb07ee20f34680e2dc8d8c3e73fa253dd9a78b0701ed878ef09aa2229",
+      "rust_sha256": "4bf3c0d0358c84f67fc862421b07f3deb2f171aaf31922a95ba4ec82ee0b38aa",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 2,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix record-height-transport-)",
+    "the entry for the program's own source under sha256: verify_record_height_transport.py in the Python run, src/bin/verify-record-height-transport.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T08:02:11.688160+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_record_height_transport.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 4.5,
+          "stdout_bytes": 641,
+          "stdout_sha256": "b97f66f4d8c364770a4c4305df5eb5b201d3385fae7ca1192290660416677c41",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-record-height-transport",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 3.4,
+          "stdout_bytes": 641,
+          "stdout_sha256": "b97f66f4d8c364770a4c4305df5eb5b201d3385fae7ca1192290660416677c41",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "d7de78229faeb97055b94764e417cd24a81ad192cec8a05d9248dc4d8bc4b26d",
+          "rust_sha256": "d7de78229faeb97055b94764e417cd24a81ad192cec8a05d9248dc4d8bc4b26d",
+          "equal_byte_for_byte": true
+        },
+        "finite-checks.json": {
+          "python_sha256": "68dc5518258399a5805b0fbf7d160dd95566019115d7a8642e40b18134c34499",
+          "rust_sha256": "68dc5518258399a5805b0fbf7d160dd95566019115d7a8642e40b18134c34499",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "ff145b1f53b750d98582120cb38503936fbfa766dc38416d315e0e626be0a093",
+          "rust_sha256": "568bfbf241810d44442813ef57ae24e68d044d476bcc47a6fffefb8513466e6e",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

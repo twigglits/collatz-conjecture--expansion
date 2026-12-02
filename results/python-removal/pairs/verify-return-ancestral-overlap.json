@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:35:36.440916+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_return_ancestral_overlap.py",
+    "rust": "src/bin/verify-return-ancestral-overlap.rs",
+    "rust_binary": "verify-return-ancestral-overlap",
+    "python_imports": {
+      "verify_return_affine_budget.py": "src/return_affine_budget.rs",
+      "verify_return_slope_occupation.py": "src/return_slope_occupation.rs",
+      "verify_return_slope_tilt.py": "src/return_slope_tilt.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "state": "The Python file is kept and is still the program of results/return-ancestral-overlap/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_return_ancestral_overlap.py": "b2e1a04ae3cb16e3cef5e790f1baeed10e56d45feba1e55d55fdf6702b4aff0e",
+    "src/bin/verify-return-ancestral-overlap.rs": "be78c3b82fe47a1af9a1a01902a576a0f3ba19a897648f01790c6b0395014775",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "verify_return_affine_budget.py": "af437c04aa6d7369670418fa5979888cdec70299bbab50ac336f8311cbf1e2e5",
+    "src/return_affine_budget.rs": "39aec3914379eb13f1f2571b11b918768abde73c58b1f59b0265b2c01723a08a",
+    "verify_return_slope_occupation.py": "7055feb3edfaac253157ae74bb23bc594458b0381e96af2d607cba69b474a524",
+    "src/return_slope_occupation.rs": "bf4cfa92b59659dc2467512b0b662a4dbdb0aa77c9edf32afb7ebf5edeb43735",
+    "verify_return_slope_tilt.py": "e71d8cd3a198f9443d0b002103deb41d96ad6c981438e80e744dcda1eb0643f5",
+    "src/return_slope_tilt.rs": "eea844c79dbb497b694473a77e53e0f1f12dff11719d006a03da5c61cd86d0df"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_return_ancestral_overlap.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 14.4,
+      "stdout_bytes": 1681,
+      "stdout_sha256": "9388d579d49f7f11b21c1fe396149b5556ac1ad98cdedd6aa2035a78fa702e02",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-return-ancestral-overlap"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 14.1,
+      "stdout_bytes": 1681,
+      "stdout_sha256": "9388d579d49f7f11b21c1fe396149b5556ac1ad98cdedd6aa2035a78fa702e02",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "ReturnAncestralOverlap.log": {
+      "python_sha256": "2f8f310b4e733dad1b35128e9b3ff04452e6ae1e7ec8262010ebab65f17fcc15",
+      "rust_sha256": "2f8f310b4e733dad1b35128e9b3ff04452e6ae1e7ec8262010ebab65f17fcc15",
+      "equal_byte_for_byte": true
+    },
+    "ReturnCorrectionMoments.log": {
+      "python_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "rust_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "equal_byte_for_byte": true
+    },
+    "ReturnSlopeOccupation.log": {
+      "python_sha256": "bdeb2dbdd8315967b07d921e357f5116b2445513f93ecc3a037f3869d87e86e3",
+      "rust_sha256": "bdeb2dbdd8315967b07d921e357f5116b2445513f93ecc3a037f3869d87e86e3",
+      "equal_byte_for_byte": true
+    },
+    "ReturnSlopeTilt.log": {
+      "python_sha256": "4e1534e01b2b5d8df8a718ae7a890f4ead22ec7271df2ffb8b1f7d9d712c3571",
+      "rust_sha256": "4e1534e01b2b5d8df8a718ae7a890f4ead22ec7271df2ffb8b1f7d9d712c3571",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "acb83670244a3e7977ac8f85e8b7ce0871a208c0d81265b8261e78e1d3532f0e",
+      "rust_sha256": "acb83670244a3e7977ac8f85e8b7ce0871a208c0d81265b8261e78e1d3532f0e",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "66a6add9cf3dd25e20ea2676ae944d963278c7264d2e41d4fa2e724addbabd1a",
+      "rust_sha256": "2590a847a07e98432b6ea9071068571dee20ddfef7e132fb028ccdc6d8b26437",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 9,
+    "own_source": 1,
+    "elapsed_seconds": 9,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 3,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-ancestral-overlap-)",
+    "the entry for the program's own source under sha256: verify_return_ancestral_overlap.py in the Python run, src/bin/verify-return-ancestral-overlap.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

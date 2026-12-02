@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T11:45:56.702605+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_natural_density.py",
+    "rust": "src/bin/verify-natural-density.rs",
+    "rust_binary": "verify-natural-density"
+  },
+  "state": "The Python file is kept and is still the program of results/natural-density/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_natural_density.py": "47ac0676d79d28e11fc4abcfcb6ea2ad662a3b282dc3347e8d1d47a0936b0594",
+    "src/bin/verify-natural-density.rs": "391bfaed3c1a24b2b315c0fabd66c445418167df588b5e473c2e8f1404cf9b6d",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_natural_density.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 239.6,
+      "stdout_bytes": 2881,
+      "stdout_sha256": "a4ad296b472cf87b1632ccea599451e01765a00d586419ff34e266f10df28e66",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-natural-density"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.6,
+      "stdout_bytes": 2881,
+      "stdout_sha256": "a4ad296b472cf87b1632ccea599451e01765a00d586419ff34e266f10df28e66",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "verification.json": {
+      "python_sha256": "53bdae7dad7364e7e13ebe78719c6ea0d166ec748fdf9508c6545f50130a6d25",
+      "rust_sha256": "97650877a0d76f38b0434e006199e8fe938f10d82327c844f2957b72aad81d98",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory",
+    "the entry for the program's own source under sha256: verify_natural_density.py in the Python run, src/bin/verify-natural-density.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

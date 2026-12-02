@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T12:45:12.506547+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_minimum_cap_transport.py",
+    "rust": "src/bin/verify-minimum-cap-transport.rs",
+    "rust_binary": "verify-minimum-cap-transport"
+  },
+  "state": "The Python file is kept and is still the program of results/minimum-cap-transport/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_minimum_cap_transport.py": "d4acdd55d70c2e70832328f79e10875f0e7796fa5590ef08d91dc6c0100a2d0e",
+    "src/bin/verify-minimum-cap-transport.rs": "945b62fad5651ad34a8317b492bae0dee039dc1fcf01c813bbdba3d39c56eecd",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy made consistent only for this comparison: every record that its program can write on this machine was written again in dependency order, and in the records of the six programs that cannot run here (they need files of the earlier machine, a neighbouring repository or numpy) the stale digests were brought up to date by hand. Those hand-updated records are an input for comparing two programs on equal records, not verification results. With the repository's own records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_minimum_cap_transport.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 18.3,
+      "stdout_bytes": 3037,
+      "stdout_sha256": "935c26dae9e06ff735c1f6885d58531709d9264bcc460aecb3ace03ad7712000",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-minimum-cap-transport"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.2,
+      "stdout_bytes": 3037,
+      "stdout_sha256": "935c26dae9e06ff735c1f6885d58531709d9264bcc460aecb3ace03ad7712000",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "ClockedMinimum.log": {
+      "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "DensityCountermodel.log": {
+      "python_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
+      "rust_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
+      "equal_byte_for_byte": true
+    },
+    "MinimumCapTransport.log": {
+      "python_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
+      "rust_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
+      "equal_byte_for_byte": true
+    },
+    "MinimumTailRigidity.log": {
+      "python_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
+      "rust_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "e666c56dad10bc6a308cd2405e511c3572fb43f401c9eb6ffd7bba829cdd2333",
+      "rust_sha256": "e666c56dad10bc6a308cd2405e511c3572fb43f401c9eb6ffd7bba829cdd2333",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "b6d8c6206518892c4c73f7dc69c9df48cf2b093ecef1b86b1354ab17100c138d",
+      "rust_sha256": "9cf24617ea722f377737d74e105642396e19d4dac3ff69f92df5e51881651bc8",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 5,
+    "own_source": 1,
+    "elapsed_seconds": 5,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-minimum-cap-)",
+    "the entry for the program's own source under sha256: verify_minimum_cap_transport.py in the Python run, src/bin/verify-minimum-cap-transport.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

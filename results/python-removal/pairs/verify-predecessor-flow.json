@@ -1,0 +1,189 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T11:11:04.991070+00:00",
+  "repository_commit": "a3d7620b25ad6751d6f4884eb9b0ab707c7ee4d6",
+  "pair": {
+    "python": "verify_predecessor_flow.py",
+    "rust": "src/bin/verify-predecessor-flow.rs",
+    "rust_binary": "verify-predecessor-flow"
+  },
+  "state": "The Python file is kept and is still the program of results/predecessor-density-flow/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_predecessor_flow.py": "a3e178d1177261b104cf55402b5eed45e8ab45eda4b0531261e607f186ffa572",
+    "src/bin/verify-predecessor-flow.rs": "ff382928f16980b0b93f79243d91b6f1e0b679eca4e016e9c8560e442b55f813",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_predecessor_flow.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.0,
+      "stdout_bytes": 638,
+      "stdout_sha256": "5bda61168b9e3b23b17afea873e4461aeef8df687317d5d234cdba2de556ae65",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-predecessor-flow"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.5,
+      "stdout_bytes": 638,
+      "stdout_sha256": "5bda61168b9e3b23b17afea873e4461aeef8df687317d5d234cdba2de556ae65",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "BoundedHitFibres.log": {
+      "python_sha256": "a21a7b1c826e8a054c4e6c23006df2b23f5462ec596fb8cdd3aaba08099a6b94",
+      "rust_sha256": "a21a7b1c826e8a054c4e6c23006df2b23f5462ec596fb8cdd3aaba08099a6b94",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "WeightedSurvivors.log": {
+      "python_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "rust_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "d0c49198c4e82b7ac81f18623d666b72a11249c960d103f1de2154c85d93cf4f",
+      "rust_sha256": "d0c49198c4e82b7ac81f18623d666b72a11249c960d103f1de2154c85d93cf4f",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "27a538fd8b20ba61f5f8daee5f4cbad6d6cb6dbdbf31e6ccab1bd1c9316d9051",
+      "rust_sha256": "93935144159807061f20b05f0dd3488757a56e1c75933e80a5eda93bb2ba173a",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 4,
+    "own_source": 1,
+    "elapsed_seconds": 4,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-predecessor-flow-)",
+    "the entry for the program's own source under sha256: verify_predecessor_flow.py in the Python run, src/bin/verify-predecessor-flow.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T11:12:23.095994+00:00",
+      "arguments": [
+        "--reuse-build-dir",
+        "<a prepared directory outside the repository>"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_predecessor_flow.py",
+            "--reuse-build-dir",
+            "<a prepared directory outside the repository>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 7.4,
+          "stdout_bytes": 728,
+          "stdout_sha256": "087f82985414e5c048377807d36c752826888b4bef98413ea39dc3f8cbd42727",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-predecessor-flow",
+            "--reuse-build-dir",
+            "<a prepared directory outside the repository>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.4,
+          "stdout_bytes": 728,
+          "stdout_sha256": "087f82985414e5c048377807d36c752826888b4bef98413ea39dc3f8cbd42727",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "BoundedHitFibres.log": {
+          "python_sha256": "a21a7b1c826e8a054c4e6c23006df2b23f5462ec596fb8cdd3aaba08099a6b94",
+          "rust_sha256": "a21a7b1c826e8a054c4e6c23006df2b23f5462ec596fb8cdd3aaba08099a6b94",
+          "equal_byte_for_byte": true
+        },
+        "CollatzContradiction.log": {
+          "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "equal_byte_for_byte": true
+        },
+        "CollatzPacking.log": {
+          "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+          "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+          "equal_byte_for_byte": true
+        },
+        "WeightedSurvivors.log": {
+          "python_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+          "rust_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+          "equal_byte_for_byte": true
+        },
+        "replay.json": {
+          "python_sha256": "d0c49198c4e82b7ac81f18623d666b72a11249c960d103f1de2154c85d93cf4f",
+          "rust_sha256": "d0c49198c4e82b7ac81f18623d666b72a11249c960d103f1de2154c85d93cf4f",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "fd2903c5cc9b6d933cf5a04501b71a33336ad9f08d9f237710e79e998b32058b",
+          "rust_sha256": "709b804f1ece610bf927b3f7969e92a896268917538591f5f33f6382e8a77365",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 1,
+        "own_source": 1,
+        "elapsed_seconds": 4,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_directories": "A directory given as an argument was a prepared scratch directory outside the repository (a cache of Lean build objects, read by both programs); its path is replaced by a description in this record.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}
