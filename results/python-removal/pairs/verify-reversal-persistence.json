@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T03:57:42.133478+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_reversal_persistence.py",
+    "rust": "src/bin/verify-reversal-persistence.rs",
+    "rust_binary": "verify-reversal-persistence"
+  },
+  "state": "The Python file is kept and is still the program of results/reversal-persistence/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_reversal_persistence.py": "3431df02f0f3de6d99bbbe3edaf16aec7dc281c2e39a4a89b6f19bf8a352aa78",
+    "src/bin/verify-reversal-persistence.rs": "a3788fdae8e17d676b3dd517ceefd961137438077c82e35cfe1eb957529cda94",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_reversal_persistence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.2,
+      "stdout_bytes": 808,
+      "stdout_sha256": "13939292ceb328dcb66e28977c121c16e523122d33b096810308fe41730bd5a6",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-reversal-persistence"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.0,
+      "stdout_bytes": 808,
+      "stdout_sha256": "13939292ceb328dcb66e28977c121c16e523122d33b096810308fe41730bd5a6",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "OrderedWeightDrift.log": {
+      "python_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "rust_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "equal_byte_for_byte": true
+    },
+    "ReversalPersistence.log": {
+      "python_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "rust_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "0deeb56c4081b2e10d874dcdd619c68c770f29f72f3b69faba87ecc568991d0f",
+      "rust_sha256": "0deeb56c4081b2e10d874dcdd619c68c770f29f72f3b69faba87ecc568991d0f",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "e07c1b6612d5f361ab574e1536f731c0241b8da3550c25dc750b57bc2bcfe3b9",
+      "rust_sha256": "9a2e1b02e4c0c7e95e9c272e1daf0b7724ea1902d95bb9eebb8918c1e223f453",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 5,
+    "own_source": 1,
+    "elapsed_seconds": 5,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-reversal-persistence-)",
+    "the entry for the program's own source under sha256: verify_reversal_persistence.py in the Python run, src/bin/verify-reversal-persistence.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "note_on_the_tests": "After delivery the file's test module was replaced by a self-contained test with reference values recorded from Python (the delivered test read a file named by an environment variable); the comparison in this record was made after that change."
+}

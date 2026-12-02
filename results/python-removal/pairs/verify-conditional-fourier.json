@@ -1,0 +1,224 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T06:04:34.584021+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_conditional_fourier.py",
+    "rust": "src/bin/verify-conditional-fourier.rs",
+    "rust_binary": "verify-conditional-fourier",
+    "python_imports": {
+      "verify_integer_horizon_transition.py": "src/integer_horizon_transition.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "state": "The Python file is kept and is still the program of results/conditional-fourier/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_conditional_fourier.py": "9e7b546adf1f8af69f567a637a0b4f88e4ca6a9e756620000d72a24c81639bdd",
+    "src/bin/verify-conditional-fourier.rs": "a85aab63046f6bc3cdd3e2b9c6b3c79f9308d36701e8001b8c8abbed85274e3f",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "verify_integer_horizon_transition.py": "7c81971f2b5e20a2225f9d6f5d723849737bd4c6615a5dcf89761d06ea058def",
+    "src/integer_horizon_transition.rs": "6924bbe615669d9b5ac1854838f4f36c8e552f8b2c7e13a75b9d11687d0f69e7"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_conditional_fourier.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.9,
+      "stdout_bytes": 928,
+      "stdout_sha256": "d11fdfdaaa9218c726a63adf7eb8ed4686cc2ca32ba053c9d96d3316399c05cb",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-conditional-fourier"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.7,
+      "stdout_bytes": 928,
+      "stdout_sha256": "d11fdfdaaa9218c726a63adf7eb8ed4686cc2ca32ba053c9d96d3316399c05cb",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+      "rust_sha256": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "e66aff19b6166573eaa2889f365b8a20bab0ddae20da586bc5603143dc1d255e",
+      "rust_sha256": "77f24cd8b8cd948d40e52784c9f91b3dbf9b94c1e2195393f62a31286ca0ba8e",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "added_line_for_the_shared_module": 0,
+    "imported_source": 1
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix conditional-fourier-)",
+    "the entry for the program's own source under sha256: verify_conditional_fourier.py in the Python run, src/bin/verify-conditional-fourier.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T06:04:55.183228+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_conditional_fourier.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 5.9,
+          "stdout_bytes": 928,
+          "stdout_sha256": "d11fdfdaaa9218c726a63adf7eb8ed4686cc2ca32ba053c9d96d3316399c05cb",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-conditional-fourier",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.4,
+          "stdout_bytes": 928,
+          "stdout_sha256": "d11fdfdaaa9218c726a63adf7eb8ed4686cc2ca32ba053c9d96d3316399c05cb",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+          "rust_sha256": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "f4ad2fcc7d8c87e26824efa0eea8e71a3b8cd9bc3cf086a0276de73fbff96ea2",
+          "rust_sha256": "68f5b052884cd164b53e5bed751120c797a39ba3a0d09017fd744a12e4730a4f",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 1
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    },
+    {
+      "date_utc": "2026-12-02T06:04:59.050729+00:00",
+      "arguments": [
+        "--max-height",
+        "20"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_conditional_fourier.py",
+            "--max-height",
+            "20"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.0,
+          "stdout_bytes": 865,
+          "stdout_sha256": "07f85cafe3b51aa5dd7d58fc117356405094971178fd51eebc0f024363094b64",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-conditional-fourier",
+            "--max-height",
+            "20"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.2,
+          "stdout_bytes": 865,
+          "stdout_sha256": "07f85cafe3b51aa5dd7d58fc117356405094971178fd51eebc0f024363094b64",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+          "rust_sha256": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "30c7eb937029b973372682cd1420912f390667693798d3a1b1db9d5504bf91d3",
+          "rust_sha256": "67a505b80ce6e9d0fb54120f6b3719b7d96f63ce38db6b1007e01c9082d9999d",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 1
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

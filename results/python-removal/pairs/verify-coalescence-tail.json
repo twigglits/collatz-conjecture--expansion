@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T02:11:06.884551+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_coalescence_tail.py",
+    "rust": "src/bin/verify-coalescence-tail.rs",
+    "rust_binary": "verify-coalescence-tail"
+  },
+  "state": "The Python file is kept and is still the program of results/coalescence-tail/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_coalescence_tail.py": "b1ac5d5e3102453b8a8027b2b4896d04f2a4b3069eb2edc431f3e1de5ca0bc3d",
+    "src/bin/verify-coalescence-tail.rs": "44a595f050608dd45c5eb5f60a86337128e04e02686c6d897ccc54af3d6ce874",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_coalescence_tail.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.2,
+      "stdout_bytes": 1159,
+      "stdout_sha256": "dce93608f6313dcbd6d248a84e5b7540aea073f4eaa0b1ab3144c3d3540d43db",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-coalescence-tail"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.4,
+      "stdout_bytes": 1159,
+      "stdout_sha256": "dce93608f6313dcbd6d248a84e5b7540aea073f4eaa0b1ab3144c3d3540d43db",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "ab8f0e129d8bc8b3e89489595e08f27b47834aa77818e0de550c8f2fe8384860",
+      "rust_sha256": "ab8f0e129d8bc8b3e89489595e08f27b47834aa77818e0de550c8f2fe8384860",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "c9ab2c9a5445d96eba9c5f7952f92d0cc33f5db3e6a2467666110a03e40980b7",
+      "rust_sha256": "6c7a0fa0547d4d3d16e5eb02a84cab05b466ce0b1ef9d1d8c7a09d16d9f099bc",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-coalescence-tail-)",
+    "the entry for the program's own source under sha256: verify_coalescence_tail.py in the Python run, src/bin/verify-coalescence-tail.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

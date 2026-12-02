@@ -1,0 +1,234 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T07:23:54.416368+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_record_waiting_law.py",
+    "rust": "src/bin/verify-record-waiting-law.rs",
+    "rust_binary": "verify-record-waiting-law",
+    "shared_rust_module": "src/record_waiting_law.rs",
+    "shared_rust_module_note": "It holds the names that other Python verifiers imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list this module, so the two records correspond line for line; the records of the verifiers that imported from the script list the module in the place of the script."
+  },
+  "state": "The Python file is kept and is still the program of results/record-waiting-law/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "src/bin/verify-record-waiting-law.rs": "9f78171619d3ce576e68754eed27a231cb2d399e2975b20db6304d5889761aab",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/record_waiting_law.rs": "7d22fe7083f3b9b43b453a99f2b1b776d94773284b7f7fced14667af124340b6"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records. In that copy the records under results/ were NOT the repository's: they were taken from a private copy in which every record had been written again in dependency order (reverify-records, mode order-repin), because with the repository's records, which carry stale pins of one another, both programs stop before they do any work.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_record_waiting_law.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.5,
+      "stdout_bytes": 611,
+      "stdout_sha256": "1468da430756ca60ec5a9d0b9cfa02935c686585ec1fa13ed351b9af3fd6b6e1",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-record-waiting-law"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.8,
+      "stdout_bytes": 611,
+      "stdout_sha256": "1468da430756ca60ec5a9d0b9cfa02935c686585ec1fa13ed351b9af3fd6b6e1",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+      "rust_sha256": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+      "equal_byte_for_byte": true
+    },
+    "finite-checks.json": {
+      "python_sha256": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+      "rust_sha256": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "791d6b6d98092d7f4cf2d8ac63c2c55d41b73f344ae6a53ea92c7ce8309a0cb7",
+      "rust_sha256": "f7256e0204fc554b0ca4652d378cce3ac5f486b2a853372f79bd3c55fa58a63b",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix record-waiting-law-)",
+    "the entry for the program's own source under sha256: verify_record_waiting_law.py in the Python run, src/bin/verify-record-waiting-law.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T07:24:40.332155+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_record_waiting_law.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 11.3,
+          "stdout_bytes": 611,
+          "stdout_sha256": "1468da430756ca60ec5a9d0b9cfa02935c686585ec1fa13ed351b9af3fd6b6e1",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-record-waiting-law",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.5,
+          "stdout_bytes": 611,
+          "stdout_sha256": "1468da430756ca60ec5a9d0b9cfa02935c686585ec1fa13ed351b9af3fd6b6e1",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+          "rust_sha256": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+          "equal_byte_for_byte": true
+        },
+        "finite-checks.json": {
+          "python_sha256": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+          "rust_sha256": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "8a3bf583823ab57165c0c9511139abc290cbc726d8d5fd59e82d8f3d66b49356",
+          "rust_sha256": "42ddb47d58ef9fe84835a85cf1cf8168b50d7b2cb27cebdd2f170d0ff7ab17b0",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    },
+    {
+      "date_utc": "2026-12-02T07:24:49.560872+00:00",
+      "arguments": [
+        "--max-depth",
+        "10"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_record_waiting_law.py",
+            "--max-depth",
+            "10"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.9,
+          "stdout_bytes": 607,
+          "stdout_sha256": "d7bff7882ea9724eeb829b0d275ffb734933ad39a611b9d0cecb692f40c28d0d",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-record-waiting-law",
+            "--max-depth",
+            "10"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.0,
+          "stdout_bytes": 607,
+          "stdout_sha256": "d7bff7882ea9724eeb829b0d275ffb734933ad39a611b9d0cecb692f40c28d0d",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+          "rust_sha256": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
+          "equal_byte_for_byte": true
+        },
+        "finite-checks.json": {
+          "python_sha256": "ea407c3bed3f84bc410ac789faf211587d4852ea774dd79d29554e4f9b93b547",
+          "rust_sha256": "ea407c3bed3f84bc410ac789faf211587d4852ea774dd79d29554e4f9b93b547",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "b439c39dd9935a69815ac7614036ee3f0431f837517cba5a73c78bc577dac6c6",
+          "rust_sha256": "401ebc667dc68ff8f6a1d9f239a7b41bcb97b361c6610bf3a6bab67c770cd92f",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

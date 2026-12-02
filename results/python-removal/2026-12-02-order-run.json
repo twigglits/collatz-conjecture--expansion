@@ -1,0 +1,244 @@
+{
+ "date_utc": "2026-12-02T05:47:37.615373+00:00",
+ "what": "Every program of a record was run in a private copy of the repository, in dependency order, so that each one met the records above it as just rewritten (mode order-repin of the Rust tool: digests of rewritten records in hand-written files were brought up to date in the copy). Compared with the run of every program on the records as they stand (2026-12-02, mode as-is). Nothing in the repository was changed.",
+ "command": [
+  "cargo",
+  "run",
+  "--release",
+  "--locked",
+  "--bin",
+  "reverify-records",
+  "--",
+  "--copy",
+  "<a scratch directory>",
+  "--mode",
+  "order-repin",
+  "--limit",
+  "1800"
+ ],
+ "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+ "repository_state": "with the uncommitted work of 2026-12-02 up to the pairs of the ladder family",
+ "programs_run": 146,
+ "passed": 106,
+ "stopped": 40,
+ "records_without_a_program": 12,
+ "stale_pins_of_records_before_and_after": [
+  34,
+  37
+ ],
+ "as_they_stand": {
+  "programs_run": 146,
+  "passed": 94,
+  "stopped": 52,
+  "note": "that run was made a few hours earlier, before two Python verifiers were replaced; the comparison below is by record"
+ },
+ "pass_only_after_the_records_above_are_rewritten": [
+  "verify_minimum_five_even_exit.py",
+  "verify_minimum_five_inverse_cone.py",
+  "verify_minimum_five_odd_exit.py",
+  "verify_minimum_five_predecessor.py",
+  "verify_minimum_five_transition.py",
+  "verify_minimum_phase_cover.py",
+  "verify_minimum_seventeen_fourth.py",
+  "verify_minimum_seventeen_phase.py",
+  "verify_minimum_seventeen_separation.py",
+  "verify_minimum_seventeen_transition.py",
+  "verify_record_correction_tail.py",
+  "verify_record_fair_transfer.py",
+  "verify_record_height_transport.py",
+  "verify_record_renewal.py",
+  "verify_record_residue_response.py",
+  "verify_record_scale_mixing.py",
+  "verify_record_stationarity.py",
+  "verify_record_tilt_singularity.py",
+  "verify_record_waiting_law.py",
+  "verify_uniform_minimum_bootstrap.py"
+ ],
+ "pass_as_they_stand_but_stop_after_the_rewrite": [
+  {
+   "program": "verify_annulus_height_coupling.py",
+   "stops_at": "AssertionError: ('results/count-return-control/verification.json', 'results/reversal-persistence/verification.json')"
+  },
+  {
+   "program": "src/bin/verify-gradient-orlicz-obstruction.rs",
+   "stops_at": "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  {
+   "program": "verify_return_slope_occupation.py",
+   "stops_at": "AssertionError: results/reversal-persistence/verification.json"
+  },
+  {
+   "program": "verify_lower_return_clock_moments.py",
+   "stops_at": "AssertionError: results/reversal-persistence/verification.json"
+  },
+  {
+   "program": "verify_prearrival_deficit_transfer.py",
+   "stops_at": "AssertionError: ('results/signed-arrival-windows/verification.json', 'results/finite-path-packing/verification.json')"
+  },
+  {
+   "program": "verify_deficit_limit_law.py",
+   "stops_at": "AssertionError: ('results/prearrival-deficit-transfer/verification.json', 'results/reversal-persistence/verification.json')"
+  },
+  {
+   "program": "verify_deficit_clock_moment.py",
+   "stops_at": "AssertionError: ('results/deficit-limit-law/verification.json', 'results/clocked-minimum/verification.json')"
+  },
+  {
+   "program": "verify_deficit_tail_profile.py",
+   "stops_at": "AssertionError: ('results/deficit-clock-moment/verification.json', 'results/weighted-dissipation/verification.json')"
+  }
+ ],
+ "stop_either_way": [
+  {
+   "program": "verify_profinite_ergodicity.py",
+   "stops_at": "ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?"
+  },
+  {
+   "program": "verify_two_coordinate_review.py",
+   "stops_at": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<a scratch path>"
+  },
+  {
+   "program": "verify_sparse_collatz_perturbation.py",
+   "stops_at": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/collatz-density-audit/assembled/FormalConjectures/Wikipedia/CollatzConjecture.lean'"
+  },
+  {
+   "program": "verify_dyadic_coalescence_defects.py",
+   "stops_at": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/collatz-density-audit/assembled/FormalConjectures/Wikipedia/CollatzConjecture.lean'"
+  },
+  {
+   "program": "verify_grade_weight_moments.py",
+   "stops_at": "AssertionError: ('results/dyadic-coalescence-defects/verification.json', 'results/coalescence-grades/verification.json')"
+  },
+  {
+   "program": "verify_escape_weight_refinements.py",
+   "stops_at": "AssertionError: ('results/grade-weight-moments/verification.json', 'results/coalescence-tail/verification.json')"
+  },
+  {
+   "program": "verify_coalescence_energy_caps.py",
+   "stops_at": "AssertionError: ('results/escape-weight-refinements/verification.json', 'results/weighted-dissipation/verification.json')"
+  },
+  {
+   "program": "verify_ordered_weight_drift.py",
+   "stops_at": "AssertionError: ('results/escape-weight-refinements/verification.json', 'results/weighted-dissipation/verification.json')"
+  },
+  {
+   "program": "verify_count_return_control.py",
+   "stops_at": "AssertionError: ('results/coalescence-energy-caps/verification.json', 'results/coalescence-tail/verification.json')"
+  },
+  {
+   "program": "verify_count_return_clock.py",
+   "stops_at": "AssertionError: ('results/count-return-control/verification.json', 'results/reversal-persistence/verification.json')"
+  },
+  {
+   "program": "verify_harmonic_return_trace.py",
+   "stops_at": "AssertionError: results/count-return-control/verification.json"
+  },
+  {
+   "program": "verify_integer_return_cesaro.py",
+   "stops_at": "AssertionError: ('results/count-return-clock/verification.json', 'results/count-return-control/verification.json')"
+  },
+  {
+   "program": "verify_return_image_bounds.py",
+   "stops_at": "AssertionError: ('results/count-return-clock/verification.json', 'results/count-return-control/verification.json')"
+  },
+  {
+   "program": "verify_return_correction_moments.py",
+   "stops_at": "AssertionError: ('results/count-return-control/verification.json', 'results/reversal-persistence/verification.json')"
+  },
+  {
+   "program": "verify_return_occupation_density.py",
+   "stops_at": "AssertionError: ('results/return-correction-moments/verification.json', 'results/count-return-control/verification.json')"
+  },
+  {
+   "program": "verify_binary_image_energy.py",
+   "stops_at": "AssertionError: ('results/return-occupation-density/verification.json', 'results/reversal-persistence/verification.json')"
+  },
+  {
+   "program": "verify_annulus_time_budgets.py",
+   "stops_at": "AssertionError: ('results/coalescence-energy-caps/verification.json', 'results/coalescence-tail/verification.json')"
+  },
+  {
+   "program": "verify_return_affine_budget.py",
+   "stops_at": "AssertionError: ('results/return-correction-moments/verification.json', 'results/count-return-control/verification.json')"
+  },
+  {
+   "program": "verify_active_gap_potential.py",
+   "stops_at": "AssertionError: ('results/return-occupation-density/verification.json', 'results/reversal-persistence/verification.json')"
+  },
+  {
+   "program": "verify_return_slope_tilt.py",
+   "stops_at": "AssertionError: results/count-return-control/verification.json"
+  },
+  {
+   "program": "verify_lower_return_energy.py",
+   "stops_at": "AssertionError: results/count-return-control/verification.json"
+  },
+  {
+   "program": "verify_return_ancestral_overlap.py",
+   "stops_at": "AssertionError: results/reversal-persistence/verification.json"
+  },
+  {
+   "program": "verify_known_basin_nonfusion_trace.py",
+   "stops_at": "AssertionError: ('results/dyadic-coalescence-defects/verification.json', 'results/coalescence-grades/verification.json')"
+  },
+  {
+   "program": "verify_gradient_clock_obstruction.py",
+   "stops_at": "AssertionError: ('results/count-return-clock/verification.json', 'results/count-return-control/verification.json')"
+  },
+  {
+   "program": "verify_signed_arrival_windows.py",
+   "stops_at": "AssertionError: ('results/gradient-clock-obstruction/verification.json', 'results/finite-path-packing/verification.json')"
+  },
+  {
+   "program": "verify_censored_deficit_clock.py",
+   "stops_at": "AssertionError: ('results/known-basin-nonfusion-trace/verification.json', 'results/weighted-dissipation/verification.json')"
+  },
+  {
+   "program": "verify_censored_progression_transport.py",
+   "stops_at": "AssertionError: results/weighted-dissipation/verification.json"
+  },
+  {
+   "program": "verify_critical_clock_window.py",
+   "stops_at": "AssertionError: results/weighted-dissipation/verification.json"
+  },
+  {
+   "program": "verify_minimum_tail_rigidity.py",
+   "stops_at": "AssertionError: results/cutoff-descent/verification.json"
+  },
+  {
+   "program": "verify_minimum_cap_transport.py",
+   "stops_at": "AssertionError: results/cutoff-descent/verification.json"
+  },
+  {
+   "program": "verify_minimum_linear_boundary.py",
+   "stops_at": "AssertionError: results/cutoff-descent/verification.json"
+  },
+  {
+   "program": "verify_minimum_green_kernel.py",
+   "stops_at": "AssertionError: results/cutoff-descent/verification.json"
+  }
+ ],
+ "the_four_programs_that_cannot_run_on_this_machine": [
+  {
+   "program": "verify_profinite_ergodicity.py",
+   "stops_at": "ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?"
+  },
+  {
+   "program": "verify_two_coordinate_review.py",
+   "stops_at": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<a scratch path>"
+  },
+  {
+   "program": "verify_sparse_collatz_perturbation.py",
+   "stops_at": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/collatz-density-audit/assembled/FormalConjectures/Wikipedia/CollatzConjecture.lean'"
+  },
+  {
+   "program": "verify_dyadic_coalescence_defects.py",
+   "stops_at": "FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/collatz-density-audit/assembled/FormalConjectures/Wikipedia/CollatzConjecture.lean'"
+  }
+ ],
+ "reading": [
+  "Rewriting records in order helps 20 programs and breaks 8 that pass today: a record that could not be rewritten (because its program cannot run) still pins the old digest of a record that was rewritten, and verifiers downstream check that the two agree.",
+  "So a rewrite of all records cannot succeed while the four programs listed last cannot run: three need files of the machine the project was moved from, one needs numpy. That is the owner's decision (restore the files and install numpy, or retire those verifiers).",
+  "For the programs in the first list a Rust pair can be compared now, in such a rewritten copy; for the programs that stop either way no comparison is possible on this machine."
+ ]
+}

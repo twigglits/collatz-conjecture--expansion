@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T02:03:05.524044+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_density_branch_leakage.py",
+    "rust": "src/bin/verify-density-branch-leakage.rs",
+    "rust_binary": "verify-density-branch-leakage"
+  },
+  "state": "The Python file is kept and is still the program of results/density-branch-leakage/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_density_branch_leakage.py": "1f5e40cd4f988aa54d807a973835d0fb780ddeb082ae1c10b17a5165385eb966",
+    "src/bin/verify-density-branch-leakage.rs": "2486cf45e016efbbbf2c1d259f47c2e4c0339c7404004bc12a761b3116ac62d2",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_density_branch_leakage.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.2,
+      "stdout_bytes": 409,
+      "stdout_sha256": "c7e7983b07a3ad2f7bc3ea5a479d0cfabcfbbef24e4fcfcbb2328beacfe94ac8",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-density-branch-leakage"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.3,
+      "stdout_bytes": 409,
+      "stdout_sha256": "c7e7983b07a3ad2f7bc3ea5a479d0cfabcfbbef24e4fcfcbb2328beacfe94ac8",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "replay.json": {
+      "python_sha256": "a374248ad8f22977ac3254591647549c684e568b5898295903fa884d81fd7d51",
+      "rust_sha256": "c07db2c90da9584c11d3a98a156ae2f761313cd08b2d6806bd0ec5e4cf5cd6c1",
+      "equal_byte_for_byte": false
+    },
+    "verification.json": {
+      "python_sha256": "e4bef21ffa7de97921010ed8c7d72a3d7832751667deac2dbeeb2e5d949c4746",
+      "rust_sha256": "ec3f1d7d7984a7a7f11ac24f7e6757f449d77d5409e95468b30e8c738c3a5f37",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "replay.json",
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 1
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory",
+    "the entry for the program's own source under sha256: verify_density_branch_leakage.py in the Python run, src/bin/verify-density-branch-leakage.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

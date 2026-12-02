@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T03:46:29.061415+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_density_time_truncation.py",
+    "rust": "src/bin/verify-density-time-truncation.rs",
+    "rust_binary": "verify-density-time-truncation"
+  },
+  "state": "The Python file is kept and is still the program of results/density-time-truncation/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_density_time_truncation.py": "b1df417b66e1291769284e3e294fa173453f0927e17427322606acb351ca6939",
+    "src/bin/verify-density-time-truncation.rs": "79a997df88327f42b3cdd7676e31b343f782d4e4a7c703ece569a378abdbc762",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_density_time_truncation.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.2,
+      "stdout_bytes": 668,
+      "stdout_sha256": "d331440a50eb1cc7fcca4f012cc48c47330c3be2b628b09fea49e026f7976606",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-density-time-truncation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.2,
+      "stdout_bytes": 668,
+      "stdout_sha256": "d331440a50eb1cc7fcca4f012cc48c47330c3be2b628b09fea49e026f7976606",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "DensityTimeTruncation.log": {
+      "python_sha256": "ac05f0702bcd9fef41cd6e20ed4f50414da055002ea430cfc5ac67a12b05c81a",
+      "rust_sha256": "ac05f0702bcd9fef41cd6e20ed4f50414da055002ea430cfc5ac67a12b05c81a",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "3fc8d994a94f894c4f46e1c362cdd549e6f63874aa3cc7bbb42ad6a89fb20926",
+      "rust_sha256": "3fc8d994a94f894c4f46e1c362cdd549e6f63874aa3cc7bbb42ad6a89fb20926",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "e08e362b1fae34d4a6f5db82688b58381eadf8c56f0c18e88d5c390bd5dc7dad",
+      "rust_sha256": "5bfa0979b29cafbceed092d3df2d4e7dab30c51c4f3590be20541b97be271ba2",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-density-time-truncation-)",
+    "the entry for the program's own source under sha256: verify_density_time_truncation.py in the Python run, src/bin/verify-density-time-truncation.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T03:47:28.418951+00:00",
+      "arguments": [
+        "--reuse-build-dir",
+        "<cache directory>"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_density_time_truncation.py",
+            "--reuse-build-dir",
+            "<cache directory>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 6.3,
+          "stdout_bytes": 678,
+          "stdout_sha256": "058c95dccf8d1a7f894c6812102073966109d5e7ab55d3d075533c72c2c81c94",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-density-time-truncation",
+            "--reuse-build-dir",
+            "<cache directory>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 5.7,
+          "stdout_bytes": 678,
+          "stdout_sha256": "058c95dccf8d1a7f894c6812102073966109d5e7ab55d3d075533c72c2c81c94",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "CollatzContradiction.log": {
+          "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "equal_byte_for_byte": true
+        },
+        "DensityTimeTruncation.log": {
+          "python_sha256": "ac05f0702bcd9fef41cd6e20ed4f50414da055002ea430cfc5ac67a12b05c81a",
+          "rust_sha256": "ac05f0702bcd9fef41cd6e20ed4f50414da055002ea430cfc5ac67a12b05c81a",
+          "equal_byte_for_byte": true
+        },
+        "replay.json": {
+          "python_sha256": "3fc8d994a94f894c4f46e1c362cdd549e6f63874aa3cc7bbb42ad6a89fb20926",
+          "rust_sha256": "3fc8d994a94f894c4f46e1c362cdd549e6f63874aa3cc7bbb42ad6a89fb20926",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "760bb6ee499d20fc718d6f0bb5c421e9cd75d5ba38bcfe734a35522e5545b5ce",
+          "rust_sha256": "bb7798c082aaecb9e97c7ab4c55adef1fc9da80d83bc4d359483f4fae178b4e5",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 1,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "cache_directory": {
+        "what": "A scratch directory outside the repository, read by both programs: a fresh build of CollatzContradiction.lean (CollatzContradiction.olean and CollatzContradiction.log) and a build-manifest.json written to the form the Python reads. Prepared by the porting agent. Its path is written as <cache directory> in this record.",
+        "files_sha256": {
+          "CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "CollatzContradiction.olean": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e",
+          "build-manifest.json": "67421b9b0956bfd072bb38b7e90381fa8fcb438d518da7cdc3d6563d8bd24199"
+        },
+        "note": "The option was only compared with this prepared directory; no build directory of the old machine exists here."
+      }
+    }
+  ]
+}

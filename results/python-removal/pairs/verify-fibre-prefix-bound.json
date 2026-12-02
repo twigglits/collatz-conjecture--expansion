@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T02:50:30.443976+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_fibre_prefix_bound.py",
+    "rust": "src/bin/verify-fibre-prefix-bound.rs",
+    "rust_binary": "verify-fibre-prefix-bound"
+  },
+  "state": "The Python file is kept and is still the program of results/fibre-prefix-bound/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_fibre_prefix_bound.py": "232811664665286336d1ab8e050390d9b5bb5af2280b32479a023538fcb7e0b8",
+    "src/bin/verify-fibre-prefix-bound.rs": "8b0b3a6b9cda051804d60687eba4edf3109a76ab626e5efd7e115602887b1a51",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_fibre_prefix_bound.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.1,
+      "stdout_bytes": 1872,
+      "stdout_sha256": "ae73bcf635d3aeff00cf34c5462674c896c3f2e0bbbb95b1cefa5233cdcecd4a",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-fibre-prefix-bound"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.5,
+      "stdout_bytes": 1872,
+      "stdout_sha256": "ae73bcf635d3aeff00cf34c5462674c896c3f2e0bbbb95b1cefa5233cdcecd4a",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "EqualWeightFibres.log": {
+      "python_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "rust_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "equal_byte_for_byte": true
+    },
+    "FibrePrefixBound.log": {
+      "python_sha256": "2fff3a25ba63d18c9131cff707f7acde4b4f1b407404c44067c964ecc00fe3fc",
+      "rust_sha256": "2fff3a25ba63d18c9131cff707f7acde4b4f1b407404c44067c964ecc00fe3fc",
+      "equal_byte_for_byte": true
+    },
+    "FinitePathPacking.log": {
+      "python_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "rust_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "equal_byte_for_byte": true
+    },
+    "FirstPassagePacking.log": {
+      "python_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "rust_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "58b06b784161b953e660324c4ceb3b080f5395c94cd935b596f4eeb5ecc5e7ed",
+      "rust_sha256": "58b06b784161b953e660324c4ceb3b080f5395c94cd935b596f4eeb5ecc5e7ed",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "2538f32c1eb0f3350dea20b9313a4e07362a218346c801349ec8a31452ca16c3",
+      "rust_sha256": "3c48342d86537dd72cc62e1eb3c513144ae45e49646e9c7c412ab35ee619fe10",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 5,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-fibre-prefix-)",
+    "the entry for the program's own source under sha256: verify_fibre_prefix_bound.py in the Python run, src/bin/verify-fibre-prefix-bound.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

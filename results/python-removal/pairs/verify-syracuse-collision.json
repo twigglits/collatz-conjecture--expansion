@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T07:20:33.074997+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_syracuse_collision.py",
+    "rust": "src/bin/verify-syracuse-collision.rs",
+    "rust_binary": "verify-syracuse-collision",
+    "shared_rust_module": "src/syracuse_collision.rs",
+    "shared_rust_module_note": "It holds the names that other Python verifiers imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list this module, so the two records correspond line for line; the records of the verifiers that imported from the script list the module in the place of the script."
+  },
+  "state": "The Python file is kept and is still the program of results/syracuse-collision/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
+    "src/bin/verify-syracuse-collision.rs": "0a243a918982a48b20e6d3def8944ae5a1f023d919c42c81e9f867c7112c2711",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/syracuse_collision.rs": "bf686944efeb35eff830d15cebd46b71144313f0b1dc8e3703f7df62b5afef8c"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_syracuse_collision.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.1,
+      "stdout_bytes": 345,
+      "stdout_sha256": "b41c80b8a6c3a5d0325893a76c907f48ba3ea6bbba25b4b2e116c18f2caca9a0",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-syracuse-collision"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.7,
+      "stdout_bytes": 345,
+      "stdout_sha256": "b41c80b8a6c3a5d0325893a76c907f48ba3ea6bbba25b4b2e116c18f2caca9a0",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719",
+      "rust_sha256": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "95e3801887db9801c4d351766932f36de7c841ca2087ee4a837c9f8d1622926c",
+      "rust_sha256": "e77d3e7d60031aa862e1945f0bccdacc9401ac8bec85e4909e2640668ae61fcd",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix syracuse-collision-)",
+    "the entry for the program's own source under sha256: verify_syracuse_collision.py in the Python run, src/bin/verify-syracuse-collision.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T07:20:49.478281+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_syracuse_collision.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.1,
+          "stdout_bytes": 345,
+          "stdout_sha256": "b41c80b8a6c3a5d0325893a76c907f48ba3ea6bbba25b4b2e116c18f2caca9a0",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-syracuse-collision",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.2,
+          "stdout_bytes": 345,
+          "stdout_sha256": "b41c80b8a6c3a5d0325893a76c907f48ba3ea6bbba25b4b2e116c18f2caca9a0",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719",
+          "rust_sha256": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "2612d284de91247a87dd2f369730223b2e53353ac20bf18bedb174592984de71",
+          "rust_sha256": "75ff9d2ed7f25d2df2a0d0ad61830c580ee153e74b8e775ceb72949b0236af52",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

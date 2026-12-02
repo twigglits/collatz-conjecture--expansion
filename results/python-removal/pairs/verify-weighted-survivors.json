@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T07:20:09.379312+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_weighted_survivors.py",
+    "rust": "src/bin/verify-weighted-survivors.rs",
+    "rust_binary": "verify-weighted-survivors",
+    "shared_rust_module": "src/weighted_survivors.rs",
+    "shared_rust_module_note": "It holds the names that other Python verifiers imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list this module, so the two records correspond line for line; the records of the verifiers that imported from the script list the module in the place of the script."
+  },
+  "state": "The Python file is kept and is still the program of results/weighted-survivors/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_weighted_survivors.py": "a6fbdf97da8e9f8a773cc04def5ef7eacacd06933d169611fd0ce5870452ea92",
+    "src/bin/verify-weighted-survivors.rs": "4d5e3ae9109e2cb068a7b4e05fb3691027a1826d9e19c804ac8d6988578beb68",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/weighted_survivors.rs": "06140a6b8704913b0803e312d2f2300489fb02c894cabb85d9637db6e9c36c36"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_weighted_survivors.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.3,
+      "stdout_bytes": 502,
+      "stdout_sha256": "1ffde59291159fddc567576de4e2c47207dc69b30fa414fd5d4c598c906c41ac",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-weighted-survivors"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.7,
+      "stdout_bytes": 502,
+      "stdout_sha256": "1ffde59291159fddc567576de4e2c47207dc69b30fa414fd5d4c598c906c41ac",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "WeightedSurvivors.log": {
+      "python_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "rust_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "801db6ac0aa5526ef137b567b55d053e6db77f2f9dc25fa9bb7ac85bc9ddb782",
+      "rust_sha256": "801db6ac0aa5526ef137b567b55d053e6db77f2f9dc25fa9bb7ac85bc9ddb782",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "2e7935ab6ac60fab8cc456268ac6b965c10f994890cfe0ee55478ff035efaf34",
+      "rust_sha256": "5032629c2a44b41a69417c9933808f1cb297fe56c7eeb4c166f2c1c710c75bcd",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-weighted-survivors-)",
+    "the entry for the program's own source under sha256: verify_weighted_survivors.py in the Python run, src/bin/verify-weighted-survivors.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

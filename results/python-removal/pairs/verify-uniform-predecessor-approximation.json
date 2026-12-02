@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T02:03:34.586168+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_uniform_predecessor_approximation.py",
+    "rust": "src/bin/verify-uniform-predecessor-approximation.rs",
+    "rust_binary": "verify-uniform-predecessor-approximation"
+  },
+  "state": "The Python file is kept and is still the program of results/uniform-predecessor-approximation/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_uniform_predecessor_approximation.py": "5ba75f82d96692ba79605d0dc771a9bcb1cf90660c199f5c280b84126dd2dd42",
+    "src/bin/verify-uniform-predecessor-approximation.rs": "b2b167053b2ca7a6921073af1a8687ee2f6414e21a122b08345263c7d369a92c",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_uniform_predecessor_approximation.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.3,
+      "stdout_bytes": 431,
+      "stdout_sha256": "44a881bed114fc4561836d7d58a19e90c0343f27dd61d8ef618a4c054aae9ff7",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-uniform-predecessor-approximation"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.2,
+      "stdout_bytes": 431,
+      "stdout_sha256": "44a881bed114fc4561836d7d58a19e90c0343f27dd61d8ef618a4c054aae9ff7",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "PassageApproximation.log": {
+      "python_sha256": "afe7cb9f4796fe96d133460797623167bd55b3ac3251943ab255625c18bfbde1",
+      "rust_sha256": "afe7cb9f4796fe96d133460797623167bd55b3ac3251943ab255625c18bfbde1",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "9eaf3f5153f16cbba7182844c18d691a3ec84d09b960f09f284bcb9633e3451f",
+      "rust_sha256": "9eaf3f5153f16cbba7182844c18d691a3ec84d09b960f09f284bcb9633e3451f",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "5e184f988ec5f956f01616b47a9843f47783cdeeed6feb991775ce4b8d6bbb6c",
+      "rust_sha256": "a368061f9573efc13cdcfb037e093da52212f2d0e9e0cf5034d877fc395e204f",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-passage-approximation-)",
+    "the entry for the program's own source under sha256: verify_uniform_predecessor_approximation.py in the Python run, src/bin/verify-uniform-predecessor-approximation.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

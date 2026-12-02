@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T02:44:08.284630+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_prefix_coalescence.py",
+    "rust": "src/bin/verify-prefix-coalescence.rs",
+    "rust_binary": "verify-prefix-coalescence"
+  },
+  "state": "The Python file is kept and is still the program of results/prefix-coalescence/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_prefix_coalescence.py": "0c4dc8de59c5a24636d748db250fde72e870c2af52cb35161e3c8ac21d6e5cbb",
+    "src/bin/verify-prefix-coalescence.rs": "f6cce8b9417ec3c624696e81b3a03b481a27b11920b16a8db0891c1f7223ba4c",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_prefix_coalescence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.1,
+      "stdout_bytes": 1665,
+      "stdout_sha256": "45ca634a7e0ff650113350cc53c3aae5e50d2553dee886954afa97e2944e380a",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-prefix-coalescence"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.2,
+      "stdout_bytes": 1665,
+      "stdout_sha256": "45ca634a7e0ff650113350cc53c3aae5e50d2553dee886954afa97e2944e380a",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "ReflectedCoalescence.log": {
+      "python_sha256": "2dcf7b74a0db70c272c79bf855aafc096190594fc7af7a8164ad5b3d4d6734fc",
+      "rust_sha256": "2dcf7b74a0db70c272c79bf855aafc096190594fc7af7a8164ad5b3d4d6734fc",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "d663bd467e4a2b10dfb9e611f50c542344a9251f59289d8516c25dd6231d3ce0",
+      "rust_sha256": "d663bd467e4a2b10dfb9e611f50c542344a9251f59289d8516c25dd6231d3ce0",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "5c500336cab0e01ffb625cde69b0f2e40183b38353350d450b8b25ca093bdef7",
+      "rust_sha256": "c79aae786e5f811c1560c296779fdb1ddc93ac8bf7e8d30e77ea41248a339473",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-reflected-coalescence-)",
+    "the entry for the program's own source under sha256: verify_prefix_coalescence.py in the Python run, src/bin/verify-prefix-coalescence.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

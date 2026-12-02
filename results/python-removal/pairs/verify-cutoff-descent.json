@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T03:17:47.205448+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_cutoff_descent.py",
+    "rust": "src/bin/verify-cutoff-descent.rs",
+    "rust_binary": "verify-cutoff-descent"
+  },
+  "state": "The Python file is kept and is still the program of results/cutoff-descent/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_cutoff_descent.py": "84518ce1dc8ef7f0e32e5a10ab9be0dd7440a43208e2853d574869f7b189328c",
+    "src/bin/verify-cutoff-descent.rs": "28cac3c4f1180d3460a1f295d1445006f7afaf71306b56d2230623bfe0ff618d",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_cutoff_descent.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9,
+      "stdout_bytes": 1039,
+      "stdout_sha256": "16314588229a2cf42b7d0f7d0bca7f2c74b51784ed4322fb0248a0577f195eb4",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-cutoff-descent"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.8,
+      "stdout_bytes": 1039,
+      "stdout_sha256": "16314588229a2cf42b7d0f7d0bca7f2c74b51784ed4322fb0248a0577f195eb4",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CensoredProgressionTransport.log": {
+      "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "equal_byte_for_byte": true
+    },
+    "CutoffDescent.log": {
+      "python_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "rust_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "2169f8c95a9f0349726f8f05a54f974ce6234cd4d96f53dbfc44ded0f33400ea",
+      "rust_sha256": "2169f8c95a9f0349726f8f05a54f974ce6234cd4d96f53dbfc44ded0f33400ea",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "90e6d45e899d5cca60a1954331966c379db2d1f54a14468b39ab489c43aff069",
+      "rust_sha256": "20e02f03a714ed6a186e40716c51a5186f0b89357551459dbe6cb67eeaff0c8d",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-cutoff-descent-)",
+    "the entry for the program's own source under sha256: verify_cutoff_descent.py in the Python run, src/bin/verify-cutoff-descent.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

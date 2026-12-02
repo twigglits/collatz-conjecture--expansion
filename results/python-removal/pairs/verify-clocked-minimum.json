@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T03:27:16.015030+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_clocked_minimum.py",
+    "rust": "src/bin/verify-clocked-minimum.rs",
+    "rust_binary": "verify-clocked-minimum"
+  },
+  "state": "The Python file is kept and is still the program of results/clocked-minimum/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_clocked_minimum.py": "1ee477a3ef7543fef5ef625ca2165b70da33b10a48abaa3259c6a03424849589",
+    "src/bin/verify-clocked-minimum.rs": "4bed98adcc9257a77783ddd68aed8075ee9428930b153a077eda0b99340cbb21",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_clocked_minimum.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.6,
+      "stdout_bytes": 683,
+      "stdout_sha256": "a4129aff5833bdac0931ef203f18e6f193eca14d99f0d7c31a7aa6a6791d987f",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-clocked-minimum"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.2,
+      "stdout_bytes": 683,
+      "stdout_sha256": "a4129aff5833bdac0931ef203f18e6f193eca14d99f0d7c31a7aa6a6791d987f",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "ClockedMinimum.log": {
+      "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
+      "rust_sha256": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "0a5474e6d50972c9b1e778aa5dd0394e97c87c9ecd97dfa59b410e43a030842e",
+      "rust_sha256": "6ce21c2f04d4df1efa7a835c99a640a7262505cad2a5100f98f449e86112168e",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-clocked-minimum-)",
+    "the entry for the program's own source under sha256: verify_clocked_minimum.py in the Python run, src/bin/verify-clocked-minimum.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T03:37:39.126470+00:00",
+      "arguments": [
+        "--reuse-build-dir",
+        "<cache directory>"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_clocked_minimum.py",
+            "--reuse-build-dir",
+            "<cache directory>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.3,
+          "stdout_bytes": 693,
+          "stdout_sha256": "a86c7221885229406e405552e924a8f2d23cb47fcb0b301ff92a6c43b29c438e",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-clocked-minimum",
+            "--reuse-build-dir",
+            "<cache directory>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.1,
+          "stdout_bytes": 693,
+          "stdout_sha256": "a86c7221885229406e405552e924a8f2d23cb47fcb0b301ff92a6c43b29c438e",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "ClockedMinimum.log": {
+          "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+          "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+          "equal_byte_for_byte": true
+        },
+        "CollatzContradiction.log": {
+          "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "equal_byte_for_byte": true
+        },
+        "replay.json": {
+          "python_sha256": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
+          "rust_sha256": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "ae75f5663eef738d866ba9a3af4040cb0dfe8b176981130c04858bc7e5baa48d",
+          "rust_sha256": "1e96bdb8987f30def5319d0a44c504ab1f0b52a6f34ba62de80d36f37c6d2d2f",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 1,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "cache_directory": {
+        "what": "A scratch directory outside the repository, read by both programs: a fresh build of CollatzContradiction.lean (CollatzContradiction.olean and CollatzContradiction.log) and a build-manifest.json with lean_version and one builds entry (source, source_sha256, olean_sha256, log_sha256, returncode, command). Prepared by the porting agent. Its path is written as <cache directory> in this record.",
+        "files_sha256": {
+          "CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+          "CollatzContradiction.olean": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e",
+          "build-manifest.json": "b47536ba2819998a6e132b5e47f0144f45fe45a8a3c5b92299b133abb4b9d48e"
+        },
+        "note": "The option was only compared with this prepared directory; no build directory of the old machine exists here."
+      }
+    }
+  ]
+}

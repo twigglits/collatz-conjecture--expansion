@@ -20,12 +20,18 @@
       "rust_pair": "src/bin/verify-record-residue-second-order.rs",
       "parity": "not established. Both programs stop with an error in the repository as it stands: they first check the digests pinned in results/record-residue-response/verification.json, and three of those files were changed after they were pinned (docs/RECORD-RESIDUE-RESPONSE.md, verify_record_residue_response.py, results/central-bridge-density/verification.json). With the option --checks-only, which skips that check, the two outputs are byte-identical (6,712 bytes). In a scratch copy with the three files as they were pinned, stdout and finite-checks.json are identical and verification.json differs in the time, the program's own source digest and the field commands (python3 ... against cargo run ...).",
       "reason": "The default run of neither program succeeds, so parity of the default run cannot be shown in the repository; and the field commands is not one of the differences that the rule lists as excluded. Also results/record-residue-second-order/ does not exist, although README.md links to its verification.json.",
-      "what_would_unblock_it": "A decision by the owner: re-pin or restore the three files, and whether the field commands may be excluded."
+      "what_would_unblock_it": "A decision by the owner: re-pin or restore the three files, and whether the field commands may be excluded.",
+      "update_2026-12-02": {
+        "date_utc": "2026-12-02T06:18:37.595709+00:00",
+        "what": "Compared on records rewritten in dependency order (a private copy; see 2026-12-02-order-run.json), where both programs run: stdout and finite-checks.json are equal byte for byte, and verification.json differs in the time, in the entry for the program's own source, and in ONE further line: under \"commands\" the Python writes \"python3 verify_record_residue_second_order.py\" and the Rust writes \"cargo run --release --locked --bin verify-record-residue-second-order\". That line is the program's own command; it is not one of the differences the rule lists, so the pair waits for the owner's word on it, and for the rewrite of the records like every other pair.",
+        "parity_record": "results/python-removal/pairs/verify-record-residue-second-order.json",
+        "parity_record_sha256": "826db27404396abecf822258b62049db7318d1f66b45e46fe489fc6cb60ed53e"
+      }
     }
   ],
   "decision_needed_for_the_four_original_ports": "RESOLVED on 2026-12-01: the owner said \"same values is enough\". The four programs and bench/compare.py were removed; see 2026-12-01-batch-5.json and results/rust-port-validation/value-parity-2026-12-01.json.",
   "python_files_without_a_rust_pair": {
-    "count": 118,
+    "count": 51,
     "list_with": "tools/python-rust-inventory.sh"
   },
   "how_this_was_established": "The comparisons of these six pairs were run on 2026-12-01 in a private copy of the repository; the captured outputs are not kept in the repository. The reasons that name imports and tests were read from the sources.",
@@ -49,5 +55,17 @@
   "update_batch_6": {
     "date_utc": "2026-12-01T22:44:06.967392+00:00",
     "what": "verify_first_slope_budget.py, verify_parity_survival.py and verify_mask_rank_arithmetic.py were removed (2026-12-01-batch-6.json). The count of Python files without a Rust pair went from 121 to 118."
+  },
+  "update_batch_7": {
+    "date_utc": "2026-12-02T01:28:31.949632+00:00",
+    "what": "verify_first_passage_count.py, verify_gradient_orlicz_obstruction.py and verify_killed_operator_bounds.py were removed (2026-12-02-batch-7.json). The count of Python files without a Rust pair went from 118 to 115. What blocks the rest is described in 2026-12-02-state-of-the-verifiers.json."
+  },
+  "update_pairs_waiting": {
+    "date_utc": "2026-12-02T07:40:42.270230+00:00",
+    "what": "64 Python verifiers have a Rust pair with a recorded comparison but are not replaced yet (the first of them is verify_uniform_inverse_branching.py); they are listed in rust-pairs-waiting.json. 115 Python files remain; 51 of them have no Rust pair. Of those 51, 1 pass today as they stand and can be compared with a Rust pair now; the others stop today (stale pins of other records, files of the old machine, numpy) or have no record."
+  },
+  "update_batch_8": {
+    "date_utc": "2026-12-02T04:06:09.050921+00:00",
+    "what": "verify_basin_residue_shadow.py and verify_residue_shadow_cost.py were removed together (2026-12-02-batch-8.json): the second imported two functions from the first, which are now in the shared module src/basin_residue_shadow.rs. The count of Python files without a Rust pair went from 88 to 86; 115 Python files remain, of which 28 have a Rust pair that waits (rust-pairs-waiting.json) and one is paired but blocked (verify_record_residue_second_order.py)."
   }
 }

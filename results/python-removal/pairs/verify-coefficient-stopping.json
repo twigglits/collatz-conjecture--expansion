@@ -1,0 +1,302 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T05:23:13.543183+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_coefficient_stopping.py",
+    "rust": "src/bin/verify-coefficient-stopping.rs",
+    "rust_binary": "verify-coefficient-stopping"
+  },
+  "state": "The Python file is kept and is still the program of results/coefficient-stopping/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_coefficient_stopping.py": "e9660cf9873475cf46f878ecbe5282437856722ed5e6cb985cbedf9bce578f48",
+    "src/bin/verify-coefficient-stopping.rs": "b5318bdac92847582b8b3a80ac0f9dd58b301dbe2591c1a07c9a67b5e85c8654",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_coefficient_stopping.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 30.5,
+      "stdout_bytes": 568,
+      "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-coefficient-stopping"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 24.5,
+      "stdout_bytes": 568,
+      "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+      "rust_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "add7ae7625635e5ff866e59c6de47a50a792e94994f9f078f025528276b73f0c",
+      "rust_sha256": "74e58dfcca5e7eea282a2893a9f760e9348b33a7188152cbf4ac3e68c2f920ac",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "added_line_for_the_shared_module": 0,
+    "imported_source": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix coefficient-stopping-)",
+    "the entry for the program's own source under sha256: verify_coefficient_stopping.py in the Python run, src/bin/verify-coefficient-stopping.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T05:25:55.947424+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_coefficient_stopping.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 29.7,
+          "stdout_bytes": 568,
+          "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-coefficient-stopping",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 21.6,
+          "stdout_bytes": 568,
+          "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+          "rust_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "60cd84fd746a1289c82e34347fb49c57c7141e9cd91f876502a968c7b3628e5b",
+          "rust_sha256": "d186724eda199cb0ee14712fae1b5477d67cea13f844cd31f10208a087ed8bb3",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    },
+    {
+      "date_utc": "2026-12-02T05:26:58.576085+00:00",
+      "arguments": [
+        "--cache",
+        "<a new empty directory, a separate one for each program>"
+      ],
+      "files_left_in_the_fresh_directories": {
+        "CoefficientAudit.lean": {
+          "python_sha256": "f2e2aed18683ece21198012e563d5c30eb812f88d32fd103235b052013596818",
+          "rust_sha256": "f2e2aed18683ece21198012e563d5c30eb812f88d32fd103235b052013596818"
+        },
+        "CoefficientStopping.olean": {
+          "python_sha256": "728b5ec51414ba5e8713f562ed34bb9606d87e4c8547e008328fb1fa3fca9b81",
+          "rust_sha256": "728b5ec51414ba5e8713f562ed34bb9606d87e4c8547e008328fb1fa3fca9b81"
+        },
+        "CollatzAffine.olean": {
+          "python_sha256": "ad724c5b74bc37d176a26decc50040de8474b6b841c5894eb769f4844c8e19a0",
+          "rust_sha256": "ad724c5b74bc37d176a26decc50040de8474b6b841c5894eb769f4844c8e19a0"
+        },
+        "coefficient-build-receipt.json": {
+          "python_sha256": "fb0f8e2cea50fba19c794a50f9e85664aabf45662841d3b0bffcb3494e13f604",
+          "rust_sha256": "fb0f8e2cea50fba19c794a50f9e85664aabf45662841d3b0bffcb3494e13f604"
+        }
+      },
+      "the_fresh_directories_hold_the_same_files": true,
+      "their_paths_are_written_nowhere_in_the_output": true,
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_coefficient_stopping.py",
+            "--cache",
+            "<a new empty directory, a separate one for each program>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 26.2,
+          "stdout_bytes": 568,
+          "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-coefficient-stopping",
+            "--cache",
+            "<a new empty directory, a separate one for each program>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 23.4,
+          "stdout_bytes": 568,
+          "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+          "rust_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "b3d6478b70ab8b492c6f8167b1febcea146d9c2aef9721a52c8e1e93f7ea9a6b",
+          "rust_sha256": "90d0855e3bb82b01cb4be986157f860d4f110ae63dbae19509cbe966bea30457",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    },
+    {
+      "date_utc": "2026-12-02T05:27:06.140557+00:00",
+      "arguments": [
+        "--cache",
+        "<the directory that the Python run of the previous invocation had filled>"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_coefficient_stopping.py",
+            "--cache",
+            "<the directory that the Python run of the previous invocation had filled>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 6.1,
+          "stdout_bytes": 568,
+          "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-coefficient-stopping",
+            "--cache",
+            "<the directory that the Python run of the previous invocation had filled>"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.7,
+          "stdout_bytes": 568,
+          "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+          "rust_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "16567639b4db58dca62f238529688a5a45a56dcd7f5b904210c7b435861db33b",
+          "rust_sha256": "8641560e43a475b8ea9efaf92175474c290985a28326a780bf0ea40c5d3b98e6",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note": "The reuse path: both programs were given the same filled cache directory, a scratch directory outside the repository; its path is replaced by a description in this record.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

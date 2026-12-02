@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T05:03:50.524831+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_central_moment_barrier.py",
+    "rust": "src/bin/verify-central-moment-barrier.rs",
+    "rust_binary": "verify-central-moment-barrier"
+  },
+  "state": "The Python file is kept and is still the program of results/central-moment-barrier/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_central_moment_barrier.py": "9d07a0ef0e17df7b7142f9558f453560ff35b8d7f859fe884d28d8b55b94b883",
+    "src/bin/verify-central-moment-barrier.rs": "6a03fcbd75db96b1e3e1d701d7d6e48a30102f202ade97e633436871dcb8f3a4",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_central_moment_barrier.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 9.2,
+      "stdout_bytes": 339,
+      "stdout_sha256": "3b2215f7a555638a8cfbe0ad7437bd528a3053c8c3a600dde7ebbe269f2cb956",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-central-moment-barrier"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.4,
+      "stdout_bytes": 339,
+      "stdout_sha256": "3b2215f7a555638a8cfbe0ad7437bd528a3053c8c3a600dde7ebbe269f2cb956",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "bec9043c1b589c4e725a20b530200eb9c0e7860ff22a972676b3b18e54274593",
+      "rust_sha256": "bec9043c1b589c4e725a20b530200eb9c0e7860ff22a972676b3b18e54274593",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "0fd9d79443d86f931e8fe8083979d7c8d364281664dda5f0d59d6190441b00b7",
+      "rust_sha256": "0c3adc43618bc61250e51bfc91a57d62304d0aed3850e62804eefdf135377c20",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "added_line_for_the_shared_module": 0,
+    "imported_source": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix central-moment-barrier-)",
+    "the entry for the program's own source under sha256: verify_central_moment_barrier.py in the Python run, src/bin/verify-central-moment-barrier.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T05:04:21.601917+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_central_moment_barrier.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 5.3,
+          "stdout_bytes": 339,
+          "stdout_sha256": "3b2215f7a555638a8cfbe0ad7437bd528a3053c8c3a600dde7ebbe269f2cb956",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-central-moment-barrier",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.9,
+          "stdout_bytes": 339,
+          "stdout_sha256": "3b2215f7a555638a8cfbe0ad7437bd528a3053c8c3a600dde7ebbe269f2cb956",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "bec9043c1b589c4e725a20b530200eb9c0e7860ff22a972676b3b18e54274593",
+          "rust_sha256": "bec9043c1b589c4e725a20b530200eb9c0e7860ff22a972676b3b18e54274593",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "09b373bba96f78c537cab64af761bc745dce458faddd02729773ef6392384ec6",
+          "rust_sha256": "61cfaec28e70973d41f62b96dfeeb2f9c57acdae79f7c5962e72513f6f711f99",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

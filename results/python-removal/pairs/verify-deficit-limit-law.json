@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T07:21:36.236792+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_deficit_limit_law.py",
+    "rust": "src/bin/verify-deficit-limit-law.rs",
+    "rust_binary": "verify-deficit-limit-law",
+    "shared_rust_module": "src/deficit_limit_law.rs",
+    "shared_rust_module_note": "It holds the names that other Python verifiers imported from this script. The record of the Rust run lists the binary in the place of the Python script and does not list this module, so the two records correspond line for line; the records of the verifiers that imported from the script list the module in the place of the script.",
+    "python_imports": {
+      "verify_prearrival_deficit_transfer.py": "src/prearrival_deficit_transfer.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "state": "The Python file is kept and is still the program of results/deficit-limit-law/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_deficit_limit_law.py": "cba7d5029e5068933ef47567e8fa42df74df7137a08a276fbee9c7ff32f7563d",
+    "src/bin/verify-deficit-limit-law.rs": "3ad8e822130c0f33afcbb48bdb55b5e0483c9100b716b2bd11890881847c1b76",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/deficit_limit_law.rs": "c31ac667cb8e17565a61ff1354229dc38333a1fd1120b1ff2b1eddec315ab63c",
+    "verify_prearrival_deficit_transfer.py": "9440a72d6799441d99dc0e0d4bda637d67747d830af1651b7cee28a27749ea84",
+    "src/prearrival_deficit_transfer.rs": "f8584168253622efe9689cd82ff38c1132f318d449844f6d2ddaaa3d5cc5fd0c"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_deficit_limit_law.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.7,
+      "stdout_bytes": 890,
+      "stdout_sha256": "f2858757a015dfe1f9ea60c71f7cc325e91b0d2ebf5cb67bf87f634e083ca186",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-deficit-limit-law"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.2,
+      "stdout_bytes": 890,
+      "stdout_sha256": "f2858757a015dfe1f9ea60c71f7cc325e91b0d2ebf5cb67bf87f634e083ca186",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "DeficitLimitLaw.log": {
+      "python_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
+      "rust_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "47b2c2ae8369155857559e89c1ca2e7be6b6828a4eadb324d426ae76b5d98385",
+      "rust_sha256": "47b2c2ae8369155857559e89c1ca2e7be6b6828a4eadb324d426ae76b5d98385",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "2fe8cc3ab3c904d2c7308bf796e2904f2ab356a52d1afa279772e121884d47cf",
+      "rust_sha256": "4162662d6c85d2f201fd753982079d75b5af24b213a099ea462792cbc4f75d1a",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 1,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 1,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix collatz-deficit-law-)",
+    "the entry for the program's own source under sha256: verify_deficit_limit_law.py in the Python run, src/bin/verify-deficit-limit-law.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy."
+}

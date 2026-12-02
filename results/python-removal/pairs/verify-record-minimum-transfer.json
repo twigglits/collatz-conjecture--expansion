@@ -1,0 +1,224 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T05:23:13.543183+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_record_minimum_transfer.py",
+    "rust": "src/bin/verify-record-minimum-transfer.rs",
+    "rust_binary": "verify-record-minimum-transfer"
+  },
+  "state": "The Python file is kept and is still the program of results/record-minimum-transfer/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_record_minimum_transfer.py": "f80913a585b8621386d64583597b2ce8d598ab6fcbc88bc4f5ad3b1415f06526",
+    "src/bin/verify-record-minimum-transfer.rs": "72e4c1ca3a5093292e7b921315fbb12ba135245a102b06782b7206fcc940da21",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_record_minimum_transfer.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 9.6,
+      "stdout_bytes": 417,
+      "stdout_sha256": "820a32340ec718ca9ab943052394c93344a52914747c25cdcbe9daa2d2353372",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-record-minimum-transfer"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.4,
+      "stdout_bytes": 417,
+      "stdout_sha256": "820a32340ec718ca9ab943052394c93344a52914747c25cdcbe9daa2d2353372",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
+      "rust_sha256": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "9264d299b17d6a868facf327e2fd89252bbb68acfd4ff67a9248231395a46867",
+      "rust_sha256": "10463838bc2ddad808758a85e103de4654f3c8e222fb1adacf0ea6b56b7e517b",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "added_line_for_the_shared_module": 0,
+    "imported_source": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix record-minimum-transfer-)",
+    "the entry for the program's own source under sha256: verify_record_minimum_transfer.py in the Python run, src/bin/verify-record-minimum-transfer.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T05:24:50.837445+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_record_minimum_transfer.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 10.4,
+          "stdout_bytes": 417,
+          "stdout_sha256": "820a32340ec718ca9ab943052394c93344a52914747c25cdcbe9daa2d2353372",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-record-minimum-transfer",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 3.6,
+          "stdout_bytes": 417,
+          "stdout_sha256": "820a32340ec718ca9ab943052394c93344a52914747c25cdcbe9daa2d2353372",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
+          "rust_sha256": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "651c7134e3ad4f31e1005c4e7e3f643c3c55f93dfd863e1548d726028ebce835",
+          "rust_sha256": "0dbe587b37d0344cd7331618ff03b848a5673d7b87e542603483fd0c14055d19",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    },
+    {
+      "date_utc": "2026-12-02T05:25:03.750894+00:00",
+      "arguments": [
+        "--max-total",
+        "16",
+        "--max-height",
+        "16"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_record_minimum_transfer.py",
+            "--max-total",
+            "16",
+            "--max-height",
+            "16"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 9.0,
+          "stdout_bytes": 415,
+          "stdout_sha256": "5c096bd6c5cd0013c0587f87ac2c4d04f1b80bb0e54b08ce362374666cafa76c",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-record-minimum-transfer",
+            "--max-total",
+            "16",
+            "--max-height",
+            "16"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 3.2,
+          "stdout_bytes": 415,
+          "stdout_sha256": "5c096bd6c5cd0013c0587f87ac2c4d04f1b80bb0e54b08ce362374666cafa76c",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
+          "rust_sha256": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "c64070e64d3ec0290df76556ca04fe57bdf7611a2658e8465210781d46ab0a87",
+          "rust_sha256": "ac3665cf8ba04e7482234091f85eae44acbe1753a142c353cc04f5f8f10646c4",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}

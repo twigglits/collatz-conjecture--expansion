@@ -1,0 +1,233 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T05:20:33.137267+00:00",
+  "repository_commit": "df37e42ebf02c7c3e17b30763afb6797210aa547",
+  "pair": {
+    "python": "verify_central_bridge_density.py",
+    "rust": "src/bin/verify-central-bridge-density.rs",
+    "rust_binary": "verify-central-bridge-density"
+  },
+  "state": "The Python file is kept and is still the program of results/central-bridge-density/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "Other records depend on the record of this lane, or the decision about writing the records again is open; see results/python-removal/2026-12-02-state-of-the-verifiers.json.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_central_bridge_density.py": "ba0c71387707ba0da00993a0d6600e66cee6b2bece11fd1e31c9eee7cbeee5df",
+    "src/bin/verify-central-bridge-density.rs": "21af0a613de5ea83d03218b73f445d2d130487e3cd6bc3a69356cd5e10714665",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "A private copy of the repository (rsync without target/ and .git/); results/ was put back from the repository between the two runs, so that both programs met the same records.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_central_bridge_density.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.8,
+      "stdout_bytes": 687,
+      "stdout_sha256": "09b2aef4b191f063c2015db2c18ca58ef56e6c852d5005d81985cd370c74f12b",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "target/release/verify-central-bridge-density"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.3,
+      "stdout_bytes": 687,
+      "stdout_sha256": "09b2aef4b191f063c2015db2c18ca58ef56e6c852d5005d81985cd370c74f12b",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+      "rust_sha256": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+      "equal_byte_for_byte": true
+    },
+    "finite-checks.json": {
+      "python_sha256": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
+      "rust_sha256": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "30713e1b95d2412deb643dd2c4f205cc7fea9e213815fb1d8b568a091987a2ac",
+      "rust_sha256": "f88d8e0bad43039cbaa2c1586469d1add12981a8dd9b0d74b3a10926b60f9831",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "added_line_for_the_shared_module": 0,
+    "imported_source": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the path of the temporary directory (prefix central-bridge-density-)",
+    "the entry for the program's own source under sha256: verify_central_bridge_density.py in the Python run, src/bin/verify-central-bridge-density.rs in the Rust run, in the same position"
+  ],
+  "prepared_by": "The Rust file was written and first compared in a private copy by a separate model agent; this record is from a second comparison in another private copy.",
+  "further_invocations": [
+    {
+      "date_utc": "2026-12-02T05:21:05.783213+00:00",
+      "arguments": [
+        "--lean",
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--threads",
+        "4"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_central_bridge_density.py",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 6.8,
+          "stdout_bytes": 687,
+          "stdout_sha256": "09b2aef4b191f063c2015db2c18ca58ef56e6c852d5005d81985cd370c74f12b",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-central-bridge-density",
+            "--lean",
+            "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "--threads",
+            "4"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 3.5,
+          "stdout_bytes": 687,
+          "stdout_sha256": "09b2aef4b191f063c2015db2c18ca58ef56e6c852d5005d81985cd370c74f12b",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+          "rust_sha256": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+          "equal_byte_for_byte": true
+        },
+        "finite-checks.json": {
+          "python_sha256": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
+          "rust_sha256": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "57d3e34fe80b03c3107d88277fb1d8446f90b5cda82480df4c9d06bdc9fea235",
+          "rust_sha256": "698b56e68985abcaadabeaf60332805afbbbae7bdbff579269d1bd1066eb745b",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    },
+    {
+      "date_utc": "2026-12-02T05:21:16.838324+00:00",
+      "arguments": [
+        "--max-depth",
+        "10"
+      ],
+      "runs": {
+        "python": {
+          "command": [
+            "python3",
+            "-B",
+            "verify_central_bridge_density.py",
+            "--max-depth",
+            "10"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 6.4,
+          "stdout_bytes": 685,
+          "stdout_sha256": "3793f0bd10ee5a70e60d2e7c42049a4b54b75b44ea9dd24dab6987138de9b91a",
+          "stderr_bytes": 0
+        },
+        "rust": {
+          "command": [
+            "target/release/verify-central-bridge-density",
+            "--max-depth",
+            "10"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 3.6,
+          "stdout_bytes": 685,
+          "stdout_sha256": "3793f0bd10ee5a70e60d2e7c42049a4b54b75b44ea9dd24dab6987138de9b91a",
+          "stderr_bytes": 0
+        }
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stdout_equal_apart_from_elapsed_seconds": true,
+      "files_written_by_both": {
+        "axioms.txt": {
+          "python_sha256": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+          "rust_sha256": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
+          "equal_byte_for_byte": true
+        },
+        "finite-checks.json": {
+          "python_sha256": "443f6f0abcf6a508745a04a0240522a6112aa21edfa09d6c61b82fe221a48502",
+          "rust_sha256": "443f6f0abcf6a508745a04a0240522a6112aa21edfa09d6c61b82fe221a48502",
+          "equal_byte_for_byte": true
+        },
+        "verification.json": {
+          "python_sha256": "70be34c53df612fd904d898489fac748df7a092cbe2124fb88573608ee6be9cf",
+          "rust_sha256": "60ffa3a09755989e7ea321425a049c2fb772f90d24eaa3588ecd176bf0f4b206",
+          "equal_byte_for_byte": false
+        }
+      },
+      "files_that_differ": [
+        "verification.json"
+      ],
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "added_line_for_the_shared_module": 0,
+        "imported_source": 0
+      },
+      "where": "The same private copy and the same rules as the first comparison in this record; results/ was put back from the repository between the two runs.",
+      "note_on_paths": "The home directory is written as ~ in this record."
+    }
+  ]
+}
