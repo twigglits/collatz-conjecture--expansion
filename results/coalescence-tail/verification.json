@@ -1,9 +1,9 @@
 {
-  "verified_at_utc": "2026-11-21T13:08:11.237666+00:00",
+  "verified_at_utc": "2026-12-02T17:22:11.763886+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "map_scope": "Actual shortcut Collatz on nonnegative residue representatives; positive lifts retain their exact properties.",
-  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 23,
   "builds": [
     {
@@ -12,11 +12,11 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-coalescence-tail-jtyhs9lr/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-tail-buh0sder/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.871,
+      "elapsed_seconds": 0.715,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/coalescence-tail/CollatzAffine.log",
@@ -29,11 +29,11 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-coalescence-tail-jtyhs9lr/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-tail-buh0sder/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.132,
+      "elapsed_seconds": 0.851,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/coalescence-tail/CoalescenceTail.log",
@@ -77,9 +77,9 @@
     "verify_coalescence_tail.py": "b1ac5d5e3102453b8a8027b2b4896d04f2a4b3069eb2edc431f3e1de5ca0bc3d",
     "docs/COALESCENCE-TAIL.md": "83d64bc37dda190237a9d762428126e83b7ea102d69c0cf766146327df6445f5",
     "docs/WEIGHTED-DISSIPATION.md": "6e3cba758a6efb7041c55d588fd6500d35afdda1db8fb9f8892da3bf0e8bf837",
-    "docs/PREFIX-COALESCENCE-AUDIT.md": "c9ccfc67bf7777fb3d123138926f3658909708142d9ea3df557eec048778355a",
-    "results/prefix-coalescence/verification.json": "5e526059ccdd8f13f6ed6fbb85cc4fdc22f17214ec7feac3252cbfaadf047e17",
-    "results/weighted-dissipation/verification.json": "9a0df71efe72e42b703d36382cbbb3580da74affc31cc6fd09fc47f9faae5463",
+    "docs/PREFIX-COALESCENCE-AUDIT.md": "f761cc4dd3e4b68f09de6b9bcc3ca0fd5fa26d79fe1a6fce767e7c66ad6e5ded",
+    "results/prefix-coalescence/verification.json": "35622a1e693e791549788118f8100500de8cfb7b82bf30c08a27cb5ef735595e",
+    "results/weighted-dissipation/verification.json": "9cdcccdc65b469939d38eb92a272b1353cc694a14aaf1535f52dd2aea133d83a",
     "results/prefix-coalescence/replay.json": "d663bd467e4a2b10dfb9e611f50c542344a9251f59289d8516c25dd6231d3ce0",
     "results/coalescence-tail/replay.json": "ab8f0e129d8bc8b3e89489595e08f27b47834aa77818e0de550c8f2fe8384860",
     "results/coalescence-tail/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",

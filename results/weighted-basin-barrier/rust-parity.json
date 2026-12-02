@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T17:21:51.315454+00:00",
+  "pair": {
+    "python": "verify_weighted_basin_barrier.py",
+    "rust": "src/bin/verify-weighted-basin-barrier.rs",
+    "rust_binary": "verify-weighted-basin-barrier",
+    "python_imports": {
+      "verify_weighted_survivors.py": "src/weighted_survivors.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_weighted_basin_barrier.py": "238cbb30887fd957d20e6c50c59381ed64e467feddbccd1d7d8680435992e253",
+    "src/bin/verify-weighted-basin-barrier.rs": "e4573550a6b42c70cdc1584033c23c613bab11cab12920e88f97ecd36bc80653",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "verify_weighted_survivors.py": "a6fbdf97da8e9f8a773cc04def5ef7eacacd06933d169611fd0ce5870452ea92",
+    "src/weighted_survivors.rs": "06140a6b8704913b0803e312d2f2300489fb02c894cabb85d9637db6e9c36c36"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/weighted-basin-barrier.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_weighted_basin_barrier.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.9,
+      "stdout_bytes": 1023,
+      "stdout_sha256": "b387d4f8cdfcd9192b30b39659cfbe6877cd449bc01715fbeec041a6802727f9",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-weighted-basin-barrier"
+      ],
+      "ran_as": "target/release/verify-weighted-basin-barrier",
+      "exit_code": 0,
+      "wall_seconds": 4.7,
+      "stdout_bytes": 1023,
+      "stdout_sha256": "b387d4f8cdfcd9192b30b39659cfbe6877cd449bc01715fbeec041a6802727f9",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CollatzGrowth.log": {
+      "python_sha256": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",
+      "rust_sha256": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",
+      "equal_byte_for_byte": true
+    },
+    "WeightedBasinBarrier.log": {
+      "python_sha256": "abfb036442fa6abd24e2346addacc06b0aec440a22487d1a50e027ea0351a78a",
+      "rust_sha256": "abfb036442fa6abd24e2346addacc06b0aec440a22487d1a50e027ea0351a78a",
+      "equal_byte_for_byte": true
+    },
+    "WeightedSurvivors.log": {
+      "python_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "rust_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "c0cbc82cb9801e58ea555f4da4db1086631e7c7f442c4d0e817c58bf5fab38c1",
+      "rust_sha256": "c0cbc82cb9801e58ea555f4da4db1086631e7c7f442c4d0e817c58bf5fab38c1",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "a7bf37564626dbec9e92209115fb0c5619e0044d30b3bdbf679d3b95ee6f33d0",
+      "rust_sha256": "f395827863c6f4bb7bbc79ac2c7985f324adf4549083aaa696741b20d9564160",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 4,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 1,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-weighted-basin-)",
+    "the entry for the program's own source under sha256: verify_weighted_basin_barrier.py in the Python run, src/bin/verify-weighted-basin-barrier.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_weighted_basin_barrier.py ...\", the Rust writes \"cargo run --release --locked --bin verify-weighted-basin-barrier ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-weighted-basin-barrier.json (in a private copy, also with options where the program has any)"
+}

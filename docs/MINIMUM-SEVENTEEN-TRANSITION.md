@@ -116,9 +116,9 @@ integers or replay their full trajectories.
 
 ## Verification and scope
 
-Run the [verifier](../verify_minimum_seventeen_transition.py) with
+Run the [verifier](../src/bin/verify-minimum-seventeen-transition.rs) with
 
-    python3 verify_minimum_seventeen_transition.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
+    cargo run --release --locked --bin verify-minimum-seventeen-transition -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
 
 Omit --cache for fresh builds of all dependencies. With the cache, each
 dependency must match the previous manifest's source, log, object bytes,

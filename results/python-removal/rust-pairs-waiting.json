@@ -1,5 +1,5 @@
 {
- "date_utc": "2026-12-02T14:08:23.397465+00:00",
+ "date_utc": "2026-12-02T16:40:20.362567+00:00",
  "what": "Python verifiers that have a Rust pair with a recorded comparison and are NOT yet replaced: the Python file is still in the repository and is still the program of its lane's record, and nothing in the lane was changed. They wait for the decision about writing the records again, because other records depend on theirs (results/python-removal/2026-12-02-state-of-the-verifiers.json).",
  "how_compared": "In a private copy of the repository, Python and Rust one after the other with results/ put back in between; stdout and every written file equal apart from the time, elapsed seconds, the temporary path, the entry for the program's own source, and the digest that one written file records for another that differs only in such lines.",
  "to_replace_one_later": "Run the Rust program in the repository so that it writes the lane's record, switch the documents that name the script (after record-dependencies --pinned-by), write the records downstream again in order, then remove the Python file and record the batch.",
@@ -1015,13 +1015,21 @@
    "python": "verify_minimum_five_inverse_cone.py",
    "rust": "src/bin/verify-minimum-five-inverse-cone.rs",
    "parity_record": "results/python-removal/pairs/verify-minimum-five-inverse-cone.json",
-   "parity_record_sha256": "97ee9875f8a48d7f026a7d39a51ad16e8854039c0da29ea68c7c281f15febc90",
+   "parity_record_sha256": "a75ad021d517eb6f9c62d369ad1347509c78be5fb84aab4640d783c261718639",
    "rust_sha256": "5c69174fa42bf2ec50ac6c50c708a851dd39f5fcd2c162fd0924d106c782eac6",
    "compared_on_utc": "2026-12-02T13:45:14.206810+00:00",
    "shared_rust_module": "src/minimum_five_inverse_cone.rs",
    "shared_rust_module_sha256": "4b0aa075f63e59af89652b02f681e5774294760afa4086adce8b0f8ab77b7733",
    "uses_shared_rust_module": "src/minimum_five_odd_exit.rs",
    "uses_shared_rust_module_sha256": "3c7e76d157c6620f968821ebd517e51bcf1c514beefb9eb5aef8c4df22ba5fcf",
+   "also_compared_with_arguments": [
+    [
+     "--lean",
+     "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+     "--threads",
+     "4"
+    ]
+   ],
    "compared_on_records_rewritten_in_dependency_order": true
   },
   {
@@ -1407,6 +1415,25 @@
    "compared_on_utc": "2026-12-02T12:47:20.207030+00:00",
    "uses_shared_rust_module": "src/known_basin_nonfusion_trace.rs",
    "uses_shared_rust_module_sha256": "a3d2614e7c0cfa1093fea9026e1701143707dd0da215456a99fe3d84e8c5dcee",
+   "compared_on_records_rewritten_in_dependency_order": true
+  },
+  {
+   "python": "verify_minimum_five_even_exit.py",
+   "rust": "src/bin/verify-minimum-five-even-exit.rs",
+   "parity_record": "results/python-removal/pairs/verify-minimum-five-even-exit.json",
+   "parity_record_sha256": "9e867311776c60758ef8aaa53b3fa9573de5d8f1b7d2a6a16c43875dedc373f0",
+   "rust_sha256": "8dbb98595a76d3b7f9c94e734808582b43accdda17df675c9ca5ea85e60b6e7e",
+   "compared_on_utc": "2026-12-02T15:22:36.213519+00:00",
+   "uses_shared_rust_module": "src/minimum_five_odd_exit.rs",
+   "uses_shared_rust_module_sha256": "3c7e76d157c6620f968821ebd517e51bcf1c514beefb9eb5aef8c4df22ba5fcf",
+   "also_compared_with_arguments": [
+    [
+     "--lean",
+     "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+     "--threads",
+     "4"
+    ]
+   ],
    "compared_on_records_rewritten_in_dependency_order": true
   }
  ]

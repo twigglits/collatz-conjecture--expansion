@@ -194,7 +194,7 @@ populations. The probabilistic limits, rate, and infinite quantifiers in
 (1), (4), and (6)–(9) remain written analysis.
 
 ```sh
-python3 verify_uniform_predecessor_approximation.py
+cargo run --release --locked --bin verify-uniform-predecessor-approximation
 ```
 
 An optional `--reuse-build-dir` validates the existing standalone Lean

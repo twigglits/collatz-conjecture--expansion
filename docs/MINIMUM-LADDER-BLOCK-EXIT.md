@@ -176,9 +176,9 @@ the cap/residual bounds, and the full Collatz conjecture remain open.
 
 Run
 
-    python3 verify_minimum_ladder_block_exit.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-ladder-block-exit -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_ladder_block_exit.py) authenticates the
+The [verifier](../src/bin/verify-minimum-ladder-block-exit.rs) authenticates the
 71 preceding ladder-exit hashes, builds 34 Lean modules afresh in
 dependency order with 16 threads per process, and audits all 25 roots.
 

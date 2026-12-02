@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-09T13:01:01.007598+00:00",
+  "verified_at_utc": "2026-12-02T17:19:37.977578+00:00",
   "conjecture_status": "unresolved",
   "new_kernel_theorems": [],
   "reused_verifications": [
@@ -37,11 +37,11 @@
   ],
   "external_proof_inputs": [],
   "sha256": {
-    "verify_survivor_exit_mass.py": "5f03c6460d927b08ef80df42149b3556fc5c169b7d570b38ebbaa14a384c5bc5",
-    "docs/SURVIVOR-EXIT-MASS.md": "11f4038d0dbfa35e5b13349595fa2d4c3f1c6ab07a187d3fb899b057baaee0c8",
+    "src/bin/verify-survivor-exit-mass.rs": "bc7be6b54656d741a25f0f694a3d92089c8c538db5ee0ebb0fc470e09a264a3e",
+    "docs/SURVIVOR-EXIT-MASS.md": "2db71056d404edd61c32304011e6ff3a0f40d7748daa51d6b35708de158b1cc4",
     "results/survivor-exit-mass/replay.json": "581c3867e78b8a9f1b949f990be8e143decdcd7a183cbf007f4eaf31b6ee155c",
-    "results/weighted-survivors/verification.json": "8602ec985a11af6330fcf55633d4083b6f32ca552015e7485b09745820548527",
+    "results/weighted-survivors/verification.json": "05cd8e6f30e15ef5ff019053d8d1166fb81b2a5dba04e11ce9ef7883b54b9c1b",
     "results/weighted-survivors/replay.json": "801db6ac0aa5526ef137b567b55d053e6db77f2f9dc25fa9bb7ac85bc9ddb782",
-    "results/fibre-prefix-bound/verification.json": "368a54717bce5780dbe1835da316f583f74d753b1b13fec1628af96f26cb7c30"
+    "results/fibre-prefix-bound/verification.json": "f76ee46d2f9f947ba2841b700c3047827500bc099af4d11bf45620ebb7689c11"
   }
 }

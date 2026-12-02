@@ -573,7 +573,7 @@ use only `propext` and `Quot.sound`. The note also cites
 `lean/ProfiniteErgodicity.lean`; the verifier authenticates those
 sources against their records.
 
-The [verifier](../verify_power_saving_descent.py) makes these exact
+The [verifier](../src/bin/verify-power-saving-descent.rs) makes these exact
 checks.
 
 - *First passages.* For every block \(D_s\), \(6\le s\le16\), and
@@ -624,7 +624,7 @@ sample values of (1.1). It is not a certificate.
 Run
 
 ```sh
-python3 verify_power_saving_descent.py --threads 16
+cargo run --release --locked --bin verify-power-saving-descent -- --threads 16
 ```
 
 The record is

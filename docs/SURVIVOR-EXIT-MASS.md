@@ -113,7 +113,7 @@ whole unclassified tail above \(R\), while the numerator omits its
 exits. No failed numerical certificate is labeled a failure of the
 actual inequality.
 
-Run `python3 verify_survivor_exit_mass.py`. The
+Run `cargo run --release --locked --bin verify-survivor-exit-mass`. The
 [verification record](../results/survivor-exit-mass/verification.json)
 contains the integer bounds, first-entry table digest, direct replay
 scope, dependency hashes, and exact list of certified horizons. The

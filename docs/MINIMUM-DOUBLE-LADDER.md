@@ -119,9 +119,9 @@ of P follows from the hypothetical minimality of N and P<N.
 
 Run
 
-    python3 verify_minimum_double_ladder.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-double-ladder -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_double_ladder.py) authenticates the
+The [verifier](../src/bin/verify-minimum-double-ladder.rs) authenticates the
 preceding manifest and builds all 37 modules in dependency order,
 with 16 threads per process. It audits all twelve new theorem roots.
 The [manifest](../results/minimum-double-ladder/verification.json)

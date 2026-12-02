@@ -330,7 +330,7 @@ of a survivor set with a fixed-total model is being made.
 
 ## 6. Verification and the remaining Collatz gap
 
-The [verifier](../verify_integer_horizon_transition.py) authenticates
+The [verifier](../src/bin/verify-integer-horizon-transition.rs) authenticates
 the preceding records and reuses their kernel arithmetic. It does not
 claim a new kernel proof of probability or of (J). Its independent
 integer computations compare direct trajectories with fixed-total
@@ -344,7 +344,7 @@ exact rational numbers. Decimal Gaussian comparisons are illustrations.
 Run:
 
 ```sh
-python3 verify_integer_horizon_transition.py
+cargo run --release --locked --bin verify-integer-horizon-transition
 ```
 
 Scope and counts are recorded in

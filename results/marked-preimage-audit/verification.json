@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-21T13:15:23.912800+00:00",
+  "verified_at_utc": "2026-12-02T17:25:11.076167+00:00",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "CollatzContradiction.lean",
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-marked-preimage-_wswb1zi/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-15aetpla/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.869,
+      "elapsed_seconds": 0.982,
       "log": "results/marked-preimage-audit/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-marked-preimage-_wswb1zi/ClockedMinimum.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-15aetpla/ClockedMinimum.olean",
         "lean/ClockedMinimum.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.691,
+      "elapsed_seconds": 0.468,
       "log": "results/marked-preimage-audit/ClockedMinimum.log",
       "log_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
       "olean_sha256": "7c315816d2f0ae4676ed2c71f614a462918572d2a743b53d70cc9bb9ff1c9285"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-marked-preimage-_wswb1zi/MarkedPreimageAudit.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-15aetpla/MarkedPreimageAudit.olean",
         "lean/MarkedPreimageAudit.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.264,
+      "elapsed_seconds": 0.841,
       "log": "results/marked-preimage-audit/MarkedPreimageAudit.log",
       "log_sha256": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
       "olean_sha256": "5261eca61c0a488011030584f951950f5f3f20ba1f7df4067522d3f51b05b8dc"
@@ -106,8 +106,8 @@
     "CollatzContradiction.lean": "b97518b5656115e65688d1cce8e5e331d913c7df7a254bee552c39c36abc704d",
     "lean/ClockedMinimum.lean": "df3a659cd342b28f10fe34a3ff94e793631efcd623b08825a167fb5f41134e31",
     "lean/MarkedPreimageAudit.lean": "48d5c46d14dd53ce27d3bc10e8075c667e44842fc968c3dec44668d176967991",
-    "verify_marked_preimage_audit.py": "42d2e6c753f6762dad462a61c25b9caf76e8c629c39aacb7014aeb74e49cfbd3",
-    "docs/MARKED-PREIMAGE-AUDIT.md": "385757906ac924b90861467a925f6180e070e147df4fb8c418b3d7435111e3c1",
+    "src/bin/verify-marked-preimage-audit.rs": "94e5abde6ab5d9ee3b1e93db57d6fcd846f02366899d252c26e1f2eb6b434173",
+    "docs/MARKED-PREIMAGE-AUDIT.md": "bae1c9fc869c4dab6938c5e768abec5c87ad012e5ba2f14bba9522af08b97a05",
     "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
     "docs/MINIMUM-LOG-MOMENTS.md": "b4b172f83ed6973f631a77b2298a8802d3b0a0a6b540414abe31207e2ddc76db",
     "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",

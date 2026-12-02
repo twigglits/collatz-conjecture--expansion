@@ -1,8 +1,8 @@
 {
- "date_utc": "2026-12-02T14:08:23.397465+00:00",
+ "date_utc": "2026-12-02T16:40:20.362567+00:00",
  "what": "A check that the Rust pairs written on 2026-12-01 and 2026-12-02 do not rely on arithmetic that wraps around. Release builds of Rust wrap silently when a fixed-width integer overflows, where Python's integers are unbounded; several of the pairs use 64-bit or 128-bit integers for speed.",
  "method": "In a private copy of the repository the listed programs were built with RUSTFLAGS=\"-C overflow-checks=on\" (release profile, separate target directory), and each was run once from the copy, with results/ put back from the repository after each run. With that flag an overflow in +, -, *, a shift or a power stops the program with a panic.",
- "result": "All 113 programs ended with status 0 and printed no overflow message (the run was repeated each time programs were added; the last runs covered all 113). They were run without arguments, so the same arithmetic is done in every run.",
+ "result": "All 117 programs ended with status 0 and printed no overflow message (the run was repeated each time programs were added; the last runs covered all 117). They were run without arguments, so the same arithmetic is done in every run.",
  "not_covered": "Casts with `as` from a wider to a narrower integer type truncate silently and are not caught by this flag. A truncated value would have to leave the output and every internal check unchanged to go unnoticed by the comparison with the Python program; the pairs written after this check are asked to use try_from instead.",
  "programs_sha256": {
   "src/bin/verify-adaptive-inverse-barrier.rs": "3331ec5ae254cec5fecdb833385cd936c35a8ef978dcd524184c174cea8d9d84",
@@ -117,7 +117,11 @@
   "src/bin/verify-return-image-bounds.rs": "cab7c80bd99e5fa72469f0a6b4711e253be5b27d73808d230daaf3a840f23a67",
   "src/bin/verify-return-occupation-density.rs": "82c575236b058e9c1e20727ea2bb98a11b21282d77dcc8031c509383a48ffe8a",
   "src/bin/verify-return-slope-tilt.rs": "a2edf8022409f5550a4df100762dc8acf69eda418014b91b4318e307e1e5d9c6",
-  "src/bin/verify-signed-arrival-windows.rs": "d9b089321e139c84d4dff7e1f44bc8bafe537702812493882af90887d668e737"
+  "src/bin/verify-signed-arrival-windows.rs": "d9b089321e139c84d4dff7e1f44bc8bafe537702812493882af90887d668e737",
+  "src/bin/verify-minimum-five-odd-exit.rs": "d8c4a40f6b7a14a67d39c34fde774ced33d242ba8cf7e4630a905d265b86509b",
+  "src/bin/verify-minimum-five-predecessor.rs": "aac32f3c224962c0fc42f0cb7f68ffef14595971ff865d95e0b7bd089abd2efc",
+  "src/bin/verify-minimum-five-inverse-cone.rs": "5c69174fa42bf2ec50ac6c50c708a851dd39f5fcd2c162fd0924d106c782eac6",
+  "src/bin/verify-minimum-five-even-exit.rs": "8dbb98595a76d3b7f9c94e734808582b43accdda17df675c9ca5ea85e60b6e7e"
  },
  "shared_modules_sha256": {
   "src/basin_residue_shadow.rs": "9754dcee7871b9cebb3b01e2a15ccd2c5dc2264eae6379376cb7c046c89b9752",
@@ -149,6 +153,9 @@
   "src/record_fair_transfer.rs": "dbcc23836b260d6258d13a91a8edd4cb667f1cd47e1374c2121992fa8be2705e",
   "src/record_height_transport.rs": "74a33d62b2c365eaa81a5d024d7f6b1d24508904e9c0afcc27d852b10945ec57",
   "src/record_scale_mixing.rs": "d85e619868a4b8a646c8d0b4e69b3b4da19ec237d37959ef85debf0b13565ee4",
-  "src/record_stationarity.rs": "c873fe02800bfb6c59ab41db3f7cb4984a216386262b4e99af06c804c7b15694"
+  "src/record_stationarity.rs": "c873fe02800bfb6c59ab41db3f7cb4984a216386262b4e99af06c804c7b15694",
+  "src/minimum_five_inverse_cone.rs": "4b0aa075f63e59af89652b02f681e5774294760afa4086adce8b0f8ab77b7733",
+  "src/minimum_five_odd_exit.rs": "3c7e76d157c6620f968821ebd517e51bcf1c514beefb9eb5aef8c4df22ba5fcf",
+  "src/minimum_five_predecessor.rs": "78bfd8dede1f2621fe2883cff5194214d521a0cc487c1a8137b6d36126b0557e"
  }
 }

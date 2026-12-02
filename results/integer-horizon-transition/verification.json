@@ -5,19 +5,19 @@
   "dependencies": {
     "parent_records": {
       "syracuse-collision": {
-        "verified_at_utc": "2026-11-20T22:31:31.540364+00:00",
+        "verified_at_utc": "2026-12-02T17:19:42.318109+00:00",
         "authenticated_hash_entries": 7
       },
       "syracuse-diagonal": {
-        "verified_at_utc": "2026-11-20T22:31:33.608933+00:00",
+        "verified_at_utc": "2026-12-02T17:19:47.752923+00:00",
         "authenticated_hash_entries": 7
       },
       "syracuse-energy": {
-        "verified_at_utc": "2026-11-20T22:31:35.306164+00:00",
+        "verified_at_utc": "2026-12-02T17:19:51.506453+00:00",
         "authenticated_hash_entries": 7
       },
       "horizon-transfer": {
-        "verified_at_utc": "2026-11-20T22:31:38.799672+00:00",
+        "verified_at_utc": "2026-12-02T17:20:19.223964+00:00",
         "authenticated_hash_entries": 7
       },
       "clocked-progression-mixing": {
@@ -199,7 +199,7 @@
         "total_odd_count_tv_exact": "17023/69632",
         "illustration_only": {
           "marginal_tv": 0.830078125,
-          "gaussian_profile": 0.8823438288710809,
+          "gaussian_profile": 0.882343828871081,
           "normalized_width": 1.1867852400784242
         }
       },
@@ -289,7 +289,7 @@
         "total_odd_count_tv_exact": "168730547/1717567488",
         "illustration_only": {
           "marginal_tv": 0.7587890625,
-          "gaussian_profile": 0.817825140587298,
+          "gaussian_profile": 0.8178251405872982,
           "normalized_width": 0.9071079416329482
         }
       },
@@ -469,7 +469,7 @@
         "total_odd_count_tv_exact": "1074846694663/225179766620160",
         "illustration_only": {
           "marginal_tv": 0.05748605063717426,
-          "gaussian_profile": 0.04941705437650662,
+          "gaussian_profile": 0.049417054376506564,
           "normalized_width": -1.65053231897364
         }
       },
@@ -484,7 +484,7 @@
         "total_odd_count_tv_exact": "2627307894977/450359533240320",
         "illustration_only": {
           "marginal_tv": 0.13600017620639915,
-          "gaussian_profile": 0.13869269499192155,
+          "gaussian_profile": 0.1386926949919216,
           "normalized_width": -1.086211591768452
         }
       },
@@ -549,7 +549,7 @@
         }
       }
     ],
-    "elapsed_seconds": 4.306,
+    "elapsed_seconds": 0.577,
     "scope": "Finite exact identities and bounds; Gaussian comparisons do not verify a limit."
   },
   "ascent_support": {
@@ -610,16 +610,16 @@
     "independently_reviewed_this_turn": false,
     "external_basis": "Tao's paired Fourier and collision estimates; the marked extension is local written mathematics."
   },
-  "verified_at_utc": "2026-11-21T13:13:32.131648+00:00",
+  "verified_at_utc": "2026-12-02T17:23:06.631166+00:00",
   "sha256": {
-    "verify_integer_horizon_transition.py": "7c81971f2b5e20a2225f9d6f5d723849737bd4c6615a5dcf89761d06ea058def",
-    "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
+    "src/bin/verify-integer-horizon-transition.rs": "601e21d6a08ce14965f00b26af7488f2ffb4f7e0af862422758a67ab428e1617",
+    "docs/INTEGER-HORIZON-TRANSITION.md": "1192d5a7e6d007da711fae2e84d49d17e604234af9ef3d739003c31caf1e4d9f",
     "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "lean/HorizonTransfer.lean": "b7aa86c0737b4fcca8767f74d33c6ce0480d1aa7bdfa17f458c3989b0abb582a",
     "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
-    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
+    "results/horizon-transfer/verification.json": "dd9381e3ed86dbd6109bb53761461c1ac57dd64491d629c3125e6a75e9bedd6e",
     "results/clocked-progression-mixing/verification.json": "e85431d0f342ab8f2b46c7889f79a607c32c19fd4cfa9d937f6b9f9522a4a0a0"
   }
 }

@@ -400,6 +400,6 @@ It authenticates the previous certificates and preserves every
 finite truncation error. The general remainders and analytic
 conclusions remain written.
 
-Run python3 verify_record_scale_mixing.py --threads 16.
+Run cargo run --release --locked --bin verify-record-scale-mixing -- --threads 16.
 See the [verification record](../results/record-scale-mixing/verification.json)
 for the exact finite counts and scope of each check.

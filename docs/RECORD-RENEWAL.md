@@ -278,7 +278,7 @@ has been excluded by this renewal estimate.
 
 ## 7. Verification boundary
 
-[The verifier](../verify_record_renewal.py) authenticates the
+[The verifier](../src/bin/verify-record-renewal.rs) authenticates the
 preceding waiting-law record and its input records. It freshly
 builds the affine module, the preceding comparison module and
 the new renewal module, then audits the new roots.
@@ -296,6 +296,6 @@ mixing, conditioning and asymptotic conclusions remain written.
 They are not proved by a finite census or by the supporting
 arithmetic roots.
 
-    python3 verify_record_renewal.py --threads 16
+    cargo run --release --locked --bin verify-record-renewal -- --threads 16
 
 [Verification record](../results/record-renewal/verification.json).

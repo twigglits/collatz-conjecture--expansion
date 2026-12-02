@@ -662,7 +662,7 @@ fn main() {
             "Exclusion of all positive cycles or divergent orbits",
         ],
         censoring: "Finite nonentry is censored, never labeled infinite",
-        commands: [format!("python3 verify_record_waiting_law.py --threads {threads} --max-depth {max_depth}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-waiting-law -- --threads {threads} --max-depth {max_depth}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

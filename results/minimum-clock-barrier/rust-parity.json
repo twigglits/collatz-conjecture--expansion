@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T17:25:36.401664+00:00",
+  "pair": {
+    "python": "verify_minimum_clock_barrier.py",
+    "rust": "src/bin/verify-minimum-clock-barrier.rs",
+    "rust_binary": "verify-minimum-clock-barrier"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_minimum_clock_barrier.py": "d616beb74b139f09544e6bcef27df4006bbb4b8a268cf05e5b95f3183a655e66",
+    "src/bin/verify-minimum-clock-barrier.rs": "b8a5e59fd5920faa4cb4fc6c60379838ead90632a7c8ca26aa10cc74fdfbd5d4",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/minimum-clock-barrier.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_minimum_clock_barrier.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 13.7,
+      "stdout_bytes": 1574,
+      "stdout_sha256": "8f3cbab9aa4747f68c3e89e2b2377bda1c4f210081b3a67ecc4c8c5247be1bfe",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-minimum-clock-barrier"
+      ],
+      "ran_as": "target/release/verify-minimum-clock-barrier",
+      "exit_code": 0,
+      "wall_seconds": 11.6,
+      "stdout_bytes": 1574,
+      "stdout_sha256": "8f3cbab9aa4747f68c3e89e2b2377bda1c4f210081b3a67ecc4c8c5247be1bfe",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CensoredProgressionTransport.log": {
+      "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "equal_byte_for_byte": true
+    },
+    "ClockedMinimum.log": {
+      "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CutoffDescent.log": {
+      "python_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "rust_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "equal_byte_for_byte": true
+    },
+    "DensityCountermodel.log": {
+      "python_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
+      "rust_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
+      "equal_byte_for_byte": true
+    },
+    "MinimumCapTransport.log": {
+      "python_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
+      "rust_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
+      "equal_byte_for_byte": true
+    },
+    "MinimumClockBarrier.log": {
+      "python_sha256": "d271b57c268f5eba05412e1055a02c00f2c62d5fff30fbcbea6bd1af91800deb",
+      "rust_sha256": "d271b57c268f5eba05412e1055a02c00f2c62d5fff30fbcbea6bd1af91800deb",
+      "equal_byte_for_byte": true
+    },
+    "MinimumGreenKernel.log": {
+      "python_sha256": "5bdd5e34426ae93512e3701ebd846c70a3f1469d8f2e26cfe5f5f84686ce5a3e",
+      "rust_sha256": "5bdd5e34426ae93512e3701ebd846c70a3f1469d8f2e26cfe5f5f84686ce5a3e",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLinearBoundary.log": {
+      "python_sha256": "f4b8256b6eb1854e47920f9b629c9b6a1dadffac85cbeff7c705ef561ee6b9eb",
+      "rust_sha256": "f4b8256b6eb1854e47920f9b629c9b6a1dadffac85cbeff7c705ef561ee6b9eb",
+      "equal_byte_for_byte": true
+    },
+    "MinimumTailRigidity.log": {
+      "python_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
+      "rust_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "62d4fb97f337b429b3711bc2601638b6974997fc371159ea6da1a0be413343c2",
+      "rust_sha256": "62d4fb97f337b429b3711bc2601638b6974997fc371159ea6da1a0be413343c2",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "8ddc73d2cc44f8cbb11baba0866c4c4e732a7ca3f17eafb488956c0ee74c38e2",
+      "rust_sha256": "0478ade07ee32e97acbe0746548675b8dfb7717b749ff9e66b512004e3cd9717",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 11,
+    "own_source": 1,
+    "elapsed_seconds": 10,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-clock-barrier-)",
+    "the entry for the program's own source under sha256: verify_minimum_clock_barrier.py in the Python run, src/bin/verify-minimum-clock-barrier.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_minimum_clock_barrier.py ...\", the Rust writes \"cargo run --release --locked --bin verify-minimum-clock-barrier ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-minimum-clock-barrier.json (in a private copy, also with options where the program has any)"
+}

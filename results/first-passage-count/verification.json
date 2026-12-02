@@ -339,7 +339,7 @@
     },
     "native_evaluation": false,
     "definitions_probed": 12,
-    "elapsed_seconds": 1.781
+    "elapsed_seconds": 3.253
   },
   "classes": {
     "max_height": 13,
@@ -425,7 +425,7 @@
     "src/bin/verify-first-passage-count.rs": "387e0a1104dcd648865101e8926fca0dd879612b540791e2c06f37fbc0b05bec",
     "docs/FIRST-PASSAGE-COUNT.md": "6de795366e801b833f00e53d47bccdd6f466fcc16541ab3e7ae7efb656e936ae",
     "results/first-passage-count/axioms.txt": "78e4761ef705c401bc4a6498f13012e2e93ffb5cebed6d23ab91e76c3f801610",
-    "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b"
+    "results/power-saving-descent/verification.json": "ea6834612f44c13bf585022fc8f0daafdef8af3fb9b8a551a94fbe361b0eb415"
   },
-  "verified_at_utc": "2026-12-02T01:26:44.145901+00:00"
+  "verified_at_utc": "2026-12-02T17:20:43.551111+00:00"
 }

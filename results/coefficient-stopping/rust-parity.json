@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T17:24:40.642310+00:00",
+  "pair": {
+    "python": "verify_coefficient_stopping.py",
+    "rust": "src/bin/verify-coefficient-stopping.rs",
+    "rust_binary": "verify-coefficient-stopping"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_coefficient_stopping.py": "e9660cf9873475cf46f878ecbe5282437856722ed5e6cb985cbedf9bce578f48",
+    "src/bin/verify-coefficient-stopping.rs": "b5318bdac92847582b8b3a80ac0f9dd58b301dbe2591c1a07c9a67b5e85c8654",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/coefficient-stopping.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_coefficient_stopping.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 43.5,
+      "stdout_bytes": 568,
+      "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-coefficient-stopping"
+      ],
+      "ran_as": "target/release/verify-coefficient-stopping",
+      "exit_code": 0,
+      "wall_seconds": 36.1,
+      "stdout_bytes": 568,
+      "stdout_sha256": "51fc9993976fe796e78d2c6a48d7b46c6f92f5c79466f1d7dcd5988c1a6ee939",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+      "rust_sha256": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "fae6e0d37afedbc19a7bddc8408e2498d836d71c9935c868d785a13d7b586abb",
+      "rust_sha256": "af6a8b2deec31b2b03d42280ddf43619ee5f2c8997b6246cd625b39c13d77770",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix coefficient-stopping-)",
+    "the entry for the program's own source under sha256: verify_coefficient_stopping.py in the Python run, src/bin/verify-coefficient-stopping.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_coefficient_stopping.py ...\", the Rust writes \"cargo run --release --locked --bin verify-coefficient-stopping ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-coefficient-stopping.json (in a private copy, also with options where the program has any)"
+}

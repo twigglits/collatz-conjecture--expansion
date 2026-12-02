@@ -1198,7 +1198,7 @@ fn main() {
             "Control of every exceptional deterministic trajectory",
             "Exclusion of all cycles or divergence",
         ],
-        commands: [format!("python3 verify_record_residue_response.py --threads {threads}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-residue-response -- --threads {threads}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

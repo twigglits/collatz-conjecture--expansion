@@ -131,7 +131,7 @@ only. It does not formalize a probability limit, or prove that the
 coalescing-residue proportions tend to one. Both the imported module and
 the new module are compiled afresh by the verifier.
 
-[`verify_prefix_coalescence.py`](../verify_prefix_coalescence.py) checks
+[`src/bin/verify-prefix-coalescence.rs`](../src/bin/verify-prefix-coalescence.rs) checks
 the reflection identities, both adjacent masks, and full-period cycle
 counts by direct exact iteration through depth 20. It also checks exact
 ordinary and shortcut entry times for a separate finite initial interval.
@@ -144,7 +144,7 @@ the fresh kernel checks, reused fibre proof, finite replay, and written
 deductions. Reproduce with:
 
 ```sh
-python3 verify_prefix_coalescence.py
+cargo run --release --locked --bin verify-prefix-coalescence
 ```
 
 The required estimate still concerns the actual initial interval:

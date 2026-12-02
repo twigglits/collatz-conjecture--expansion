@@ -327,7 +327,7 @@ the actual affine chain, not this analytic tail bound.
 
 Run:
 
-    python3 verify_record_minimum_transfer.py --threads 16
+    cargo run --release --locked --bin verify-record-minimum-transfer -- --threads 16
 
 The [verification record](../results/record-minimum-transfer/verification.json)
 separates the 21 kernel roots, complete finite word and source checks,

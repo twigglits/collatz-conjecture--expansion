@@ -387,6 +387,6 @@ explicit constants and an actual-record transfer; it imports no
 new external analytic theorem. The exploratory conditioning
 literature search did not supply an assumption used above.
 
-Run python3 verify_record_tilt_singularity.py --threads 16.
+Run cargo run --release --locked --bin verify-record-tilt-singularity -- --threads 16.
 See the [verification record](../results/record-tilt-singularity/verification.json)
 for exact finite counts and the separation of evidence.

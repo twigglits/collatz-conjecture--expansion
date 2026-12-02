@@ -253,8 +253,8 @@ kernel proofs here.
 
 ## 8. Verification and next requirement
 
-Run python3 verify_minimum_root_predecessors.py using the
-[verifier](../verify_minimum_root_predecessors.py).
+Run cargo run --release --locked --bin verify-minimum-root-predecessors using the
+[verifier](../src/bin/verify-minimum-root-predecessors.rs).
 It authenticates the 48 hashes of the preceding root-spine manifest,
 then freshly builds all 23 Lean modules sequentially and audits
 all 21 new theorem roots. The finite branch witness is axiom-free.

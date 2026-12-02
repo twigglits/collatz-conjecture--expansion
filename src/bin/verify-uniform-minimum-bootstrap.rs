@@ -472,7 +472,7 @@ fn main() {
             "Collatz convergence or divergence",
         ],
         external_rate_status: "r/81 conditional on reviewed external recursion and conversion; not replayed",
-        commands: ["python3 verify_uniform_minimum_bootstrap.py --threads 16"],
+        commands: ["cargo run --release --locked --bin verify-uniform-minimum-bootstrap -- --threads 16"],
         sha256: digests,
     };
     fs::write(root(OUT).join("verification.json"), pretty(&report) + "\n").unwrap();

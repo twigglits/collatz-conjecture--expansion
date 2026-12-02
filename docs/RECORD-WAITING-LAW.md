@@ -298,7 +298,7 @@ is still open.
 
 ## 7. Verification
 
-[The verifier](../verify_record_waiting_law.py) authenticates the
+[The verifier](../src/bin/verify-record-waiting-law.rs) authenticates the
 record-correction, horizon-transfer and coefficient-stopping records.
 It freshly builds the core affine dependency and the new module,
 and audits the new roots for standard axioms only. It does not
@@ -312,6 +312,6 @@ is retained as **censored**, never labeled an infinite wait.
 Finite discrepancies illustrate and check the finite transfer
 formula; they do not prove the mixing premises or asymptotic limit.
 
-    python3 verify_record_waiting_law.py --threads 16
+    cargo run --release --locked --bin verify-record-waiting-law -- --threads 16
 
 [Verification record](../results/record-waiting-law/verification.json).

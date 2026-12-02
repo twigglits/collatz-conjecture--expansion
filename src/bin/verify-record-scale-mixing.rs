@@ -1073,7 +1073,7 @@ fn main() {
             "Finite numerical laws do not establish the infinite square-root theorem",
         ],
         censoring: "Finite nonentry is censored, never classified as infinite",
-        commands: [format!("python3 verify_record_scale_mixing.py --threads {threads}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-scale-mixing -- --threads {threads}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

@@ -152,7 +152,7 @@ explicit error constant at these cutoffs. The replay does not convert
 the finite ratios into certified asymptotic ratios.
 
 ```sh
-python3 verify_density_branch_leakage.py
+cargo run --release --locked --bin verify-density-branch-leakage
 ```
 
 The verifier records source and dependency hashes and the exact finite

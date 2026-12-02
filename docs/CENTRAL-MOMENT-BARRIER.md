@@ -367,7 +367,7 @@ are written; checking (17) alone would not establish (5).
 
 Run:
 
-    python3 verify_central_moment_barrier.py --threads 16
+    cargo run --release --locked --bin verify-central-moment-barrier -- --threads 16
 
 The checker audits all ten arithmetic roots without added or native
 axioms, authenticates the earlier records, and checks bounded-gap

@@ -4,7 +4,7 @@
   "scope": "Kernel finite arithmetic and exact finite Python checks. The asymptotic continuation window and rare-event bound for uniform integers are written and use Tao 1.14; no Tao 1.17 input is needed.",
   "parent_hashes_authenticated": 7,
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 14,
     "axioms": {
       "odd_lift_properties": [
@@ -69,7 +69,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.941
+    "elapsed_seconds": 0.927
   },
   "counts": {
     "progression_rows": 1760,
@@ -611,12 +611,12 @@
   },
   "sha256": {
     "lean/HorizonTransfer.lean": "b7aa86c0737b4fcca8767f74d33c6ce0480d1aa7bdfa17f458c3989b0abb582a",
-    "verify_horizon_transfer.py": "637b7e279b0c7704bafcd98e7aa7a83ddcd3c1b6180a72b29c4ce862f8555011",
+    "src/bin/verify-horizon-transfer.rs": "5a86450f7ca6cde4a1f0612f0de0b5d385d0ba9400deff5a506beca0f9a4565a",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
-    "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
-    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
-    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd",
+    "src/syracuse_collision.rs": "bf686944efeb35eff830d15cebd46b71144313f0b1dc8e3703f7df62b5afef8c",
+    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
+    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6",
     "results/horizon-transfer/axioms.txt": "58b4e311591d07ab289efe72f7566dae80f1dc5ddd94f31d77041cecd9473c0a"
   },
-  "verified_at_utc": "2026-11-20T22:31:38.799672+00:00"
+  "verified_at_utc": "2026-12-02T17:20:19.223964+00:00"
 }

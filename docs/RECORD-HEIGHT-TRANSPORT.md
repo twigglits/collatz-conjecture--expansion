@@ -310,7 +310,7 @@ in (12). The probability lower bound is a written deduction.
 The separate actual and model calculations use exact integers
 and rational arithmetic.
 
-Run python3 verify_record_height_transport.py --threads 16.
+Run cargo run --release --locked --bin verify-record-height-transport -- --threads 16.
 The [verification record](../results/record-height-transport/verification.json)
 separates kernel roots, finite checks, dependencies and written
 claims. Neither these checks nor the transport inequality rules

@@ -938,7 +938,7 @@ fn main() {
             "Exclusion of all cycles and divergence",
         ],
         censoring: "Finite nonentry is censored; zeros after reaching one are absorbing marks, not new records",
-        commands: [format!("python3 verify_record_renewal.py --threads {threads} --max-depth {max_depth}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-renewal -- --threads {threads} --max-depth {max_depth}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

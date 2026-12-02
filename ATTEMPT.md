@@ -4234,13 +4234,13 @@ LEAN_PATH=/tmp/collatz-mask-rank lean -o /tmp/collatz-mask-rank/CycleLocalLifts.
 LEAN_PATH=/tmp/collatz-mask-rank lean lean/MaskRankArithmetic.lean
 cargo run --release --locked --bin verify-mask-rank-arithmetic
 # Exact first-passage comparisons and finite predecessor checks:
-python3 verify_predecessor_flow.py
-python3 verify_uniform_predecessor_approximation.py
-python3 verify_density_branch_leakage.py
+cargo run --release --locked --bin verify-predecessor-flow
+cargo run --release --locked --bin verify-uniform-predecessor-approximation
+cargo run --release --locked --bin verify-density-branch-leakage
 python3 verify_density_countermodel.py
-python3 verify_density_time_truncation.py
+cargo run --release --locked --bin verify-density-time-truncation
 python3 verify_clocked_minimum.py
-python3 verify_prefix_coalescence.py
+cargo run --release --locked --bin verify-prefix-coalescence
 python3 verify_sparse_collatz_perturbation.py
 python3 verify_weighted_dissipation.py
 python3 verify_coalescence_tail.py
@@ -4275,69 +4275,69 @@ python3 verify_gradient_clock_obstruction.py
 python3 verify_signed_arrival_windows.py
 python3 verify_prearrival_deficit_transfer.py
 python3 verify_deficit_limit_law.py
-python3 verify_deficit_clock_moment.py
+cargo run --release --locked --bin verify-deficit-clock-moment
 python3 verify_deficit_tail_profile.py
 python3 verify_censored_deficit_clock.py
 python3 verify_censored_progression_transport.py
 python3 verify_clocked_progression_mixing.py
 python3 verify_cutoff_descent.py
-python3 verify_marked_preimage_audit.py
+cargo run --release --locked --bin verify-marked-preimage-audit
 python3 verify_critical_clock_window.py
 python3 verify_minimum_tail_rigidity.py
 python3 verify_minimum_cap_transport.py
 python3 verify_minimum_linear_boundary.py
 python3 verify_minimum_green_kernel.py
-python3 verify_minimum_clock_barrier.py
-python3 verify_minimum_critical_clock_lift.py
-python3 verify_minimum_population_majorant.py
-python3 verify_minimum_root_spine.py
-python3 verify_minimum_root_predecessors.py
-python3 verify_minimum_mixed_ancestry.py
-python3 verify_minimum_first_target.py
-python3 verify_minimum_return_ladder.py
-python3 verify_minimum_inverse_escape.py
-python3 verify_minimum_negative_cycle.py
-python3 verify_minimum_inverse_locality.py --threads 16
-python3 verify_minimum_ladder_window.py --threads 16
-python3 verify_minimum_ladder_exit.py --threads 16
-python3 verify_minimum_ladder_block_exit.py --threads 16
-python3 verify_minimum_ladder_complement.py --threads 16
-python3 verify_minimum_ladder_cover.py --threads 16
-python3 verify_minimum_double_ladder.py --threads 16
-python3 verify_minimum_phase_cover.py --threads 16
-python3 verify_minimum_seventeen_transition.py --threads 16
-python3 verify_minimum_seventeen_separation.py --threads 16
-python3 verify_minimum_seventeen_fourth.py --threads 16
-python3 verify_minimum_seventeen_phase.py --threads 16
-python3 verify_minimum_five_transition.py --threads 16
-python3 verify_minimum_five_odd_exit.py --threads 16
-python3 verify_minimum_five_predecessor.py --threads 16
-python3 verify_minimum_five_inverse_cone.py --threads 16
-python3 verify_minimum_five_even_exit.py --threads 16
+cargo run --release --locked --bin verify-minimum-clock-barrier
+cargo run --release --locked --bin verify-minimum-critical-clock-lift
+cargo run --release --locked --bin verify-minimum-population-majorant
+cargo run --release --locked --bin verify-minimum-root-spine
+cargo run --release --locked --bin verify-minimum-root-predecessors
+cargo run --release --locked --bin verify-minimum-mixed-ancestry
+cargo run --release --locked --bin verify-minimum-first-target
+cargo run --release --locked --bin verify-minimum-return-ladder
+cargo run --release --locked --bin verify-minimum-inverse-escape
+cargo run --release --locked --bin verify-minimum-negative-cycle
+cargo run --release --locked --bin verify-minimum-inverse-locality -- --threads 16
+cargo run --release --locked --bin verify-minimum-ladder-window -- --threads 16
+cargo run --release --locked --bin verify-minimum-ladder-exit -- --threads 16
+cargo run --release --locked --bin verify-minimum-ladder-block-exit -- --threads 16
+cargo run --release --locked --bin verify-minimum-ladder-complement -- --threads 16
+cargo run --release --locked --bin verify-minimum-ladder-cover -- --threads 16
+cargo run --release --locked --bin verify-minimum-double-ladder -- --threads 16
+cargo run --release --locked --bin verify-minimum-phase-cover -- --threads 16
+cargo run --release --locked --bin verify-minimum-seventeen-transition -- --threads 16
+cargo run --release --locked --bin verify-minimum-seventeen-separation -- --threads 16
+cargo run --release --locked --bin verify-minimum-seventeen-fourth -- --threads 16
+cargo run --release --locked --bin verify-minimum-seventeen-phase -- --threads 16
+cargo run --release --locked --bin verify-minimum-five-transition -- --threads 16
+cargo run --release --locked --bin verify-minimum-five-odd-exit -- --threads 16
+cargo run --release --locked --bin verify-minimum-five-predecessor -- --threads 16
+cargo run --release --locked --bin verify-minimum-five-inverse-cone -- --threads 16
+cargo run --release --locked --bin verify-minimum-five-even-exit -- --threads 16
 python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
   --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
-python3 verify_syracuse_collision.py --threads 16
-python3 verify_syracuse_diagonal.py --threads 16
-python3 verify_syracuse_energy.py --threads 16
-python3 verify_horizon_transfer.py --threads 16
-python3 verify_integer_horizon_transition.py
-python3 verify_conditional_fourier.py --threads 16
-python3 verify_coefficient_stopping.py --threads 16
-python3 verify_central_moment_barrier.py --threads 16
-python3 verify_power_saving_descent.py --threads 16
+cargo run --release --locked --bin verify-syracuse-collision -- --threads 16
+cargo run --release --locked --bin verify-syracuse-diagonal -- --threads 16
+cargo run --release --locked --bin verify-syracuse-energy -- --threads 16
+cargo run --release --locked --bin verify-horizon-transfer -- --threads 16
+cargo run --release --locked --bin verify-integer-horizon-transition
+cargo run --release --locked --bin verify-conditional-fourier -- --threads 16
+cargo run --release --locked --bin verify-coefficient-stopping -- --threads 16
+cargo run --release --locked --bin verify-central-moment-barrier -- --threads 16
+cargo run --release --locked --bin verify-power-saving-descent -- --threads 16
 cargo run --release --locked --bin verify-first-passage-count --threads 16
-python3 verify_record_minimum_transfer.py --threads 16
-python3 verify_uniform_minimum_bootstrap.py --threads 16
-python3 verify_central_bridge_density.py --threads 16
-python3 verify_record_correction_tail.py --threads 16
-python3 verify_record_waiting_law.py --threads 16
-python3 verify_record_renewal.py --threads 16
-python3 verify_record_stationarity.py --threads 16
-python3 verify_record_height_transport.py --threads 16
-python3 verify_record_scale_mixing.py --threads 16
-python3 verify_record_tilt_singularity.py --threads 16
-python3 verify_record_fair_transfer.py --threads 16
-python3 verify_record_residue_response.py --threads 16
+cargo run --release --locked --bin verify-record-minimum-transfer -- --threads 16
+cargo run --release --locked --bin verify-uniform-minimum-bootstrap -- --threads 16
+cargo run --release --locked --bin verify-central-bridge-density -- --threads 16
+cargo run --release --locked --bin verify-record-correction-tail -- --threads 16
+cargo run --release --locked --bin verify-record-waiting-law -- --threads 16
+cargo run --release --locked --bin verify-record-renewal -- --threads 16
+cargo run --release --locked --bin verify-record-stationarity -- --threads 16
+cargo run --release --locked --bin verify-record-height-transport -- --threads 16
+cargo run --release --locked --bin verify-record-scale-mixing -- --threads 16
+cargo run --release --locked --bin verify-record-tilt-singularity -- --threads 16
+cargo run --release --locked --bin verify-record-fair-transfer -- --threads 16
+cargo run --release --locked --bin verify-record-residue-response -- --threads 16
 cargo run --release --locked --bin verify-record-residue-second-order
 cargo run --release --locked --bin verify-survivor-binary-continuation
 cargo run --release --locked --bin verify-survivor-collision-criterion

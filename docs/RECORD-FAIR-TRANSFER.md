@@ -337,7 +337,7 @@ exponential budgets. The verifier rebuilds the needed modules
 and audits their axioms separately from the independent Python
 word, first-exit, central-count and likelihood checks.
 
-Run `python3 verify_record_fair_transfer.py --threads 16`.
+Run `cargo run --release --locked --bin verify-record-fair-transfer -- --threads 16`.
 The [verification record](../results/record-fair-transfer/verification.json)
 lists the finite ranges and the written steps. No finite experiment
 is used to infer the asymptotic remainder or Collatz convergence.

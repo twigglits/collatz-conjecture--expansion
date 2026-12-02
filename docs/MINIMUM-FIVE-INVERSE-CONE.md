@@ -161,7 +161,7 @@ kernel dependency audits. They use only the standard logical axioms
 root is axiom-free; there is no native reduction, added axiom or
 external mathematical premise.
 
-The [verifier](../verify_minimum_five_inverse_cone.py) authenticates
+The [verifier](../src/bin/verify-minimum-five-inverse-cone.rs) authenticates
 the preceding manifest and the imported sources. Optional cached
 objects are reused only after compiler, source, log and object
 hashes match. The new module is always built freshly. Without a
@@ -184,9 +184,9 @@ Exact finite parameters and counts are in the
 [verification record](../results/minimum-five-inverse-cone/verification.json).
 
 ```sh
-python3 verify_minimum_five_inverse_cone.py --threads 16
+cargo run --release --locked --bin verify-minimum-five-inverse-cone -- --threads 16
 # Optional authenticated dependency reuse:
-python3 verify_minimum_five_inverse_cone.py \
+cargo run --release --locked --bin verify-minimum-five-inverse-cone -- \
   --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 \
   --cache /tmp/collatz-locality-dev
 ```

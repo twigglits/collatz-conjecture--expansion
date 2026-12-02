@@ -183,8 +183,8 @@ their inverse cost does not supply that theorem.
 
 ## 5. Reproduction and evidence
 
-Run `python3 verify_minimum_return_ladder.py`. The
-[verifier](../verify_minimum_return_ladder.py) authenticates the
+Run `cargo run --release --locked --bin verify-minimum-return-ladder`. The
+[verifier](../src/bin/verify-minimum-return-ladder.rs) authenticates the
 preceding first-target manifest, freshly builds 28 Lean modules
 sequentially, and audits every one of the 31 new roots. It rejects
 warnings, admitted proofs, native reduction axioms and nonstandard

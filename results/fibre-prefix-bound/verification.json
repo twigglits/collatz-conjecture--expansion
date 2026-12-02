@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-09T12:33:20.380922+00:00",
+  "verified_at_utc": "2026-12-02T17:19:10.797580+00:00",
   "conjecture_status": "unresolved",
   "kernel_scope": [
     "strict fibre diameter below 2^e-1 when e>0",
@@ -43,7 +43,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-fibre-prefix-at1907pa/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-fibre-prefix-39c18ed7f6fdf4dcbf8/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
@@ -54,7 +54,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-fibre-prefix-at1907pa/FirstPassagePacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-fibre-prefix-39c18ed7f6fdf4dcbf8/FirstPassagePacking.olean",
         "lean/FirstPassagePacking.lean"
       ],
       "returncode": 0,
@@ -65,7 +65,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-fibre-prefix-at1907pa/FinitePathPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-fibre-prefix-39c18ed7f6fdf4dcbf8/FinitePathPacking.olean",
         "lean/FinitePathPacking.lean"
       ],
       "returncode": 0,
@@ -76,7 +76,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-fibre-prefix-at1907pa/EqualWeightFibres.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-fibre-prefix-39c18ed7f6fdf4dcbf8/EqualWeightFibres.olean",
         "lean/EqualWeightFibres.lean"
       ],
       "returncode": 0,
@@ -87,7 +87,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-fibre-prefix-at1907pa/FibrePrefixBound.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-fibre-prefix-39c18ed7f6fdf4dcbf8/FibrePrefixBound.olean",
         "lean/FibrePrefixBound.lean"
       ],
       "returncode": 0,
@@ -100,8 +100,8 @@
     "lean/FinitePathPacking.lean": "631298dfbb72f9341a96b04d4ebfc7583606bd0131e50265ea7ad197f6f99e14",
     "lean/EqualWeightFibres.lean": "12ce483fdebd92f18c36cd79f71c0e613c751b82e12ac494c22ea388067fa234",
     "lean/FibrePrefixBound.lean": "73ca0f523b880055a9085a45eb2224b122c7e1e447fc56a166ac89126c515a92",
-    "docs/FIBRE-PREFIX-BOUND.md": "5dbfa78b9e0e7ce88da65e0eba65d7261947c2085d8c71fa58a24d9637c71f58",
-    "verify_fibre_prefix_bound.py": "232811664665286336d1ab8e050390d9b5bb5af2280b32479a023538fcb7e0b8",
+    "docs/FIBRE-PREFIX-BOUND.md": "3e4249443cbd6a95b480f1ee02a882a978ba8069e3b1a0cc333897f2d1d98256",
+    "src/bin/verify-fibre-prefix-bound.rs": "8b0b3a6b9cda051804d60687eba4edf3109a76ab626e5efd7e115602887b1a51",
     "results/equal-weight-fibres/verification.json": "31a91f92b75f5d0d1a4725261ede33a9cfea952f7276896782552edc6cddd11f",
     "results/fibre-prefix-bound/replay.json": "58b06b784161b953e660324c4ceb3b080f5395c94cd935b596f4eeb5ecc5e7ed",
     "results/fibre-prefix-bound/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",

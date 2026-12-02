@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T17:25:11.079222+00:00",
+  "pair": {
+    "python": "verify_marked_preimage_audit.py",
+    "rust": "src/bin/verify-marked-preimage-audit.rs",
+    "rust_binary": "verify-marked-preimage-audit"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_marked_preimage_audit.py": "42d2e6c753f6762dad462a61c25b9caf76e8c629c39aacb7014aeb74e49cfbd3",
+    "src/bin/verify-marked-preimage-audit.rs": "94e5abde6ab5d9ee3b1e93db57d6fcd846f02366899d252c26e1f2eb6b434173",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/marked-preimage-audit.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_marked_preimage_audit.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.9,
+      "stdout_bytes": 1349,
+      "stdout_sha256": "8147c654278c67e44ebc3c8c86c1b8a8dc48affc385565f5524ad3d0c87d8e39",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-marked-preimage-audit"
+      ],
+      "ran_as": "target/release/verify-marked-preimage-audit",
+      "exit_code": 0,
+      "wall_seconds": 2.9,
+      "stdout_bytes": 1349,
+      "stdout_sha256": "8147c654278c67e44ebc3c8c86c1b8a8dc48affc385565f5524ad3d0c87d8e39",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "ClockedMinimum.log": {
+      "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "MarkedPreimageAudit.log": {
+      "python_sha256": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
+      "rust_sha256": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "0b5a2c411cb134aeb057b8525cd37922383daae842dd0e9d6421173080ab1ef7",
+      "rust_sha256": "0b5a2c411cb134aeb057b8525cd37922383daae842dd0e9d6421173080ab1ef7",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "f6c1fad9b6b24a96942329efdab08e929cf3c6ce56f847429e6f97ff56bbcf90",
+      "rust_sha256": "6de61b21d6bd2643e6c91d25d8cb43c5c75d205da52047a6c62721def9934277",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1,
+    "elapsed_seconds": 3,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-marked-preimage-)",
+    "the entry for the program's own source under sha256: verify_marked_preimage_audit.py in the Python run, src/bin/verify-marked-preimage-audit.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_marked_preimage_audit.py ...\", the Rust writes \"cargo run --release --locked --bin verify-marked-preimage-audit ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-marked-preimage-audit.json (in a private copy, also with options where the program has any)"
+}

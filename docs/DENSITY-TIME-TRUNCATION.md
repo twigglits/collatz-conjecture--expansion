@@ -207,7 +207,7 @@ periodicity, the 1458-residue bound and its distinct witness, composition,
 and the all-depth finite cardinality bound. It imports only the local
 ordinary Collatz definitions. No native evaluator or admitted proof is used.
 
-The independent [Python replay](../verify_density_time_truncation.py)
+The independent [Python replay](../src/bin/verify-density-time-truncation.rs)
 checks inverse lists against ordinary one-step inversion and complete
 bounded forward enumeration, checks lifted residues and longer blocks,
 and measures finite-time defects on complete convergent sample orbits.
@@ -217,5 +217,5 @@ analytic dependencies are recorded separately in the
 [manifest](../results/density-time-truncation/verification.json).
 
 ```sh
-python3 verify_density_time_truncation.py --reuse-build-dir /tmp/collatz-killed-operator-build
+cargo run --release --locked --bin verify-density-time-truncation -- --reuse-build-dir /tmp/collatz-killed-operator-build
 ```

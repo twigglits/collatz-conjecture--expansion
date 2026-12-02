@@ -163,9 +163,9 @@ every earlier ternary whole-window progression is added here.
 
 Run
 
-    python3 verify_minimum_ladder_complement.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-ladder-complement -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_ladder_complement.py) authenticates the
+The [verifier](../src/bin/verify-minimum-ladder-complement.rs) authenticates the
 73 preceding manifest hashes and builds 35 modules afresh in dependency
 order, using 16 threads per process. It audits all 21 new theorem roots.
 

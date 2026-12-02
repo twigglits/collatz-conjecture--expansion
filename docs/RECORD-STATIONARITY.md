@@ -255,7 +255,7 @@ histories, and the full Collatz conjecture remain open.
 
 ## 6. Verification
 
-[The verifier](../verify_record_stationarity.py) authenticates the
+[The verifier](../src/bin/verify-record-stationarity.rs) authenticates the
 existing records, rebuilds the new kernel closure, and independently
 checks finite maximum splits, the valuation-retaining renewal
 identity, first odd-record block clocks, finite-modulus stationary
@@ -266,6 +266,6 @@ The infinite partition, renewal limit, moment identities, density
 arguments and actual asymptotic transfer remain written. No finite
 nonentry is interpreted as an infinite wait.
 
-    python3 verify_record_stationarity.py --threads 16
+    cargo run --release --locked --bin verify-record-stationarity -- --threads 16
 
 [Verification record](../results/record-stationarity/verification.json).

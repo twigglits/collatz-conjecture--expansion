@@ -259,8 +259,8 @@ finite examples and changing family sources give no divergent orbit.
 
 ## 6. Verification
 
-Run `python3 verify_minimum_inverse_escape.py`. The
-[verifier](../verify_minimum_inverse_escape.py) authenticates all 60
+Run `cargo run --release --locked --bin verify-minimum-inverse-escape`. The
+[verifier](../src/bin/verify-minimum-inverse-escape.rs) authenticates all 60
 hashes in the preceding return-ladder manifest, freshly builds 29 Lean
 modules sequentially, and audits all 27 new roots. Only the standard
 logical axioms are allowed; both finite witness roots must have no

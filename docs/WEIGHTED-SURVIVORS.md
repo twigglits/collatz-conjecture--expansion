@@ -250,7 +250,7 @@ Here \(N=65536\), and \(m\) is the first eligible endpoint above it.
 Square-root bounds are directed outward using integer arithmetic. These
 analytic integral inequalities are written inputs, not Lean theorems.
 
-The [replay](../verify_weighted_survivors.py) reconstructs all 37 cones
+The [replay](../src/bin/verify-weighted-survivors.rs) reconstructs all 37 cones
 for \(0\le k\le36\). At \(k=19\), exact intervals establish
 \(3Q_{19}>M_{19}\), while the reverse strict inequality holds at each
 earlier tested depth. All 37 depths satisfy \(200Q_k<69M_k\).
@@ -263,7 +263,7 @@ samples across every inverse frontier, against their exact absorption
 depths. The [verification record](../results/weighted-survivors/verification.json)
 distinguishes kernel results, Python arithmetic, written analysis, and
 the still-unproved global estimate. Reproduce with
-`python3 verify_weighted_survivors.py`.
+`cargo run --release --locked --bin verify-weighted-survivors`.
 
 The next substantive step is an arithmetic reason that the positive
 deficits in (7) cannot have a finite sum. One possible sufficient target

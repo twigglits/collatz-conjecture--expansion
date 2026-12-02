@@ -152,7 +152,7 @@ counterexample to Collatz or a proof of permanent separation.
 
 ## Verification
 
-The [verifier](../verify_minimum_five_predecessor.py) authenticates the
+The [verifier](../src/bin/verify-minimum-five-predecessor.rs) authenticates the
 [previous manifest](../results/minimum-five-odd-exit/verification.json)
 and builds the new module freshly with Lean 4.33.1. It audits all
 root dependencies and the absence of unproved declarations or native
@@ -176,9 +176,9 @@ their inverse trees. Exact parameters and counts appear in the
 [verification manifest](../results/minimum-five-predecessor/verification.json).
 
 ```sh
-python3 verify_minimum_five_predecessor.py --threads 16
+cargo run --release --locked --bin verify-minimum-five-predecessor -- --threads 16
 # Optional authenticated dependency reuse:
-python3 verify_minimum_five_predecessor.py \
+cargo run --release --locked --bin verify-minimum-five-predecessor -- \
   --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 \
   --cache /tmp/collatz-locality-dev
 ```

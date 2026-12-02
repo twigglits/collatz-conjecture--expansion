@@ -217,7 +217,7 @@ and the periodic overlap warning.
 These finite checks do not establish any asymptotic density limit.
 
 ```sh
-python3 verify_predecessor_flow.py
+cargo run --release --locked --bin verify-predecessor-flow
 ```
 
 The optional `--reuse-build-dir` accepts a previous dependency build only

@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T17:19:39.389470+00:00",
+  "pair": {
+    "python": "verify_exit_certificate_budget.py",
+    "rust": "src/bin/verify-exit-certificate-budget.rs",
+    "rust_binary": "verify-exit-certificate-budget"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_exit_certificate_budget.py": "0f8a8879c98edc0bec8b86abe8b55cdab377ce78d3d293dbd1d8fd2fde6f22c9",
+    "src/bin/verify-exit-certificate-budget.rs": "35cc58344d0966e3fd161da8040ab4b6f235070c5bc4c47e808af789fbf360fe",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/exit-certificate-budget.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_exit_certificate_budget.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.5,
+      "stdout_bytes": 202,
+      "stdout_sha256": "7f5bc1e9263906a8e1ec76215ed9dcd3cf72765554dd96d1e3adc6651355c95d",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-exit-certificate-budget"
+      ],
+      "ran_as": "target/release/verify-exit-certificate-budget",
+      "exit_code": 0,
+      "wall_seconds": 0.9,
+      "stdout_bytes": 202,
+      "stdout_sha256": "7f5bc1e9263906a8e1ec76215ed9dcd3cf72765554dd96d1e3adc6651355c95d",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "ExitCertificateBudget.log": {
+      "python_sha256": "0caa47ca9b81029ee126209bc56856247ef280edb86d24a4b3b4d66d16d8303f",
+      "rust_sha256": "0caa47ca9b81029ee126209bc56856247ef280edb86d24a4b3b4d66d16d8303f",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "579d9874917410630824dd11cc885434d55044dc630d3b3eff49420b7b457142",
+      "rust_sha256": "579d9874917410630824dd11cc885434d55044dc630d3b3eff49420b7b457142",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "3ac809e6c6d7e6c378df461eba353f580ea81f7d72096c48642a493849849155",
+      "rust_sha256": "e7cf8aff996841de52245ea0d616ff39506daced9b25839117bf9de75556c6da",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 1,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-exit-budget-)",
+    "the entry for the program's own source under sha256: verify_exit_certificate_budget.py in the Python run, src/bin/verify-exit-certificate-budget.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_exit_certificate_budget.py ...\", the Rust writes \"cargo run --release --locked --bin verify-exit-certificate-budget ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-exit-certificate-budget.json (in a private copy, also with options where the program has any)"
+}

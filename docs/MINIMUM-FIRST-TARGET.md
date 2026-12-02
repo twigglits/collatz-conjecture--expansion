@@ -242,7 +242,7 @@ and 73,811 at clocks 34, 25, 115 and 94. Python independently checks
 the trajectories and first-arrival minimality. No convergence claim
 for every member of the parameterized family is made.
 
-The [verifier](../verify_minimum_first_target.py) checks the half-source
+The [verifier](../src/bin/verify-minimum-first-target.rs) checks the half-source
 identity over a complete parameter rectangle, traverses all family
 prefixes for h=0 through 256, and enumerates their complete inverse
 words with at most one even input. It also traces every source from
@@ -264,7 +264,7 @@ These are finite-path and bounded-word checks. A finite prefix minimum
 is never substituted for an unknown global minimum; no least
 counterexample is instantiated numerically.
 
-Run python3 verify_minimum_first_target.py. The
+Run cargo run --release --locked --bin verify-minimum-first-target. The
 [manifest](../results/minimum-first-target/verification.json) and
 [replay](../results/minimum-first-target/replay.json) separate 27 fresh
 sequential Lean builds, 23 new roots, exact finite evidence, written

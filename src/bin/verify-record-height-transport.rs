@@ -972,7 +972,7 @@ fn main() {
             use_: "Literature context only; no tile theorem imported",
         },
         censoring: "Finite nonentry is censored, never classified as infinite",
-        commands: [format!("python3 verify_record_height_transport.py --threads {threads}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-height-transport -- --threads {threads}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

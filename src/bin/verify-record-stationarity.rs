@@ -974,7 +974,7 @@ fn main() {
             "Exclusion of individual infinite waits or all cycles and divergence",
         ],
         censoring: "Finite nonentry is censored, never classified as infinite",
-        commands: [format!("python3 verify_record_stationarity.py --threads {threads}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-stationarity -- --threads {threads}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

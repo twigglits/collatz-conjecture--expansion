@@ -179,7 +179,7 @@ least-counterexample exclusion remain open.
 
 ## Verification
 
-The [verifier](../verify_minimum_five_even_exit.py) authenticates the
+The [verifier](../src/bin/verify-minimum-five-even-exit.rs) authenticates the
 previous manifest and builds the new module freshly with Lean 4.33.1.
 All twenty-two roots use only standard logical axioms; none is
 axiom-free. No native reduction, new mathematical axiom or external
@@ -201,9 +201,9 @@ samples. Exact finite parameters and counts appear in the
 [verification record](../results/minimum-five-even-exit/verification.json).
 
 ```sh
-python3 verify_minimum_five_even_exit.py --threads 16
+cargo run --release --locked --bin verify-minimum-five-even-exit -- --threads 16
 # Optional authenticated dependency reuse:
-python3 verify_minimum_five_even_exit.py \
+cargo run --release --locked --bin verify-minimum-five-even-exit -- \
   --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 \
   --cache /tmp/collatz-locality-dev
 ```

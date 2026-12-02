@@ -284,8 +284,8 @@ These bounds do not give a uniform subunit minimum-tail mean.
 
 ## 6. Verification and remaining target
 
-Run the [verifier](../verify_minimum_root_spine.py) with
-python3 verify_minimum_root_spine.py.
+Run the [verifier](../src/bin/verify-minimum-root-spine.rs) with
+cargo run --release --locked --bin verify-minimum-root-spine.
 
 It authenticates the prior population-majorant manifest and builds all
 22 Lean modules sequentially in a fresh temporary import directory.

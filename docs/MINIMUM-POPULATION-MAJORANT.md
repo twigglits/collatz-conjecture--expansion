@@ -229,7 +229,7 @@ theorem roots. They use only the standard logical axioms as applicable.
 No new axiom, admitted result, native computation, or external
 mathematical premise is introduced.
 
-The [verifier](../verify_minimum_population_majorant.py) authenticates
+The [verifier](../src/bin/verify-minimum-population-majorant.rs) authenticates
 the latest clock-lift and binary-image manifests and freshly builds
 the 21 dependency modules sequentially. Its independent exact checks
 cover complete residue periods through \(2^{16}\), the weight and

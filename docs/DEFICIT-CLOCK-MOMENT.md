@@ -219,7 +219,7 @@ unknown start.
 
 ## Verification and literature check
 
-Run `python3 verify_deficit_clock_moment.py`; the
+Run `cargo run --release --locked --bin verify-deficit-clock-moment`; the
 [record](../results/deficit-clock-moment/verification.json) distinguishes
 the finite kernel algebra, exact trajectories and moment decompositions,
 the written measure arguments, and the optional external floor.

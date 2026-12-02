@@ -4,7 +4,7 @@
   "scope": "Kernel arithmetic and exact finite checks only. Infinite diagonal bounds and the weighted family bound are written proofs; the full weighted collision estimate is open.",
   "parent_hashes_authenticated": 7,
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "sequential_builds": 2,
     "new_roots": 15,
     "axioms": {
@@ -75,7 +75,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.433
+    "elapsed_seconds": 1.445
   },
   "exact": {
     "levels": 5,
@@ -150,12 +150,12 @@
   },
   "sha256": {
     "lean/SyracuseDiagonal.lean": "576ca1b468e7fb21a3113c95b7ae3c3f4e12e56dfeb1b3ff60c7c69605f6aff7",
-    "verify_syracuse_diagonal.py": "12a10b83011a52e4cbb835cff8c0ea8f02a50815c3fb2799ee553a0f1e9d4f39",
+    "src/bin/verify-syracuse-diagonal.rs": "d86799f9fc7583d87c6d5c555d8d4ec02367f143906d29156c1645432ac9eddb",
     "lean/SyracuseCollision.lean": "1434eaeb49e4bf750bf247a9296e02a5764733c1c98e07f6b53390d0ba926d18",
-    "verify_syracuse_collision.py": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
-    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
-    "results/syracuse-collision/verification.json": "a0e2f795eb272dfe5bf4e84a4c22ab42895d1db34588efd74156204aa686d276",
+    "src/syracuse_collision.rs": "bf686944efeb35eff830d15cebd46b71144313f0b1dc8e3703f7df62b5afef8c",
+    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
+    "results/syracuse-collision/verification.json": "bce7a88d571e72dcbd882426d3657c1257d80149fd3cd2707afa72241f9012bd",
     "results/syracuse-diagonal/axioms.txt": "738b6dfb69346d7afbf190fdad73b9961ee48a0a2e25e0d734d6306ccd57ea18"
   },
-  "verified_at_utc": "2026-11-20T22:31:33.608933+00:00"
+  "verified_at_utc": "2026-12-02T17:19:47.752923+00:00"
 }

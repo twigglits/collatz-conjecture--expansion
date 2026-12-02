@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-21T13:12:31.000851+00:00",
+  "verified_at_utc": "2026-12-02T17:22:22.766317+00:00",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 10,
   "builds": [
     {
@@ -11,13 +11,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-deficit-law-1y4q9a8o/DeficitLimitLaw.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-deficit-law-gbzox48w/DeficitLimitLaw.olean",
         "lean/DeficitLimitLaw.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.606,
+      "elapsed_seconds": 0.727,
       "log": "results/deficit-limit-law/DeficitLimitLaw.log",
       "log_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
       "olean_sha256": "061792d57ef29d4e7372c035741d5a2fdbd50790dd4144f46b1ca08654962eb2"
@@ -79,7 +79,7 @@
     "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
     "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
     "results/prearrival-deficit-transfer/verification.json": "945d79a4b3132ff060557933003daa290823388cf065596464e7bdf4a145210c",
-    "results/clocked-minimum/verification.json": "0ddcae29ba7c5f0510fb1699a84ec556d9f8701d67f9d14155a6f9c5e5d00bb7",
+    "results/clocked-minimum/verification.json": "52483e194fc41122f60630166e336ab2f6a989e9e6abe832abc4925aa99912c8",
     "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
     "results/natural-density/verification.json": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
     "results/deficit-limit-law/replay.json": "47b2c2ae8369155857559e89c1ca2e7be6b6828a4eadb324d426ae76b5d98385",

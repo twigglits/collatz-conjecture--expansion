@@ -176,9 +176,9 @@ when R>=14.
 
 ## Verification and remaining gap
 
-Run the [verifier](../verify_minimum_five_transition.py) with
+Run the [verifier](../src/bin/verify-minimum-five-transition.rs) with
 
-    python3 verify_minimum_five_transition.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
+    cargo run --release --locked --bin verify-minimum-five-transition -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
 
 The [manifest](../results/minimum-five-transition/verification.json)
 records a fresh build of the new module and authenticated reuse of

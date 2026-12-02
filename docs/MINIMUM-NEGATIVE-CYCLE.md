@@ -148,9 +148,9 @@ infinite residue class.
 
 ## 5. Verification and the remaining question
 
-Run `python3 verify_minimum_negative_cycle.py`, optionally with
+Run `cargo run --release --locked --bin verify-minimum-negative-cycle`, optionally with
 `--lean /path/to/lean` when the pinned compiler is outside PATH. The
-[verifier](../verify_minimum_negative_cycle.py) authenticates all 62 hashes
+[verifier](../src/bin/verify-minimum-negative-cycle.rs) authenticates all 62 hashes
 in the preceding inverse-escape manifest, freshly builds 30 modules
 sequentially with Lean 4.33.1, and audits all 26 new roots. Historical
 verification records are preserved.

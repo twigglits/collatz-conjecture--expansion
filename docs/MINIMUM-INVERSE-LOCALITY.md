@@ -162,9 +162,9 @@ materialized.
 
 Run
 
-    python3 verify_minimum_inverse_locality.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-inverse-locality -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_inverse_locality.py) authenticates all
+The [verifier](../src/bin/verify-minimum-inverse-locality.rs) authenticates all
 64 hashes in the preceding negative-cycle manifest, then freshly builds
 31 Lean modules in dependency order. Each Lean process may use the
 requested number of threads. The 26 new theorem roots are audited for

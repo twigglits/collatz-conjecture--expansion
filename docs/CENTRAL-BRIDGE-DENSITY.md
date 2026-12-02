@@ -389,7 +389,7 @@ only and no native evaluation. The generating-function and binomial
 identifications, coupling argument, analytic inputs, interpolation,
 and asymptotic conclusions remain written.
 
-[The verifier](../verify_central_bridge_density.py) authenticates
+[The verifier](../src/bin/verify-central-bridge-density.rs) authenticates
 the existing central-moment, horizon and energy records; rebuilds
 the new module; checks the coefficient identity and fibre bounds
 against integer word numerators; checks exact probability ratios
@@ -398,6 +398,6 @@ and prefix likelihoods; enumerates central word laws; encloses their
 first-digit biases. These data test the finite formulae, not the
 infinite joint-mixing premise.
 
-    python3 verify_central_bridge_density.py --threads 16
+    cargo run --release --locked --bin verify-central-bridge-density -- --threads 16
 
 [Verification record](../results/central-bridge-density/verification.json).

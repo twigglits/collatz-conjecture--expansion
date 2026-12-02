@@ -366,7 +366,7 @@ with their residues, and bounds all omitted tails explicitly.
 It also compares exact central residue counts with the signed
 approximation and replays canonical actual words separately.
 
-Run `python3 verify_record_residue_response.py --threads 16`.
+Run `cargo run --release --locked --bin verify-record-residue-response -- --threads 16`.
 See the [verification record](../results/record-residue-response/verification.json)
 for the evidence scopes. Stopping probabilities, differentiability,
 the complete TV theorems and asymptotic limits remain written.

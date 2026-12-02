@@ -260,7 +260,7 @@ actual global residual, or cancellation estimates at other clock scales.
 
 Run:
 
-    python3 verify_minimum_clock_barrier.py
+    cargo run --release --locked --bin verify-minimum-clock-barrier
 
 The verifier authenticates the preceding Green-kernel record and
 freshly builds eleven Lean modules sequentially. It audits all 30 new

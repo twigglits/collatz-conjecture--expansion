@@ -33,7 +33,7 @@
       "explicit_polynomial_failure": []
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.979
+    "elapsed_seconds": 0.608
   },
   "authenticated_context_records": {
     "power-saving-descent": 8,
@@ -296,15 +296,15 @@
       }
     ]
   },
-  "verified_at_utc": "2026-12-02T00:12:29.642962+00:00",
+  "verified_at_utc": "2026-12-02T17:24:52.822953+00:00",
   "sha256": {
     "lean/CentralMomentBarrier.lean": "a2dbe9521c47e63a3a5e456c477e898c04128d5e645d7ef9cc580ade7160cab3",
-    "verify_central_moment_barrier.py": "9d07a0ef0e17df7b7142f9558f453560ff35b8d7f859fe884d28d8b55b94b883",
-    "docs/CENTRAL-MOMENT-BARRIER.md": "b69c0281991857eeb88d28185193f33255826a44a64448927a1142cf8368636c",
+    "src/bin/verify-central-moment-barrier.rs": "6a03fcbd75db96b1e3e1d701d7d6e48a30102f202ade97e633436871dcb8f3a4",
+    "docs/CENTRAL-MOMENT-BARRIER.md": "f955d0cf244c21fe9aa650854b9dbfedc4ef4400691a8f002362066590a2d516",
     "results/central-moment-barrier/axioms.txt": "bec9043c1b589c4e725a20b530200eb9c0e7860ff22a972676b3b18e54274593",
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
-    "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b",
-    "results/coefficient-stopping/verification.json": "bfde9e33ba9afebd382149206bf61b24a84a8f20770ea0bdcc6a337abc6a9737"
+    "results/power-saving-descent/verification.json": "ea6834612f44c13bf585022fc8f0daafdef8af3fb9b8a551a94fbe361b0eb415",
+    "results/coefficient-stopping/verification.json": "af6a8b2deec31b2b03d42280ddf43619ee5f2c8997b6246cd625b39c13d77770"
   }
 }

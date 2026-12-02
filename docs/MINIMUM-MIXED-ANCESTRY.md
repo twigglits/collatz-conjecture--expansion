@@ -273,8 +273,8 @@ cycles and divergence both remain open.
 
 ## 7. Reproduction and evidence
 
-Run python3 verify_minimum_mixed_ancestry.py using the
-[verifier](../verify_minimum_mixed_ancestry.py). It authenticates the
+Run cargo run --release --locked --bin verify-minimum-mixed-ancestry using the
+[verifier](../src/bin/verify-minimum-mixed-ancestry.rs). It authenticates the
 three prerequisite manifests, freshly builds all 26 local Lean modules
 sequentially, audits every new theorem root, and runs the independent
 forward/inverse census and lifting checks.

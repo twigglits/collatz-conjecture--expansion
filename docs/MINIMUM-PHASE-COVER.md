@@ -121,13 +121,13 @@ exit of any subsequent odd block.
 
 Run a fresh dependency build with
 
-    python3 verify_minimum_phase_cover.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-phase-cover -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
 If the earlier verified objects remain available, add
 
     --cache /tmp/collatz-locality-dev
 
-The [verifier](../verify_minimum_phase_cover.py) authenticates the
+The [verifier](../src/bin/verify-minimum-phase-cover.rs) authenticates the
 preceding manifest. A cached dependency is reused only when its
 source, prior log, and object bytes match that verified record and
 the compiler version agrees. It copies the authenticated object

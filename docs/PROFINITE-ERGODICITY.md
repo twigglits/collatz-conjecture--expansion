@@ -659,7 +659,7 @@ shift. The single-cycle assertion follows, for example, from
 \(v_3(4^e-1)=1+v_3(e)\) for \(e>0\), proved by cubing and then
 treating exponents prime to three.
 
-The [new verifier](../verify_syracuse_collision.py) uses an independent
+The [new verifier](../src/bin/verify-syracuse-collision.rs) uses an independent
 forward construction of the exact rational laws through level five.
 It checks 27 instances of (2.6), 11,660 rational substitutions of both
 branches, (2.7) and the reachable aliases through level five, (2.8)
@@ -870,7 +870,7 @@ No bound on \(\sup_n\Delta_n\), no new beyond-horizon theorem,
 and no conclusion about an individual exceptional Collatz orbit
 follows here.
 
-The [diagonal verifier](../verify_syracuse_diagonal.py) compares an
+The [diagonal verifier](../src/bin/verify-syracuse-diagonal.rs) compares an
 independent exact backward survival recursion with the tilted forward
 law through level five, on 560 signed states: 3,360 survival
 identities, 3,360 finite Green bounds, and 186 Bellman inequalities
@@ -1039,7 +1039,7 @@ external estimate followed by the \(L^1\) limit. No \(p\ge2\) is
 possible on a probability space, by Proposition 2.4 and Hölder. ∎
 
 **Verification and limit of this advance.** The
-[energy verifier](../verify_syracuse_energy.py) checks 31,179 positive
+[energy verifier](../src/bin/verify-syracuse-energy.rs) checks 31,179 positive
 words of length at most six and total at most 18, with 93 fixed-total
 groups, 5,977 nonempty fibres and 93 truncated energy inequalities.
 Independent rational generating-function jets verify the mixed
@@ -2055,7 +2055,7 @@ one fixed \(m\) with \(3^m\ge K2^{m+1}\), possible because
 all-one numerator identity and the cleared last inequality are
 kernel checked. ∎
 
-The [transfer verifier](../verify_horizon_transfer.py) checks 1,760
+The [transfer verifier](../src/bin/verify-horizon-transfer.rs) checks 1,760
 arithmetic-progression rows, exact full Syracuse laws through depth
 six, 266 joint and marginal transfer cases and exact smoothing
 errors, 31,120 single-atom inequalities, and 266 cylinder lower
@@ -2168,7 +2168,7 @@ For each individual horizon, sum (8.8) over the dyadic bands
 bands \(s\) is comparable to \(\log X\), and their lengths sum
 to \(O(X)\). This gives the claimed count. ∎
 
-The same [verifier](../verify_horizon_transfer.py) checks 16,382
+The same [verifier](../src/bin/verify-horizon-transfer.rs) checks 16,382
 actual odd integer starts across binary heights 2 through 14, the
 representative and translation identities, and 116 exact rare-event
 counting inequalities against the full finite Syracuse laws, 36 of
@@ -2191,10 +2191,10 @@ Command:
 ```sh
 python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
   --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
-python3 verify_syracuse_collision.py --threads 16
-python3 verify_syracuse_diagonal.py --threads 16
-python3 verify_syracuse_energy.py --threads 16
-python3 verify_horizon_transfer.py --threads 16
+cargo run --release --locked --bin verify-syracuse-collision -- --threads 16
+cargo run --release --locked --bin verify-syracuse-diagonal -- --threads 16
+cargo run --release --locked --bin verify-syracuse-energy -- --threads 16
+cargo run --release --locked --bin verify-horizon-transfer -- --threads 16
 ```
 
 - **Kernel.** One fresh Lean 4.33.1 build (commit

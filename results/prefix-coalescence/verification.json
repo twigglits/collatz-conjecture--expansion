@@ -1,8 +1,8 @@
 {
-  "verified_at_utc": "2026-11-21T13:07:57.188693+00:00",
+  "verified_at_utc": "2026-12-02T17:21:41.649424+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "CollatzAffine.lean",
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-reflected-coalescence-k0bby7wj/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reflected-coalescence-6e618ed7f940f345070/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.924,
+      "elapsed_seconds": 0.716,
       "log": "results/prefix-coalescence/CollatzAffine.log",
       "log_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
       "olean_sha256": "ad724c5b74bc37d176a26decc50040de8474b6b841c5894eb769f4844c8e19a0"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-reflected-coalescence-k0bby7wj/ReflectedCoalescence.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reflected-coalescence-6e618ed7f940f345070/ReflectedCoalescence.olean",
         "lean/ReflectedCoalescence.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.616,
+      "elapsed_seconds": 0.541,
       "log": "results/prefix-coalescence/ReflectedCoalescence.log",
       "log_sha256": "2dcf7b74a0db70c272c79bf855aafc096190594fc7af7a8164ad5b3d4d6734fc",
       "olean_sha256": "c595cc04eb10e8b6b5c3a237e4579f5e3e4ad06468143434a5febd5d49b9515f"
@@ -85,13 +85,13 @@
   "sha256": {
     "lean/ReflectedCoalescence.lean": "ac52f82a70675354012d2277a81c88b845cd6baf2f83fdf18724b3d1e03dc2aa",
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
-    "verify_prefix_coalescence.py": "0c4dc8de59c5a24636d748db250fde72e870c2af52cb35161e3c8ac21d6e5cbb",
-    "docs/PREFIX-COALESCENCE-AUDIT.md": "c9ccfc67bf7777fb3d123138926f3658909708142d9ea3df557eec048778355a",
+    "src/bin/verify-prefix-coalescence.rs": "f6cce8b9417ec3c624696e81b3a03b481a27b11920b16a8db0891c1f7223ba4c",
+    "docs/PREFIX-COALESCENCE-AUDIT.md": "f761cc4dd3e4b68f09de6b9bcc3ca0fd5fa26d79fe1a6fce767e7c66ad6e5ded",
     "docs/CLOCKED-MINIMUM.md": "4abe5ef874afb7fb35bd9c6c5b0b5ea8a3f4fc1936d914d1fd419946a232077b",
-    "docs/DENSITY-TIME-TRUNCATION.md": "92b47579632150d2b324d212eec25f821a5ab1b5c9f92968a81b643cb300ac2a",
+    "docs/DENSITY-TIME-TRUNCATION.md": "189906d94d212306d2852818222a8b26135715288813f50a05c2ea80bfc32886",
     "lean/DensityTimeTruncation.lean": "ce90d44f2c64c70ba9214c39a46d8b7020ded822d1cf8d57a5acb4bbdd7a900d",
-    "results/clocked-minimum/verification.json": "0ddcae29ba7c5f0510fb1699a84ec556d9f8701d67f9d14155a6f9c5e5d00bb7",
-    "results/density-time-truncation/verification.json": "795b67c9b6df81237e18843e8d8ccd42917e56bf9a439eb5859509b601fb7396",
+    "results/clocked-minimum/verification.json": "52483e194fc41122f60630166e336ab2f6a989e9e6abe832abc4925aa99912c8",
+    "results/density-time-truncation/verification.json": "e62cf0ba133ff8ee03da522563c22ff9eb5ad12c521448f86b6005923f00cd10",
     "results/prefix-coalescence/replay.json": "d663bd467e4a2b10dfb9e611f50c542344a9251f59289d8516c25dd6231d3ce0",
     "results/prefix-coalescence/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/prefix-coalescence/ReflectedCoalescence.log": "2dcf7b74a0db70c272c79bf855aafc096190594fc7af7a8164ad5b3d4d6734fc"

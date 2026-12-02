@@ -166,7 +166,7 @@ horizon inequalities. Choosing j=k=H+1 works for every H and l.
 
 ## Verification and scope
 
-The [verifier](../verify_minimum_five_odd_exit.py) authenticates the
+The [verifier](../src/bin/verify-minimum-five-odd-exit.rs) authenticates the
 [previous manifest](../results/minimum-five-transition/verification.json),
 builds the new module freshly with Lean 4.33.1 and audits all twenty
 root dependencies. Only the standard logical axioms propext,
@@ -186,9 +186,9 @@ Exact counts and parameters are recorded in the
 [verification manifest](../results/minimum-five-odd-exit/verification.json).
 
 ```sh
-python3 verify_minimum_five_odd_exit.py --threads 16
+cargo run --release --locked --bin verify-minimum-five-odd-exit -- --threads 16
 # Optional authenticated dependency reuse:
-python3 verify_minimum_five_odd_exit.py \
+cargo run --release --locked --bin verify-minimum-five-odd-exit -- \
   --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 \
   --cache /tmp/collatz-locality-dev
 ```

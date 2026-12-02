@@ -812,7 +812,7 @@ fn main() {
             "Exclusion of all cycles or divergent orbits",
         ],
         commands: [format!(
-            "python3 verify_record_correction_tail.py --threads {threads} --max-total {max_total} --moment-depth {moment_depth}"
+            "cargo run --release --locked --bin verify-record-correction-tail -- --threads {threads} --max-total {max_total} --moment-depth {moment_depth}"
         )],
         sha256: digests,
     };

@@ -228,7 +228,7 @@ contain only the standard logical axioms. There is no native finite
 computation axiom, admitted proof, or imported external theorem in the
 new argument.
 
-The [verifier](../verify_minimum_critical_clock_lift.py) authenticates
+The [verifier](../src/bin/verify-minimum-critical-clock-lift.rs) authenticates
 the preceding manifest, freshly builds the twelve Lean modules
 sequentially, and then runs independent Python checks:
 

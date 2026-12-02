@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T00:13:13.791525+00:00",
+  "verified_at_utc": "2026-12-02T17:25:05.307822+00:00",
   "status": "passed",
   "conjecture_status": "unresolved",
   "kernel": {
@@ -93,20 +93,20 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 3.877
+    "elapsed_seconds": 0.899
   },
   "authenticated_inputs": {
     "central-moment-barrier": {
       "files": 8,
-      "record_sha256": "e765d9f6b085c211f651ae4fb9cef19eb1fabd4a74751b0e697f7dacf3c1a24e"
+      "record_sha256": "b7c57d15f199aafa2f0ae19409d3f3bd87193df94c4e9ce802b63aa72f59feb0"
     },
     "integer-horizon-transition": {
       "files": 9,
-      "record_sha256": "d127b48c00ffc2528bec1d79bcd1ad0017852937373eefbc2a536e40592cd506"
+      "record_sha256": "d5de7e0146fdb211028448a235be0b471a67765a6d4ad41fcfd1c3b8992751eb"
     },
     "syracuse-energy": {
       "files": 7,
-      "record_sha256": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+      "record_sha256": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6"
     }
   },
   "finite_summary": {
@@ -149,20 +149,20 @@
     "Collatz convergence or divergence"
   ],
   "commands": [
-    "python3 verify_central_bridge_density.py --threads 16 --max-depth 12"
+    "cargo run --release --locked --bin verify-central-bridge-density -- --threads 16 --max-depth 12"
   ],
   "sha256": {
-    "docs/CENTRAL-BRIDGE-DENSITY.md": "5e7c396a6f26c38cc1e493d4e8c09e3863262d441d8bf5e56c5482c6413502b6",
+    "docs/CENTRAL-BRIDGE-DENSITY.md": "959f2014079125684677aeea4acc093d249e6a0098b83f8e0bd4b1415938404b",
     "lean/CentralBridgeDensity.lean": "9917892a84bcd26fe284e10b7673714f9fb961a7dabb407fc7793f74ab2586e9",
-    "verify_central_bridge_density.py": "ba0c71387707ba0da00993a0d6600e66cee6b2bece11fd1e31c9eee7cbeee5df",
+    "src/bin/verify-central-bridge-density.rs": "45d9866bcf9e964d60988cfaec79f60433ee7869ef475b4dd3d77b570c924a09",
     "results/central-bridge-density/axioms.txt": "b563023fb8fc9bd557aef3e312ea03eaa86049b786f3747426ffcb4451e01148",
     "results/central-bridge-density/finite-checks.json": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
-    "docs/CENTRAL-MOMENT-BARRIER.md": "b69c0281991857eeb88d28185193f33255826a44a64448927a1142cf8368636c",
-    "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
+    "docs/CENTRAL-MOMENT-BARRIER.md": "f955d0cf244c21fe9aa650854b9dbfedc4ef4400691a8f002362066590a2d516",
+    "docs/INTEGER-HORIZON-TRANSITION.md": "1192d5a7e6d007da711fae2e84d49d17e604234af9ef3d739003c31caf1e4d9f",
     "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
-    "results/central-moment-barrier/verification.json": "e765d9f6b085c211f651ae4fb9cef19eb1fabd4a74751b0e697f7dacf3c1a24e",
-    "results/integer-horizon-transition/verification.json": "d127b48c00ffc2528bec1d79bcd1ad0017852937373eefbc2a536e40592cd506",
-    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd"
+    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
+    "results/central-moment-barrier/verification.json": "b7c57d15f199aafa2f0ae19409d3f3bd87193df94c4e9ce802b63aa72f59feb0",
+    "results/integer-horizon-transition/verification.json": "d5de7e0146fdb211028448a235be0b471a67765a6d4ad41fcfd1c3b8992751eb",
+    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6"
   }
 }

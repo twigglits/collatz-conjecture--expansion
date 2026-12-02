@@ -226,9 +226,9 @@ through 128 steps.
 
 ## Verification and remaining requirement
 
-Run the [verifier](../verify_minimum_seventeen_phase.py) with
+Run the [verifier](../src/bin/verify-minimum-seventeen-phase.rs) with
 
-    python3 verify_minimum_seventeen_phase.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
+    cargo run --release --locked --bin verify-minimum-seventeen-phase -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
 
 The [manifest](../results/minimum-seventeen-phase/verification.json)
 records a fresh new-module build and authenticated reuse of prior

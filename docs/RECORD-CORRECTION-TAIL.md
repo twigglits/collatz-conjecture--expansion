@@ -364,13 +364,13 @@ law, the exponential series, expectations, fibre ordering, mixing,
 and all analytic limits are written mathematics, not a complete
 Lean formalization of (7)–(25).
 
-[The verifier](../verify_record_correction_tail.py) authenticates
+[The verifier](../src/bin/verify-record-correction-tail.rs) authenticates
 the preceding records, builds the new kernel module and audits its
 axioms, checks exact word laws and actual canonical trajectories,
 and independently computes record-correction moments by dynamic
 programming. Its finite exponential checks use rational upper
 bounds, not floating-point comparisons.
 
-    python3 verify_record_correction_tail.py --threads 16
+    cargo run --release --locked --bin verify-record-correction-tail -- --threads 16
 
 [Verification record](../results/record-correction-tail/verification.json).

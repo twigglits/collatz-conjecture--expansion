@@ -1,0 +1,343 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T19:00:01.265938+00:00",
+  "pair": {
+    "python": "verify_minimum_five_predecessor.py",
+    "rust": "src/bin/verify-minimum-five-predecessor.rs",
+    "rust_binary": "verify-minimum-five-predecessor",
+    "shared_rust_module": "src/minimum_five_predecessor.rs",
+    "python_imports": {
+      "verify_minimum_five_odd_exit.py": "src/minimum_five_odd_exit.rs",
+      "verify_minimum_five_transition.py": "src/minimum_five_transition.rs",
+      "verify_minimum_inverse_locality.py": "src/minimum_inverse_locality.rs",
+      "verify_minimum_ladder_block_exit.py": "src/minimum_ladder_block_exit.rs",
+      "verify_minimum_seventeen_fourth.py": "src/minimum_seventeen_fourth.rs",
+      "verify_minimum_seventeen_phase.py": "src/minimum_seventeen_phase.rs",
+      "verify_minimum_seventeen_separation.py": "src/minimum_seventeen_separation.rs",
+      "verify_minimum_seventeen_transition.py": "src/minimum_seventeen_transition.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_minimum_five_predecessor.py": "718c7f5bc5c8c460a40b3644e271df9b7d8c3d1b6951e1456076ca9df8418d55",
+    "src/bin/verify-minimum-five-predecessor.rs": "aac32f3c224962c0fc42f0cb7f68ffef14595971ff865d95e0b7bd089abd2efc",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/minimum_five_predecessor.rs": "78bfd8dede1f2621fe2883cff5194214d521a0cc487c1a8137b6d36126b0557e",
+    "verify_minimum_five_odd_exit.py": "5dcc9790bca6f42235d67244f9166055735f837bf47062676232126c8304b086",
+    "src/minimum_five_odd_exit.rs": "3c7e76d157c6620f968821ebd517e51bcf1c514beefb9eb5aef8c4df22ba5fcf",
+    "verify_minimum_five_transition.py": "4139432790099dd5bb00f1a7e3078b3f9389e528b306a399229022fec3d02908",
+    "src/minimum_five_transition.rs": "44cdddbd007a2c1fed3e04473800b8563a0ddca44191b332ebdd8d10a0061f63",
+    "verify_minimum_inverse_locality.py": "44b1d6ca6c482d1d50403c4e236c356f0ce13456ab21d2bfa6d696ffb703fcd4",
+    "src/minimum_inverse_locality.rs": "b4a76dc6b5849d8329485c04dff4930b5275811258e35c754f12fa516c14a7d4",
+    "verify_minimum_ladder_block_exit.py": "e3bf082a1f7a68d0a676b354301d061675f3cf8e252dc32b9751d46f914dea92",
+    "src/minimum_ladder_block_exit.rs": "c17c0a5d4e894a5d0e815325d3b2c219cd1b96cf69ef4acf077160d66eb79940",
+    "verify_minimum_seventeen_fourth.py": "78d81e223a5a6de9ae3a2842d88731a12bcf800e0f66516422f54164af780a49",
+    "src/minimum_seventeen_fourth.rs": "c4d7debe3da632e94b245c3b6c13cb386b8acbea14810ac1ba2f64cdff852f3b",
+    "verify_minimum_seventeen_phase.py": "7c0866a6a2b734f4beb7cbfde50e11b02f03111531b7ccb13d07da4563d84e79",
+    "src/minimum_seventeen_phase.rs": "8f811642a14b94384a6163000deaa49e153c1dfc3e31f00d34f6a43ec51948b3",
+    "verify_minimum_seventeen_separation.py": "a0086559f35742d67cec99b5c80c49879815428f695b7e9d9a7bdc9603e228b5",
+    "src/minimum_seventeen_separation.rs": "e680871955e7ada55a3b6087d944df6a99cea75a8325b6dd6c79ab1d97d53fbd",
+    "verify_minimum_seventeen_transition.py": "e864f56435a1203722042f6b3ba1b27662589bb1c038193fa23c0267a9c9c244",
+    "src/minimum_seventeen_transition.rs": "c5f8a3e72008ab35f46bf6dd26a157465bfe61e5feef3bced9542114bb203b57"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/minimum-five-predecessor.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_minimum_five_predecessor.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 68.6,
+      "stdout_bytes": 3698,
+      "stdout_sha256": "4fa19753ccc301874482d31729b369e5c7965254f0faa8477cc8923e6cc878ef",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-minimum-five-predecessor"
+      ],
+      "ran_as": "target/release/verify-minimum-five-predecessor",
+      "exit_code": 0,
+      "wall_seconds": 63.3,
+      "stdout_bytes": 3698,
+      "stdout_sha256": "4fa19753ccc301874482d31729b369e5c7965254f0faa8477cc8923e6cc878ef",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "BinaryImageEnergy.log": {
+      "python_sha256": "53e4d1526eb97793e10c6cc60cc0b5dca7a94a4c7763d63bf1b84aab78b61b1f",
+      "rust_sha256": "53e4d1526eb97793e10c6cc60cc0b5dca7a94a4c7763d63bf1b84aab78b61b1f",
+      "equal_byte_for_byte": true
+    },
+    "CensoredProgressionTransport.log": {
+      "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "equal_byte_for_byte": true
+    },
+    "ClockedMinimum.log": {
+      "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "equal_byte_for_byte": true
+    },
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "CutoffDescent.log": {
+      "python_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "rust_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "equal_byte_for_byte": true
+    },
+    "DensityCountermodel.log": {
+      "python_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
+      "rust_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "MarkedPreimageAudit.log": {
+      "python_sha256": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
+      "rust_sha256": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
+      "equal_byte_for_byte": true
+    },
+    "MinimumCapTransport.log": {
+      "python_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
+      "rust_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
+      "equal_byte_for_byte": true
+    },
+    "MinimumClockBarrier.log": {
+      "python_sha256": "d271b57c268f5eba05412e1055a02c00f2c62d5fff30fbcbea6bd1af91800deb",
+      "rust_sha256": "d271b57c268f5eba05412e1055a02c00f2c62d5fff30fbcbea6bd1af91800deb",
+      "equal_byte_for_byte": true
+    },
+    "MinimumCriticalClockLift.log": {
+      "python_sha256": "48955f8de589c639d34a4d8186651284d857eee95384526a0bf15f4aafc080b7",
+      "rust_sha256": "48955f8de589c639d34a4d8186651284d857eee95384526a0bf15f4aafc080b7",
+      "equal_byte_for_byte": true
+    },
+    "MinimumDoubleLadder.log": {
+      "python_sha256": "33e4b2e757cea163fe8ae3094d56c35871b5b0d5c6c7be93f30f388039a65f6a",
+      "rust_sha256": "33e4b2e757cea163fe8ae3094d56c35871b5b0d5c6c7be93f30f388039a65f6a",
+      "equal_byte_for_byte": true
+    },
+    "MinimumFirstTarget.log": {
+      "python_sha256": "c0e2dd74945807a9d1da188241827ec4ef32c56b1ab1f7d7e7a4f8d1986642c3",
+      "rust_sha256": "c0e2dd74945807a9d1da188241827ec4ef32c56b1ab1f7d7e7a4f8d1986642c3",
+      "equal_byte_for_byte": true
+    },
+    "MinimumFiveOddExit.log": {
+      "python_sha256": "35f007c3576521e30ef5e9eb53dccb741f1709adc73523238f153acb26ca8771",
+      "rust_sha256": "35f007c3576521e30ef5e9eb53dccb741f1709adc73523238f153acb26ca8771",
+      "equal_byte_for_byte": true
+    },
+    "MinimumFivePredecessor.log": {
+      "python_sha256": "238ce34921f192110b611f61cb8e94e0d2cae6269d0c058b0334825273a7fb74",
+      "rust_sha256": "238ce34921f192110b611f61cb8e94e0d2cae6269d0c058b0334825273a7fb74",
+      "equal_byte_for_byte": true
+    },
+    "MinimumFiveTransition.log": {
+      "python_sha256": "7052fdc9d8fe62f02c41a43fe24419ed745fe1b5f21c74b3b94ffa1813fa796f",
+      "rust_sha256": "7052fdc9d8fe62f02c41a43fe24419ed745fe1b5f21c74b3b94ffa1813fa796f",
+      "equal_byte_for_byte": true
+    },
+    "MinimumGreenKernel.log": {
+      "python_sha256": "5bdd5e34426ae93512e3701ebd846c70a3f1469d8f2e26cfe5f5f84686ce5a3e",
+      "rust_sha256": "5bdd5e34426ae93512e3701ebd846c70a3f1469d8f2e26cfe5f5f84686ce5a3e",
+      "equal_byte_for_byte": true
+    },
+    "MinimumInverseEscape.log": {
+      "python_sha256": "f751b4436ad0c49edf264f5381a537d44e866f99b1a9e0274569aef5111ffdc4",
+      "rust_sha256": "f751b4436ad0c49edf264f5381a537d44e866f99b1a9e0274569aef5111ffdc4",
+      "equal_byte_for_byte": true
+    },
+    "MinimumInverseLocality.log": {
+      "python_sha256": "e8373555b70da430748c9b52c2153f61451620c27576596ec9f594bc79b7c22f",
+      "rust_sha256": "e8373555b70da430748c9b52c2153f61451620c27576596ec9f594bc79b7c22f",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLadderBlockExit.log": {
+      "python_sha256": "a270585b2634daabc207a960176d69b09c38c2f9d8d6ebe3945f2154d48c4dfa",
+      "rust_sha256": "a270585b2634daabc207a960176d69b09c38c2f9d8d6ebe3945f2154d48c4dfa",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLadderComplement.log": {
+      "python_sha256": "32b7dfbf96fd40a4ce8a4c634d83aa08d95372bde4ffb8549d89a2119f3c61f6",
+      "rust_sha256": "32b7dfbf96fd40a4ce8a4c634d83aa08d95372bde4ffb8549d89a2119f3c61f6",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLadderCover.log": {
+      "python_sha256": "ad8522e0091cce47ce3fc9fd5cb3fd5bc9b4c8d742457265f2d4c769c949eef1",
+      "rust_sha256": "ad8522e0091cce47ce3fc9fd5cb3fd5bc9b4c8d742457265f2d4c769c949eef1",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLadderExit.log": {
+      "python_sha256": "e2303b5286f2712519a1d7ad06d3a63b53078acee6bc21e44f9b23fbce0850b8",
+      "rust_sha256": "e2303b5286f2712519a1d7ad06d3a63b53078acee6bc21e44f9b23fbce0850b8",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLadderWindow.log": {
+      "python_sha256": "32982832e0f926f7385841d24058b572e2abc6c74e72f486df8979af77a1f40b",
+      "rust_sha256": "32982832e0f926f7385841d24058b572e2abc6c74e72f486df8979af77a1f40b",
+      "equal_byte_for_byte": true
+    },
+    "MinimumLinearBoundary.log": {
+      "python_sha256": "f4b8256b6eb1854e47920f9b629c9b6a1dadffac85cbeff7c705ef561ee6b9eb",
+      "rust_sha256": "f4b8256b6eb1854e47920f9b629c9b6a1dadffac85cbeff7c705ef561ee6b9eb",
+      "equal_byte_for_byte": true
+    },
+    "MinimumMixedAncestry.log": {
+      "python_sha256": "3c66eccc9a533674d3559387de291cd65de9c623709326dea863e775a3bf1f16",
+      "rust_sha256": "3c66eccc9a533674d3559387de291cd65de9c623709326dea863e775a3bf1f16",
+      "equal_byte_for_byte": true
+    },
+    "MinimumNegativeCycle.log": {
+      "python_sha256": "a8bc0a7e7f246b0377814534bba03855e73ff4d0feb3988d6aeffd8d39fd76af",
+      "rust_sha256": "a8bc0a7e7f246b0377814534bba03855e73ff4d0feb3988d6aeffd8d39fd76af",
+      "equal_byte_for_byte": true
+    },
+    "MinimumPhaseCover.log": {
+      "python_sha256": "f7a21084a6ee9a773301cee659611665d436cc7dfbdc21cdbed9e13c4a595680",
+      "rust_sha256": "f7a21084a6ee9a773301cee659611665d436cc7dfbdc21cdbed9e13c4a595680",
+      "equal_byte_for_byte": true
+    },
+    "MinimumPopulationMajorant.log": {
+      "python_sha256": "3ed22c481085fc70676f9b467ac9c7a29ad6e8790ee2ae160b6974ba1dad978c",
+      "rust_sha256": "3ed22c481085fc70676f9b467ac9c7a29ad6e8790ee2ae160b6974ba1dad978c",
+      "equal_byte_for_byte": true
+    },
+    "MinimumReturnLadder.log": {
+      "python_sha256": "9acc43b625cf54df9867ea234c205d941838d93738944a8c1161ad689bdb1978",
+      "rust_sha256": "9acc43b625cf54df9867ea234c205d941838d93738944a8c1161ad689bdb1978",
+      "equal_byte_for_byte": true
+    },
+    "MinimumRootPredecessors.log": {
+      "python_sha256": "25adef82980b5d7d375765ada2b4f66489dc9808c862ef070418ce29baf00fa0",
+      "rust_sha256": "25adef82980b5d7d375765ada2b4f66489dc9808c862ef070418ce29baf00fa0",
+      "equal_byte_for_byte": true
+    },
+    "MinimumRootSpine.log": {
+      "python_sha256": "7947e679808c484b695993fcbf6eb78c340e82d340f0b91126e0814f6de3dc2a",
+      "rust_sha256": "7947e679808c484b695993fcbf6eb78c340e82d340f0b91126e0814f6de3dc2a",
+      "equal_byte_for_byte": true
+    },
+    "MinimumSeventeenFourth.log": {
+      "python_sha256": "c1fd7bc84f37a9cfe736f5828294473aaa7c2bf1e5a35c7923713b1411611304",
+      "rust_sha256": "c1fd7bc84f37a9cfe736f5828294473aaa7c2bf1e5a35c7923713b1411611304",
+      "equal_byte_for_byte": true
+    },
+    "MinimumSeventeenPhase.log": {
+      "python_sha256": "2f79472af1d7ab21cb2785ecf5b7e504ccb3cc28f86758c1ebddd9be3ea2941d",
+      "rust_sha256": "2f79472af1d7ab21cb2785ecf5b7e504ccb3cc28f86758c1ebddd9be3ea2941d",
+      "equal_byte_for_byte": true
+    },
+    "MinimumSeventeenSeparation.log": {
+      "python_sha256": "156c698a26b2e08f11882c825610fce4c0c8a85436917744f95d72dddf26d61d",
+      "rust_sha256": "156c698a26b2e08f11882c825610fce4c0c8a85436917744f95d72dddf26d61d",
+      "equal_byte_for_byte": true
+    },
+    "MinimumSeventeenTransition.log": {
+      "python_sha256": "d36d67a0b0010b2bc1b97217b50cc22932afc13e0d252b9e16795a50089847a1",
+      "rust_sha256": "d36d67a0b0010b2bc1b97217b50cc22932afc13e0d252b9e16795a50089847a1",
+      "equal_byte_for_byte": true
+    },
+    "MinimumTailRigidity.log": {
+      "python_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
+      "rust_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
+      "equal_byte_for_byte": true
+    },
+    "OrderedWeightDrift.log": {
+      "python_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "rust_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "equal_byte_for_byte": true
+    },
+    "ReturnCorrectionMoments.log": {
+      "python_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "rust_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "equal_byte_for_byte": true
+    },
+    "ReturnImageBounds.log": {
+      "python_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
+      "rust_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
+      "equal_byte_for_byte": true
+    },
+    "ReversalPersistence.log": {
+      "python_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "rust_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "cade18fdb899700d3a3bd95472845c39a92f02fa24e95d8c021d51d3c4cb1f59",
+      "rust_sha256": "cade18fdb899700d3a3bd95472845c39a92f02fa24e95d8c021d51d3c4cb1f59",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "15af2a16eca2c7971fe586d586480cd395f6b856b5d1e886012522f8fba67a47",
+      "rust_sha256": "00c4d8262f615d286af4c3b2aea58492a2850aa530bfb4f84cf7c0216f80369e",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 45,
+    "own_source": 1,
+    "elapsed_seconds": 44,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 8,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-five-predecessor-)",
+    "the entry for the program's own source under sha256: verify_minimum_five_predecessor.py in the Python run, src/bin/verify-minimum-five-predecessor.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_minimum_five_predecessor.py ...\", the Rust writes \"cargo run --release --locked --bin verify-minimum-five-predecessor ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-minimum-five-predecessor.json (in a private copy, also with options where the program has any)"
+}

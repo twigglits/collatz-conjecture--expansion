@@ -158,9 +158,9 @@ All these existence and exclusion statements are kernel theorems.
 
 ## Verification and remaining gap
 
-Run the [verifier](../verify_minimum_seventeen_fourth.py) with
+Run the [verifier](../src/bin/verify-minimum-seventeen-fourth.rs) with
 
-    python3 verify_minimum_seventeen_fourth.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
+    cargo run --release --locked --bin verify-minimum-seventeen-fourth -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
 
 The [manifest](../results/minimum-seventeen-fourth/verification.json)
 records a fresh build of the new module and separately authenticated

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-09T09:29:59.705635+00:00",
+  "verified_at_utc": "2026-12-02T17:21:51.312997+00:00",
   "conjecture_status": "unresolved",
   "kernel_scope": [
     "exact single exit for any nonreturning root basin",
@@ -38,7 +38,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-weighted-basin-11mj6aav/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-weighted-basin-9schwcz1/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
@@ -49,7 +49,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-weighted-basin-11mj6aav/CollatzGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-weighted-basin-9schwcz1/CollatzGrowth.olean",
         "CollatzGrowth.lean"
       ],
       "returncode": 0,
@@ -60,7 +60,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-weighted-basin-11mj6aav/WeightedSurvivors.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-weighted-basin-9schwcz1/WeightedSurvivors.olean",
         "lean/WeightedSurvivors.lean"
       ],
       "returncode": 0,
@@ -71,7 +71,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-weighted-basin-11mj6aav/WeightedBasinBarrier.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-weighted-basin-9schwcz1/WeightedBasinBarrier.olean",
         "lean/WeightedBasinBarrier.lean"
       ],
       "returncode": 0,
@@ -83,9 +83,9 @@
     "lean/WeightedSurvivors.lean": "93c7d0a1b93e8d3b25292ea6725d2986d5415bdb594950d756426e8814f751de",
     "CollatzContradiction.lean": "b97518b5656115e65688d1cce8e5e331d913c7df7a254bee552c39c36abc704d",
     "CollatzGrowth.lean": "75a1b24235cf70d73ffd7577eeb71fd3bd6631f291025f48d14da96b3e61559e",
-    "verify_weighted_basin_barrier.py": "238cbb30887fd957d20e6c50c59381ed64e467feddbccd1d7d8680435992e253",
-    "verify_weighted_survivors.py": "a6fbdf97da8e9f8a773cc04def5ef7eacacd06933d169611fd0ce5870452ea92",
-    "docs/WEIGHTED-BASIN-BARRIER.md": "b794bdad916d021f793b62b904eb7550461182dae1a52b7f3533ff44e4a38caa",
+    "src/bin/verify-weighted-basin-barrier.rs": "e4573550a6b42c70cdc1584033c23c613bab11cab12920e88f97ecd36bc80653",
+    "src/weighted_survivors.rs": "06140a6b8704913b0803e312d2f2300489fb02c894cabb85d9637db6e9c36c36",
+    "docs/WEIGHTED-BASIN-BARRIER.md": "556fb524c5e43c9ce93fac41772330a76056fef765fdf685d041b8b3bc008535",
     "results/weighted-basin-barrier/replay.json": "c0cbc82cb9801e58ea555f4da4db1086631e7c7f442c4d0e817c58bf5fab38c1",
     "results/weighted-basin-barrier/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/weighted-basin-barrier/CollatzGrowth.log": "233822fdaeb90999adcabc2f9a813f075d0189b1deb8ed4870753350dae8e498",

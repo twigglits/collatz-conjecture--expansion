@@ -188,7 +188,7 @@ sufficient. This result supplies no theorem forcing a new successful
 horizon, no vanishing-mass result, and no exclusion of nontrivial
 positive cycles or divergent positive trajectories.
 
-Run `python3 verify_exit_certificate_budget.py`. Its
+Run `cargo run --release --locked --bin verify-exit-certificate-budget`. Its
 [verification record](../results/exit-certificate-budget/verification.json)
 separates the fresh Lean build, reused source-table verification,
 exact finite comparisons, and written analytic scope.

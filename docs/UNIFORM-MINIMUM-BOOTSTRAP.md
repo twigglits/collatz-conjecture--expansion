@@ -238,7 +238,7 @@ combining error bounds, and the coefficient \(1/81\).
 It uses core Lean and no native evaluation. These statements
 retain their explicit hypotheses; they do not assert (4).
 
-The [verification script](../verify_uniform_minimum_bootstrap.py)
+The [verification script](../src/bin/verify-uniform-minimum-bootstrap.rs)
 rebuilds the new module, reports every root's axioms, authenticates
 the input records, and checks rational recurrence and rate examples
 including equality cases. It does not test an infinite passage law.
@@ -248,6 +248,6 @@ enumeration is used as evidence for this asymptotic claim.
 
 Reproduce with:
 
-    python3 verify_uniform_minimum_bootstrap.py --threads 16
+    cargo run --release --locked --bin verify-uniform-minimum-bootstrap -- --threads 16
 
 [Verification record](../results/uniform-minimum-bootstrap/verification.json).

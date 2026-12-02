@@ -140,9 +140,9 @@ checks that they are the first visits to one.
 
 ## Verification and next requirement
 
-Run the [verifier](../verify_minimum_seventeen_separation.py) with
+Run the [verifier](../src/bin/verify-minimum-seventeen-separation.rs) with
 
-    python3 verify_minimum_seventeen_separation.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
+    cargo run --release --locked --bin verify-minimum-seventeen-separation -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16 --cache /tmp/collatz-locality-dev
 
 The cache requires exact compiler, source, prior-log and object
 authentication. Verified dependency objects are copied into an isolated

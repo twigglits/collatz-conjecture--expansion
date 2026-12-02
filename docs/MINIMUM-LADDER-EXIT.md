@@ -129,9 +129,9 @@ complete paths, rather than just their congruences.
 
 Run
 
-    python3 verify_minimum_ladder_exit.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-ladder-exit -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_ladder_exit.py) authenticates the
+The [verifier](../src/bin/verify-minimum-ladder-exit.rs) authenticates the
 69 preceding whole-window hashes, freshly builds 33 modules in
 dependency order, and audits all 21 new roots. Lean uses the
 requested thread count within each process. The preceding sources

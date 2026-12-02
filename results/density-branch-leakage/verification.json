@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-11-21T13:13:16.795114+00:00",
+  "verified_at_utc": "2026-12-02T17:20:58.238444+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "prior_hashes_validated": {
@@ -498,7 +498,7 @@
         ]
       }
     ],
-    "elapsed_seconds": 8.072
+    "elapsed_seconds": 2.207
   },
   "not_proved": [
     "A positive uniform constant in the logarithmic relative branch estimate.",
@@ -506,16 +506,16 @@
     "Exclusion of divergent orbits or all nontrivial positive cycles."
   ],
   "sha256": {
-    "verify_density_branch_leakage.py": "1f5e40cd4f988aa54d807a973835d0fb780ddeb082ae1c10b17a5165385eb966",
-    "docs/DENSITY-BRANCH-LEAKAGE.md": "f88dd940a058d0da1d40f12afe6c94ad507c92e82be6829fa5494cacfde9f40b",
-    "docs/PREDECESSOR-DENSITY-FLOW.md": "b8857057786ccd98035a3f75402cac7f8e70f6212268b50ce48ec95bb756943a",
-    "docs/UNIFORM-PREDECESSOR-APPROXIMATION.md": "4aa7622a10dafd3c47d40f73895acbee7c89a6e582be78ad3f8a9bba04b9a7ac",
+    "src/bin/verify-density-branch-leakage.rs": "2486cf45e016efbbbf2c1d259f47c2e4c0339c7404004bc12a761b3116ac62d2",
+    "docs/DENSITY-BRANCH-LEAKAGE.md": "d9c68e853d1cf40458f3b055dbc65858341423be54fccaeda20390388dbcaa9a",
+    "docs/PREDECESSOR-DENSITY-FLOW.md": "f1dc9130e8907c61fec01abba6c47fe73a1775e96cf57b199a1676d46dd3b8d2",
+    "docs/UNIFORM-PREDECESSOR-APPROXIMATION.md": "0aea0bc2dcf7a32ece6944e3259777460802b82facb94134d1325cfbc9d61a18",
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
     "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
     "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
-    "results/predecessor-density-flow/verification.json": "ba1a172965ee50bca162f584791be1c6f672655045f1be299bc49627eb7bc7a5",
-    "results/uniform-predecessor-approximation/verification.json": "27e54d6c588f506bbe291f4f67f1c738f143ef34a4f08faec21600fc7e56a196",
+    "results/predecessor-density-flow/verification.json": "b41c37c86ba2680015580f34fefe2bd5f1a45766fa9af27803d0abea553541fc",
+    "results/uniform-predecessor-approximation/verification.json": "08cc6ccfb0850a243aeb5ad52fc7ef1dcf897d2e1c8bd85d81b162f6058e8fc9",
     "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
-    "results/density-branch-leakage/replay.json": "f478f5f72c2ee40c85490eaf09ab57a7c143cef3e17ee6bc55b239e36506cb9c"
+    "results/density-branch-leakage/replay.json": "9decd358727691989f4c8af9b56bf7fcee42c4fc048a4119786123286aa07d3e"
   }
 }

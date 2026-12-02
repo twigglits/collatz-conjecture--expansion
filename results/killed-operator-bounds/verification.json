@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T01:28:10.169706+00:00",
+  "verified_at_utc": "2026-12-02T17:21:59.813388+00:00",
   "conjecture_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -9,7 +9,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
@@ -25,7 +25,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/FirstPassagePacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/FirstPassagePacking.olean",
         "lean/FirstPassagePacking.lean"
       ],
       "returncode": 0,
@@ -41,7 +41,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/FinitePathPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/FinitePathPacking.olean",
         "lean/FinitePathPacking.lean"
       ],
       "returncode": 0,
@@ -57,7 +57,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/EqualWeightFibres.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/EqualWeightFibres.olean",
         "lean/EqualWeightFibres.lean"
       ],
       "returncode": 0,
@@ -73,7 +73,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
@@ -89,7 +89,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/CollatzGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/CollatzGrowth.olean",
         "CollatzGrowth.lean"
       ],
       "returncode": 0,
@@ -105,7 +105,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/WeightedSurvivors.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/WeightedSurvivors.olean",
         "lean/WeightedSurvivors.lean"
       ],
       "returncode": 0,
@@ -121,7 +121,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/WeightedBasinBarrier.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/WeightedBasinBarrier.olean",
         "lean/WeightedBasinBarrier.lean"
       ],
       "returncode": 0,
@@ -137,7 +137,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-e0f218ed4b8ad11763c8/KilledOperatorBounds.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-killed-operator-74918ed7f96c42a33d0/KilledOperatorBounds.olean",
         "lean/KilledOperatorBounds.lean"
       ],
       "returncode": 0,
@@ -225,8 +225,8 @@
     "results/killed-operator-bounds/WeightedBasinBarrier.log": "abfb036442fa6abd24e2346addacc06b0aec440a22487d1a50e027ea0351a78a",
     "results/killed-operator-bounds/KilledOperatorBounds.log": "d8698e19ab9d80859a33a0e4d2c3d19e40cab9a0a9f7e98c02f9d7365c288f1e",
     "results/equal-weight-fibres/verification.json": "31a91f92b75f5d0d1a4725261ede33a9cfea952f7276896782552edc6cddd11f",
-    "results/weighted-basin-barrier/verification.json": "28cd44bd213c8bf04f8d164beb0352f1367f13d22df1d462947e01cffe7274cd",
-    "results/fibre-prefix-bound/verification.json": "368a54717bce5780dbe1835da316f583f74d753b1b13fec1628af96f26cb7c30",
-    "results/exit-certificate-budget/verification.json": "ec7a4cf4c801a2d9498baa1e0c785288da50422cad2ccfaf9e0963472ad8e3c2"
+    "results/weighted-basin-barrier/verification.json": "f395827863c6f4bb7bbc79ac2c7985f324adf4549083aaa696741b20d9564160",
+    "results/fibre-prefix-bound/verification.json": "f76ee46d2f9f947ba2841b700c3047827500bc099af4d11bf45620ebb7689c11",
+    "results/exit-certificate-budget/verification.json": "e7cf8aff996841de52245ea0d616ff39506daced9b25839117bf9de75556c6da"
   }
 }

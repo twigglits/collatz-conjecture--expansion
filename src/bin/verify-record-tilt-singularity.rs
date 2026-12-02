@@ -1029,7 +1029,7 @@ fn main() {
             "Truncated word and bridge populations are reported with their finite scope",
             "The singular biased law is not uniform interval sampling and is not a counterexample to Collatz",
         ],
-        commands: [format!("python3 verify_record_tilt_singularity.py --threads {threads}")],
+        commands: [format!("cargo run --release --locked --bin verify-record-tilt-singularity -- --threads {threads}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&rec) + "\n").unwrap();

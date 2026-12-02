@@ -161,9 +161,9 @@ it does not replace either by a finite search limit.
 
 Run
 
-    python3 verify_minimum_ladder_window.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-ladder-window -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_ladder_window.py) authenticates the
+The [verifier](../src/bin/verify-minimum-ladder-window.rs) authenticates the
 66 hashes in the preceding inverse-locality manifest, freshly builds
 32 Lean modules in dependency order, and audits the 16 new roots.
 The requested thread count applies to each Lean process. Historical

@@ -190,7 +190,7 @@ The maximum found with nine even steps is 25 at seven odd steps
 plateaus are not treated as all-index maxima. The all-index bound comes
 from (3), not from extrapolation of any enumeration.
 
-Run `python3 verify_fibre_prefix_bound.py` for fresh sequential kernel
+Run `cargo run --release --locked --bin verify-fibre-prefix-bound` for fresh sequential kernel
 builds, complete canonical residue windows through depth 18, selected
 complete parity-word classes, grids of several spacings and offsets,
 large affine lifts, and exact rational interval checks of (8) over

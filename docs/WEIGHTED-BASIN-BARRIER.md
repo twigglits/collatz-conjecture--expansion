@@ -244,7 +244,7 @@ by the written construction, not by explicit enumeration.
 
 ## 7 Verification and the remaining proof requirement
 
-The [verifier](../verify_weighted_basin_barrier.py) checks the arithmetic
+The [verifier](../src/bin/verify-weighted-basin-barrier.rs) checks the arithmetic
 family independently, replays selected full convergent trajectories,
 and constructs moderate cofinite examples with a separate finite-state
 classification. It checks every omitted start's absorption, every exit,
@@ -257,7 +257,7 @@ kernel results, not an extrapolation from those examples.
 The [verification record](../results/weighted-basin-barrier/verification.json)
 records fresh Lean builds, exact scopes, logs, and hashes. There are no
 admitted proofs, foreign axioms, or native finite checks in the new Lean
-module. Run `python3 verify_weighted_basin_barrier.py` to reproduce it.
+module. Run `cargo run --release --locked --bin verify-weighted-basin-barrier` to reproduce it.
 
 The weighted survivor identity and its finite mass bounds remain valid.
 The results here rule out a proposed uniform static closure principle and

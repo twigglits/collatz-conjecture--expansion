@@ -15,7 +15,7 @@
     ]
   },
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 14,
     "axioms": {
       "T_even": [
@@ -74,7 +74,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.807
+    "elapsed_seconds": 0.818
   },
   "words": {
     "max_total": 18,
@@ -507,13 +507,13 @@
   },
   "sha256": {
     "lean/PowerSavingDescent.lean": "d64ec4bf7f98e982241c270e0e121362105964bf7b7e96be8cce9c100c5f01f1",
-    "verify_power_saving_descent.py": "aa0db128036ff0d06f25169a6d86bc7c651def6d494a5411b58c13f2774356ab",
-    "docs/POWER-SAVING-DESCENT.md": "a8910e30b04835b100ef00f4709a29ae697894fd597eda9b1352b3b4d16fecfe",
+    "src/bin/verify-power-saving-descent.rs": "76638548c926d6ad546b9be8d299f01f9fc9ac3da864e5755e924d230cc6b4df",
+    "docs/POWER-SAVING-DESCENT.md": "56743e538b4c893f319b141f0b367c59362c654032bc709eef728ef4c40368b2",
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
-    "results/syracuse-energy/verification.json": "47136be7055518266305f8fa05808cc40562cecc04a1cfe3ddb8844d3f22a4fd",
+    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6",
     "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
     "results/power-saving-descent/axioms.txt": "6eaa7ad5e7e4e32576f32e4c739fef30857cdf46706cfefc9287a315de1b4cfb"
   },
-  "verified_at_utc": "2026-11-21T04:06:30.756759+00:00"
+  "verified_at_utc": "2026-12-02T17:20:39.313100+00:00"
 }

@@ -130,9 +130,9 @@ essential here.
 
 Run
 
-    python3 verify_minimum_ladder_cover.py --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
+    cargo run --release --locked --bin verify-minimum-ladder-cover -- --lean /tmp/lean-4.33.1-linux/bin/lean --threads 16
 
-The [verifier](../verify_minimum_ladder_cover.py) authenticates all 76
+The [verifier](../src/bin/verify-minimum-ladder-cover.rs) authenticates all 76
 preceding manifest hashes and builds 36 Lean modules afresh in dependency
 order, using 16 threads per process. It audits all 17 new theorem roots.
 

@@ -286,7 +286,7 @@ also remains valid for its different fixed-total families.
 Run:
 
 ```sh
-python3 verify_coefficient_stopping.py --threads 16
+cargo run --release --locked --bin verify-coefficient-stopping -- --threads 16
 ```
 
 The default makes fresh sequential builds, audits the generic and

@@ -931,7 +931,7 @@ fn main() {
             "linear minimum-tail bound",
             "Collatz convergence or divergence",
         ],
-        commands: [format!("python3 verify_central_bridge_density.py --threads {threads} --max-depth {max_depth}")],
+        commands: [format!("cargo run --release --locked --bin verify-central-bridge-density -- --threads {threads} --max-depth {max_depth}")],
         sha256: Ordered(files.iter().map(|f| (f.clone(), sha(&root(f)))).collect()),
     };
     fs::write(root(OUT).join("verification.json"), pretty(&record) + "\n").unwrap();

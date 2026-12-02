@@ -216,7 +216,7 @@ needed for this same-scale comparison.
 
 ## 6. What was tested and what remains analytic
 
-Run `python3 verify_marked_preimage_audit.py`; see its
+Run `cargo run --release --locked --bin verify-marked-preimage-audit`; see its
 [verification record](../results/marked-preimage-audit/verification.json).
 The checker independently enumerates forward source trajectories and
 inverse word/endpoint pairs. It compares their complete finite marked

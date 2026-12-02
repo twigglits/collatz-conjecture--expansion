@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T17:20:39.316304+00:00",
+  "pair": {
+    "python": "verify_power_saving_descent.py",
+    "rust": "src/bin/verify-power-saving-descent.rs",
+    "rust_binary": "verify-power-saving-descent"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_power_saving_descent.py": "aa0db128036ff0d06f25169a6d86bc7c651def6d494a5411b58c13f2774356ab",
+    "src/bin/verify-power-saving-descent.rs": "76638548c926d6ad546b9be8d299f01f9fc9ac3da864e5755e924d230cc6b4df",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/power-saving-descent.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_power_saving_descent.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.1,
+      "stdout_bytes": 314,
+      "stdout_sha256": "a36adad79a09cce8561d3525327a463714d006952a4d40ae0d76c92f3444f896",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-power-saving-descent"
+      ],
+      "ran_as": "target/release/verify-power-saving-descent",
+      "exit_code": 0,
+      "wall_seconds": 3.9,
+      "stdout_bytes": 314,
+      "stdout_sha256": "a36adad79a09cce8561d3525327a463714d006952a4d40ae0d76c92f3444f896",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "6eaa7ad5e7e4e32576f32e4c739fef30857cdf46706cfefc9287a315de1b4cfb",
+      "rust_sha256": "6eaa7ad5e7e4e32576f32e4c739fef30857cdf46706cfefc9287a315de1b4cfb",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "38e2d7b1ef925f30d0868083c2eaa46ec179fb2bef88a9ddb51d3334669cda49",
+      "rust_sha256": "ea6834612f44c13bf585022fc8f0daafdef8af3fb9b8a551a94fbe361b0eb415",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix power-saving-descent-)",
+    "the entry for the program's own source under sha256: verify_power_saving_descent.py in the Python run, src/bin/verify-power-saving-descent.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_power_saving_descent.py ...\", the Rust writes \"cargo run --release --locked --bin verify-power-saving-descent ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-power-saving-descent.json (in a private copy, also with options where the program has any)"
+}

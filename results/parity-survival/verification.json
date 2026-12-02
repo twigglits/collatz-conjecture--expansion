@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T22:42:48.963231+00:00",
+  "verified_at_utc": "2026-12-02T17:19:20.029403+00:00",
   "conjecture_status": "unresolved",
   "kernel_scope": [
     "general prefix growth bound conditional on an odd-step bound",
@@ -37,7 +37,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
@@ -48,7 +48,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
@@ -59,7 +59,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/FirstPassagePacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/FirstPassagePacking.olean",
         "lean/FirstPassagePacking.lean"
       ],
       "returncode": 0,
@@ -70,7 +70,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/FinitePathPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/FinitePathPacking.olean",
         "lean/FinitePathPacking.lean"
       ],
       "returncode": 0,
@@ -81,7 +81,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/EqualWeightFibres.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/EqualWeightFibres.olean",
         "lean/EqualWeightFibres.lean"
       ],
       "returncode": 0,
@@ -92,7 +92,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/CoalescenceGrades.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/CoalescenceGrades.olean",
         "lean/CoalescenceGrades.lean"
       ],
       "returncode": 0,
@@ -103,7 +103,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/WeightedSurvivors.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/WeightedSurvivors.olean",
         "lean/WeightedSurvivors.lean"
       ],
       "returncode": 0,
@@ -114,7 +114,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-2c7918ed427b60bf0d00/ParitySurvival.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-parity-survival-3de18ed7f715ffc3888/ParitySurvival.olean",
         "lean/ParitySurvival.lean"
       ],
       "returncode": 0,
@@ -133,7 +133,7 @@
     "docs/PARITY-SURVIVAL.md": "2227f1fdbebcc4c6762de3f7f95769ff2cbdfaedad1b4fc0ac802653649688ac",
     "src/bin/verify-parity-survival.rs": "cfa5e925b8a43dfbad42fd6ebfddaeea5c2ba5bf7c9fa21d7217b582e1bdcc57",
     "results/coalescence-grades/verification.json": "565b6b5797e97fbb7c362cbb9a4953569ca444c38e30ba35e68e0773250db6e0",
-    "results/weighted-survivors/verification.json": "8602ec985a11af6330fcf55633d4083b6f32ca552015e7485b09745820548527",
+    "results/weighted-survivors/verification.json": "05cd8e6f30e15ef5ff019053d8d1166fb81b2a5dba04e11ce9ef7883b54b9c1b",
     "results/parity-survival/replay.json": "667ad1506363fb94c82c46ec8c56b1ae9c184e3d222b5af45f7c7980ed61c942",
     "results/parity-survival/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
     "results/parity-survival/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",

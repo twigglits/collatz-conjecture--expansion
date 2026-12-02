@@ -194,7 +194,7 @@ Equation (10) proves (3).
 Run:
 
 ```sh
-python3 verify_conditional_fourier.py --threads 16
+cargo run --release --locked --bin verify-conditional-fourier -- --threads 16
 ```
 
 The verifier rebuilds the supporting arithmetic and audits nine new
