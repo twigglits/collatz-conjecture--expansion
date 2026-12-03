@@ -738,7 +738,7 @@ fn run() {
     let mut files: Vec<String> = sources().into_iter().map(String::from).collect();
     files.extend(
         [
-            SELF_PATH, TILT_PATH, "verify_return_affine_budget.py",
+            SELF_PATH, TILT_PATH, "src/return_affine_budget.rs",
             "docs/RETURN-SLOPE-OCCUPATION.md", PRIOR[0], PRIOR[1],
             "results/return-slope-occupation/replay.json",
         ]

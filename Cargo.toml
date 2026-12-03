@@ -14,6 +14,15 @@ serde_json = { version = "1", features = ["arbitrary_precision"] }
 sha2 = "0.10"
 sha3 = "0.10"
 
+[features]
+# Needs a system libz3 (see report). Off by default so every other binary builds without Z3.
+z3 = []
+
+[[bin]]
+name = "search-graph-ranks"
+path = "src/bin/search-graph-ranks.rs"
+required-features = ["z3"]
+
 [profile.release]
 lto = "thin"
 codegen-units = 1

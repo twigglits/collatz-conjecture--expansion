@@ -597,8 +597,8 @@ fn run() {
     files.extend(
         [
             SELF_PATH, SIGNED_PATH,
-            "verify_gradient_clock_obstruction.py", "verify_known_basin_nonfusion_trace.py",
-            "verify_dyadic_coalescence_defects.py", "verify_annulus_time_budgets.py",
+            "src/bin/verify-gradient-clock-obstruction.rs", "src/bin/verify-known-basin-nonfusion-trace.rs",
+            "src/bin/verify-dyadic-coalescence-defects.rs", "src/annulus_time_budgets.rs",
             "docs/PREARRIVAL-DEFICIT-TRANSFER.md", "docs/SIGNED-ARRIVAL-WINDOWS.md",
             "docs/REVERSAL-PERSISTENCE.md", PRIOR[0], PRIOR[1],
             "results/signed-arrival-windows/replay.json", "results/prearrival-deficit-transfer/replay.json",

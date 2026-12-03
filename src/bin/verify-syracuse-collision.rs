@@ -515,7 +515,7 @@ fn main() {
         serde_json::from_str(&fs::read_to_string(root("results/profinite-ergodicity/verification.json")).unwrap())
             .unwrap();
     assert!(parent["status"] == "passed");
-    assert!(digest(&root("verify_profinite_ergodicity.py")) == parent["script_sha256"].as_str().unwrap());
+    assert!(digest(&root("src/bin/verify-profinite-ergodicity.rs")) == parent["script_sha256"].as_str().unwrap());
     assert!(
         digest(&root(parent["lean"]["source"].as_str().unwrap()))
             == parent["lean"]["source_sha256"].as_str().unwrap()
@@ -525,7 +525,7 @@ fn main() {
     let finite = finite_checks(&forward_laws(5));
     let paths = [
         SOURCE, SELF_PATH, "docs/PROFINITE-ERGODICITY.md", "lean/ProfiniteErgodicity.lean",
-        "verify_profinite_ergodicity.py", "results/profinite-ergodicity/verification.json",
+        "src/bin/verify-profinite-ergodicity.rs", "results/profinite-ergodicity/verification.json",
         "results/syracuse-collision/axioms.txt",
     ];
     let sha256 = Ordered(paths.iter().map(|p| (p.to_string(), digest(&root(p)))).collect());

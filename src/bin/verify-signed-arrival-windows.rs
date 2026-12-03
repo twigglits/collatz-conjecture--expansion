@@ -711,8 +711,8 @@ fn main() {
     fs::write(out.join("replay.json"), pretty(&replay) + "\n").unwrap();
     let mut files: Vec<String> = SOURCES.iter().map(|s| (*s).to_owned()).collect();
     files.extend([
-        SELF_PATH, "verify_gradient_clock_obstruction.py",
-        "src/known_basin_nonfusion_trace.rs", "verify_dyadic_coalescence_defects.py",
+        SELF_PATH, "src/bin/verify-gradient-clock-obstruction.rs",
+        "src/known_basin_nonfusion_trace.rs", "src/bin/verify-dyadic-coalescence-defects.rs",
         "src/annulus_time_budgets.rs", "docs/SIGNED-ARRIVAL-WINDOWS.md",
         "docs/CONDITIONAL-GRADIENT-POWER-OBSTRUCTION.md", "docs/FINITE-PATH-PACKING.md",
         "docs/COUNT-RETURN-CLOCK.md", "docs/RETURN-CORRECTION-MOMENTS.md",

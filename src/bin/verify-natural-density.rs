@@ -907,7 +907,7 @@ fn main() {
             mc_noise_diagnostic_passed: compatible,
             x: format!("2^{X_LOG2}"),
         },
-        commands: ["python3 verify_natural_density.py"],
+        commands: ["cargo run --release --locked --bin verify-natural-density"],
         sha256,
     };
     let out = Path::new(ROOT).join(OUT);

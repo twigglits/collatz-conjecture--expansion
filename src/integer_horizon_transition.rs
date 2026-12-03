@@ -118,7 +118,7 @@ pub fn authenticate() -> Authenticated {
     }
     let base = read_json("results/profinite-ergodicity/verification.json");
     assert!(field(&base, "status") == "passed");
-    assert!(Value::String(sha(&Path::new(ROOT).join("verify_profinite_ergodicity.py")))
+    assert!(Value::String(sha(&Path::new(ROOT).join("src/bin/verify-profinite-ergodicity.rs")))
         == *field(&base, "script_sha256"));
     let lean = field(&base, "lean");
     let source = field(lean, "source");
