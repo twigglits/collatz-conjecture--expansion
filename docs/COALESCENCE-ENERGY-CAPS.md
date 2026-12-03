@@ -191,7 +191,7 @@ estimate (7) cannot supply either, by Section 3.
 ## 6. Reproduction and scope
 
 ```sh
-python3 verify_coalescence_energy_caps.py
+cargo run --release --locked --bin verify-coalescence-energy-caps
 ```
 
 The [verification record](../results/coalescence-energy-caps/verification.json)

@@ -283,7 +283,7 @@ escaping trajectories or additional positive cycles.
 
 ## 6. Verification boundary
 
-Run `python3 verify_return_correction_moments.py`. The
+Run `cargo run --release --locked --bin verify-return-correction-moments`. The
 [verification record](../results/return-correction-moments/verification.json)
 separates twelve new kernel arithmetic roots, fresh sequential builds,
 independent exact finite stopping-law checks, and the written arguments

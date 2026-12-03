@@ -251,7 +251,7 @@ cycles or escaping orbits with a fixed finite initial minimum are
 compatible with this tail estimate. Nothing here proves `pi_1=1`,
 the all-source censored-deficit zero limit, or the full conjecture.
 
-Run `python3 verify_cutoff_descent.py`. Its
+Run `cargo run --release --locked --bin verify-cutoff-descent`. Its
 [record](../results/cutoff-descent/verification.json) separates:
 
 * 16 new kernel roots for the actual infinite-survival **predicate**,

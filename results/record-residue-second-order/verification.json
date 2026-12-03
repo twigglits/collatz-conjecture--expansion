@@ -1,0 +1,46 @@
+{
+  "authenticated_inputs": {
+    "record-residue-response": {
+      "files": 20,
+      "record_sha256": "227f9e282cd5da3534d005204fe4eea7a1ecf3f200460b227b172a7b2099f43a"
+    }
+  },
+  "commands": [
+    "cargo run --release --locked --bin verify-record-residue-second-order"
+  ],
+  "conjecture_status": "unresolved",
+  "external_mixing_used": false,
+  "finite_summary": {
+    "exact_product_identities": 294,
+    "mean_rows": 11,
+    "pointwise_checks": 1188,
+    "pointwise_max_ratio_ppm_upper": 783123,
+    "sweep_rows": 21
+  },
+  "kernel": null,
+  "not_kernel_formalized": [
+    "All of the above"
+  ],
+  "not_proved": [
+    "Control at integer-scale depth m comparable to n",
+    "A lower bound on ||Gamma_m||_1 or a relative-error expansion",
+    "Control of every exceptional deterministic trajectory",
+    "Exclusion of all cycles or divergence"
+  ],
+  "sha256": {
+    "docs/RECORD-RESIDUE-RESPONSE.md": "25e9bce0e00f94d9b8f7e4696519b84d96e69fede73debe10546d59b17565ef0",
+    "docs/RECORD-RESIDUE-SECOND-ORDER.md": "e5f453f867c3093381faf3cfaf752460523b8a25c698aed3a61ab6ae8e61f775",
+    "results/record-residue-response/verification.json": "227f9e282cd5da3534d005204fe4eea7a1ecf3f200460b227b172a7b2099f43a",
+    "results/record-residue-second-order/finite-checks.json": "32d88e8fef35980e58acdabdb46196b3ed88d356ebbd008b3ffac6a48a29abbf",
+    "src/bin/verify-record-residue-second-order.rs": "88de84c4e1d108d7b249b1507159adbeaed27b9052dcb6b566dbe35d66d15eb1"
+  },
+  "status": "passed",
+  "verified_at_utc": "2026-12-03T01:50:45.969778+00:00",
+  "written_claims": [
+    "Exact product form of the central prefix likelihood (Lemma 1)",
+    "Pointwise bound |log R - h/n| <= eps(D) for -m <= D <= N/2 (Lemma 2)",
+    "Averaged base remainder E|R-1-h/n| <= 189(m^2+1)/n^2 + 7exp(-n^(delta/4)/24) for m <= n^(1-delta) (Proposition 4)",
+    "Uniform O((m^2+1)/n^2) L1 remainder for the signed first-order expansion, m <= n^(1-delta)",
+    "Hence o(1/n) remainder for every m=o(n^(1/2))"
+  ]
+}

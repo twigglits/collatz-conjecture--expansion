@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:52:26.062846+00:00",
+  "pair": {
+    "python": "verify_return_slope_tilt.py",
+    "rust": "src/bin/verify-return-slope-tilt.rs",
+    "rust_binary": "verify-return-slope-tilt",
+    "python_imports": {
+      "verify_return_affine_budget.py": "src/return_affine_budget.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_return_slope_tilt.py": "e71d8cd3a198f9443d0b002103deb41d96ad6c981438e80e744dcda1eb0643f5",
+    "src/bin/verify-return-slope-tilt.rs": "a2edf8022409f5550a4df100762dc8acf69eda418014b91b4318e307e1e5d9c6",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "verify_return_affine_budget.py": "af437c04aa6d7369670418fa5979888cdec70299bbab50ac336f8311cbf1e2e5",
+    "src/return_affine_budget.rs": "39aec3914379eb13f1f2571b11b918768abde73c58b1f59b0265b2c01723a08a"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/return-slope-tilt.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_return_slope_tilt.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.5,
+      "stdout_bytes": 1902,
+      "stdout_sha256": "bb6852836b3dc3dde7cb95d2f1b95e100133e71bffaa21632b6c52df129e4392",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-return-slope-tilt"
+      ],
+      "ran_as": "target/release/verify-return-slope-tilt",
+      "exit_code": 0,
+      "wall_seconds": 9.9,
+      "stdout_bytes": 1902,
+      "stdout_sha256": "bb6852836b3dc3dde7cb95d2f1b95e100133e71bffaa21632b6c52df129e4392",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "ReturnCorrectionMoments.log": {
+      "python_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "rust_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "equal_byte_for_byte": true
+    },
+    "ReturnSlopeTilt.log": {
+      "python_sha256": "4e1534e01b2b5d8df8a718ae7a890f4ead22ec7271df2ffb8b1f7d9d712c3571",
+      "rust_sha256": "4e1534e01b2b5d8df8a718ae7a890f4ead22ec7271df2ffb8b1f7d9d712c3571",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "ec6c11559e6fccd97fb763435cd8ec17a334125de6a974fac3d73f117adb4868",
+      "rust_sha256": "ec6c11559e6fccd97fb763435cd8ec17a334125de6a974fac3d73f117adb4868",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "2ed0549971d5cc50f30468854e1948bf912a783eab3d74f5db092af494ae2dbc",
+      "rust_sha256": "a5fbed9c457eeb72bc36e9df4f1f150842ee4897feded55c7352f4ad770bb514",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 7,
+    "own_source": 1,
+    "elapsed_seconds": 5,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 1,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-return-slope-)",
+    "the entry for the program's own source under sha256: verify_return_slope_tilt.py in the Python run, src/bin/verify-return-slope-tilt.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_return_slope_tilt.py ...\", the Rust writes \"cargo run --release --locked --bin verify-return-slope-tilt ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-return-slope-tilt.json (in a private copy, also with options where the program has any)"
+}

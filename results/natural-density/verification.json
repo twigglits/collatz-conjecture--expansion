@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-11-21T13:06:20.490772+00:00",
+  "verified_at_utc": "2026-12-02T20:49:00.115540+00:00",
   "conjecture_status": "unresolved",
   "written_scope": [
     "Lemma 2.1, Corollary 2.2, Proposition 2.3 (joint fine-scale mixing)",
@@ -56,13 +56,13 @@
       "5": 0.34254590565445264
     },
     "renewal_values": {
-      "300.9": 3.4761865624366233,
-      "1000.37": 3.4760241910890493,
-      "3000.11": 3.47566196967239,
-      "10000.5": 3.4761101035102646
+      "300.9": 3.4761865624364026,
+      "1000.37": 3.4760241910899663,
+      "3000.11": 3.475661969673412,
+      "10000.5": 3.4761101035106208
     },
     "renewal_calibration": {
-      "independent_recurrence_max_difference": 4.02290645240555e-10,
+      "independent_recurrence_max_difference": 1.3201071347168636e-09,
       "phase_grids": [
         {
           "interval": [
@@ -71,10 +71,10 @@
           ],
           "grid_points": 400,
           "right_endpoint_included": false,
-          "sampled_max_absolute_error": 0.02142042932285726,
+          "sampled_max_absolute_error": 0.021420429322953627,
           "sampled_argmax_tau": 20.0175,
           "wider_window_discrepancy_at_argmax": 5.577760475716786e-13,
-          "narrow_W_mass_fraction_min": 0.3128102235421067,
+          "narrow_W_mass_fraction_min": 0.31281022354210664,
           "narrow_W_mass_fraction_max": 0.3473559229494643
         },
         {
@@ -84,11 +84,11 @@
           ],
           "grid_points": 400,
           "right_endpoint_included": false,
-          "sampled_max_absolute_error": 0.002831084335092271,
+          "sampled_max_absolute_error": 0.0028310843098222627,
           "sampled_argmax_tau": 1000.505,
           "wider_window_discrepancy_at_argmax": 0.0,
-          "narrow_W_mass_fraction_min": 0.47448769863846235,
-          "narrow_W_mass_fraction_max": 0.47919856006971684
+          "narrow_W_mass_fraction_min": 0.4744876986384627,
+          "narrow_W_mass_fraction_max": 0.47919856006971584
         },
         {
           "interval": [
@@ -100,8 +100,8 @@
           "sampled_max_absolute_error": 0.0010605798584824022,
           "sampled_argmax_tau": 100000.4075,
           "wider_window_discrepancy_at_argmax": 0.0,
-          "narrow_W_mass_fraction_min": 0.688808937476468,
-          "narrow_W_mass_fraction_max": 0.6893464186449884
+          "narrow_W_mass_fraction_min": 0.6888089374764703,
+          "narrow_W_mass_fraction_max": 0.6893464186449899
         }
       ],
       "interpretation": "Sampled maxima only; no certified supremum, tail or roundoff bound"
@@ -149,10 +149,10 @@
     "x": "2^40"
   },
   "commands": [
-    "python3 verify_natural_density.py"
+    "cargo run --release --locked --bin verify-natural-density"
   ],
   "sha256": {
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "verify_natural_density.py": "47ac0676d79d28e11fc4abcfcb6ea2ad662a3b282dc3347e8d1d47a0936b0594"
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "src/bin/verify-natural-density.rs": "8094acb9c9cd26b6c72ac0cffe9edfae47840e4b2011807f031fd628b7872a5d"
   }
 }

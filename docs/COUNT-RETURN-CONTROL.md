@@ -272,7 +272,7 @@ bound implies a bounded energy subsequence or excludes an escaping orbit.
 
 ## 6. Verification boundary
 
-Run `python3 verify_count_return_control.py`. The
+Run `cargo run --release --locked --bin verify-count-return-control`. The
 [record](../results/count-return-control/verification.json) distinguishes
 the twelve new kernel roots, independent exact finite checks, and the
 written arguments (2)--(12). It revalidates the previous energy-cap and

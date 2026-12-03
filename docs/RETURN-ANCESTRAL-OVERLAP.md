@@ -250,7 +250,7 @@ ternary images.
 
 ## Verification and remaining problem
 
-Run `python3 verify_return_ancestral_overlap.py`. The
+Run `cargo run --release --locked --bin verify-return-ancestral-overlap`. The
 [record](../results/return-ancestral-overlap/verification.json) separates
 twelve kernel roots, exact rational finite calculations, and the
 written infinite proof. It checks the actual nested-source cross sum

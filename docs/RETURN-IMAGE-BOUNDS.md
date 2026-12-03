@@ -292,7 +292,7 @@ escape exclusion, and exclusion of other positive cycles remain open.
 
 ## 6. Reproduction and scope
 
-Run `python3 verify_return_image_bounds.py`. The
+Run `cargo run --release --locked --bin verify-return-image-bounds`. The
 [record](../results/return-image-bounds/verification.json) authenticates
 the previous clock, height-coupling, and persistence records, records
 fresh sequential builds and the twelve-root kernel audit, and separates

@@ -206,7 +206,7 @@ The preceding note's linear bound
 
 ## 6. Exact finite checks
 
-[`verify_record_residue_second_order.py`](../verify_record_residue_second_order.py),
+[`src/bin/verify-record-residue-second-order.rs`](../src/bin/verify-record-residue-second-order.rs),
 paired with the Rust binary
 [`src/bin/verify-record-residue-second-order.rs`](../src/bin/verify-record-residue-second-order.rs),
 writes [results](../results/record-residue-second-order/verification.json).

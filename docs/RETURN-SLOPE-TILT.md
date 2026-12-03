@@ -333,7 +333,7 @@ claimed, and no ordinary-integer divergence follows from (22)--(23).
 
 ## Verification and remaining problem
 
-Run `python3 verify_return_slope_tilt.py`. The
+Run `cargo run --release --locked --bin verify-return-slope-tilt`. The
 [record](../results/return-slope-tilt/verification.json) distinguishes
 nine kernel roots, exact finite biased-walk systems, direct finite
 Collatz stopping trees, rational power enclosures, and the written

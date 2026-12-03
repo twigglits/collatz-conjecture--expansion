@@ -2,7 +2,7 @@
   "status": "passed",
   "collatz_status": "unresolved",
   "scope": "Kernel arithmetic, exact finite composition/phase certificates, and a finite actual-survivor census. The infinite theorem is written; no conditional binary limit, universal descent, or complete Collatz proof is asserted.",
-  "parent_hash_entries_authenticated": 54,
+  "parent_hash_entries_authenticated": 55,
   "kernel": {
     "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "sequential_builds": [
@@ -45,7 +45,7 @@
       "probability_margin": []
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.118
+    "elapsed_seconds": 0.881
   },
   "tails": {
     "falling_ratio_and_tail_count_checks": 37422
@@ -256,7 +256,7 @@
         ]
       }
     ],
-    "elapsed_seconds": 0.308,
+    "elapsed_seconds": 0.247,
     "scope": "Finite actual survivor populations; no all-time CST or binary-mixing claim."
   },
   "external_context": {
@@ -267,15 +267,15 @@
     "role": "Context for the extension being ruled out, not a proof input.",
     "research_tools": "Tavily found sources; normal web tool preserved equations."
   },
-  "verified_at_utc": "2026-12-02T17:23:21.086967+00:00",
+  "verified_at_utc": "2026-12-03T01:11:20.647483+00:00",
   "sha256": {
     "lean/ConditionalFourier.lean": "0206ac355a6629d1ebbf6ae25778312edb65d63c53c4f6913e74edd012264905",
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "src/bin/verify-conditional-fourier.rs": "a85aab63046f6bc3cdd3e2b9c6b3c79f9308d36701e8001b8c8abbed85274e3f",
-    "src/integer_horizon_transition.rs": "6924bbe615669d9b5ac1854838f4f36c8e552f8b2c7e13a75b9d11687d0f69e7",
+    "src/integer_horizon_transition.rs": "bbd47f5d5c730e6f7cbb2768da04c9e063884305de8833b3268451bbc420a925",
     "docs/CONDITIONAL-FOURIER-OBSTRUCTION.md": "7f249c12ad64b9aea2374019cde7c5776af83768d07649df521d5f2bc11a9f32",
     "results/conditional-fourier/axioms.txt": "12a24a0458fccad7846ae24ab20b8bead06da08a9bdd26dc8dafc0f1c0af0f4b",
-    "results/integer-horizon-transition/verification.json": "d5de7e0146fdb211028448a235be0b471a67765a6d4ad41fcfd1c3b8992751eb",
-    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6"
+    "results/integer-horizon-transition/verification.json": "fe8af82235815426411c5240e95a594ef0f7fe52bbafc500a3622e701499c332",
+    "results/syracuse-energy/verification.json": "9aa45b1b3aaff95c2e60d753fa459fea0b87a913b6c771944d11a9af64a4bc58"
   }
 }

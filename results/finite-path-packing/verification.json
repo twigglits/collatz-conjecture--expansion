@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-09T10:02:28.187016+00:00",
+  "verified_at_utc": "2026-12-02T20:48:20.470583+00:00",
   "conjecture_status": "unresolved",
   "kernel_scope": [
     "first entry implies a simple finite prefix",
@@ -37,7 +37,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-finite-path-e2c3lj51/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-finite-path-106d718ed8adac44ee7a8/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
@@ -48,7 +48,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-finite-path-e2c3lj51/FirstPassagePacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-finite-path-106d718ed8adac44ee7a8/FirstPassagePacking.olean",
         "lean/FirstPassagePacking.lean"
       ],
       "returncode": 0,
@@ -59,7 +59,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-finite-path-e2c3lj51/PackingExponent.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-finite-path-106d718ed8adac44ee7a8/PackingExponent.olean",
         "lean/PackingExponent.lean"
       ],
       "returncode": 0,
@@ -70,7 +70,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-finite-path-e2c3lj51/FinitePathPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-finite-path-106d718ed8adac44ee7a8/FinitePathPacking.olean",
         "lean/FinitePathPacking.lean"
       ],
       "returncode": 0,
@@ -83,8 +83,8 @@
     "lean/PackingExponent.lean": "0a5bed7dfc38cc8403a7834d0a1be8e1f30827f5ccd1e6c8c37f1a26a9a89d25",
     "lean/FinitePathPacking.lean": "631298dfbb72f9341a96b04d4ebfc7583606bd0131e50265ea7ad197f6f99e14",
     "docs/ORBIT-PACKING-BOOTSTRAP.md": "10b2b5871d07875296eeb8582165469406a356a71f93b298887634b8b4118365",
-    "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
-    "verify_finite_path_packing.py": "ee82b5c329816056b9a503d3f4fd85898f3c81d4b151efbb1b213c6e4273433a",
+    "docs/FINITE-PATH-PACKING.md": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0",
+    "src/bin/verify-finite-path-packing.rs": "6930afc7c5ecec6636e70e4569992e28689680b13aeea38df47a605ac657eadf",
     "results/finite-path-packing/replay.json": "dee32abb58c82536d75a318953fd58526dd07859243255cb3dcbfa7a16035aca",
     "results/finite-path-packing/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
     "results/finite-path-packing/FirstPassagePacking.log": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",

@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-21T04:08:19.932623+00:00",
+  "verified_at_utc": "2026-12-03T01:50:29.538232+00:00",
   "conjecture_status": "unresolved",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 14,
     "axioms": {
       "ratio_le_one": [
@@ -75,28 +75,28 @@
       "RecordRenewal",
       "RecordStationarity"
     ],
-    "elapsed_seconds": 2.48
+    "elapsed_seconds": 1.226
   },
   "authenticated_inputs": {
     "record-renewal": {
       "manifest_entries": 13,
-      "record_sha256": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382"
+      "record_sha256": "98b2024e76887cc4be402cdbad38e0e8dce6fa1c117444a59c5ae86f15f2c08e"
     },
     "record-waiting-law": {
       "manifest_entries": 12,
-      "record_sha256": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8"
+      "record_sha256": "aa6ce2e29c1438b230f352e7b92e4eaa59fc210425b1606cfbe161f7d77cb029"
     },
     "record-correction-tail": {
       "manifest_entries": 12,
-      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+      "record_sha256": "8c46f6c01c433d7485d64fb5c73060a35de1b7fb0d23a92e473d698693e40ff9"
     },
     "horizon-transfer": {
       "manifest_entries": 7,
-      "record_sha256": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0"
+      "record_sha256": "4f5d84c47b4afae3037a40befe8ba9bddc73fcb63243112f92b20f8bd90f81e9"
     },
     "coefficient-stopping": {
       "manifest_entries": 7,
-      "record_sha256": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+      "record_sha256": "9bf91192094da1e0c6b1b945f9ac17048e873f8da30ca19d77fad693aff9322c"
     }
   },
   "finite_summary": {
@@ -145,25 +145,25 @@
   ],
   "censoring": "Finite nonentry is censored, never classified as infinite",
   "commands": [
-    "python3 verify_record_stationarity.py --threads 16"
+    "cargo run --release --locked --bin verify-record-stationarity -- --threads 16"
   ],
   "sha256": {
-    "docs/RECORD-STATIONARITY.md": "3b118b711f66e140f1d7c961f450e2617d917986a1873b408ede8314829eeec3",
+    "docs/RECORD-STATIONARITY.md": "1fe8d00ad658fdc9d0d59c9a792891af3d09c8305fe8d085b700a992bf550c2e",
     "lean/RecordStationarity.lean": "45ddf93fbb2d03a92af8986d212d18bbc38b8c4abb8f655f99921522185d6531",
-    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "src/bin/verify-record-stationarity.rs": "7c5a3edb261e9e9189139a8b52786937b8e5c96b64e4bcdb4f0a52dc63edc78b",
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/RecordWaitingLaw.lean": "5dacfacf7fb936be4f73baf48b457b9335003c98d0c7004bd0d5680175d82fe7",
     "lean/RecordRenewal.lean": "aa6f26c3a64b1bb5eb24a7a130c7604da5ec9600b25e6f73927e91bd3087cdae",
-    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
-    "verify_record_renewal.py": "550fb97f8ed9ac774afa0c02ec04f9beb47f7956ae430d33d13a2e0c1faaac35",
-    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
-    "docs/RECORD-RENEWAL.md": "0db8b6e27c3cdadf6cc7e13888e6270c00f3f457eb872f080ce476fe5263bfc9",
+    "src/record_waiting_law.rs": "7d22fe7083f3b9b43b453a99f2b1b776d94773284b7f7fced14667af124340b6",
+    "src/record_renewal.rs": "6bd7a671aad6be526d5d08f160adb9f1819dc7986771b537c1627cfe63beb57b",
+    "docs/RECORD-CORRECTION-TAIL.md": "bff97e29af96559bac1f248cbba0720ab9e054b66b4b739b16d09e141a4e9e2a",
+    "docs/RECORD-RENEWAL.md": "6d1cbe80ab506c80b453117f51b39b0adfea8fc37b11ebdc8188da1fce297e59",
     "results/record-stationarity/axioms.txt": "6b11bb861eaca22284df51c067b00fe5f55da17136637d7a7544ba288640da47",
     "results/record-stationarity/finite-checks.json": "bf0c4b9cd89d7c24b5b31ad61c4c57a65d8f4f3a3be070e68723688acb4ecdae",
-    "results/record-renewal/verification.json": "748c1d9b66abe1be62635c2224764e1972db02033e461fb83e5aecaa439f3382",
-    "results/record-waiting-law/verification.json": "4eebf8cad0b1ce8b6e54f8e4ef48bc1c1f247ad71b7ce9a8500cfce6abb66cb8",
-    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
-    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
-    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    "results/record-renewal/verification.json": "98b2024e76887cc4be402cdbad38e0e8dce6fa1c117444a59c5ae86f15f2c08e",
+    "results/record-waiting-law/verification.json": "aa6ce2e29c1438b230f352e7b92e4eaa59fc210425b1606cfbe161f7d77cb029",
+    "results/record-correction-tail/verification.json": "8c46f6c01c433d7485d64fb5c73060a35de1b7fb0d23a92e473d698693e40ff9",
+    "results/horizon-transfer/verification.json": "4f5d84c47b4afae3037a40befe8ba9bddc73fcb63243112f92b20f8bd90f81e9",
+    "results/coefficient-stopping/verification.json": "9bf91192094da1e0c6b1b945f9ac17048e873f8da30ca19d77fad693aff9322c"
   }
 }

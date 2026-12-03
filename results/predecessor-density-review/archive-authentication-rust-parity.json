@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T21:37:13.947648+00:00",
+  "pair": {
+    "python": "verify_predecessor_density_archives.py",
+    "rust": "src/bin/verify-predecessor-density-archives.rs",
+    "rust_binary": "verify-predecessor-density-archives"
+  },
+  "where": "A private copy of the repository. Both programs got the same three absolute paths: the assembled tree and the two zip archives.",
+  "inputs": {
+    "baseline_zip": {
+      "file": "positive-density-log-time-collatz-v2.1-source.zip",
+      "bytes": 914975,
+      "sha256": "23f5cac4d66e696401144658752cf180a13ce70373a122f00693e1e1fe969c1f"
+    },
+    "companion_zip": {
+      "file": "positive-lower-density-collatz-predecessors-v1.1-source.zip",
+      "bytes": 55103,
+      "sha256": "55ceb4df0cca17ae728dc65b30bf5077000e1b47f2dc322454eea9f637ac75b3"
+    },
+    "where_the_archives_came_from": "Public downloads linked from https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/ on 2026-12-02; sizes and digests equal the ones this lane pins.",
+    "assembled_tree": "Made with scripts/assemble.py of the companion archive (--baseline-zip, --output); its assembly.json has sha256 9da50833f18f8427523da5cd89ff4a0dbf1198fe09a9a4acccf4583898ac2ec3, the value in the committed record."
+  },
+  "inputs_sha256": {
+    "verify_predecessor_density_archives.py": "e1cfa88de1ac70dd3816d715e6a9d02aa558aa3707e348a73821271a51dddf26",
+    "src/bin/verify-predecessor-density-archives.rs": "315f99f5a2b74ffbb91b6e72f230b3d3bcfbace83fddb697efed447eb109e1b1",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_predecessor_density_archives.py",
+        "<assembled>",
+        "<baseline.zip>",
+        "<companion.zip>"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ddabcd45efc2a30198f4b2915ad64d0aced6c681f6045e159ecb229c83e94b66"
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-predecessor-density-archives",
+        "--",
+        "<assembled>",
+        "<baseline.zip>",
+        "<companion.zip>"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ddabcd45efc2a30198f4b2915ad64d0aced6c681f6045e159ecb229c83e94b66"
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "files_written_by_both": {
+    "results/predecessor-density-review/archive-authentication.json": {
+      "python_sha256": "d771ed4a280c1be260f431a7eed0cd6e641743efae8137f967e9a79da7982692",
+      "rust_sha256": "9bd677ecb470fc30fdeae6ba7dba43463d0506095a69e984a7a5ad4fb94f274d",
+      "lines": 2856,
+      "lines_that_differ": 2
+    }
+  },
+  "excluded_fields": [
+    "checked_at_utc (time of the run)",
+    "verifier_sha256 (the digest of the program itself)"
+  ],
+  "failing_invocation": "With the two archives swapped both programs stop at the same check and write nothing (exit code 1 for the Python, 101 for the Rust).",
+  "the_committed_record": "results/predecessor-density-review/archive-authentication.json was written by the Python on the earlier machine and is left as it is (other files pin it). Today's Python run differs from it only in the time and in the three input paths; the 404 file digests are the same.",
+  "no_crate_added": "The zip reader and the inflate decoder are in the binary; every member's CRC-32 is checked."
+}

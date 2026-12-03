@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:49:00.116483+00:00",
+  "pair": {
+    "python": "verify_natural_density.py",
+    "rust": "src/bin/verify-natural-density.rs",
+    "rust_binary": "verify-natural-density"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_natural_density.py": "47ac0676d79d28e11fc4abcfcb6ea2ad662a3b282dc3347e8d1d47a0936b0594",
+    "src/bin/verify-natural-density.rs": "8094acb9c9cd26b6c72ac0cffe9edfae47840e4b2011807f031fd628b7872a5d",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/natural-density.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_natural_density.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 20.6,
+      "stdout_bytes": 2881,
+      "stdout_sha256": "a4ad296b472cf87b1632ccea599451e01765a00d586419ff34e266f10df28e66",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-natural-density"
+      ],
+      "ran_as": "target/release/verify-natural-density",
+      "exit_code": 0,
+      "wall_seconds": 0.8,
+      "stdout_bytes": 2881,
+      "stdout_sha256": "a4ad296b472cf87b1632ccea599451e01765a00d586419ff34e266f10df28e66",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "verification.json": {
+      "python_sha256": "6226802eea955e77879afdec45de64f53b5ddd3be4bcacecf6db3e97ce77abe5",
+      "rust_sha256": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 1
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory",
+    "the entry for the program's own source under sha256: verify_natural_density.py in the Python run, src/bin/verify-natural-density.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_natural_density.py ...\", the Rust writes \"cargo run --release --locked --bin verify-natural-density ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-natural-density.json (in a private copy, also with options where the program has any)"
+}

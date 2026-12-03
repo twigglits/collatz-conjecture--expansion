@@ -378,7 +378,7 @@ effective numerical estimate for (2) is inferred from those censuses.
 
 ## 7. Verification and dependencies
 
-Run `python3 verify_clocked_progression_mixing.py`. The
+Run `cargo run --release --locked --bin verify-clocked-progression-mixing`. The
 [record](../results/clocked-progression-mixing/verification.json) separates:
 
 * ten new finite kernel roots for integer source/seed arithmetic,

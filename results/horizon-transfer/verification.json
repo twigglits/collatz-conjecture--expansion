@@ -69,7 +69,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.927
+    "elapsed_seconds": 0.458
   },
   "counts": {
     "progression_rows": 1760,
@@ -614,9 +614,9 @@
     "src/bin/verify-horizon-transfer.rs": "5a86450f7ca6cde4a1f0612f0de0b5d385d0ba9400deff5a506beca0f9a4565a",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "src/syracuse_collision.rs": "bf686944efeb35eff830d15cebd46b71144313f0b1dc8e3703f7df62b5afef8c",
-    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
-    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6",
+    "docs/PROFINITE-ERGODICITY.md": "e5f88e2d67b2f6b75c9c72e524861d70c5cf43647d2eed5b593fa0421b81c864",
+    "results/syracuse-energy/verification.json": "9aa45b1b3aaff95c2e60d753fa459fea0b87a913b6c771944d11a9af64a4bc58",
     "results/horizon-transfer/axioms.txt": "58b4e311591d07ab289efe72f7566dae80f1dc5ddd94f31d77041cecd9473c0a"
   },
-  "verified_at_utc": "2026-12-02T17:20:19.223964+00:00"
+  "verified_at_utc": "2026-12-02T21:47:17.704825+00:00"
 }

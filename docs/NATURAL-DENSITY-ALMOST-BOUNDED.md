@@ -6,7 +6,7 @@ route his Remark 1.16 anticipates. Tao's published propositions are used
 as external inputs, together with a finite irrationality exponent for
 \(\log_23\). Unrefereed 2026 claims of a similar upgrade exist, so no
 novelty is claimed. The numerical checks in
-[verify_natural_density.py](../verify_natural_density.py) are sanity
+[src/bin/verify-natural-density.rs](../src/bin/verify-natural-density.rs) are sanity
 checks, not proofs.
 
 **Theorem ND.** There is an absolute constant \(c>0\) such that

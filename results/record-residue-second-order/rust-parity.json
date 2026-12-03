@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T19:14:30.597728+00:00",
+  "pair": {
+    "python": "verify_record_residue_second_order.py",
+    "rust": "src/bin/verify-record-residue-second-order.rs",
+    "rust_binary": "verify-record-residue-second-order"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_record_residue_second_order.py": "c75ed20592a296b33d5b3cf3e39e0de0b34137e9653a17fe6c35ca0304388a4f",
+    "src/bin/verify-record-residue-second-order.rs": "88de84c4e1d108d7b249b1507159adbeaed27b9052dcb6b566dbe35d66d15eb1",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/record-residue-second-order.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_record_residue_second_order.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.3,
+      "stdout_bytes": 243,
+      "stdout_sha256": "0f04585cd66c33a1a3e2199feabc7827e7cc8e66e448b82f466e4d2b965242fe",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-record-residue-second-order"
+      ],
+      "ran_as": "target/release/verify-record-residue-second-order",
+      "exit_code": 0,
+      "wall_seconds": 0.8,
+      "stdout_bytes": 243,
+      "stdout_sha256": "0f04585cd66c33a1a3e2199feabc7827e7cc8e66e448b82f466e4d2b965242fe",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "finite-checks.json": {
+      "python_sha256": "32d88e8fef35980e58acdabdb46196b3ed88d356ebbd008b3ffac6a48a29abbf",
+      "rust_sha256": "32d88e8fef35980e58acdabdb46196b3ed88d356ebbd008b3ffac6a48a29abbf",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "8973c00aa868e33dc6ea6b10359fb612af571fecd9c413d629047aac6c112ae6",
+      "rust_sha256": "e6dc681bd7794344b51baef51aa3e206fad2abd9fccce8d7b9f422caf97867fa",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 1
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix record-residue-second-order-)",
+    "the entry for the program's own source under sha256: verify_record_residue_second_order.py in the Python run, src/bin/verify-record-residue-second-order.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_record_residue_second_order.py ...\", the Rust writes \"cargo run --release --locked --bin verify-record-residue-second-order ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-record-residue-second-order.json (in a private copy, also with options where the program has any)"
+}

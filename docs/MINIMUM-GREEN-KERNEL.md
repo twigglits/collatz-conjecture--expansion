@@ -263,7 +263,7 @@ The expansion therefore resolves a summability issue, not the conjecture.
 
 ## 6. Verification and remaining work
 
-Run `python3 verify_minimum_green_kernel.py`. It freshly builds the ten
+Run `cargo run --release --locked --bin verify-minimum-green-kernel`. It freshly builds the ten
 listed Lean modules sequentially, audits all 34 new roots, authenticates
 the previous verification's files, and records source/log hashes in
 [the manifest](../results/minimum-green-kernel/verification.json).

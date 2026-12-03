@@ -198,7 +198,7 @@ prefix envelope, bounded arrival length, parity-word injectivity, and
 the three-odd-step cap (7). The polynomial counting, limiting fractions,
 and measure arguments (5)--(6), (8)--(10) are written proofs.
 
-[`verify_dyadic_coalescence_defects.py`](../verify_dyadic_coalescence_defects.py)
+[`src/bin/verify-dyadic-coalescence-defects.rs`](../src/bin/verify-dyadic-coalescence-defects.rs)
 freshly builds the new module and its six local dependencies. It
 revalidates the completed external replay's 389 project source, object,
 and log hashes; it does not rebuild that package or all its third-party
@@ -212,7 +212,7 @@ The [verification record](../results/dyadic-coalescence-defects/verification.jso
 keeps these scopes separate. Reproduce with:
 
 ```sh
-python3 verify_dyadic_coalescence_defects.py
+cargo run --release --locked --bin verify-dyadic-coalescence-defects
 ```
 
 The previous implication from \(\sum B_k<\infty\) to zero escape

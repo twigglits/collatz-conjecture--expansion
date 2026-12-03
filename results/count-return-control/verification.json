@@ -1,8 +1,8 @@
 {
-  "verified_at_utc": "2026-11-21T06:56:57.354106+00:00",
+  "verified_at_utc": "2026-12-03T01:07:32.381133+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 12,
   "builds": [
     {
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-count-return-xhgd6ctb/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-count-return-c86718ed98ff7f4f97c8/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.87,
+      "elapsed_seconds": 0.578,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/count-return-control/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-count-return-xhgd6ctb/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-count-return-c86718ed98ff7f4f97c8/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.122,
+      "elapsed_seconds": 0.762,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/count-return-control/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-count-return-xhgd6ctb/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-count-return-c86718ed98ff7f4f97c8/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.244,
+      "elapsed_seconds": 0.9,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/count-return-control/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-count-return-xhgd6ctb/CountReturnControl.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-count-return-c86718ed98ff7f4f97c8/CountReturnControl.olean",
         "lean/CountReturnControl.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.71,
+      "elapsed_seconds": 0.499,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/count-return-control/CountReturnControl.log",
@@ -115,11 +115,11 @@
     "lean/CoalescenceTail.lean": "73118829f11ba39ec0fdcc1316ea8f81e5b4f695268da840b5e617e154999690",
     "lean/EscapeWeightRefinements.lean": "83853d5ceb5ec9988f15fe9d275d3d44a8b4341f24f2547068ce40a258c5f708",
     "lean/CountReturnControl.lean": "a063aa60ac69b48d981a91da3f600c548f4c1a69d367d89c491ce6da0ffe9225",
-    "verify_count_return_control.py": "34e4af2c036b96a9756596fe975c79362976ea9aad84c6f5a979b1c877d6a3df",
-    "docs/COUNT-RETURN-CONTROL.md": "44ded2dbc1619cfb872d6463c3c28ad431ca45b2570852ecd26d0fec3584f311",
-    "docs/COALESCENCE-ENERGY-CAPS.md": "05cfbe0216f05f1256de0b714651ef4de1b342c52e2bed3f4be202f95f901500",
-    "results/coalescence-energy-caps/verification.json": "786f23192b0fb6f25aca69803090a59dbe230270bc02c396bfc7d892bff1de26",
-    "results/reversal-persistence/verification.json": "c87b25512d937d5127f73b5c4cb72915090ccdcfa7a98ccf73090cd80dda12ea",
+    "src/bin/verify-count-return-control.rs": "8e20bdd5c5ab2ca781cdb437af5f4e51affcf5351f1153c48c5e61fb6d1f1ddf",
+    "docs/COUNT-RETURN-CONTROL.md": "0a8dd76d5a7bb4a545d668cfd85a464f8115fffb892ff7b347d77b4541cf6fd3",
+    "docs/COALESCENCE-ENERGY-CAPS.md": "5b495871662b5d2e614c99b07fef0fa442d4a84d66e20e5e11c582718045dfbb",
+    "results/coalescence-energy-caps/verification.json": "6b30121a727630e91ecf0fd84d372b260ed8b82803ef1280296cec8fa3a22b8b",
+    "results/reversal-persistence/verification.json": "bf49337165954d693dd52ee9b261b86c8c71d57b6d3e3431e6d04b2cf88704f7",
     "results/count-return-control/replay.json": "fe39e16287047744e1c0a368ad58f9d627bb51166352e5ed3809bf688c3b619e",
     "results/count-return-control/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/count-return-control/CoalescenceTail.log": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",

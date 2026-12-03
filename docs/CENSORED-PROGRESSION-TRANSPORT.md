@@ -181,7 +181,7 @@ census results with the independent checks described below.
 Run:
 
 ```sh
-python3 verify_censored_progression_transport.py
+cargo run --release --locked --bin verify-censored-progression-transport
 ```
 
 The [verification record](../results/censored-progression-transport/verification.json)

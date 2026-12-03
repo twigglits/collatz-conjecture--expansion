@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:49:56.136663+00:00",
+  "pair": {
+    "python": "verify_grade_weight_moments.py",
+    "rust": "src/bin/verify-grade-weight-moments.rs",
+    "rust_binary": "verify-grade-weight-moments"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_grade_weight_moments.py": "c7d1ca4752a4ea15b17a1b1d47fd3a7d41be467e8c914f8a338cc1359d90ef52",
+    "src/bin/verify-grade-weight-moments.rs": "a714004fcfc1130bcf7ee80b1288e117668f372a69194cc2cb55bc0fb7a312b7",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/grade-weight-moments.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_grade_weight_moments.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.8,
+      "stdout_bytes": 1255,
+      "stdout_sha256": "73edb16cf099ec6b399dcb79aaf4b6f01f60f374552f6c8616522867d2e86fb4",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-grade-weight-moments"
+      ],
+      "ran_as": "target/release/verify-grade-weight-moments",
+      "exit_code": 0,
+      "wall_seconds": 1.9,
+      "stdout_bytes": 1255,
+      "stdout_sha256": "73edb16cf099ec6b399dcb79aaf4b6f01f60f374552f6c8616522867d2e86fb4",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "GradeWeightMoments.log": {
+      "python_sha256": "a8a8190f01ccbcadf2afa9fe1aa38aa5c1f9a5f1f484e3278be49ca59d51a291",
+      "rust_sha256": "a8a8190f01ccbcadf2afa9fe1aa38aa5c1f9a5f1f484e3278be49ca59d51a291",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "c46825ed2f16501a77df6900b552cab8feba3a8a7a02afa0b506433bbab1e988",
+      "rust_sha256": "c46825ed2f16501a77df6900b552cab8feba3a8a7a02afa0b506433bbab1e988",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "722aeb06a54a9ad8e90a7021ff9db62b1ddbf1dd5c8bc5b18528b2f3186f1c38",
+      "rust_sha256": "c663e30870eabb15adbb4e6ced5256e5efb61f5117df7d4f16a99bee2edd2bbe",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1,
+    "elapsed_seconds": 3,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-grade-weight-)",
+    "the entry for the program's own source under sha256: verify_grade_weight_moments.py in the Python run, src/bin/verify-grade-weight-moments.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_grade_weight_moments.py ...\", the Rust writes \"cargo run --release --locked --bin verify-grade-weight-moments ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-grade-weight-moments.json (in a private copy, also with options where the program has any)"
+}

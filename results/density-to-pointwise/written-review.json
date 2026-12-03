@@ -50,17 +50,17 @@
   ],
   "sha256": {
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "results/natural-density/verification.json": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
-    "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
-    "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
-    "docs/PREDECESSOR-DENSITY-REVIEW.md": "1d24f741749586b15418c25376fbfa28ec817b466ea07d0a9503e614fbdc35f5",
-    "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "results/natural-density/verification.json": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205",
+    "docs/FINITE-PATH-PACKING.md": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0",
+    "results/finite-path-packing/verification.json": "64a86acb8b7418da531a320e529a35aa4dc0b0b328902627d5a62e0fab724e8b",
+    "docs/PREDECESSOR-DENSITY-REVIEW.md": "e27fc8f5d2a9ec8225e7fa493fc02afe1da9832ec3eccedfa5002e094d34ddb5",
+    "results/predecessor-density-review/verification.json": "8c16a2db582f62f059726b35d1093d7564a5f2f9a747264aa783c1564a86c558",
     "results/predecessor-density-review/archive-authentication.json": "83b6804a96e9f27ada98b4c8c9d5054633e0e9b857509bf5d88981f283f59c67",
     "results/predecessor-density-review/axiom-parser-check.json": "2f93b92a7ade82096fa9fd2f8296f0fbc670b00cd5f62ca3ac87846e02ad9dd3",
     "results/predecessor-density-review/build/Verification.ReleaseAudit.log": "943c598e4bf3d55f6ce45ce4a01c75249d2b76ff488e54df0b91992773a798a7",
-    "verify_predecessor_density_source.py": "0359ff5a2f5aa4882e32f964160b775619b9211c67116ef80d303529f31376ad",
-    "verify_predecessor_density_archives.py": "e1cfa88de1ac70dd3816d715e6a9d02aa558aa3707e348a73821271a51dddf26"
+    "src/bin/verify-predecessor-density-source.rs": "1df290880ff7b6881d8a123ee9c235c91a749c92fe4dca3b8c0eba7d50c4e150",
+    "src/bin/verify-predecessor-density-archives.rs": "315f99f5a2b74ffbb91b6e72f230b3d3bcfbace83fddb697efed447eb109e1b1"
   },
   "document_updates": [
     {
@@ -74,7 +74,7 @@
       "updated_at_utc": "2026-11-21T13:06:41.909353+00:00",
       "path": "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md",
       "previous_sha256": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
-      "new_sha256": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+      "new_sha256": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
       "change": "Citation and wording corrections from the 2026-11-21 model referee (findings C1-C3, W1-W4) committed in 95e9f70, plus a sentence on phase-grid window widths. Lemma 3.1 step 2 now proves the local limit estimate by Fourier inversion instead of citing Petrov; step 4 cites Vaaler (1985) Theorems 19-20 for the weighted Erdos-Turan bound with zero-frequency term M_W/(H+1); the irrationality input is Wu-Wang (2014) Theorem 1 instead of Rhin, and the unsupported claim that EXPLICIT-LOG-GAP gives mu<=5.2 was removed. Tao's event reference corrected from (6.1) to (6.2). Statements of Proposition 4.1 and Theorem ND, on which this review's written_scope depends, are unchanged.",
       "diff_review": "Diff-only review by Claude (Opus 5.5 model, not a human) on 2026-11-21. Checked: phi(t)=e^{it}/(2-e^{it}), |eta|=(5-4cos t)^(-1/2), log eta=-t^2+O(|t|^3), and that the integrated error gives O(1/k) uniformly; the weighted discrepancy reduction by multiplicities and limits; and the reduction p=0,q1=-b,q2=h with |b|<=2h giving ||h beta||>>h^(-21/5) and c1=5/52. The MaRDI review of Wu-Wang 2014 (portal.mardi4nfdi.de/entity/Q403297) states the linear-form exponent as 4.117; any exponent below 21/5 suffices, so the conclusion does not depend on the exact constant 4.1163051 quoted in the note. The original 2026-10-12 review was not repeated."
     },
@@ -82,7 +82,7 @@
       "updated_at_utc": "2026-11-21T13:06:41.909353+00:00",
       "path": "results/natural-density/verification.json",
       "previous_sha256": "8c31e1977c4ca2e85d4bd7534e472d2c9851d3bf874dc3b3ae541773255ef3ef",
-      "new_sha256": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
+      "new_sha256": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205",
       "change": "Re-run of verify_natural_density.py after fixing its renewal recurrence (seed at the peak, recurse both ways, avoiding underflow) and widening the phase-grid window to 80 sqrt(k*) checked against 160 sqrt(k*). It is the same floating-point and Monte Carlo sanity evidence, not a proof. It passed at 2026-11-21T13:06:20Z."
     }
   ]

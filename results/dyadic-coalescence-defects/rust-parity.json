@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-03T01:07:00.228233+00:00",
+  "pair": {
+    "python": "verify_dyadic_coalescence_defects.py",
+    "rust": "src/bin/verify-dyadic-coalescence-defects.rs",
+    "rust_binary": "verify-dyadic-coalescence-defects"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_dyadic_coalescence_defects.py": "9c9196a579e2e8a0b1afd7e403771dd93ef6bcf1f2e52e326de7e1559b6cf88f",
+    "src/bin/verify-dyadic-coalescence-defects.rs": "b62f68cce6ec733d664afdec6d0fe9100279c18fdadc9d14b7089452ea2a38a6",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/dyadic-coalescence-defects.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_dyadic_coalescence_defects.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.2,
+      "stdout_bytes": 882,
+      "stdout_sha256": "c6e3864da9de3f423fc5086757b88c04c4aaa3fec99956402c36d031ad642035",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-dyadic-coalescence-defects"
+      ],
+      "ran_as": "target/release/verify-dyadic-coalescence-defects",
+      "exit_code": 0,
+      "wall_seconds": 6.5,
+      "stdout_bytes": 882,
+      "stdout_sha256": "c6e3864da9de3f423fc5086757b88c04c4aaa3fec99956402c36d031ad642035",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceGrades.log": {
+      "python_sha256": "292f8e2c885a1dc5412b947320b3dad0216fe1d646bc936dc021dd00a084bc88",
+      "rust_sha256": "292f8e2c885a1dc5412b947320b3dad0216fe1d646bc936dc021dd00a084bc88",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "DyadicCoalescenceDefects.log": {
+      "python_sha256": "b86a83b487d4f1db9a5a8aa4afce890797a23f29f48283f2b27dba3464cdd160",
+      "rust_sha256": "b86a83b487d4f1db9a5a8aa4afce890797a23f29f48283f2b27dba3464cdd160",
+      "equal_byte_for_byte": true
+    },
+    "EqualWeightFibres.log": {
+      "python_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "rust_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "equal_byte_for_byte": true
+    },
+    "FinitePathPacking.log": {
+      "python_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "rust_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "equal_byte_for_byte": true
+    },
+    "FirstPassagePacking.log": {
+      "python_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "rust_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "5cb4d3f3676a48775118da665058262f12b628dbb7f90db2c1b3f2fd78e8dbc4",
+      "rust_sha256": "5cb4d3f3676a48775118da665058262f12b628dbb7f90db2c1b3f2fd78e8dbc4",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "6c97286ec25ee2cfb46724d429a62f6b7a30fc8a09c2d0b71691b60e7a98998d",
+      "rust_sha256": "1371e1c1263bd51a96866054fa55029ed30850763b6168d28b2572859aa7aae9",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 7,
+    "own_source": 1,
+    "elapsed_seconds": 7,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-dyadic-defects-)",
+    "the entry for the program's own source under sha256: verify_dyadic_coalescence_defects.py in the Python run, src/bin/verify-dyadic-coalescence-defects.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_dyadic_coalescence_defects.py ...\", the Rust writes \"cargo run --release --locked --bin verify-dyadic-coalescence-defects ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-dyadic-coalescence-defects.json (in a private copy, also with options where the program has any)"
+}

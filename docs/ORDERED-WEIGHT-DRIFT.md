@@ -304,7 +304,7 @@ its constants cannot suffice.
 ## 7. Verification
 
 ```sh
-python3 verify_ordered_weight_drift.py
+cargo run --release --locked --bin verify-ordered-weight-drift
 ```
 
 The [verification record](../results/ordered-weight-drift/verification.json)

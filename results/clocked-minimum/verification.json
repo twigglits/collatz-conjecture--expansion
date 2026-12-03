@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T17:21:33.609885+00:00",
+  "verified_at_utc": "2026-12-03T01:06:23.803197+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "map_scope": "Ordinary positive-integer Collatz.",
@@ -11,12 +11,12 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clocked-minimum-hyu6asi6/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clocked-minimum-x_i3sa44/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
       "reused_verified_build": false,
-      "elapsed_seconds": 0.993,
+      "elapsed_seconds": 0.758,
       "log": "results/clocked-minimum/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e",
@@ -28,12 +28,12 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clocked-minimum-hyu6asi6/ClockedMinimum.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clocked-minimum-x_i3sa44/ClockedMinimum.olean",
         "lean/ClockedMinimum.lean"
       ],
       "returncode": 0,
       "reused_verified_build": false,
-      "elapsed_seconds": 0.471,
+      "elapsed_seconds": 0.397,
       "log": "results/clocked-minimum/ClockedMinimum.log",
       "log_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
       "olean_sha256": "7c315816d2f0ae4676ed2c71f614a462918572d2a743b53d70cc9bb9ff1c9285",
@@ -592,14 +592,14 @@
   "sha256": {
     "lean/ClockedMinimum.lean": "df3a659cd342b28f10fe34a3ff94e793631efcd623b08825a167fb5f41134e31",
     "CollatzContradiction.lean": "b97518b5656115e65688d1cce8e5e331d913c7df7a254bee552c39c36abc704d",
-    "verify_clocked_minimum.py": "1ee477a3ef7543fef5ef625ca2165b70da33b10a48abaa3259c6a03424849589",
-    "docs/CLOCKED-MINIMUM.md": "4abe5ef874afb7fb35bd9c6c5b0b5ea8a3f4fc1936d914d1fd419946a232077b",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+    "src/bin/verify-clocked-minimum.rs": "4bed98adcc9257a77783ddd68aed8075ee9428930b153a077eda0b99340cbb21",
+    "docs/CLOCKED-MINIMUM.md": "2d93147c5c81ea6b1407fccaeadacfead8d0b4d1c241d287822657b64478f729",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
     "docs/DENSITY-TIME-TRUNCATION.md": "189906d94d212306d2852818222a8b26135715288813f50a05c2ea80bfc32886",
-    "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
-    "results/density-time-truncation/verification.json": "e62cf0ba133ff8ee03da522563c22ff9eb5ad12c521448f86b6005923f00cd10",
-    "results/density-to-pointwise/written-review.json": "f28680d2880afe8d4328824e40d3632c8160751a654685df953626271cb2b59c",
+    "results/predecessor-density-review/verification.json": "8c16a2db582f62f059726b35d1093d7564a5f2f9a747264aa783c1564a86c558",
+    "results/density-time-truncation/verification.json": "00fa992863020e12cc0b2d496ba3d0cd3d99b01dae0a1b56b4d1cfc00e1840bb",
+    "results/density-to-pointwise/written-review.json": "b704036466952746d1894fa8059682d97bdc6c7b778c6a2da7c466578528ac56",
     "results/clocked-minimum/replay.json": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
     "results/clocked-minimum/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/clocked-minimum/ClockedMinimum.log": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333"

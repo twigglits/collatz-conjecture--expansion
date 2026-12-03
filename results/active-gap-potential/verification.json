@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-13T21:00:53.975945+00:00",
+  "verified_at_utc": "2026-12-03T01:08:48.862379+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.375,
+      "elapsed_seconds": 0.571,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.487,
+      "elapsed_seconds": 0.788,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.501,
+      "elapsed_seconds": 0.912,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/CountReturnControl.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/CountReturnControl.olean",
         "lean/CountReturnControl.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.285,
+      "elapsed_seconds": 0.509,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/CountReturnControl.log",
@@ -79,11 +79,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/CountReturnClock.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/CountReturnClock.olean",
         "lean/CountReturnClock.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.53,
+      "elapsed_seconds": 0.95,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/CountReturnClock.log",
@@ -96,11 +96,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/ReturnCorrectionMoments.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/ReturnCorrectionMoments.olean",
         "lean/ReturnCorrectionMoments.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.349,
+      "elapsed_seconds": 0.585,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/ReturnCorrectionMoments.log",
@@ -113,11 +113,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/OrderedWeightDrift.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/OrderedWeightDrift.olean",
         "lean/OrderedWeightDrift.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.61,
+      "elapsed_seconds": 1.16,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/OrderedWeightDrift.log",
@@ -130,11 +130,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/ReversalPersistence.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/ReversalPersistence.olean",
         "lean/ReversalPersistence.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.344,
+      "elapsed_seconds": 0.637,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/ReversalPersistence.log",
@@ -147,11 +147,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/ReturnImageBounds.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/ReturnImageBounds.olean",
         "lean/ReturnImageBounds.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.271,
+      "elapsed_seconds": 0.468,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/ReturnImageBounds.log",
@@ -164,11 +164,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/BinaryImageEnergy.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/BinaryImageEnergy.olean",
         "lean/BinaryImageEnergy.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.331,
+      "elapsed_seconds": 0.559,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/BinaryImageEnergy.log",
@@ -181,11 +181,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/ReturnAffineBudget.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/ReturnAffineBudget.olean",
         "lean/ReturnAffineBudget.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.287,
+      "elapsed_seconds": 0.464,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/ReturnAffineBudget.log",
@@ -198,11 +198,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-active-gap-dtz2k83p/ActiveGapPotential.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-active-gap-y2ada2_o/ActiveGapPotential.olean",
         "lean/ActiveGapPotential.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.359,
+      "elapsed_seconds": 0.595,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/active-gap-potential/ActiveGapPotential.log",
@@ -269,12 +269,12 @@
     "lean/BinaryImageEnergy.lean": "c480bc7ab0b76f47795663ae301ed68367c52d055c152c5760d1818eef78d665",
     "lean/ReturnAffineBudget.lean": "6dff84e8bca7c9e37bcff2c7b7beee8339f08b72db9d6e8079ab73fc1ee76a30",
     "lean/ActiveGapPotential.lean": "7529a4fb16278f8b65089d9e93a36e106e73e67ec4f73106e2a38e70de903b1c",
-    "verify_active_gap_potential.py": "271fc484ca4dbb34a050c8cc6ba75b56b56f25ba466eb1a851519e8b696b33a3",
-    "verify_return_affine_budget.py": "af437c04aa6d7369670418fa5979888cdec70299bbab50ac336f8311cbf1e2e5",
-    "docs/ACTIVE-GAP-POTENTIAL.md": "e77d687141a5a47698f3af18ed357155e059d23d58012771316858e52b6725d1",
-    "results/return-affine-budget/verification.json": "b308580cda5d382c2b0a73dd71618f995e9a5fb8b9e54a5aa643d204cf9704db",
-    "results/return-occupation-density/verification.json": "9a60b43b7d1201977627fb21c2bc3a968b4991a8ae0cec0ef0ebaa0c16f7a072",
-    "results/count-return-clock/verification.json": "8a3349a498ef03877af2c4bf8db5a2bade3c51f8d5b16712cc06345605a683f2",
+    "src/bin/verify-active-gap-potential.rs": "988a5afebd29b11ad5560e00759b7d6527a118ed9d15e7950dbe3b6fd09f21bd",
+    "src/return_affine_budget.rs": "39aec3914379eb13f1f2571b11b918768abde73c58b1f59b0265b2c01723a08a",
+    "docs/ACTIVE-GAP-POTENTIAL.md": "400b926593e2ef5b11b86412298ed534f13c7e02b605a1baab299fbf02a06c2c",
+    "results/return-affine-budget/verification.json": "b6ffd6fd4769073c55ec007f372bef8b061b3d6676bc4c7ae1b8f06c0297db5f",
+    "results/return-occupation-density/verification.json": "86d49677c28d2298db01fd8f4cce9923645b0a9aeca01a106959d6dd398b4246",
+    "results/count-return-clock/verification.json": "41709715697b13bc3a6b89be20533fddc6113159319858d8310677ae01a9d9cb",
     "results/active-gap-potential/replay.json": "982528325494478e69299540b3ccf931c659aea8d0c078efc94409c232cbccaa",
     "results/active-gap-potential/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/active-gap-potential/CoalescenceTail.log": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",

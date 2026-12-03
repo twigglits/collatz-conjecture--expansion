@@ -74,7 +74,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.818
+    "elapsed_seconds": 0.424
   },
   "words": {
     "max_total": 18,
@@ -511,9 +511,9 @@
     "docs/POWER-SAVING-DESCENT.md": "56743e538b4c893f319b141f0b367c59362c654032bc709eef728ef4c40368b2",
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
-    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6",
-    "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
+    "results/syracuse-energy/verification.json": "9aa45b1b3aaff95c2e60d753fa459fea0b87a913b6c771944d11a9af64a4bc58",
+    "results/profinite-ergodicity/verification.json": "1cad744f36f810c6195fb000d82743cb40011c380c63812e8c6b3d6b8cab291c",
     "results/power-saving-descent/axioms.txt": "6eaa7ad5e7e4e32576f32e4c739fef30857cdf46706cfefc9287a315de1b4cfb"
   },
-  "verified_at_utc": "2026-12-02T17:20:39.313100+00:00"
+  "verified_at_utc": "2026-12-02T21:47:19.949181+00:00"
 }

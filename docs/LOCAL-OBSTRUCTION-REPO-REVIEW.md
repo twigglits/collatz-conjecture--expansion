@@ -279,7 +279,7 @@ and the total-exponent mass floor alone do not provide that proof.
 Run from this project:
 
 ```sh
-python3 verify_two_coordinate_review.py
+cargo run --release --locked --bin verify-two-coordinate-review
 ```
 
 The [record](../results/two-coordinate-review/verification.json) records:

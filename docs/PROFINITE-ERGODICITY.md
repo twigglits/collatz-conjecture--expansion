@@ -19,7 +19,7 @@ The canonical-residue transfer in Section 8 has 14 additional roots in
 [a separate record](../results/horizon-transfer/verification.json).
 Exact rational and integer checks and statistical
 illustrations are in
-[`verify_profinite_ergodicity.py`](../verify_profinite_ergodicity.py) with
+[`src/bin/verify-profinite-ergodicity.rs`](../src/bin/verify-profinite-ergodicity.rs) with
 [this record](../results/profinite-ergodicity/verification.json).
 The measure-theoretic arguments below are written mathematics and are
 not machine checked. Theorems 1 to 7 and Propositions 8.1, 8.3 and 8.4 use
@@ -2189,7 +2189,7 @@ window. Neither excludes every individual exceptional orbit.
 Command:
 
 ```sh
-python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
+cargo run --release --locked --bin verify-profinite-ergodicity -- --threads 16 --limit 16777216 \
   --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
 cargo run --release --locked --bin verify-syracuse-collision -- --threads 16
 cargo run --release --locked --bin verify-syracuse-diagonal -- --threads 16

@@ -217,5 +217,5 @@ do not establish the analytic induction or first entry for arbitrary starts.
 Reproduce from the repository root:
 
 ```sh
-python3 verify_finite_path_packing.py
+cargo run --release --locked --bin verify-finite-path-packing
 ```

@@ -174,7 +174,7 @@ or levels, and no claim that eight is a valid universal constant.
 
 ## 5. Reproduction and scope
 
-Run `python3 verify_reversal_persistence.py`. The
+Run `cargo run --release --locked --bin verify-reversal-persistence`. The
 [verification record](../results/reversal-persistence/verification.json)
 records fresh sequential builds of the five local modules, the eight
 new kernel roots and their standard-axiom audit, exact independent

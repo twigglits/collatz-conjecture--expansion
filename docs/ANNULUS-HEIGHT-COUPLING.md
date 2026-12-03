@@ -216,7 +216,7 @@ it does not silently replace a progression by an interval.
 
 ## 6. Reproduction and scope
 
-Run `python3 verify_annulus_height_coupling.py`. The
+Run `cargo run --release --locked --bin verify-annulus-height-coupling`. The
 [record](../results/annulus-height-coupling/verification.json) separates
 the twelve new kernel roots, exact finite endpoint/count/transport checks,
 and the written logarithmic and probability conclusions. The previous

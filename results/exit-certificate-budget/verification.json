@@ -1,12 +1,12 @@
 {
-  "verified_at_utc": "2026-12-02T17:19:39.386835+00:00",
+  "verified_at_utc": "2026-12-02T20:49:10.260878+00:00",
   "conjecture_status": "unresolved",
   "lean_build": {
     "source": "lean/ExitCertificateBudget.lean",
     "command": [
       "lean",
       "-o",
-      "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-exit-budget-qd5jw28m/ExitCertificateBudget.olean",
+      "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-exit-budget-3wwmgemr/ExitCertificateBudget.olean",
       "lean/ExitCertificateBudget.lean"
     ],
     "returncode": 0,
@@ -51,7 +51,7 @@
     "src/bin/verify-exit-certificate-budget.rs": "35cc58344d0966e3fd161da8040ab4b6f235070c5bc4c47e808af789fbf360fe",
     "results/exit-certificate-budget/ExitCertificateBudget.log": "0caa47ca9b81029ee126209bc56856247ef280edb86d24a4b3b4d66d16d8303f",
     "results/exit-certificate-budget/replay.json": "579d9874917410630824dd11cc885434d55044dc630d3b3eff49420b7b457142",
-    "results/survivor-exit-mass/verification.json": "65a83ee47725a05ee07f3e9cbf115aba48d0d8f34ac2272fce562d14432ac393",
+    "results/survivor-exit-mass/verification.json": "47702d9fdfaa92f4a9a9d0c1706d4aef17c57dc5cde847f0dfa9fe2eb326b4ab",
     "results/survivor-exit-mass/replay.json": "581c3867e78b8a9f1b949f990be8e143decdcd7a183cbf007f4eaf31b6ee155c"
   }
 }

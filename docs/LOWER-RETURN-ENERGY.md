@@ -281,7 +281,7 @@ of the omitted one-step returns.
 
 ## Verification and scope
 
-Run `python3 verify_lower_return_energy.py`. The
+Run `cargo run --release --locked --bin verify-lower-return-energy`. The
 [record](../results/lower-return-energy/verification.json) distinguishes
 eleven kernel arithmetic roots, exact finite checks, and written limits.
 Finite checks use outward rational power and logarithm enclosures,

@@ -227,7 +227,7 @@ and pairs with an unknown child remain separate unresolved quantities.
 
 ## Verification
 
-Run `python3 verify_deficit_tail_profile.py`; the
+Run `cargo run --release --locked --bin verify-deficit-tail-profile`; the
 [record](../results/deficit-tail-profile/verification.json) separates
 finite kernel algebra, exact finite tail profiles, and the written
 infinite-dimensional probability argument. No external reciprocal

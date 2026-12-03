@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T17:19:56.371477+00:00",
+  "verified_at_utc": "2026-12-03T01:12:03.149491+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-critical-clock-rpfnln8s/CensoredProgressionTransport.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-critical-clock-hab_h39w/CensoredProgressionTransport.olean",
         "lean/CensoredProgressionTransport.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.757,
+      "elapsed_seconds": 0.766,
       "log": "results/critical-clock-window/CensoredProgressionTransport.log",
       "log_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
       "olean_sha256": "f82025cdb323275e7f9d49e1d1525cb8f99c44258e822c76dbb9c12f6ea2205c"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-critical-clock-rpfnln8s/CutoffDescent.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-critical-clock-hab_h39w/CutoffDescent.olean",
         "lean/CutoffDescent.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.061,
+      "elapsed_seconds": 0.855,
       "log": "results/critical-clock-window/CutoffDescent.log",
       "log_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
       "olean_sha256": "12594a4bbb7188bee9b41bd90538fae7aad5acee56e34c4f749d27db21afa1de"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-critical-clock-rpfnln8s/CriticalClockWindow.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-critical-clock-hab_h39w/CriticalClockWindow.olean",
         "lean/CriticalClockWindow.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.036,
+      "elapsed_seconds": 0.891,
       "log": "results/critical-clock-window/CriticalClockWindow.log",
       "log_sha256": "477d68536a17fc3bf28473328c73274a9eb64b356f5e9bc9b79627c953fef4f4",
       "olean_sha256": "3d184da8b8b0be8fd3a8d6f6aaddd2dde0a2d89e29bd17101af46698df08eb2e"
@@ -58,9 +58,9 @@
   ],
   "kernel_theorems_audited": 15,
   "prior_hashes_validated": {
-    "results/cutoff-descent/verification.json": 12,
-    "results/marked-preimage-audit/verification.json": 14,
-    "results/clocked-progression-mixing/verification.json": 15,
+    "results/cutoff-descent/verification.json": 13,
+    "results/marked-preimage-audit/verification.json": 15,
+    "results/clocked-progression-mixing/verification.json": 16,
     "results/censored-deficit-clock/verification.json": 20
   },
   "finite_replay_counts": {
@@ -105,28 +105,20 @@
     "lean/CensoredProgressionTransport.lean": "72dbe84463cadf2094fabf2f855afa6ceb6d9911ae01cd6c93e60af6a960df50",
     "lean/CutoffDescent.lean": "043e69ad873ee4450ce5c94886e31a1c1a32b97e1c413bd1e307709d327b02cd",
     "lean/CriticalClockWindow.lean": "a50a7d88c53e7f32a20a8a18d53c5e91b7c8855ff2e6edeaf28cc9a89c787bba",
-    "verify_critical_clock_window.py": "c69883d4e41ada0f94b9d20acf029e049e5f8af8c629acb67d238de06264937f",
-    "docs/CRITICAL-CLOCK-WINDOW.md": "c919be5a997bb2cfe65bb4b428603fe569aa9ec4cfb3e80bdda1f8820089f633",
-    "docs/CENSORED-DEFICIT-CLOCK.md": "59bfd62590dec516fffb78b6f08a408dc87dff679e29304074128a4b41b2f8f4",
-    "docs/CLOCKED-MINIMUM.md": "4abe5ef874afb7fb35bd9c6c5b0b5ea8a3f4fc1936d914d1fd419946a232077b",
-    "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
-    "docs/MINIMUM-LOG-MOMENTS.md": "b4b172f83ed6973f631a77b2298a8802d3b0a0a6b540414abe31207e2ddc76db",
-    "results/cutoff-descent/verification.json": "02bc7a3b957d504dea9cbf0a5ac9c9f030800adfb3f874edaae005fc732e6c59",
-    "results/marked-preimage-audit/verification.json": "1188725bf481a1c1754150e2267652d16e93fb97127dda9ddb04f7ff4d9ef138",
-    "results/clocked-progression-mixing/verification.json": "8dabd67a91233c11be6410c78e88894998a78b45031eafe7b0e263b0540e4040",
-    "results/censored-deficit-clock/verification.json": "49811f18c10a062e7e7f29ddf6cb2958f95db592360c68fe7497b69ce1e6dc70",
+    "src/bin/verify-critical-clock-window.rs": "6da927809bc26f6d0efc748cd952846d7fb308f6966cd10d02b008322067f2c3",
+    "docs/CRITICAL-CLOCK-WINDOW.md": "78ee9b5bbb18a40a46b8f1f25b7c8f96bdefac4fc78a6ddf841b2470bffc781e",
+    "docs/CENSORED-DEFICIT-CLOCK.md": "6e5249092a079f130d274d862675de5ea069aec62caa3a2cf63f7a173fde2aad",
+    "docs/CLOCKED-MINIMUM.md": "2d93147c5c81ea6b1407fccaeadacfead8d0b4d1c241d287822657b64478f729",
+    "docs/CLOCKED-PROGRESSION-MIXING.md": "957ace1f714c3f55770e12df8ab58f08c8bec841de35a55526a9ea90336086d7",
+    "docs/MINIMUM-LOG-MOMENTS.md": "e073012c042bd81cc964a0f91c1f6bdf7702819280f5b75450d0a65a7f1e863c",
+    "results/cutoff-descent/verification.json": "65aa2420d27cf23c8249989069b609709a006eb6f78438a15ae517051bffb609",
+    "results/marked-preimage-audit/verification.json": "edab51600997a1feecd93a7596c480469043ef5d9c468a3714530a29380fca68",
+    "results/clocked-progression-mixing/verification.json": "7cc83ab09fef3899ebe05ade87c26bd2ff8a957c7da611c8d2a9c55c6bb0de3d",
+    "results/censored-deficit-clock/verification.json": "5785ab4318f04bfb81315f2389800d94a3fa45483bc9803159c292b3e3189430",
     "results/critical-clock-window/CensoredProgressionTransport.log": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
     "results/critical-clock-window/CriticalClockWindow.log": "477d68536a17fc3bf28473328c73274a9eb64b356f5e9bc9b79627c953fef4f4",
     "results/critical-clock-window/CutoffDescent.log": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
-    "results/critical-clock-window/replay.json": "6d0066bfeff76ef05b2a4d264a6e4627fea03c4dd1adb258a736dcfff7a1e9e8"
-  },
-  "documentation_review": {
-    "reviewed_at_utc": "2026-10-14T17:24:55.971077+00:00",
-    "files": [
-      "docs/CRITICAL-CLOCK-WINDOW.md"
-    ],
-    "changes": "Distinguish the potential psi from the Gaussian density; state that fixed progression exponent R=4 suffices; document exact completed verification counts and the separate ideal-chain illustration.",
-    "proof_sources_and_verifier_unchanged": true,
-    "completed_checks_reused": true
+    "results/critical-clock-window/replay.json": "6d0066bfeff76ef05b2a4d264a6e4627fea03c4dd1adb258a736dcfff7a1e9e8",
+    "results/critical-clock-window/rust-parity.json": "1e2fe2c974e39e3cabafee17725d6d7e6fb0d07e34e380b03705ed7a92674cad"
   }
 }

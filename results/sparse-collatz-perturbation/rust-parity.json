@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-03T01:06:41.798632+00:00",
+  "pair": {
+    "python": "verify_sparse_collatz_perturbation.py",
+    "rust": "src/bin/verify-sparse-collatz-perturbation.rs",
+    "rust_binary": "verify-sparse-collatz-perturbation"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_sparse_collatz_perturbation.py": "a40290ecf9e4aa63240d51ec5a16d388691c8ccde6b4ed83caecd60ba94235f0",
+    "src/bin/verify-sparse-collatz-perturbation.rs": "bf6cf0726866857e271287dc7e1295efa5ab1ff912b9e7d0f64b28cdabf63a46",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/sparse-collatz-perturbation.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_sparse_collatz_perturbation.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.7,
+      "stdout_bytes": 2048,
+      "stdout_sha256": "7fe4c75573328faef7def1327dede814458edff4b06ce4c682b765d79d7a1e12",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-sparse-collatz-perturbation"
+      ],
+      "ran_as": "target/release/verify-sparse-collatz-perturbation",
+      "exit_code": 0,
+      "wall_seconds": 5.7,
+      "stdout_bytes": 2048,
+      "stdout_sha256": "7fe4c75573328faef7def1327dede814458edff4b06ce4c682b765d79d7a1e12",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "SparseCollatzPerturbation.log": {
+      "python_sha256": "8558ba531dac6d31cf53c90e21a4df1070936e994020daf6c6cd750db5104fd9",
+      "rust_sha256": "8558ba531dac6d31cf53c90e21a4df1070936e994020daf6c6cd750db5104fd9",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "a174c7646581ec380042e0ba1a6feff30d2fac68c46ec73db33e741de40b57a3",
+      "rust_sha256": "a174c7646581ec380042e0ba1a6feff30d2fac68c46ec73db33e741de40b57a3",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "474bd0c550834d3a3145f6c786d1124cc0354d00c32c060eaed76d6fa0528c2e",
+      "rust_sha256": "876d4513385b29bc0023104cba59e96ba3abaa045fbfa65b70cd4d18d3d27e85",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-sparse-perturbation-)",
+    "the entry for the program's own source under sha256: verify_sparse_collatz_perturbation.py in the Python run, src/bin/verify-sparse-collatz-perturbation.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_sparse_collatz_perturbation.py ...\", the Rust writes \"cargo run --release --locked --bin verify-sparse-collatz-perturbation ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-sparse-collatz-perturbation.json (in a private copy, also with options where the program has any)"
+}

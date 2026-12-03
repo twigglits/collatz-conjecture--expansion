@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-02T17:22:22.766317+00:00",
+  "verified_at_utc": "2026-12-03T01:10:34.792842+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 10,
@@ -11,13 +11,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-deficit-law-gbzox48w/DeficitLimitLaw.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-deficit-law-969n_rjt/DeficitLimitLaw.olean",
         "lean/DeficitLimitLaw.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.727,
+      "elapsed_seconds": 0.959,
       "log": "results/deficit-limit-law/DeficitLimitLaw.log",
       "log_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
       "olean_sha256": "061792d57ef29d4e7372c035741d5a2fdbd50790dd4144f46b1ca08654962eb2"
@@ -71,17 +71,17 @@
   ],
   "sha256": {
     "lean/DeficitLimitLaw.lean": "ef07acbbaa01b1ea245e4a43f21ccf6159c6b711bb70e659f35d9ceb5a880ec8",
-    "verify_deficit_limit_law.py": "cba7d5029e5068933ef47567e8fa42df74df7137a08a276fbee9c7ff32f7563d",
-    "verify_prearrival_deficit_transfer.py": "9440a72d6799441d99dc0e0d4bda637d67747d830af1651b7cee28a27749ea84",
-    "docs/DEFICIT-LIMIT-LAW.md": "9c1f674e155ffe8cd8cf6dfac14e9107005745f536b0a258965c48ad81a8fc0f",
-    "docs/PREARRIVAL-DEFICIT-TRANSFER.md": "48b2b4914af05edd39c3e318f927b950f613d421f361e66abe9c77b5b231cf3a",
-    "docs/CLOCKED-MINIMUM.md": "4abe5ef874afb7fb35bd9c6c5b0b5ea8a3f4fc1936d914d1fd419946a232077b",
-    "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "results/prearrival-deficit-transfer/verification.json": "945d79a4b3132ff060557933003daa290823388cf065596464e7bdf4a145210c",
-    "results/clocked-minimum/verification.json": "52483e194fc41122f60630166e336ab2f6a989e9e6abe832abc4925aa99912c8",
-    "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
-    "results/natural-density/verification.json": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
+    "src/bin/verify-deficit-limit-law.rs": "3ad8e822130c0f33afcbb48bdb55b5e0483c9100b716b2bd11890881847c1b76",
+    "src/prearrival_deficit_transfer.rs": "f8584168253622efe9689cd82ff38c1132f318d449844f6d2ddaaa3d5cc5fd0c",
+    "docs/DEFICIT-LIMIT-LAW.md": "2111a8259102f5519cc505647fd500f4da6240f9f7c0b04c0cce5193ea093862",
+    "docs/PREARRIVAL-DEFICIT-TRANSFER.md": "66efffeecc0638125b7479bf06ef3bfaaf055be0d910ff21a24bb11f9c2f210e",
+    "docs/CLOCKED-MINIMUM.md": "2d93147c5c81ea6b1407fccaeadacfead8d0b4d1c241d287822657b64478f729",
+    "docs/FINITE-PATH-PACKING.md": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "results/prearrival-deficit-transfer/verification.json": "d98d0e3ac4e9b649ea5cef5a1b67bfd82dae42df3e8eadbf820c95431eeba957",
+    "results/clocked-minimum/verification.json": "739c0a72cb6ce8b743c18c13cc0ad8efa49d1e5d494b3333990dadb2e7bcda74",
+    "results/finite-path-packing/verification.json": "64a86acb8b7418da531a320e529a35aa4dc0b0b328902627d5a62e0fab724e8b",
+    "results/natural-density/verification.json": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205",
     "results/deficit-limit-law/replay.json": "47b2c2ae8369155857559e89c1ca2e7be6b6828a4eadb324d426ae76b5d98385",
     "results/deficit-limit-law/DeficitLimitLaw.log": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e"
   }

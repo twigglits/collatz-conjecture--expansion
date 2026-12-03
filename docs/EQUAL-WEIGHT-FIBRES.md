@@ -249,5 +249,5 @@ selected fibres. The real limits and the divergence implications remain
 written proofs. Reproduce with:
 
 ```sh
-python3 verify_equal_weight_fibres.py
+cargo run --release --locked --bin verify-equal-weight-fibres
 ```

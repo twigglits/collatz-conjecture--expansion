@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-13T15:10:45.976999+00:00",
+  "verified_at_utc": "2026-12-03T01:07:29.035537+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-reversal-persistence-fw62nnht/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reversal-persistence-c82e18ed98fc668fa758/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.356,
+      "elapsed_seconds": 0.565,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/reversal-persistence/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-reversal-persistence-fw62nnht/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reversal-persistence-c82e18ed98fc668fa758/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.444,
+      "elapsed_seconds": 0.771,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/reversal-persistence/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-reversal-persistence-fw62nnht/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reversal-persistence-c82e18ed98fc668fa758/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.487,
+      "elapsed_seconds": 0.9,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/reversal-persistence/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-reversal-persistence-fw62nnht/OrderedWeightDrift.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reversal-persistence-c82e18ed98fc668fa758/OrderedWeightDrift.olean",
         "lean/OrderedWeightDrift.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.591,
+      "elapsed_seconds": 1.137,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/reversal-persistence/OrderedWeightDrift.log",
@@ -79,11 +79,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-reversal-persistence-fw62nnht/ReversalPersistence.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-reversal-persistence-c82e18ed98fc668fa758/ReversalPersistence.olean",
         "lean/ReversalPersistence.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.338,
+      "elapsed_seconds": 0.609,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/reversal-persistence/ReversalPersistence.log",
@@ -127,9 +127,9 @@
     "lean/EscapeWeightRefinements.lean": "83853d5ceb5ec9988f15fe9d275d3d44a8b4341f24f2547068ce40a258c5f708",
     "lean/OrderedWeightDrift.lean": "149f35e7094d0ccfb8678a5fd3289e8fc50a81565a5fac54e8700729f4a1d086",
     "lean/ReversalPersistence.lean": "5e9f8017947716b0fd556ed9a671ce33ee6963ccfc8d806c4129923a9cb57001",
-    "verify_reversal_persistence.py": "3431df02f0f3de6d99bbbe3edaf16aec7dc281c2e39a4a89b6f19bf8a352aa78",
-    "docs/REVERSAL-PERSISTENCE.md": "5777bd39fd2c1ba3a149918864ff3d9a702fd2b85ace3256c3ec44cf5313fe11",
-    "results/ordered-weight-drift/verification.json": "fb91a766a237f1621bcf03e790b220386b4f2a3a8a5deedbfb2df6a567eca589",
+    "src/bin/verify-reversal-persistence.rs": "a3788fdae8e17d676b3dd517ceefd961137438077c82e35cfe1eb957529cda94",
+    "docs/REVERSAL-PERSISTENCE.md": "c98e3dac5556cc7d5cbc332134594c280fa1a0f56a8d763b3ac4ad14a9aaac14",
+    "results/ordered-weight-drift/verification.json": "028dcfa779ac18eb2d434f95aa61258fd27749bde1719ccc13bec37c00b94185",
     "results/reversal-persistence/replay.json": "0deeb56c4081b2e10d874dcdd619c68c770f29f72f3b69faba87ecc568991d0f",
     "results/reversal-persistence/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/reversal-persistence/CoalescenceTail.log": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",

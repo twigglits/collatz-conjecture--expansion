@@ -379,7 +379,7 @@ identifies the missing mass more sharply; it does not determine it.
 
 ## 7. Finite verification and its limits
 
-Run `python3 verify_critical_clock_window.py` for the finite identities
+Run `cargo run --release --locked --bin verify-critical-clock-window` for the finite identities
 and exact replay in [the verification record](../results/critical-clock-window/verification.json).
 Fifteen new kernel roots prove the actual cell bounds, their relation
 to deficit increments, even/odd transport, the even population split,

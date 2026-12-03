@@ -1,10 +1,10 @@
 {
-  "verified_at_utc": "2026-11-21T04:07:42.309048+00:00",
+  "verified_at_utc": "2026-12-03T01:50:47.052809+00:00",
   "status": "passed",
   "conjecture_status": "unresolved",
   "written_conclusion": "E(X,H) <= K X H^(-r*c/(2+c)) using the WRITTEN local passage stability",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 11,
     "axioms": {
       "geometric_identity": [
@@ -64,16 +64,16 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.657
+    "elapsed_seconds": 0.381
   },
   "authenticated_inputs": {
     "record-minimum-transfer": {
-      "record_sha256": "455067efde07f14011aaecfe84ad98bad00837985147d3e27795098c4f5b3b4c",
+      "record_sha256": "080abc2dd7408ad8581b3ec7064521c95ef4d840d01950790a2ef5fdc8ffedf5",
       "authenticated_files": 9,
       "scope": "kernel arithmetic plus exact finite checks; analytic assembly written"
     },
     "natural-density": {
-      "record_sha256": "8c31e1977c4ca2e85d4bd7534e472d2c9851d3bf874dc3b3ae541773255ef3ef",
+      "record_sha256": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205",
       "authenticated_files": 2,
       "scope": "floating-point and Monte Carlo sanity checks; analytic theorem written"
     }
@@ -117,19 +117,19 @@
   ],
   "external_rate_status": "r/81 conditional on reviewed external recursion and conversion; not replayed",
   "commands": [
-    "python3 verify_uniform_minimum_bootstrap.py --threads 16"
+    "cargo run --release --locked --bin verify-uniform-minimum-bootstrap -- --threads 16"
   ],
   "sha256": {
-    "docs/UNIFORM-MINIMUM-BOOTSTRAP.md": "b7a340b8b2c09f552ce607243b97667dec387997f5c51046a5cf644c280b186c",
+    "docs/UNIFORM-MINIMUM-BOOTSTRAP.md": "5f88c24bea1a2652d1b340083337909c2dc811e5a5c48193d0fbb5dff02a3de4",
     "lean/UniformMinimumBootstrap.lean": "8ec40517843fb3ad2b51f370235a92bf14b8a48089763c7c7854fe71bf31cc53",
-    "verify_uniform_minimum_bootstrap.py": "488775475323c2010fc21d53f006d29fb981fdf3a15db6115d5b0c1e403683e5",
+    "src/bin/verify-uniform-minimum-bootstrap.rs": "6cb6da631a57a3c6d2330592fe0b4b76ecd039fc6d68bc15f5e182a92af0d185",
     "results/uniform-minimum-bootstrap/axioms.txt": "8a90810f9ad7ace6148188b17c05fb1c77904079e84be213437a68be7333a1e0",
     "results/uniform-minimum-bootstrap/finite-checks.json": "0f6de20a15082377ca52e5114938717adfc0675a06a6efa963f3db0572471535",
     "results/uniform-minimum-bootstrap/external-source-review.json": "a75e343c7fc3dd4411b30ca4713fb88fdef94a3008f5caabc0cc43f50b72dbaf",
-    "docs/RECORD-MINIMUM-DESCENT.md": "2e271ac70e67514592bf0bfa3f0d32b845ebfbfb5199f3659528b6e46b93bf53",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "88b732dceb8ad7efc6d64560c5bdda77c837a0809e99a656461fdc820cd72be2",
-    "docs/PREDECESSOR-DENSITY-REVIEW.md": "1d24f741749586b15418c25376fbfa28ec817b466ea07d0a9503e614fbdc35f5",
-    "results/record-minimum-transfer/verification.json": "455067efde07f14011aaecfe84ad98bad00837985147d3e27795098c4f5b3b4c",
-    "results/natural-density/verification.json": "8c31e1977c4ca2e85d4bd7534e472d2c9851d3bf874dc3b3ae541773255ef3ef"
+    "docs/RECORD-MINIMUM-DESCENT.md": "617fe2041211f46ac2c316ae9007648c8ea5244de4db53381e65434c9f3624b7",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "docs/PREDECESSOR-DENSITY-REVIEW.md": "e27fc8f5d2a9ec8225e7fa493fc02afe1da9832ec3eccedfa5002e094d34ddb5",
+    "results/record-minimum-transfer/verification.json": "080abc2dd7408ad8581b3ec7064521c95ef4d840d01950790a2ef5fdc8ffedf5",
+    "results/natural-density/verification.json": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205"
   }
 }

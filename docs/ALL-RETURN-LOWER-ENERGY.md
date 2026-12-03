@@ -289,7 +289,7 @@ escape exclusion and additional-cycle exclusion remain open.
 
 ## Verification
 
-Run `python3 verify_all_return_lower_energy.py`. The
+Run `cargo run --release --locked --bin verify-all-return-lower-energy`. The
 [record](../results/all-return-lower-energy/verification.json) separates
 thirteen kernel arithmetic roots, exact finite checks, and the written
 infinite argument. Finite checks independently evaluate suffix correction

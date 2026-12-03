@@ -31,7 +31,7 @@
   ],
   "decision_needed_for_the_four_original_ports": "RESOLVED on 2026-12-01: the owner said \"same values is enough\". The four programs and bench/compare.py were removed; see 2026-12-01-batch-5.json and results/rust-port-validation/value-parity-2026-12-01.json.",
   "python_files_without_a_rust_pair": {
-    "count": 9,
+    "count": 7,
     "list_with": "tools/python-rust-inventory.sh"
   },
   "how_this_was_established": "The comparisons of these six pairs were run on 2026-12-01 in a private copy of the repository; the captured outputs are not kept in the repository. The reasons that name imports and tests were read from the sources.",
@@ -67,5 +67,22 @@
   "update_batch_8": {
     "date_utc": "2026-12-02T04:06:09.050921+00:00",
     "what": "verify_basin_residue_shadow.py and verify_residue_shadow_cost.py were removed together (2026-12-02-batch-8.json): the second imported two functions from the first, which are now in the shared module src/basin_residue_shadow.rs. The count of Python files without a Rust pair went from 88 to 86; 115 Python files remain, of which 28 have a Rust pair that waits (rust-pairs-waiting.json) and one is paired but blocked (verify_record_residue_second_order.py)."
+  },
+  "update_batch_9": {
+    "date_utc": "2026-12-02T19:13:29.530219+00:00",
+    "what": "61 Python verifiers were removed (2026-12-02-batch-9.json). 54 Python files are left: 45 have a Rust file with a recorded comparison and wait (45 in rust-pairs-waiting.json, and verify_uniform_inverse_branching.py, listed above); 9 have no Rust file: search_graph_ranks.py, verify_dyadic_coalescence_defects.py, verify_integer_return_cesaro.py, verify_known_basin_nonfusion_trace.py, verify_predecessor_density_archives.py, verify_predecessor_density_source.py, verify_profinite_ergodicity.py, verify_sparse_collatz_perturbation.py, verify_two_coordinate_review.py."
+  },
+  "update_after_batch_9": {
+    "date_utc": "2026-12-02T19:22:25.416680+00:00",
+    "what": "verify_two_coordinate_review.py and verify_integer_return_cesaro.py got Rust pairs, compared in a private directory with a clone of the public neighbouring repository next to it (results/python-removal/pairs/). Both Python files stay: their lanes cannot be written again in this repository as it lies here. 54 Python files are left; 7 have no Rust file: search_graph_ranks.py, verify_dyadic_coalescence_defects.py, verify_known_basin_nonfusion_trace.py, verify_predecessor_density_archives.py, verify_predecessor_density_source.py, verify_profinite_ergodicity.py, verify_sparse_collatz_perturbation.py."
+  },
+  "update_batch_10": {
+    "date_utc": "2026-12-02T21:37:13.947648+00:00",
+    "python_files_left": 5,
+    "see": "results/python-removal/2026-12-02-batch-10.json, key python_files_left_in_the_repository"
+  },
+  "update_batch_11": {
+    "date_utc": "2026-12-03T01:51:22.316914+00:00",
+    "note": "No Python file is left; nothing waits. See results/python-removal/2026-12-03-batch-11.json."
   }
 }

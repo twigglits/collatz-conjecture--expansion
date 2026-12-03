@@ -1,0 +1,52 @@
+{
+  "date_utc": "2026-12-03T01:05:16.843841+00:00",
+  "state": "compared in a private copy on 2026-12-03 after the external proof was replayed on this machine; lane record results/sparse-collatz-perturbation/verification.json",
+  "pair": {
+    "python": "verify_sparse_collatz_perturbation.py",
+    "rust": "src/bin/verify-sparse-collatz-perturbation.rs",
+    "rust_binary": "verify-sparse-collatz-perturbation"
+  },
+  "inputs_sha256": {
+    "verify_sparse_collatz_perturbation.py": "a40290ecf9e4aa63240d51ec5a16d388691c8ccde6b4ed83caecd60ba94235f0",
+    "rust_source_at_comparison": "bf6cf0726866857e271287dc7e1295efa5ab1ff912b9e7d0f64b28cdabf63a46"
+  },
+  "external_inputs": "/private/tmp/collatz-density-audit/assembled: sources and the 389 compiled objects of the replay (read only)",
+  "invocation": "no arguments (the script has no options)",
+  "exit_codes": {
+    "python": 0,
+    "rust": 0
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_sha256": "7fe4c75573328faef7def1327dede814458edff4b06ce4c682b765d79d7a1e12",
+  "files_written_by_both": {
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340"
+    },
+    "SparseCollatzPerturbation.log": {
+      "python_sha256": "8558ba531dac6d31cf53c90e21a4df1070936e994020daf6c6cd750db5104fd9",
+      "rust_sha256": "8558ba531dac6d31cf53c90e21a4df1070936e994020daf6c6cd750db5104fd9"
+    },
+    "replay.json": {
+      "python_sha256": "a174c7646581ec380042e0ba1a6feff30d2fac68c46ec73db33e741de40b57a3",
+      "rust_sha256": "a174c7646581ec380042e0ba1a6feff30d2fac68c46ec73db33e741de40b57a3"
+    },
+    "verification.json": {
+      "python_sha256": "1e3d9c4ef18ea59c4af1a6da1ea6cc1097e1c865f1b855391e19b081afcd5b0b",
+      "rust_sha256": "a93f7cf1eec4032d89625ec9b54f48d112002459525fe95f9ae4f3b5f2380e92",
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "elapsed": 2,
+        "own_source": 1
+      }
+    }
+  },
+  "excluded_fields": [
+    "verified_at_utc",
+    "elapsed_seconds",
+    "the path of the temporary directory (prefix collatz-sparse-perturbation-)",
+    "the entry for the program's own source under sha256"
+  ],
+  "failing_case": "with a changed pin in the copies both programs stop at the same check and write nothing (reported by the port; exit code 1 for Python, 101 for Rust)"
+}

@@ -191,7 +191,7 @@ conditional criterion excludes other positive cycles.
 ## 6. Verification scope
 
 ```sh
-python3 verify_grade_weight_moments.py
+cargo run --release --locked --bin verify-grade-weight-moments
 ```
 
 [The verification record](../results/grade-weight-moments/verification.json)

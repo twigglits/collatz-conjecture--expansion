@@ -4237,56 +4237,56 @@ cargo run --release --locked --bin verify-mask-rank-arithmetic
 cargo run --release --locked --bin verify-predecessor-flow
 cargo run --release --locked --bin verify-uniform-predecessor-approximation
 cargo run --release --locked --bin verify-density-branch-leakage
-python3 verify_density_countermodel.py
+cargo run --release --locked --bin verify-density-countermodel
 cargo run --release --locked --bin verify-density-time-truncation
-python3 verify_clocked_minimum.py
+cargo run --release --locked --bin verify-clocked-minimum
 cargo run --release --locked --bin verify-prefix-coalescence
-python3 verify_sparse_collatz_perturbation.py
-python3 verify_weighted_dissipation.py
-python3 verify_coalescence_tail.py
-python3 verify_dyadic_coalescence_defects.py
-python3 verify_grade_weight_moments.py
-python3 verify_escape_weight_refinements.py
-python3 verify_coalescence_energy_caps.py
-python3 verify_ordered_weight_drift.py
-python3 verify_reversal_persistence.py
-python3 verify_count_return_control.py
-python3 verify_annulus_height_coupling.py
-python3 verify_count_return_clock.py
-python3 verify_return_image_bounds.py
-python3 verify_return_correction_moments.py
-python3 verify_return_occupation_density.py
+cargo run --release --locked --bin verify-sparse-collatz-perturbation
+cargo run --release --locked --bin verify-weighted-dissipation
+cargo run --release --locked --bin verify-coalescence-tail
+cargo run --release --locked --bin verify-dyadic-coalescence-defects
+cargo run --release --locked --bin verify-grade-weight-moments
+cargo run --release --locked --bin verify-escape-weight-refinements
+cargo run --release --locked --bin verify-coalescence-energy-caps
+cargo run --release --locked --bin verify-ordered-weight-drift
+cargo run --release --locked --bin verify-reversal-persistence
+cargo run --release --locked --bin verify-count-return-control
+cargo run --release --locked --bin verify-annulus-height-coupling
+cargo run --release --locked --bin verify-count-return-clock
+cargo run --release --locked --bin verify-return-image-bounds
+cargo run --release --locked --bin verify-return-correction-moments
+cargo run --release --locked --bin verify-return-occupation-density
 cargo run --release --locked --bin verify-gradient-orlicz-obstruction
-python3 verify_binary_image_energy.py
-python3 verify_annulus_time_budgets.py
-python3 verify_return_affine_budget.py
-python3 verify_two_coordinate_review.py
-python3 verify_active_gap_potential.py
-python3 verify_integer_return_cesaro.py
-python3 verify_harmonic_return_trace.py
-python3 verify_return_slope_tilt.py
-python3 verify_return_slope_occupation.py
-python3 verify_return_ancestral_overlap.py
-python3 verify_lower_return_energy.py
-python3 verify_all_return_lower_energy.py
-python3 verify_lower_return_clock_moments.py
-python3 verify_known_basin_nonfusion_trace.py
-python3 verify_gradient_clock_obstruction.py
-python3 verify_signed_arrival_windows.py
-python3 verify_prearrival_deficit_transfer.py
-python3 verify_deficit_limit_law.py
+cargo run --release --locked --bin verify-binary-image-energy
+cargo run --release --locked --bin verify-annulus-time-budgets
+cargo run --release --locked --bin verify-return-affine-budget
+cargo run --release --locked --bin verify-two-coordinate-review
+cargo run --release --locked --bin verify-active-gap-potential
+cargo run --release --locked --bin verify-integer-return-cesaro
+cargo run --release --locked --bin verify-harmonic-return-trace
+cargo run --release --locked --bin verify-return-slope-tilt
+cargo run --release --locked --bin verify-return-slope-occupation
+cargo run --release --locked --bin verify-return-ancestral-overlap
+cargo run --release --locked --bin verify-lower-return-energy
+cargo run --release --locked --bin verify-all-return-lower-energy
+cargo run --release --locked --bin verify-lower-return-clock-moments
+cargo run --release --locked --bin verify-known-basin-nonfusion-trace
+cargo run --release --locked --bin verify-gradient-clock-obstruction
+cargo run --release --locked --bin verify-signed-arrival-windows
+cargo run --release --locked --bin verify-prearrival-deficit-transfer
+cargo run --release --locked --bin verify-deficit-limit-law
 cargo run --release --locked --bin verify-deficit-clock-moment
-python3 verify_deficit_tail_profile.py
-python3 verify_censored_deficit_clock.py
-python3 verify_censored_progression_transport.py
-python3 verify_clocked_progression_mixing.py
-python3 verify_cutoff_descent.py
+cargo run --release --locked --bin verify-deficit-tail-profile
+cargo run --release --locked --bin verify-censored-deficit-clock
+cargo run --release --locked --bin verify-censored-progression-transport
+cargo run --release --locked --bin verify-clocked-progression-mixing
+cargo run --release --locked --bin verify-cutoff-descent
 cargo run --release --locked --bin verify-marked-preimage-audit
-python3 verify_critical_clock_window.py
-python3 verify_minimum_tail_rigidity.py
-python3 verify_minimum_cap_transport.py
-python3 verify_minimum_linear_boundary.py
-python3 verify_minimum_green_kernel.py
+cargo run --release --locked --bin verify-critical-clock-window
+cargo run --release --locked --bin verify-minimum-tail-rigidity
+cargo run --release --locked --bin verify-minimum-cap-transport
+cargo run --release --locked --bin verify-minimum-linear-boundary
+cargo run --release --locked --bin verify-minimum-green-kernel
 cargo run --release --locked --bin verify-minimum-clock-barrier
 cargo run --release --locked --bin verify-minimum-critical-clock-lift
 cargo run --release --locked --bin verify-minimum-population-majorant
@@ -4314,7 +4314,7 @@ cargo run --release --locked --bin verify-minimum-five-odd-exit -- --threads 16
 cargo run --release --locked --bin verify-minimum-five-predecessor -- --threads 16
 cargo run --release --locked --bin verify-minimum-five-inverse-cone -- --threads 16
 cargo run --release --locked --bin verify-minimum-five-even-exit -- --threads 16
-python3 verify_profinite_ergodicity.py --threads 16 --limit 16777216 \
+cargo run --release --locked --bin verify-profinite-ergodicity -- --threads 16 --limit 16777216 \
   --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11
 cargo run --release --locked --bin verify-syracuse-collision -- --threads 16
 cargo run --release --locked --bin verify-syracuse-diagonal -- --threads 16

@@ -159,7 +159,7 @@ for arbitrary starts.
 
 ## 5. Reproduction and remaining work
 
-Run `python3 verify_coalescence_grades.py`. It builds the six dependency
+Run `cargo run --release --locked --bin verify-coalescence-grades`. It builds the six dependency
 modules sequentially in a fresh temporary directory and rejects warnings,
 admitted proofs, and native-decision axioms. Independent Python checks
 replay the rank, labels, finite meeting partitions, sharp witnesses, and

@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:49:12.647233+00:00",
+  "pair": {
+    "python": "verify_two_coordinate_review.py",
+    "rust": "src/bin/verify-two-coordinate-review.rs",
+    "rust_binary": "verify-two-coordinate-review"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_two_coordinate_review.py": "d76859b67e0e0a30733b8850acf4098e3b08a67cfee0da1f432e616d445e56f9",
+    "src/bin/verify-two-coordinate-review.rs": "ee241d019c369c4907dc8a85f07b98dcf30afbc75fbc1c3da4d12a8040ab6cde",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/two-coordinate-review.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_two_coordinate_review.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.0,
+      "stdout_bytes": 398,
+      "stdout_sha256": "87a4a443ccd119386f99f3fbbdddec8d08ab89a94127d116f5582cf20c51feec",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-two-coordinate-review"
+      ],
+      "ran_as": "target/release/verify-two-coordinate-review",
+      "exit_code": 0,
+      "wall_seconds": 1.4,
+      "stdout_bytes": 398,
+      "stdout_sha256": "87a4a443ccd119386f99f3fbbdddec8d08ab89a94127d116f5582cf20c51feec",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "verification.json": {
+      "python_sha256": "bba50b26fd4ecde87e90112bd9f80f71ae54b85698a24e0a98f2555954e7709a",
+      "rust_sha256": "f5ab7dc859c9e6d2cd7deed591704312f89c7b226eeb5c60ae7ec0670816b6bb",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory",
+    "the entry for the program's own source under sha256: verify_two_coordinate_review.py in the Python run, src/bin/verify-two-coordinate-review.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_two_coordinate_review.py ...\", the Rust writes \"cargo run --release --locked --bin verify-two-coordinate-review ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-two-coordinate-review.json (in a private copy, also with options where the program has any)"
+}

@@ -254,7 +254,7 @@ in the sparse exceptional set at its odd steps.
 
 ## 6. Verification
 
-[`verify_sparse_collatz_perturbation.py`](../verify_sparse_collatz_perturbation.py)
+[`src/bin/verify-sparse-collatz-perturbation.rs`](../src/bin/verify-sparse-collatz-perturbation.rs)
 builds the local dependency and the new Lean module afresh, audits the
 printed theorem axioms, and runs independent exact checks of the swaps,
 forward and inverse steps, explicit paths, safe ancestor construction,
@@ -270,7 +270,7 @@ separates kernel results, finite arithmetic, external PLD inheritance,
 and conditional written analysis. Reproduce with:
 
 ```sh
-python3 verify_sparse_collatz_perturbation.py
+cargo run --release --locked --bin verify-sparse-collatz-perturbation
 ```
 
 Full positive-integer Collatz remains unresolved. No density-one estimate

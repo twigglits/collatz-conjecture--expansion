@@ -401,7 +401,7 @@ start. It also checks the integer comparisons in Sections 1 and 3.
 None of the density conclusions or logarithmic estimates is
 claimed as kernel formalized.
 
-The [independent replay](../verify_clocked_minimum.py) checks complete
+The [independent replay](../src/bin/verify-clocked-minimum.rs) checks complete
 known-cycle trajectories, first passage and minimum-time identities,
 coupled and centered clocks, fixed-target time transfer, and exact
 rational comparisons.
@@ -410,5 +410,5 @@ The [manifest](../results/clocked-minimum/verification.json) records the
 kernel, finite Python, written analytic, and external scopes separately.
 
 ```sh
-python3 verify_clocked_minimum.py --reuse-build-dir /tmp/collatz-killed-operator-build
+cargo run --release --locked --bin verify-clocked-minimum -- --reuse-build-dir /tmp/collatz-killed-operator-build
 ```

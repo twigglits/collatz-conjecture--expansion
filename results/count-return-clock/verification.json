@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-13T16:57:55.756923+00:00",
+  "verified_at_utc": "2026-12-03T01:07:38.948994+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-count-return-clock-aogzl7gx/CountReturnClock.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-count-return-clock-lzmn84nj/CountReturnClock.olean",
         "lean/CountReturnClock.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.549,
+      "elapsed_seconds": 2.094,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/count-return-clock/CountReturnClock.log",
@@ -67,14 +67,14 @@
   ],
   "sha256": {
     "lean/CountReturnClock.lean": "0ec05ef26c25a7836ba6bd26be1e8d8cf6df88082b79d90cd51625d9341fa4a8",
-    "verify_count_return_clock.py": "04ae0f5107686bc8264c2d7a556b64de6922f3361340213d7f9c516673b3b455",
-    "docs/COUNT-RETURN-CLOCK.md": "d8999680bfa33a761d957b8779876664178de383c6a46f1cb11163e354d15c39",
-    "docs/COUNT-RETURN-CONTROL.md": "44ded2dbc1619cfb872d6463c3c28ad431ca45b2570852ecd26d0fec3584f311",
-    "docs/COALESCENCE-ENERGY-CAPS.md": "05cfbe0216f05f1256de0b714651ef4de1b342c52e2bed3f4be202f95f901500",
-    "docs/ANNULUS-HEIGHT-COUPLING.md": "4505438ea55b350915e5d12bb7d3b7b884fa876f5998cc5e36924111712b3b77",
-    "results/count-return-control/verification.json": "bcebc20234a91272484a5663b6dd8a6b9f7ca589b2d99cac4a3808b454f90c0d",
-    "results/coalescence-energy-caps/verification.json": "786f23192b0fb6f25aca69803090a59dbe230270bc02c396bfc7d892bff1de26",
-    "results/annulus-height-coupling/verification.json": "7ee10fb9318ccef32cef568ddb0b5b73585121ad87b13d98c6ae9062a5d1a0a5",
+    "src/bin/verify-count-return-clock.rs": "857e8f1a95e8c4bd9f162d4016edcbe1157a1085701ccf0f1dbf43d04bbcca2b",
+    "docs/COUNT-RETURN-CLOCK.md": "c34f4620985fd024d21f8838514edff51fe079ef85782c4ad187f39876edf6a0",
+    "docs/COUNT-RETURN-CONTROL.md": "0a8dd76d5a7bb4a545d668cfd85a464f8115fffb892ff7b347d77b4541cf6fd3",
+    "docs/COALESCENCE-ENERGY-CAPS.md": "5b495871662b5d2e614c99b07fef0fa442d4a84d66e20e5e11c582718045dfbb",
+    "docs/ANNULUS-HEIGHT-COUPLING.md": "ec243f6caee630dcaed7a5cdad98e4c503f66908f08fb21b82fc7991e721eb66",
+    "results/count-return-control/verification.json": "80f24626403a73a3153866a57d2d0ec5e53e022273c1fa9584c60db4098c9a0b",
+    "results/coalescence-energy-caps/verification.json": "6b30121a727630e91ecf0fd84d372b260ed8b82803ef1280296cec8fa3a22b8b",
+    "results/annulus-height-coupling/verification.json": "6fa4064c7108d3d25589a42f9199792d2855a8289e1498fc83f585e9c71f456a",
     "results/count-return-clock/replay.json": "840f12bbfd4e405d6478177fda585ff0bfa3f69ce92c4b77ed999486395cbe54",
     "results/count-return-clock/CountReturnClock.log": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9"
   }

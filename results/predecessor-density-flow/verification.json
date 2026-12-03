@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T17:19:30.527226+00:00",
+  "verified_at_utc": "2026-12-03T01:06:07.230798+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -10,11 +10,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-85j4zqg7/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-oi7ggcja/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.684,
+      "elapsed_seconds": 0.549,
       "reused_verified_build": false,
       "log": "results/predecessor-density-flow/CollatzPacking.log",
       "log_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
@@ -27,11 +27,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-85j4zqg7/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-oi7ggcja/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.934,
+      "elapsed_seconds": 0.877,
       "reused_verified_build": false,
       "log": "results/predecessor-density-flow/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
@@ -44,11 +44,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-85j4zqg7/WeightedSurvivors.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-oi7ggcja/WeightedSurvivors.olean",
         "lean/WeightedSurvivors.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.89,
+      "elapsed_seconds": 1.729,
       "reused_verified_build": false,
       "log": "results/predecessor-density-flow/WeightedSurvivors.log",
       "log_sha256": "7d04da9c4c8a915f5424c01ee6012aaaaee649877ccbbbec814588f328a4db5b",
@@ -61,11 +61,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-85j4zqg7/BoundedHitFibres.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-predecessor-flow-oi7ggcja/BoundedHitFibres.olean",
         "lean/BoundedHitFibres.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.519,
+      "elapsed_seconds": 0.412,
       "reused_verified_build": false,
       "log": "results/predecessor-density-flow/BoundedHitFibres.log",
       "log_sha256": "a21a7b1c826e8a054c4e6c23006df2b23f5462ec596fb8cdd3aaba08099a6b94",
@@ -212,8 +212,8 @@
     "src/bin/verify-predecessor-flow.rs": "ff382928f16980b0b93f79243d91b6f1e0b679eca4e016e9c8560e442b55f813",
     "docs/PREDECESSOR-DENSITY-FLOW.md": "f1dc9130e8907c61fec01abba6c47fe73a1775e96cf57b199a1676d46dd3b8d2",
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
-    "results/density-to-pointwise/written-review.json": "f28680d2880afe8d4328824e40d3632c8160751a654685df953626271cb2b59c",
-    "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
+    "results/density-to-pointwise/written-review.json": "b704036466952746d1894fa8059682d97bdc6c7b778c6a2da7c466578528ac56",
+    "results/predecessor-density-review/verification.json": "8c16a2db582f62f059726b35d1093d7564a5f2f9a747264aa783c1564a86c558",
     "results/predecessor-density-flow/replay.json": "d0c49198c4e82b7ac81f18623d666b72a11249c960d103f1de2154c85d93cf4f",
     "results/predecessor-density-flow/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
     "results/predecessor-density-flow/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",

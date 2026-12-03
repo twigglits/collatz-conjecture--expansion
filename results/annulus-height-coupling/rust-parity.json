@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:50:40.305448+00:00",
+  "pair": {
+    "python": "verify_annulus_height_coupling.py",
+    "rust": "src/bin/verify-annulus-height-coupling.rs",
+    "rust_binary": "verify-annulus-height-coupling"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_annulus_height_coupling.py": "f107d482513d3cca8a30a1db516d391c35e5dd8a570ea6d599986b5880ac1443",
+    "src/bin/verify-annulus-height-coupling.rs": "f1dcfc4b8e5fc85a364ce8cb2f7dc29b7ab00bb90d12e8305b5d1b1946baa225",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/annulus-height-coupling.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_annulus_height_coupling.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.3,
+      "stdout_bytes": 1298,
+      "stdout_sha256": "3b4001db7e70fd41ef298a6c1d14205d9e8a3f3e4f672e155d6ed3c1c0f44e99",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-annulus-height-coupling"
+      ],
+      "ran_as": "target/release/verify-annulus-height-coupling",
+      "exit_code": 0,
+      "wall_seconds": 2.5,
+      "stdout_bytes": 1298,
+      "stdout_sha256": "3b4001db7e70fd41ef298a6c1d14205d9e8a3f3e4f672e155d6ed3c1c0f44e99",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "AnnulusHeightCoupling.log": {
+      "python_sha256": "b8cf1ace7cb8499dca7d11c51bd59e5b70b6956dae743c8a12989745348bed2c",
+      "rust_sha256": "b8cf1ace7cb8499dca7d11c51bd59e5b70b6956dae743c8a12989745348bed2c",
+      "equal_byte_for_byte": true
+    },
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "11ab0648d62b1f76eb25201bd8fc3710ed8d9a40572372770b77a121256d14ac",
+      "rust_sha256": "11ab0648d62b1f76eb25201bd8fc3710ed8d9a40572372770b77a121256d14ac",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "82d1957ce1107606e0e9d0fadc181494f05407b5d97bfb47dab597143b87417b",
+      "rust_sha256": "4db6b11edb4ab23c87a087155277b258351eeec7ad435e9ebbf33f7fd21e7129",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 5,
+    "own_source": 1,
+    "elapsed_seconds": 5,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-annulus-height-)",
+    "the entry for the program's own source under sha256: verify_annulus_height_coupling.py in the Python run, src/bin/verify-annulus-height-coupling.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_annulus_height_coupling.py ...\", the Rust writes \"cargo run --release --locked --bin verify-annulus-height-coupling ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-annulus-height-coupling.json (in a private copy, also with options where the program has any)"
+}

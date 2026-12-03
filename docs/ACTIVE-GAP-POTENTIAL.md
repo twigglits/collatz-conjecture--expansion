@@ -321,7 +321,7 @@ trace estimate on a fixed ordinary integer interval.
 
 ## 6. Verification scope
 
-Run `python3 verify_active_gap_potential.py`. The
+Run `cargo run --release --locked --bin verify-active-gap-potential`. The
 [record](../results/active-gap-potential/verification.json) separates the
 nine kernel arithmetic roots from exact finite checks and the written
 analytic argument. The finite checks retain unfinished active blocks and

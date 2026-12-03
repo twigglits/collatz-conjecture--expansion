@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T17:20:48.104408+00:00",
+  "verified_at_utc": "2026-12-03T01:06:09.254953+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -10,11 +10,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-passage-approximation-gry02l4g/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-passage-approximation-vb991wqz/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.976,
+      "elapsed_seconds": 0.968,
       "reused_verified_build": false,
       "log": "results/uniform-predecessor-approximation/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
@@ -27,11 +27,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-passage-approximation-gry02l4g/PassageApproximation.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-passage-approximation-vb991wqz/PassageApproximation.olean",
         "lean/PassageApproximation.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.325,
+      "elapsed_seconds": 0.292,
       "reused_verified_build": false,
       "log": "results/uniform-predecessor-approximation/PassageApproximation.log",
       "log_sha256": "afe7cb9f4796fe96d133460797623167bd55b3ac3251943ab255625c18bfbde1",
@@ -514,9 +514,9 @@
     "src/bin/verify-uniform-predecessor-approximation.rs": "b2b167053b2ca7a6921073af1a8687ee2f6414e21a122b08345263c7d369a92c",
     "docs/UNIFORM-PREDECESSOR-APPROXIMATION.md": "0aea0bc2dcf7a32ece6944e3259777460802b82facb94134d1325cfbc9d61a18",
     "docs/PREDECESSOR-DENSITY-FLOW.md": "f1dc9130e8907c61fec01abba6c47fe73a1775e96cf57b199a1676d46dd3b8d2",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "results/predecessor-density-flow/verification.json": "b41c37c86ba2680015580f34fefe2bd5f1a45766fa9af27803d0abea553541fc",
-    "results/density-to-pointwise/written-review.json": "f28680d2880afe8d4328824e40d3632c8160751a654685df953626271cb2b59c",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "results/predecessor-density-flow/verification.json": "4febdf459a79e1f6c68d0a4a6bf068c4139988a8e80f9bee4208bf6c2285a5e0",
+    "results/density-to-pointwise/written-review.json": "b704036466952746d1894fa8059682d97bdc6c7b778c6a2da7c466578528ac56",
     "results/uniform-predecessor-approximation/replay.json": "9eaf3f5153f16cbba7182844c18d691a3ec84d09b960f09f284bcb9633e3451f",
     "results/uniform-predecessor-approximation/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/uniform-predecessor-approximation/PassageApproximation.log": "afe7cb9f4796fe96d133460797623167bd55b3ac3251943ab255625c18bfbde1"

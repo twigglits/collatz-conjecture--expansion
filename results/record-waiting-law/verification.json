@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-21T04:08:07.662871+00:00",
+  "verified_at_utc": "2026-12-03T01:50:24.933027+00:00",
   "conjecture_status": "unresolved",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 12,
     "fresh_modules": [
       "CollatzAffine",
@@ -63,20 +63,20 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.345
+    "elapsed_seconds": 0.715
   },
   "authenticated_inputs": {
     "record-correction-tail": {
       "manifest_entries": 12,
-      "record_sha256": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e"
+      "record_sha256": "8c46f6c01c433d7485d64fb5c73060a35de1b7fb0d23a92e473d698693e40ff9"
     },
     "horizon-transfer": {
       "manifest_entries": 7,
-      "record_sha256": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0"
+      "record_sha256": "4f5d84c47b4afae3037a40befe8ba9bddc73fcb63243112f92b20f8bd90f81e9"
     },
     "coefficient-stopping": {
       "manifest_entries": 7,
-      "record_sha256": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+      "record_sha256": "9bf91192094da1e0c6b1b945f9ac17048e873f8da30ca19d77fad693aff9322c"
     }
   },
   "finite_summary": {
@@ -124,20 +124,20 @@
   ],
   "censoring": "Finite nonentry is censored, never labeled infinite",
   "commands": [
-    "python3 verify_record_waiting_law.py --threads 16 --max-depth 12"
+    "cargo run --release --locked --bin verify-record-waiting-law -- --threads 16 --max-depth 12"
   ],
   "sha256": {
-    "docs/RECORD-WAITING-LAW.md": "1ec7687b31ef0158f337a956f05427ab93cfb375cc516bb9905a2a75108fa5e3",
+    "docs/RECORD-WAITING-LAW.md": "59b1b2a915085b0df8625f4c7399d96ac4babcdea2cdf2d9b5b7cbb6a005fdc7",
     "lean/RecordWaitingLaw.lean": "5dacfacf7fb936be4f73baf48b457b9335003c98d0c7004bd0d5680175d82fe7",
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
-    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "src/bin/verify-record-waiting-law.rs": "af517e118b1961331b34d6c7aedd8398f355460cf96894779d62579b593818d1",
     "results/record-waiting-law/axioms.txt": "481f691df65491007ee3ce536ca8e00d98d56ae71dbf0bab8e2c309b0fb8a1e7",
     "results/record-waiting-law/finite-checks.json": "0f5589e21bd8abda513ecf1dcbbabf18d50cf42e7c3dd88281fb7439eb9d07f8",
-    "docs/RECORD-CORRECTION-TAIL.md": "c1b9ec598618ddf68502644f975130748a9bb9a5df0c1cc21259acf642ef9371",
-    "docs/PROFINITE-ERGODICITY.md": "b2ad70f9c5ec918b33cafa80a59bc8e673b651ae99544b6cd6cc862283be7081",
-    "docs/INTEGER-HORIZON-TRANSITION.md": "f82bcef117e79afc0056509ccd89aaee5211761e288050dfae149892bcfcbfc6",
-    "results/record-correction-tail/verification.json": "535509da1c27269dc44c36b3f32f9b116a69bca71cb79d119b86a362a8c0405e",
-    "results/horizon-transfer/verification.json": "153e2914544eec395d20cf6dcf626d4537427f8f709411b548237f8855816da0",
-    "results/coefficient-stopping/verification.json": "0a5e746a63e5bfb739cf5e9625dc1a8d78cb72d3b40c2f5fe655bd7d9d3166c9"
+    "docs/RECORD-CORRECTION-TAIL.md": "bff97e29af96559bac1f248cbba0720ab9e054b66b4b739b16d09e141a4e9e2a",
+    "docs/PROFINITE-ERGODICITY.md": "e5f88e2d67b2f6b75c9c72e524861d70c5cf43647d2eed5b593fa0421b81c864",
+    "docs/INTEGER-HORIZON-TRANSITION.md": "1192d5a7e6d007da711fae2e84d49d17e604234af9ef3d739003c31caf1e4d9f",
+    "results/record-correction-tail/verification.json": "8c46f6c01c433d7485d64fb5c73060a35de1b7fb0d23a92e473d698693e40ff9",
+    "results/horizon-transfer/verification.json": "4f5d84c47b4afae3037a40befe8ba9bddc73fcb63243112f92b20f8bd90f81e9",
+    "results/coefficient-stopping/verification.json": "9bf91192094da1e0c6b1b945f9ac17048e873f8da30ca19d77fad693aff9322c"
   }
 }

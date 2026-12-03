@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T17:20:58.238444+00:00",
+  "verified_at_utc": "2026-12-03T01:06:11.163872+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "prior_hashes_validated": {
@@ -498,7 +498,7 @@
         ]
       }
     ],
-    "elapsed_seconds": 2.207
+    "elapsed_seconds": 1.414
   },
   "not_proved": [
     "A positive uniform constant in the logarithmic relative branch estimate.",
@@ -511,11 +511,11 @@
     "docs/PREDECESSOR-DENSITY-FLOW.md": "f1dc9130e8907c61fec01abba6c47fe73a1775e96cf57b199a1676d46dd3b8d2",
     "docs/UNIFORM-PREDECESSOR-APPROXIMATION.md": "0aea0bc2dcf7a32ece6944e3259777460802b82facb94134d1325cfbc9d61a18",
     "docs/DENSITY-TO-POINTWISE.md": "1f1b033cba37b7c80a3ef75e0b73acf6739a5d6f9871eb1059787a9d7bcbda52",
-    "docs/FINITE-PATH-PACKING.md": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
-    "results/predecessor-density-review/verification.json": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
-    "results/predecessor-density-flow/verification.json": "b41c37c86ba2680015580f34fefe2bd5f1a45766fa9af27803d0abea553541fc",
-    "results/uniform-predecessor-approximation/verification.json": "08cc6ccfb0850a243aeb5ad52fc7ef1dcf897d2e1c8bd85d81b162f6058e8fc9",
-    "results/finite-path-packing/verification.json": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
-    "results/density-branch-leakage/replay.json": "9decd358727691989f4c8af9b56bf7fcee42c4fc048a4119786123286aa07d3e"
+    "docs/FINITE-PATH-PACKING.md": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0",
+    "results/predecessor-density-review/verification.json": "8c16a2db582f62f059726b35d1093d7564a5f2f9a747264aa783c1564a86c558",
+    "results/predecessor-density-flow/verification.json": "4febdf459a79e1f6c68d0a4a6bf068c4139988a8e80f9bee4208bf6c2285a5e0",
+    "results/uniform-predecessor-approximation/verification.json": "a9769a56b61ba4d047c3676c56c95191fcd9fe223bca058ca92e82685ed4f6f4",
+    "results/finite-path-packing/verification.json": "64a86acb8b7418da531a320e529a35aa4dc0b0b328902627d5a62e0fab724e8b",
+    "results/density-branch-leakage/replay.json": "fc7d70c7ca3f685323a6c7cb204cf2912215fb737a28f102e80f69663a6b1e8f"
   }
 }

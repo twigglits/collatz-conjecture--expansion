@@ -2,7 +2,7 @@
   "status": "passed",
   "collatz_status": "unresolved",
   "scope": "Kernel: normalized pair arithmetic only. Python: exact finite rational identities. The written pair recurrence and unbounded-family consequence are not kernel proofs. No uniform collision bound is established.",
-  "parent_verified_at_utc": "2026-11-20T20:59:01.033714+00:00",
+  "parent_verified_at_utc": "2026-12-02T21:46:30.456057+00:00",
   "kernel": {
     "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 19,
@@ -88,7 +88,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.8
+    "elapsed_seconds": 0.432
   },
   "finite": {
     "law_levels": 5,
@@ -581,12 +581,12 @@
   },
   "sha256": {
     "lean/SyracuseCollision.lean": "1434eaeb49e4bf750bf247a9296e02a5764733c1c98e07f6b53390d0ba926d18",
-    "src/bin/verify-syracuse-collision.rs": "0a243a918982a48b20e6d3def8944ae5a1f023d919c42c81e9f867c7112c2711",
-    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
+    "src/bin/verify-syracuse-collision.rs": "ea6d30fea97320820457c30b49750e538d3efc2716c520c0a76933404b20632c",
+    "docs/PROFINITE-ERGODICITY.md": "e5f88e2d67b2f6b75c9c72e524861d70c5cf43647d2eed5b593fa0421b81c864",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
-    "verify_profinite_ergodicity.py": "7bb2182dbe32743eb2456a2a98f8a1913b52693539f2aba2fddc556691c3f2c4",
-    "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
+    "src/bin/verify-profinite-ergodicity.rs": "2c32285512514d56b645282b4f6cb1ab2035eb3b742524800a86fc37f4248689",
+    "results/profinite-ergodicity/verification.json": "1cad744f36f810c6195fb000d82743cb40011c380c63812e8c6b3d6b8cab291c",
     "results/syracuse-collision/axioms.txt": "ad5d8b201783bf1070cfeb1ccc1512120ad98117cf1cc7f2f8c1cfb69b757719"
   },
-  "verified_at_utc": "2026-12-02T17:19:42.318109+00:00"
+  "verified_at_utc": "2026-12-02T21:47:01.478828+00:00"
 }

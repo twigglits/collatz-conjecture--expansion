@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-13T21:37:01.446836+00:00",
+  "verified_at_utc": "2026-12-03T01:07:42.523716+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 10,
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-harmonic-trace-t2o9tky2/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-harmonic-trace-c8c318ed9901d0c42748/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.397,
+      "elapsed_seconds": 0.596,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/harmonic-return-trace/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-harmonic-trace-t2o9tky2/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-harmonic-trace-c8c318ed9901d0c42748/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.348,
+      "elapsed_seconds": 0.592,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/harmonic-return-trace/CollatzPacking.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-harmonic-trace-t2o9tky2/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-harmonic-trace-c8c318ed9901d0c42748/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.469,
+      "elapsed_seconds": 0.838,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/harmonic-return-trace/CoalescenceTail.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-harmonic-trace-t2o9tky2/IntegerReturnCesaro.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-harmonic-trace-c8c318ed9901d0c42748/IntegerReturnCesaro.olean",
         "lean/IntegerReturnCesaro.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.174,
+      "elapsed_seconds": 0.288,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/harmonic-return-trace/IntegerReturnCesaro.log",
@@ -79,11 +79,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-harmonic-trace-t2o9tky2/HarmonicReturnTrace.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-harmonic-trace-c8c318ed9901d0c42748/HarmonicReturnTrace.olean",
         "lean/HarmonicReturnTrace.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.261,
+      "elapsed_seconds": 0.438,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/harmonic-return-trace/HarmonicReturnTrace.log",
@@ -131,9 +131,9 @@
     "lean/CoalescenceTail.lean": "73118829f11ba39ec0fdcc1316ea8f81e5b4f695268da840b5e617e154999690",
     "lean/IntegerReturnCesaro.lean": "e30dc4709fa123bf6c1aee3d20fccbac54105f3773a7433c0dd5274a1c516ce3",
     "lean/HarmonicReturnTrace.lean": "6dd60f3fdc94c82cbe9c91d79606039d826f259223f819bf3d4bdd56c69eedf6",
-    "verify_harmonic_return_trace.py": "2845b88293026ce6dcb9823547ba770764f59dc5eaeb22a15cd878e48092e31e",
-    "docs/HARMONIC-RETURN-TRACE.md": "840de478dd9557f1f51ca9593189dbf9e45cb14b0a794b1e9e8f6fe9662ae409",
-    "results/count-return-clock/verification.json": "8a3349a498ef03877af2c4bf8db5a2bade3c51f8d5b16712cc06345605a683f2",
+    "src/bin/verify-harmonic-return-trace.rs": "a3c0cc4465d608e57e6fd7a94053fdcd164a89195ebefca7041eef9d2e1006f4",
+    "docs/HARMONIC-RETURN-TRACE.md": "dc6bfba83606a56ab9d7d9a1d4774d8a9021265aa48bf4ecb3732e1b0888d44c",
+    "results/count-return-clock/verification.json": "41709715697b13bc3a6b89be20533fddc6113159319858d8310677ae01a9d9cb",
     "results/harmonic-return-trace/replay.json": "37c378e1730bc98dbe0fd520efd313fd0148e0dd6e14faa96b5832e90f04e87d",
     "results/harmonic-return-trace/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/harmonic-return-trace/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",

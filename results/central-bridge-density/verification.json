@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-02T17:25:05.307822+00:00",
+  "verified_at_utc": "2026-12-03T01:11:57.374180+00:00",
   "status": "passed",
   "conjecture_status": "unresolved",
   "kernel": {
@@ -93,20 +93,20 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.899
+    "elapsed_seconds": 0.724
   },
   "authenticated_inputs": {
     "central-moment-barrier": {
       "files": 8,
-      "record_sha256": "b7c57d15f199aafa2f0ae19409d3f3bd87193df94c4e9ce802b63aa72f59feb0"
+      "record_sha256": "777ded786818bbd49cdca9584fdf9fa33b514ca70819921307253d7c1d4dce01"
     },
     "integer-horizon-transition": {
       "files": 9,
-      "record_sha256": "d5de7e0146fdb211028448a235be0b471a67765a6d4ad41fcfd1c3b8992751eb"
+      "record_sha256": "fe8af82235815426411c5240e95a594ef0f7fe52bbafc500a3622e701499c332"
     },
     "syracuse-energy": {
       "files": 7,
-      "record_sha256": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6"
+      "record_sha256": "9aa45b1b3aaff95c2e60d753fa459fea0b87a913b6c771944d11a9af64a4bc58"
     }
   },
   "finite_summary": {
@@ -159,10 +159,10 @@
     "results/central-bridge-density/finite-checks.json": "d4917eaa4372fcb6058b215beebb657c8956718565283cddc76c41d486c7e254",
     "docs/CENTRAL-MOMENT-BARRIER.md": "f955d0cf244c21fe9aa650854b9dbfedc4ef4400691a8f002362066590a2d516",
     "docs/INTEGER-HORIZON-TRANSITION.md": "1192d5a7e6d007da711fae2e84d49d17e604234af9ef3d739003c31caf1e4d9f",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
-    "results/central-moment-barrier/verification.json": "b7c57d15f199aafa2f0ae19409d3f3bd87193df94c4e9ce802b63aa72f59feb0",
-    "results/integer-horizon-transition/verification.json": "d5de7e0146fdb211028448a235be0b471a67765a6d4ad41fcfd1c3b8992751eb",
-    "results/syracuse-energy/verification.json": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6"
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "docs/PROFINITE-ERGODICITY.md": "e5f88e2d67b2f6b75c9c72e524861d70c5cf43647d2eed5b593fa0421b81c864",
+    "results/central-moment-barrier/verification.json": "777ded786818bbd49cdca9584fdf9fa33b514ca70819921307253d7c1d4dce01",
+    "results/integer-horizon-transition/verification.json": "fe8af82235815426411c5240e95a594ef0f7fe52bbafc500a3622e701499c332",
+    "results/syracuse-energy/verification.json": "9aa45b1b3aaff95c2e60d753fa459fea0b87a913b6c771944d11a9af64a4bc58"
   }
 }

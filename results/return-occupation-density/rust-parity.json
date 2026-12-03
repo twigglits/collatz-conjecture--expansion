@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:51:13.359715+00:00",
+  "pair": {
+    "python": "verify_return_occupation_density.py",
+    "rust": "src/bin/verify-return-occupation-density.rs",
+    "rust_binary": "verify-return-occupation-density"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_return_occupation_density.py": "83f1b49dc2bef5aa15b4d050cd1fca29d065ddd1f4667b492a65c08e1adaaf85",
+    "src/bin/verify-return-occupation-density.rs": "82c575236b058e9c1e20727ea2bb98a11b21282d77dcc8031c509383a48ffe8a",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/return-occupation-density.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_return_occupation_density.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.5,
+      "stdout_bytes": 778,
+      "stdout_sha256": "4633904344b82185fc669db0e84361215852d0e84b05e47c9e2c65dffd9844b0",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-return-occupation-density"
+      ],
+      "ran_as": "target/release/verify-return-occupation-density",
+      "exit_code": 0,
+      "wall_seconds": 4.8,
+      "stdout_bytes": 778,
+      "stdout_sha256": "4633904344b82185fc669db0e84361215852d0e84b05e47c9e2c65dffd9844b0",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnClock.log": {
+      "python_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "rust_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
+      "equal_byte_for_byte": true
+    },
+    "CountReturnControl.log": {
+      "python_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "rust_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
+      "equal_byte_for_byte": true
+    },
+    "EscapeWeightRefinements.log": {
+      "python_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "rust_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
+      "equal_byte_for_byte": true
+    },
+    "OrderedWeightDrift.log": {
+      "python_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "rust_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
+      "equal_byte_for_byte": true
+    },
+    "ReturnCorrectionMoments.log": {
+      "python_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "rust_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
+      "equal_byte_for_byte": true
+    },
+    "ReturnImageBounds.log": {
+      "python_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
+      "rust_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
+      "equal_byte_for_byte": true
+    },
+    "ReturnOccupationDensity.log": {
+      "python_sha256": "f62d2f8dbf120876b85b37dbdbf8b716b1b0ab67d5b34f55f5140a6cc6eb8aeb",
+      "rust_sha256": "f62d2f8dbf120876b85b37dbdbf8b716b1b0ab67d5b34f55f5140a6cc6eb8aeb",
+      "equal_byte_for_byte": true
+    },
+    "ReversalPersistence.log": {
+      "python_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "rust_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "1cf0218ad894b28b83731d784101bf92156f0c3c15432024722803b33c13a6e8",
+      "rust_sha256": "1cf0218ad894b28b83731d784101bf92156f0c3c15432024722803b33c13a6e8",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "2373c3aace01621ae8ba724ea13c671639dce8a954f30e3c5caa36ab779f35e1",
+      "rust_sha256": "9f7bb3287e26ad421e4c31573598300ed6b98f0e7a8f05f889485779d0b10610",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 10,
+    "own_source": 1,
+    "elapsed_seconds": 9,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-return-occupation-)",
+    "the entry for the program's own source under sha256: verify_return_occupation_density.py in the Python run, src/bin/verify-return-occupation-density.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_return_occupation_density.py ...\", the Rust writes \"cargo run --release --locked --bin verify-return-occupation-density ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-return-occupation-density.json (in a private copy, also with options where the program has any)"
+}

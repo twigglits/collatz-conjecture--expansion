@@ -272,7 +272,7 @@ modulus `integral_E K*_beta <= ||K*_beta||_p mu_3(E)^(1-1/p)`.
 
 ## 7. Verification and the remaining comparison
 
-Run `python3 verify_binary_image_energy.py`. The
+Run `cargo run --release --locked --bin verify-binary-image-energy`. The
 [record](../results/binary-image-energy/verification.json) separates
 eleven fresh kernel roots, independent exact finite image and return
 checks, and the written probability and analysis in (1)--(15).

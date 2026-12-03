@@ -220,7 +220,7 @@ all-depth integer mass identities, the harmonic bounds, periodicity,
 and persistence. The module uses no native evaluation, admitted proof,
 or added axiom. Its printed dependencies are standard logical axioms.
 
-[`verify_coalescence_tail.py`](../verify_coalescence_tail.py) builds both
+[`src/bin/verify-coalescence-tail.rs`](../src/bin/verify-coalescence-tail.rs) builds both
 modules afresh, enumerates the exact residue tree through depth 20, and
 compares independent direct integer trajectories and nonzero quotient
 lifts. It checks both parity halves separately, verifies the local mass
@@ -232,7 +232,7 @@ The [verification record](../results/coalescence-tail/verification.json)
 separates these scopes. Reproduce with:
 
 ```sh
-python3 verify_coalescence_tail.py
+cargo run --release --locked --bin verify-coalescence-tail
 ```
 
 The next useful estimate must concern the actual infinite-weight changes

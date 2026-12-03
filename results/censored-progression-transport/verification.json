@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T15:36:43.849288+00:00",
+  "verified_at_utc": "2026-12-03T01:11:11.583313+00:00",
   "collatz_status": "unresolved",
   "map_scope": "Ordinary Collatz and clocks stopped at first arrival at one.",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -11,13 +11,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-censored-progression-lean-lytd8wox/CensoredProgressionTransport.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-censored-progression-lean-8v9h7i4k/CensoredProgressionTransport.olean",
         "lean/CensoredProgressionTransport.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.48,
+      "elapsed_seconds": 1.148,
       "log": "results/censored-progression-transport/CensoredProgressionTransport.log",
       "log_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
       "olean_sha256": "f82025cdb323275e7f9d49e1d1525cb8f99c44258e822c76dbb9c12f6ea2205c"
@@ -28,13 +28,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-censored-progression-lean-lytd8wox/CensoredProgressionCertificates.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-censored-progression-lean-8v9h7i4k/CensoredProgressionCertificates.olean",
         "lean/CensoredProgressionCertificates.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.206,
+      "elapsed_seconds": 0.36,
       "log": "results/censored-progression-transport/CensoredProgressionCertificates.log",
       "log_sha256": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
       "olean_sha256": "34e94adb2dcb1c852783220b2dfabf38e18c6d71fd42712a6b2ca5fe7f650b93"
@@ -44,8 +44,8 @@
   "prior_hashes_validated": {
     "results/censored-deficit-clock/verification.json": 20
   },
-  "census_stage_reused_after_authentication": true,
-  "census_verified_at_utc": "2026-10-14T15:32:28.880166+00:00",
+  "census_stage_reused_after_authentication": false,
+  "census_verified_at_utc": "2026-12-03T01:11:04.431919+00:00",
   "native_scope": "Checked-overflow Rust finite censuses through 393218 and 3145730 at ordinary clocks 136 and 160; not kernel certified.",
   "independent_scope": "Python unbounded integers reconstruct exact affine weights through 393218 at clock 136; direct intervals lie inside native intervals and all step/alive counts match. No full independent replay at the larger cutoff.",
   "finite_replay_counts": {
@@ -70,19 +70,20 @@
   "sha256": {
     "lean/CensoredProgressionTransport.lean": "72dbe84463cadf2094fabf2f855afa6ceb6d9911ae01cd6c93e60af6a960df50",
     "lean/CensoredProgressionCertificates.lean": "0511463f181a8d34969124479077f8bf75762d3167cd2c14e76216cf33f826b4",
-    "verify_censored_progression_transport.py": "7e31871f205eb497a3970274c66de3633ee1e74ecdf8a7453996af361ad3f988",
+    "src/bin/verify-censored-progression-transport.rs": "a25239e5ac3e01075211604d5fb77c4314d6767cfcef900dea01c61136efcbc8",
     "censored_progression_census.rs": "6c5e1c96b901618a3d92cbe4aeedacea3124134770a544a2ea8c0c9ec860b6d1",
-    "docs/CENSORED-PROGRESSION-TRANSPORT.md": "1878531e833de2b9874882db2c8c2f74ed83ce6a3918846a42cd88f567f9cc73",
-    "docs/CENSORED-DEFICIT-CLOCK.md": "59bfd62590dec516fffb78b6f08a408dc87dff679e29304074128a4b41b2f8f4",
-    "results/censored-deficit-clock/verification.json": "49811f18c10a062e7e7f29ddf6cb2958f95db592360c68fe7497b69ce1e6dc70",
+    "docs/CENSORED-PROGRESSION-TRANSPORT.md": "c724db0db32cee83b73b259eb1ad4aafc7b9ba107947b66fa42b13b57239a42c",
+    "docs/CENSORED-DEFICIT-CLOCK.md": "6e5249092a079f130d274d862675de5ea069aec62caa3a2cf63f7a173fde2aad",
+    "results/censored-deficit-clock/verification.json": "5785ab4318f04bfb81315f2389800d94a3fa45483bc9803159c292b3e3189430",
     "results/censored-progression-transport/CensoredProgressionCertificates.log": "e0e61195c72e96026dd0a2c7641a70a697aca2918537cf5cd553e3bccdc1a8c7",
     "results/censored-progression-transport/CensoredProgressionTransport.log": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
-    "results/censored-progression-transport/census.json": "59deeef7de315350c1d8fd0eec46ebd335608f68bcdf5dfc0cd3ac7452b09c36",
+    "results/censored-progression-transport/census.json": "446f5564c18ee415feecb5dc2ac7e0cfbf4660c83e883e561c23225353f8b10d",
     "results/censored-progression-transport/independent-k17.json": "79fca6256b487edb4cdf64e6e4ca9d87ae964edbea6db84b30931afd7192407c",
-    "results/censored-progression-transport/native-k17-provenance.json": "532941ea776d804bf365288286e1de41d891c5e69ec67b195c70e68f48a04195",
+    "results/censored-progression-transport/native-k17-provenance.json": "c8d2287fef663c298156a2560ce4d171f3dd68209eb0b90c226358ac0b5a0343",
     "results/censored-progression-transport/native-k17.json": "d8a69e8a50457694a5f8b555147d2d2347aa922ece2fb395a4d5a9a3a6968481",
-    "results/censored-progression-transport/native-k20-provenance.json": "aa28cc1feee72ea01ad9324e650bbe9dc14cf3fe26f6f69fdb2d4ad77a72d7bf",
+    "results/censored-progression-transport/native-k20-provenance.json": "a76644f43a7b36fbb722674bbe0f226d4813d6db7b36d7e945a724443e4ad015",
     "results/censored-progression-transport/native-k20.json": "d09caea6774e4caec2d53265ea70d61bfbf9abd17f7295d7d13402ad62104232",
-    "results/censored-progression-transport/replay.json": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9"
+    "results/censored-progression-transport/replay.json": "78c1b2c4eee4288c2b98e6f185105b4c3289554178d76dcd2d8e7e4ce61381b9",
+    "results/censored-progression-transport/rust-parity.json": "16b26b9cbde31bddcc501d13e8dd48314514fae160285372e87a2841f19214c7"
   }
 }

@@ -938,7 +938,8 @@ exceptional ranges and permits neutral leading slopes. Normalizing
 all \(a_r\ge1\) loses no positive-slope solution, since every coefficient
 and offset can be scaled by a common positive factor.
 
-[search_graph_ranks.py](search_graph_ranks.py), using Z3 5.1.0, returned
+The rank search (then the Python script `search_graph_ranks.py`, now
+[src/bin/search-graph-ranks.rs](src/bin/search-graph-ranks.rs)), using Z3 5.1.0, returned
 `unsat` for all 22 tested moduli:
 \[
  1,2,3,4,6,8,9,12,16,18,24,27,32,36,48,54,64,72,96,108,128,144.
@@ -1772,7 +1773,7 @@ not the self-similar paper's equality of complete maps. The construction
 also works in the known basin of 1, so large inverse trees alone cannot
 give a contradiction or supply a lower bound for one forward orbit.
 
-The [independent replay](verify_uniform_inverse_branching.py) derives
+The [independent replay](src/bin/verify-uniform-inverse-branching.rs) derives
 children from exponents rather than copying the table, checks 6,679
 roots, and checks 36,846 leaves across 18 trees at depths 0–10,
 including roots with more than 1,024 bits. Running the script also builds

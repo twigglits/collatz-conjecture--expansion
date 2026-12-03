@@ -293,7 +293,7 @@ Cesaro averages.
 
 ## Verification scope
 
-Run `python3 verify_integer_return_cesaro.py`. The
+Run `cargo run --release --locked --bin verify-integer-return-cesaro`. The
 [manifest](../results/integer-return-cesaro/verification.json) records nine
 local kernel roots, fresh sequential builds on the pinned standalone
 Lean toolchain, and exact finite checks of residue/predecessor bijections,

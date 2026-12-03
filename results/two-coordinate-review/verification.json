@@ -1,8 +1,8 @@
 {
   "status": "PASS",
   "kind": "source-review-and-exact-finite-checks",
-  "finished_utc": "2026-10-13T21:35:54.949033+00:00",
-  "external_checkout": "/Users/jean/Personal/collatz-two-coordinate-obstruction",
+  "finished_utc": "2026-12-02T20:49:12.645538+00:00",
+  "external_checkout": "/Users/jeannaude/Personal/collatz-two-coordinate-obstruction",
   "authentication": {
     "revision": "a7275d5a73814d3d9a400c6fe6577de9542b03a3",
     "worktree_clean": true,
@@ -225,10 +225,10 @@
     "scope": "Exact finite identities through depth 10; not an all-depth kernel proof."
   },
   "local_sha256": {
-    "verify_two_coordinate_review.py": "d76859b67e0e0a30733b8850acf4098e3b08a67cfee0da1f432e616d445e56f9",
-    "docs/LOCAL-OBSTRUCTION-REPO-REVIEW.md": "6d31e50d1c2324a9b25bf7e51964b8594f67a602746cca2d5250575b7747e0e1",
-    "docs/BINARY-IMAGE-ENERGY.md": "c7e5d086b35efbc4ee0644273e75657ccfe31b4ff3a2a93ffffa1a9567a301e0",
-    "docs/RETURN-AFFINE-BUDGET.md": "308d0227e36139fcf9e14442cea390a081e571728f71a9d455ccf98354f82f55"
+    "src/bin/verify-two-coordinate-review.rs": "ee241d019c369c4907dc8a85f07b98dcf30afbc75fbc1c3da4d12a8040ab6cde",
+    "docs/LOCAL-OBSTRUCTION-REPO-REVIEW.md": "e3b23ea9466c21997d7a05b51bc7ae99b5ddcff7d27db89931d5af430aecd5a8",
+    "docs/BINARY-IMAGE-ENERGY.md": "a2081bdb498a403b39de901526778ba87b1cf3729e4485dff851e5e5c9fadc5e",
+    "docs/RETURN-AFFINE-BUDGET.md": "e4389a586b13fc9e6f7099f2f0cab2c3a469a163b2e679fe047ed933de82d32e"
   },
   "new_local_kernel_theorems": 0,
   "external_results_adopted_as_locally_replayed": false,

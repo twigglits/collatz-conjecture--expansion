@@ -308,7 +308,7 @@ rule out a larger universal multiplier for this pre-arrival cost.
 
 ## Verification and remaining gap
 
-Run `python3 verify_prearrival_deficit_transfer.py`. The
+Run `cargo run --release --locked --bin verify-prearrival-deficit-transfer`. The
 [record](../results/prearrival-deficit-transfer/verification.json)
 distinguishes the thirteen kernel roots, finite exact deficit recurrences,
 affine clone windows and first arrivals, and the written infinite

@@ -1,0 +1,79 @@
+{
+  "date_utc": "2026-12-03T01:05:16.843841+00:00",
+  "state": "compared in a private copy on 2026-12-03 after the external proof was replayed on this machine; lane record results/known-basin-nonfusion-trace/verification.json",
+  "pair": {
+    "python": "verify_known_basin_nonfusion_trace.py",
+    "rust": "src/bin/verify-known-basin-nonfusion-trace.rs",
+    "rust_binary": "verify-known-basin-nonfusion-trace",
+    "python_imports": {
+      "verify_dyadic_coalescence_defects.py": "src/bin/verify-dyadic-coalescence-defects.rs"
+    }
+  },
+  "inputs_sha256": {
+    "verify_known_basin_nonfusion_trace.py": "d47d5eb772ea53766df3d83f172c36498531d1484c251da8776aca927ddec814",
+    "rust_source_at_comparison": "47793b409097f2f5061bbd4f6859cdeddc5ee1288b20df2ff852d888adf64f1e"
+  },
+  "external_inputs": "/private/tmp/collatz-density-audit/assembled: sources and the 389 compiled objects of the replay (read only)",
+  "invocation": "no arguments (the script has no options)",
+  "exit_codes": {
+    "python": 0,
+    "rust": 0
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_sha256": "80235d3c0157ea8a3d5aa5d62c7586e0896846b86bec61ff306598ee5a19e0ee",
+  "files_written_by_both": {
+    "CoalescenceGrades.log": {
+      "python_sha256": "292f8e2c885a1dc5412b947320b3dad0216fe1d646bc936dc021dd00a084bc88",
+      "rust_sha256": "292f8e2c885a1dc5412b947320b3dad0216fe1d646bc936dc021dd00a084bc88"
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340"
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192"
+    },
+    "DyadicCoalescenceDefects.log": {
+      "python_sha256": "b86a83b487d4f1db9a5a8aa4afce890797a23f29f48283f2b27dba3464cdd160",
+      "rust_sha256": "b86a83b487d4f1db9a5a8aa4afce890797a23f29f48283f2b27dba3464cdd160"
+    },
+    "EqualWeightFibres.log": {
+      "python_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33",
+      "rust_sha256": "f0e5b791755a5bf4cc3887baf8a368775b543ddc36db1d7eddbb5b5842032c33"
+    },
+    "FinitePathPacking.log": {
+      "python_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "rust_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1"
+    },
+    "FirstPassagePacking.log": {
+      "python_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "rust_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1"
+    },
+    "KnownBasinNonfusionTrace.log": {
+      "python_sha256": "8c5154a5e13134617d4f8b835c19fb80a0cd6bf678ad8db11f6cf4d64e08ec33",
+      "rust_sha256": "8c5154a5e13134617d4f8b835c19fb80a0cd6bf678ad8db11f6cf4d64e08ec33"
+    },
+    "replay.json": {
+      "python_sha256": "2793862a496877b45ac8a89a59a934a4f197848b4fc038f1b04f255e88930a91",
+      "rust_sha256": "2793862a496877b45ac8a89a59a934a4f197848b4fc038f1b04f255e88930a91"
+    },
+    "verification.json": {
+      "python_sha256": "255106cde50660f1dd1c9ba731b098c0b2dbc09394aeff10088b41bafdd56c89",
+      "rust_sha256": "d44575337d64de05f0c58e14d715f5eac27a93f89e3cf8f716eba32d6c7fd45d",
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 8,
+        "elapsed": 8,
+        "own_source": 1
+      }
+    }
+  },
+  "excluded_fields": [
+    "verified_at_utc",
+    "elapsed_seconds",
+    "the path of the temporary directory (prefix collatz-known-basin-trace-)",
+    "the entry for the program's own source under sha256"
+  ],
+  "failing_case": "with a changed pin in the copies both programs stop at the same check and write nothing (reported by the port; exit code 1 for Python, 101 for Rust)"
+}

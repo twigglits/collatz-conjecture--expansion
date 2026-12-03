@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T17:45:28.518558+00:00",
+  "verified_at_utc": "2026-12-03T01:12:06.261550+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-tail-8opxu4u0/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-tail-sk09sfm1/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 2.435,
+      "elapsed_seconds": 0.829,
       "log": "results/minimum-tail-rigidity/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-tail-8opxu4u0/ClockedMinimum.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-tail-sk09sfm1/ClockedMinimum.olean",
         "lean/ClockedMinimum.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.509,
+      "elapsed_seconds": 0.4,
       "log": "results/minimum-tail-rigidity/ClockedMinimum.log",
       "log_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
       "olean_sha256": "7c315816d2f0ae4676ed2c71f614a462918572d2a743b53d70cc9bb9ff1c9285"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-tail-8opxu4u0/DensityCountermodel.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-tail-sk09sfm1/DensityCountermodel.olean",
         "lean/DensityCountermodel.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.655,
+      "elapsed_seconds": 0.398,
       "log": "results/minimum-tail-rigidity/DensityCountermodel.log",
       "log_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
       "olean_sha256": "27e04775bc0bfe33bb3901ed4a036a6c6a67092334fffcc8fe113613728547e7"
@@ -61,13 +61,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-tail-8opxu4u0/MinimumTailRigidity.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-tail-sk09sfm1/MinimumTailRigidity.olean",
         "lean/MinimumTailRigidity.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.585,
+      "elapsed_seconds": 0.433,
       "log": "results/minimum-tail-rigidity/MinimumTailRigidity.log",
       "log_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
       "olean_sha256": "f67fa2c3dc6a05771a8f7bb07a866b4dc8db9999f97be7d4609779a79d944f83"
@@ -75,8 +75,8 @@
   ],
   "kernel_theorems_audited": 19,
   "prior_hashes_validated": {
-    "results/critical-clock-window/verification.json": 17,
-    "results/cutoff-descent/verification.json": 12,
+    "results/critical-clock-window/verification.json": 18,
+    "results/cutoff-descent/verification.json": 13,
     "results/density-countermodel/verification.json": 9
   },
   "finite_replay_counts": {
@@ -128,28 +128,20 @@
     "lean/ClockedMinimum.lean": "df3a659cd342b28f10fe34a3ff94e793631efcd623b08825a167fb5f41134e31",
     "lean/DensityCountermodel.lean": "054d11959bdd35b77a36e061a1441f09a7adc12ee48efe27b89bc0dd5efe743c",
     "lean/MinimumTailRigidity.lean": "935a817492831808d0fe81b400dcc17fab33f781fdeb8964977eceb5cd8cc748",
-    "verify_minimum_tail_rigidity.py": "8c278587154bd2107e1c772540e8c129099950a8dd58ec30b3f7a87fe543b8ca",
-    "verify_density_countermodel.py": "a053abfb877eb31ea06e4ef1bc43c8691c127c59078c5d059c60b2db83c5ccd3",
-    "docs/MINIMUM-TAIL-RIGIDITY.md": "1ece65a4aa1ffb6d70bd9336dad5797c6cd070721704485e46e93e1ba70ec4d7",
-    "docs/DENSITY-COUNTERMODEL.md": "a8c6e66e6bd4de48ada4317ac10462d14181afa593ce61af4b0106cac93b5991",
-    "docs/MINIMUM-LOG-MOMENTS.md": "b4b172f83ed6973f631a77b2298a8802d3b0a0a6b540414abe31207e2ddc76db",
-    "docs/CRITICAL-CLOCK-WINDOW.md": "c919be5a997bb2cfe65bb4b428603fe569aa9ec4cfb3e80bdda1f8820089f633",
-    "results/critical-clock-window/verification.json": "0af94e6786e13583edd77c41b27f007bacbf65ec2b7a7b2067393076234a6e04",
-    "results/cutoff-descent/verification.json": "02bc7a3b957d504dea9cbf0a5ac9c9f030800adfb3f874edaae005fc732e6c59",
-    "results/density-countermodel/verification.json": "685007541f957a2bd3d066aa7e26d6e31a5e20b5d7cc27d3c2dff3fbad539ff7",
+    "src/bin/verify-minimum-tail-rigidity.rs": "7d7a7ff5420722b45f7dbc014a1c72e2c51db7ea62b1b5bb5f7a400409d8c4dc",
+    "src/density_countermodel.rs": "93e5378e6c42cb3b7d432bd22781e275b0363b79e8d81b14c81eca2449ae1f01",
+    "docs/MINIMUM-TAIL-RIGIDITY.md": "f7d6733f4fc6c56ad84ef46f9de818d6d59221c6079adbb18b2553716fe60c4a",
+    "docs/DENSITY-COUNTERMODEL.md": "b52bc31b0d37333ddcb95a2b755a74ff9869b84413e3577e88ddbdd4a76fa105",
+    "docs/MINIMUM-LOG-MOMENTS.md": "e073012c042bd81cc964a0f91c1f6bdf7702819280f5b75450d0a65a7f1e863c",
+    "docs/CRITICAL-CLOCK-WINDOW.md": "78ee9b5bbb18a40a46b8f1f25b7c8f96bdefac4fc78a6ddf841b2470bffc781e",
+    "results/critical-clock-window/verification.json": "7f276ab43671d55e5c5c5c8e94d024dfd6f7a301f6c988b3c28ba0272f31c7d5",
+    "results/cutoff-descent/verification.json": "65aa2420d27cf23c8249989069b609709a006eb6f78438a15ae517051bffb609",
+    "results/density-countermodel/verification.json": "3ef7c1761400d15998618ea480f0720b110b96bce710acc560df5a8df491846b",
     "results/minimum-tail-rigidity/ClockedMinimum.log": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
     "results/minimum-tail-rigidity/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/minimum-tail-rigidity/DensityCountermodel.log": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
     "results/minimum-tail-rigidity/MinimumTailRigidity.log": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
-    "results/minimum-tail-rigidity/replay.json": "a6262cc9572ab3dd4239f3e0cdc927c57e669b12155c2da4d99dfda2abc6b952"
-  },
-  "documentation_review": {
-    "reviewed_at_utc": "2026-10-14T17:50:51.728730+00:00",
-    "files": [
-      "docs/MINIMUM-TAIL-RIGIDITY.md"
-    ],
-    "changes": "Add the written dyadic half-budget consequence, clarify the exact dyadic atom-count proof, and record the completed verification scope and the distinction between count formulas and trajectory enumeration.",
-    "proof_sources_and_verifier_unchanged": true,
-    "completed_checks_reused": true
+    "results/minimum-tail-rigidity/replay.json": "a6262cc9572ab3dd4239f3e0cdc927c57e669b12155c2da4d99dfda2abc6b952",
+    "results/minimum-tail-rigidity/rust-parity.json": "4c941e9a5c205ebc5877be7ef7d0ed6caf7e807e7b5bc194159dc38177761fd9"
   }
 }

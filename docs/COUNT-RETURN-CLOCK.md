@@ -323,7 +323,7 @@ in [annulus-height coupling](ANNULUS-HEIGHT-COUPLING.md) remains open.
 
 ## 6. Reproduction and scope
 
-Run `python3 verify_count_return_clock.py`. The
+Run `cargo run --release --locked --bin verify-count-return-clock`. The
 [verification record](../results/count-return-clock/verification.json)
 authenticates the prior count-return, energy-cap, and height-coupling
 records, freshly builds the standalone fifteen-root Lean module, and

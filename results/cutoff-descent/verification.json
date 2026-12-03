@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-21T13:12:18.858977+00:00",
+  "verified_at_utc": "2026-12-03T01:11:17.250632+00:00",
   "collatz_status": "unresolved",
-  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
     {
       "source": "lean/CensoredProgressionTransport.lean",
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-cutoff-descent-s0lmzbax/CensoredProgressionTransport.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-cutoff-descent-to7ns2c5/CensoredProgressionTransport.olean",
         "lean/CensoredProgressionTransport.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.898,
+      "elapsed_seconds": 0.728,
       "log": "results/cutoff-descent/CensoredProgressionTransport.log",
       "log_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
       "olean_sha256": "f82025cdb323275e7f9d49e1d1525cb8f99c44258e822c76dbb9c12f6ea2205c"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/tmp/collatz-cutoff-descent-s0lmzbax/CutoffDescent.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-cutoff-descent-to7ns2c5/CutoffDescent.olean",
         "lean/CutoffDescent.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.08,
+      "elapsed_seconds": 0.852,
       "log": "results/cutoff-descent/CutoffDescent.log",
       "log_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
       "olean_sha256": "12594a4bbb7188bee9b41bd90538fae7aad5acee56e34c4f749d27db21afa1de"
@@ -41,8 +41,8 @@
   ],
   "kernel_theorems_audited": 16,
   "prior_hashes_validated": {
-    "results/clocked-progression-mixing/verification.json": 15,
-    "results/censored-progression-transport/verification.json": 16
+    "results/clocked-progression-mixing/verification.json": 16,
+    "results/censored-progression-transport/verification.json": 17
   },
   "finite_replay_counts": {
     "direct_ordinary_prefixes": 6146,
@@ -84,15 +84,16 @@
   "sha256": {
     "lean/CensoredProgressionTransport.lean": "72dbe84463cadf2094fabf2f855afa6ceb6d9911ae01cd6c93e60af6a960df50",
     "lean/CutoffDescent.lean": "043e69ad873ee4450ce5c94886e31a1c1a32b97e1c413bd1e307709d327b02cd",
-    "verify_cutoff_descent.py": "84518ce1dc8ef7f0e32e5a10ab9be0dd7440a43208e2853d574869f7b189328c",
-    "docs/MINIMUM-LOG-MOMENTS.md": "b4b172f83ed6973f631a77b2298a8802d3b0a0a6b540414abe31207e2ddc76db",
-    "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
-    "docs/CLOCKED-MINIMUM.md": "4abe5ef874afb7fb35bd9c6c5b0b5ea8a3f4fc1936d914d1fd419946a232077b",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "results/clocked-progression-mixing/verification.json": "e85431d0f342ab8f2b46c7889f79a607c32c19fd4cfa9d937f6b9f9522a4a0a0",
-    "results/censored-progression-transport/verification.json": "40b4f8e03a0dead2126b77921a439f2f82974e82b98a8e9dc13868c6bf372614",
+    "src/bin/verify-cutoff-descent.rs": "28cac3c4f1180d3460a1f295d1445006f7afaf71306b56d2230623bfe0ff618d",
+    "docs/MINIMUM-LOG-MOMENTS.md": "e073012c042bd81cc964a0f91c1f6bdf7702819280f5b75450d0a65a7f1e863c",
+    "docs/CLOCKED-PROGRESSION-MIXING.md": "957ace1f714c3f55770e12df8ab58f08c8bec841de35a55526a9ea90336086d7",
+    "docs/CLOCKED-MINIMUM.md": "2d93147c5c81ea6b1407fccaeadacfead8d0b4d1c241d287822657b64478f729",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "results/clocked-progression-mixing/verification.json": "7cc83ab09fef3899ebe05ade87c26bd2ff8a957c7da611c8d2a9c55c6bb0de3d",
+    "results/censored-progression-transport/verification.json": "c49479a40ce2125c02a0a15d30a8a7e20a4c030feb4631aa7b389c47a8c3d988",
     "results/cutoff-descent/CensoredProgressionTransport.log": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
     "results/cutoff-descent/CutoffDescent.log": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
-    "results/cutoff-descent/replay.json": "2169f8c95a9f0349726f8f05a54f974ce6234cd4d96f53dbfc44ded0f33400ea"
+    "results/cutoff-descent/replay.json": "2169f8c95a9f0349726f8f05a54f974ce6234cd4d96f53dbfc44ded0f33400ea",
+    "results/cutoff-descent/rust-parity.json": "47eb490e0b9b0d7d5047e1f8e625cec005f7d2e678ecfe457982af9e56192120"
   }
 }

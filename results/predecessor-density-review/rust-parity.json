@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-03T01:05:16.843841+00:00",
+  "pair": {
+    "python": "verify_predecessor_density_source.py",
+    "rust": "src/bin/verify-predecessor-density-source.rs",
+    "rust_binary": "verify-predecessor-density-source"
+  },
+  "inputs_sha256": {
+    "verify_predecessor_density_source.py": "0359ff5a2f5aa4882e32f964160b775619b9211c67116ef80d303529f31376ad",
+    "src/bin/verify-predecessor-density-source.rs": "1df290880ff7b6881d8a123ee9c235c91a749c92fe4dca3b8c0eba7d50c4e150",
+    "assembly.json": "9da50833f18f8427523da5cd89ff4a0dbf1198fe09a9a4acccf4583898ac2ec3",
+    "lake-manifest.json": "eed092212aab4dfd809f3278d01beae5e8ac83a3ae72c43b5a4cecf4b4bba663"
+  },
+  "where": "Two private copies of the repository, the same assembled project at /private/tmp/collatz-density-audit/assembled (made from the two public archives with the companion's scripts/assemble.py; Mathlib and its compiled cache fetched with lake exe cache get), Lean 4.30.0-rc2 commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc. The Python replayed all 389 modules first; its compiled objects were set aside; the Rust then replayed all 389 modules into the empty build directory.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_predecessor_density_source.py",
+        "/private/tmp/collatz-density-audit/assembled"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4317a8c865e40f2be861338cd1e45f2e0159d84cf0fa31f54b476f3244e3e2ad",
+      "stderr_bytes": 0,
+      "record_sha256": "152bfe2fc03707ed2eedadef7700572ab05ca3dbbe94b72342254f3d27f40d24"
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-predecessor-density-source",
+        "--",
+        "/private/tmp/collatz-density-audit/assembled"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c52a832118f77c016aee156eaea942b9681565ce57f1f4b127053d28232db711",
+      "stderr_bytes": 0,
+      "record_sha256": "8c16a2db582f62f059726b35d1093d7564a5f2f9a747264aa783c1564a86c558"
+    }
+  },
+  "stdout": "392 lines in both, equal apart from the elapsed seconds printed per module",
+  "files_written": "verification.json, progress.json and 389 build logs in both; the 389 logs are byte-identical; verification.json and progress.json have 7076 lines each and differ in 392 lines",
+  "excluded_fields": [
+    "started_at_utc, finished_at_utc (times of the run)",
+    "elapsed_seconds (389 lines)",
+    "verifier_sha256 (the digest of the program itself)"
+  ],
+  "compiled_objects": "All 389 .olean files of the Rust replay are byte-identical to those of the Python replay, and both are identical to the digests recorded on the earlier machine (all 389 objects and all 389 logs).",
+  "record_in_the_repository": "verification.json and progress.json here are the files the Rust program wrote in its private copy, copied without change (they contain no path of the repository). The build logs already in the repository are byte-identical to the ones both replays wrote.",
+  "also_compared_on_a_small_stand_in_project": "full run, interrupted run followed by --resume, a second instance while the lock is held, a failing module; identical apart from the same kinds of lines. --resume was not exercised on the real project.",
+  "exit_codes_on_failure": "1 for the Python, 101 for the Rust (a panic)"
+}

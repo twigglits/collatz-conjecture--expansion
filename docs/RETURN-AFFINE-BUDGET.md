@@ -332,5 +332,5 @@ ones; the latter use the written argument above.
 Reproduce from the repository root:
 
 ```sh
-python3 verify_return_affine_budget.py
+cargo run --release --locked --bin verify-return-affine-budget
 ```

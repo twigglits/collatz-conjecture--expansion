@@ -121,7 +121,7 @@
         "CoefficientStopping"
       ]
     },
-    "elapsed_seconds": 35.088
+    "elapsed_seconds": 29.537
   },
   "cutoff_replay": {
     "time_rows": 19456,
@@ -1004,7 +1004,7 @@
         "count": 1
       }
     ],
-    "elapsed_seconds": 0.249
+    "elapsed_seconds": 0.195
   },
   "word_checks": {
     "direct_prefix_cases": 196397,
@@ -1063,7 +1063,7 @@
   },
   "parent_hashes_authenticated": 8,
   "asymptotic_scope": "The all-horizon conditioning comparison and the polynomial cutoff implication of the local logarithm theorem are written, not checked by the finite certificate.",
-  "verified_at_utc": "2026-12-02T17:24:40.639141+00:00",
+  "verified_at_utc": "2026-12-03T01:11:51.125120+00:00",
   "sha256": {
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/CoefficientStopping.lean": "221b8590c98b6544c5411431c2a4d7c23ffd122035fb9b00226272dbac715dfa",
@@ -1071,6 +1071,6 @@
     "docs/COEFFICIENT-STOPPING.md": "f851a1e63a63c2e32f09fe767ee4f84e69c463ae16280c5cd69a86c7a568a1ef",
     "docs/EXPLICIT-LOG-GAP.md": "df6b4be8b4fb08309d75e358cb8c33e3f5f445a46e1331a75ee5c511f6460409",
     "results/coefficient-stopping/axioms.txt": "066c785198a864489e71ff883b85fa176f292450b8a159ee5ae943aa4281a433",
-    "results/conditional-fourier/verification.json": "97e0f9dba1f729dfa9cd26e1a3a3ed3cae6f0b54551b728d6350049c2f5cdfee"
+    "results/conditional-fourier/verification.json": "758d906bf327559361a82e92a0e43556943bbadb2c5f9dedd3c6bf135d7b12e4"
   }
 }

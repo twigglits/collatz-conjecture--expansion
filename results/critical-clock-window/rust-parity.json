@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:55:48.288800+00:00",
+  "pair": {
+    "python": "verify_critical_clock_window.py",
+    "rust": "src/bin/verify-critical-clock-window.rs",
+    "rust_binary": "verify-critical-clock-window"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_critical_clock_window.py": "c69883d4e41ada0f94b9d20acf029e049e5f8af8c629acb67d238de06264937f",
+    "src/bin/verify-critical-clock-window.rs": "6da927809bc26f6d0efc748cd952846d7fb308f6966cd10d02b008322067f2c3",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/critical-clock-window.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_critical_clock_window.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9,
+      "stdout_bytes": 1349,
+      "stdout_sha256": "a21face29a5a847d1f5a77755eb974bbcb981b86ed43b90f94ae9aa1968ff1a1",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-critical-clock-window"
+      ],
+      "ran_as": "target/release/verify-critical-clock-window",
+      "exit_code": 0,
+      "wall_seconds": 2.2,
+      "stdout_bytes": 1349,
+      "stdout_sha256": "a21face29a5a847d1f5a77755eb974bbcb981b86ed43b90f94ae9aa1968ff1a1",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CensoredProgressionTransport.log": {
+      "python_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "rust_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
+      "equal_byte_for_byte": true
+    },
+    "CriticalClockWindow.log": {
+      "python_sha256": "477d68536a17fc3bf28473328c73274a9eb64b356f5e9bc9b79627c953fef4f4",
+      "rust_sha256": "477d68536a17fc3bf28473328c73274a9eb64b356f5e9bc9b79627c953fef4f4",
+      "equal_byte_for_byte": true
+    },
+    "CutoffDescent.log": {
+      "python_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "rust_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "6d0066bfeff76ef05b2a4d264a6e4627fea03c4dd1adb258a736dcfff7a1e9e8",
+      "rust_sha256": "6d0066bfeff76ef05b2a4d264a6e4627fea03c4dd1adb258a736dcfff7a1e9e8",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "c579d01fa3b4f906d8dee6af7cd0271f12e43d1d2b1c2c6996ed9d22f9969e17",
+      "rust_sha256": "590cd3fc0df8b253549bfc62c3d9d672fd7d8312b3484840762a76dbb8f13cfd",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1,
+    "elapsed_seconds": 3,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-critical-clock-)",
+    "the entry for the program's own source under sha256: verify_critical_clock_window.py in the Python run, src/bin/verify-critical-clock-window.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_critical_clock_window.py ...\", the Rust writes \"cargo run --release --locked --bin verify-critical-clock-window ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-critical-clock-window.json (in a private copy, also with options where the program has any)"
+}

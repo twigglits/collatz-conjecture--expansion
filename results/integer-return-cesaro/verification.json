@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-13T21:35:58.316654+00:00",
+  "verified_at_utc": "2026-12-03T01:07:45.673025+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 9,
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-integer-return-jcjaj_gj/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-integer-return-cmczog2i/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.536,
+      "elapsed_seconds": 0.589,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/integer-return-cesaro/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-integer-return-jcjaj_gj/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-integer-return-cmczog2i/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.339,
+      "elapsed_seconds": 0.607,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/integer-return-cesaro/CollatzPacking.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-integer-return-jcjaj_gj/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-integer-return-cmczog2i/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.454,
+      "elapsed_seconds": 0.864,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/integer-return-cesaro/CoalescenceTail.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-integer-return-jcjaj_gj/IntegerReturnCesaro.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-integer-return-cmczog2i/IntegerReturnCesaro.olean",
         "lean/IntegerReturnCesaro.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.172,
+      "elapsed_seconds": 0.288,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/integer-return-cesaro/IntegerReturnCesaro.log",
@@ -127,10 +127,10 @@
     "CollatzPacking.lean": "25d2cb4c6d8cd7e59f483ea6857b4efdd52b34eb1ea246f457dcc98220b190c7",
     "lean/CoalescenceTail.lean": "73118829f11ba39ec0fdcc1316ea8f81e5b4f695268da840b5e617e154999690",
     "lean/IntegerReturnCesaro.lean": "e30dc4709fa123bf6c1aee3d20fccbac54105f3773a7433c0dd5274a1c516ce3",
-    "verify_integer_return_cesaro.py": "efc44b42c2c249e18905290acb5f1073be797b48af3460bf3efdce5eb4420e72",
-    "docs/INTEGER-RETURN-CESARO.md": "d3b4dbd71d5c6e9ef80bc9aa91caf43572253ed4f3afac39e3f104a26e1c1c7f",
-    "results/count-return-clock/verification.json": "8a3349a498ef03877af2c4bf8db5a2bade3c51f8d5b16712cc06345605a683f2",
-    "results/two-coordinate-review/verification.json": "ca08a176380037161fcdd7577524f6d3a16d3b75afe8de04ab97feb3e0fc16cc",
+    "src/bin/verify-integer-return-cesaro.rs": "dd98486a76b2ba87e28f532bb9e6b9f8e6275de7d8950e29256aaceae405359b",
+    "docs/INTEGER-RETURN-CESARO.md": "420ab1de687cd322fed7f3a1680088e3ef4d644ed522232f09c7347ef3f1782b",
+    "results/count-return-clock/verification.json": "41709715697b13bc3a6b89be20533fddc6113159319858d8310677ae01a9d9cb",
+    "results/two-coordinate-review/verification.json": "f5ab7dc859c9e6d2cd7deed591704312f89c7b226eeb5c60ae7ec0670816b6bb",
     "results/integer-return-cesaro/replay.json": "75ed4584463b0a1d9a0d55e716ef2078f9f33e93d077b5905dd7dbb073ab60b5",
     "results/integer-return-cesaro/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/integer-return-cesaro/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",

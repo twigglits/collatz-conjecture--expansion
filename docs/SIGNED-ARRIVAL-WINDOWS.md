@@ -187,7 +187,7 @@ with an additive constant, or an averaged estimate.
 
 ## Verification and remaining scope
 
-Run `python3 verify_signed_arrival_windows.py`. Its
+Run `cargo run --release --locked --bin verify-signed-arrival-windows`. Its
 [verification record](../results/signed-arrival-windows/verification.json)
 separates kernel roots, exact finite arrival and sign checks, full
 future rational enclosures using known-cycle tails, and the written

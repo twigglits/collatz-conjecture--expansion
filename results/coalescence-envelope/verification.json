@@ -193,5 +193,14 @@
     "archived_replay": "results/coalescence-envelope/replay.json",
     "parity_record": "results/coalescence-envelope/rust-parity.json",
     "parity_record_sha256": "f11ca40680e432dcc5063acbff47d164ea15c6a757f6708bef5db46449ca306b"
+  },
+  "python_search_script_replaced": {
+    "date_utc": "2026-12-02T21:15:12.769877+00:00",
+    "python": "search_graph_ranks.py",
+    "python_sha256": "fca0174a8a9d9a495ccc7c0d171b81416b68b9ddf336c993b0b6739e41713894",
+    "rust": "src/bin/search-graph-ranks.rs",
+    "rust_sha256": "5e55dd88f05c0427c5a41d4fd16629d521c4f1a26d42f5f0e8ca1ab2a5e36a4f",
+    "note": "Added by hand; the rest of this record is unchanged and was not verified again. The rank search recorded above was run on the earlier machine by the Python script with Z3 5.1.0; the entries naming search_graph_ranks.py are kept as that history. The script has been replaced by the Rust program and removed from the working tree.",
+    "parity": "results/coalescence-envelope/search-graph-ranks-rust-parity.json"
   }
 }

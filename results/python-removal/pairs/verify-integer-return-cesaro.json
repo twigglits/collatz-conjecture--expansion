@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T19:22:25.416680+00:00",
+  "repository_commit": "9daecaa835ebc1505f1f53dc1ee7e98c19b5067e",
+  "pair": {
+    "python": "verify_integer_return_cesaro.py",
+    "rust": "src/bin/verify-integer-return-cesaro.rs",
+    "rust_binary": "verify-integer-return-cesaro"
+  },
+  "state": "The Python file is kept and is still the program of results/integer-return-cesaro/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "The program reads the neighbouring repository ../collatz-two-coordinate-obstruction (revision a7275d5a73814d3d9a400c6fe6577de9542b03a3), which is not next to this repository on this machine, and it stops on the repository's records, which carry stale pins of one another.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "inputs_sha256": {
+    "verify_integer_return_cesaro.py": "efc44b42c2c249e18905290acb5f1073be797b48af3460bf3efdce5eb4420e72",
+    "src/bin/verify-integer-return-cesaro.rs": "dd98486a76b2ba87e28f532bb9e6b9f8e6275de7d8950e29256aaceae405359b",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "neighbouring_repository_revision": "a7275d5a73814d3d9a400c6fe6577de9542b03a3 (clean working tree, checked by both programs)"
+  },
+  "where": "One private directory holding the repository tree as it was before the ninth batch, and next to it a clone of the public repository https://github.com/x1xhlol/collatz-two-coordinate-obstruction. In that copy the records under results/ were NOT the repository's: they came from a private copy made consistent only for this comparison (every record its program can write here written again in dependency order; in the records of the programs that cannot run here the stale digests brought up to date by hand). Those are an input for comparing two programs on equal records, not verification results. Both programs ran in the same directory, Python first, with the lane's results directory put back in between.",
+  "runs": [
+    {
+      "arguments": [],
+      "python": {
+        "command": [
+          "python3",
+          "-B",
+          "verify_integer_return_cesaro.py"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "1e2dd9ad31d20ceb3452c4253a8113176796d896b528eb72c6bcba2db8a16204"
+      },
+      "rust": {
+        "command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-integer-return-cesaro"
+        ],
+        "ran_as": "target/release/verify-integer-return-cesaro",
+        "exit_code": 0,
+        "stdout_sha256": "1e2dd9ad31d20ceb3452c4253a8113176796d896b528eb72c6bcba2db8a16204"
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stderr_bytes": 0
+    }
+  ],
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "IntegerReturnCesaro.log": {
+      "python_sha256": "f275e98c070c3120938234bd9c89a609f8396d6a3687f4df5846c150f6f085cb",
+      "rust_sha256": "f275e98c070c3120938234bd9c89a609f8396d6a3687f4df5846c150f6f085cb",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "75ed4584463b0a1d9a0d55e716ef2078f9f33e93d077b5905dd7dbb073ab60b5",
+      "rust_sha256": "75ed4584463b0a1d9a0d55e716ef2078f9f33e93d077b5905dd7dbb073ab60b5",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "c9eb373efea740eb78f2940748c6724cf4c1a2309e0d5a5dc3ad086413f81bae",
+      "rust_sha256": "7348b5f6cfd095f117b0151824567a783708659dacf679073dd7df16ebcb4bff",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "verification.json has the same number of lines in both runs; ten lines differ: verified_at_utc, four elapsed_seconds, four temporary paths (prefix collatz-integer-return-), and the entry for the program's own source under sha256 (same position).",
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds",
+    "the path of the temporary directory (prefix collatz-integer-return-)",
+    "the entry for the program's own source under sha256"
+  ],
+  "overflow_checked_run": "exit 0, no overflow reported (binary built with -C overflow-checks=on, run once in the private directory)",
+  "prepared_by": "a comparison made by hand (the scripts used for the other pairs do not set up a neighbouring repository)"
+}

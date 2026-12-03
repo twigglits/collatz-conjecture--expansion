@@ -315,7 +315,7 @@ additional-cycle exclusion remain open.
 
 ## Verification
 
-Run `python3 verify_lower_return_clock_moments.py`. The accompanying
+Run `cargo run --release --locked --bin verify-lower-return-clock-moments`. The accompanying
 [record](../results/lower-return-clock-moments/verification.json).
 It authenticates the earlier inputs, compiles the new kernel arithmetic,
 checks actual grouped clock moments and common-block powers with exact

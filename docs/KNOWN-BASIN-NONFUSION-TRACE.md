@@ -188,7 +188,7 @@ unresolved.
 
 ## Verification
 
-Run `python3 verify_known_basin_nonfusion_trace.py`. The
+Run `cargo run --release --locked --bin verify-known-basin-nonfusion-trace`. The
 [record](../results/known-basin-nonfusion-trace/verification.json)
 separates eight new kernel roots from exact finite checks and the written
 infinite proof. The kernel verifies propagation from an unmarked known

@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-08T13:55:29.005861+00:00",
+  "verified_at_utc": "2026-12-02T20:49:15.763310+00:00",
   "conjecture_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_scope": [
@@ -31,7 +31,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-uniform-branch-h_bw3eje/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-uniform-branch-108f6cf177378/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
@@ -41,7 +41,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-uniform-branch-h_bw3eje/InverseFibreGrowth.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-uniform-branch-108f6cf177378/InverseFibreGrowth.olean",
         "lean/InverseFibreGrowth.lean"
       ],
       "returncode": 0,
@@ -51,7 +51,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-uniform-branch-h_bw3eje/UniformInverseBranching.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-uniform-branch-108f6cf177378/UniformInverseBranching.olean",
         "lean/UniformInverseBranching.lean"
       ],
       "returncode": 0,
@@ -62,7 +62,7 @@
     "CollatzAffine.lean": "b8290b329ea59b1d1cd0be7cd26376cfc8d0f2c7f898873ae4e3d3f4c65494f7",
     "lean/InverseFibreGrowth.lean": "c7f0714c03dcfa56aec4c6753442c8b7757bf701ed00f71fe2b40ffbb36f73cc",
     "lean/UniformInverseBranching.lean": "1bd69fd72bce0adc5e0b270d5088ddef7386d4c02f3d3dc761237e1ea37077b3",
-    "verify_uniform_inverse_branching.py": "72914868dc862f40d57865747b79ef0eea4c3fa7896d8f8203f01fc1bd7944e6",
+    "src/bin/verify-uniform-inverse-branching.rs": "ce6546228d28b0bfd7d04a3a533425e1416ce0ce733c2afa9b8eb77136432368",
     "results/uniform-inverse-branching/replay.json": "6c409bb34069d7b82ae675a56b0691159a21fc56db6ae12c06ef49a6214a63a0",
     "results/uniform-inverse-branching/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/uniform-inverse-branching/InverseFibreGrowth.log": "ca74beeddfac417dcf8ae8a324c174d2ce0977c509a5e9a4a218c85d229b4560",

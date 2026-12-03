@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:50:51.812369+00:00",
+  "pair": {
+    "python": "verify_integer_return_cesaro.py",
+    "rust": "src/bin/verify-integer-return-cesaro.rs",
+    "rust_binary": "verify-integer-return-cesaro"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_integer_return_cesaro.py": "efc44b42c2c249e18905290acb5f1073be797b48af3460bf3efdce5eb4420e72",
+    "src/bin/verify-integer-return-cesaro.rs": "dd98486a76b2ba87e28f532bb9e6b9f8e6275de7d8950e29256aaceae405359b",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/integer-return-cesaro.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_integer_return_cesaro.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9,
+      "stdout_bytes": 811,
+      "stdout_sha256": "1e2dd9ad31d20ceb3452c4253a8113176796d896b528eb72c6bcba2db8a16204",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-integer-return-cesaro"
+      ],
+      "ran_as": "target/release/verify-integer-return-cesaro",
+      "exit_code": 0,
+      "wall_seconds": 2.0,
+      "stdout_bytes": 811,
+      "stdout_sha256": "1e2dd9ad31d20ceb3452c4253a8113176796d896b528eb72c6bcba2db8a16204",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CoalescenceTail.log": {
+      "python_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "rust_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
+      "equal_byte_for_byte": true
+    },
+    "CollatzAffine.log": {
+      "python_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "rust_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
+      "equal_byte_for_byte": true
+    },
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "IntegerReturnCesaro.log": {
+      "python_sha256": "f275e98c070c3120938234bd9c89a609f8396d6a3687f4df5846c150f6f085cb",
+      "rust_sha256": "f275e98c070c3120938234bd9c89a609f8396d6a3687f4df5846c150f6f085cb",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "75ed4584463b0a1d9a0d55e716ef2078f9f33e93d077b5905dd7dbb073ab60b5",
+      "rust_sha256": "75ed4584463b0a1d9a0d55e716ef2078f9f33e93d077b5905dd7dbb073ab60b5",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "919f213b67ce3f9e74878600a9159e6cae54d0254b7d05c61de3fd021d36d82a",
+      "rust_sha256": "2978d5c9bfe1aa31fedd17caf43028c7409c48e8f83ace3816b7a0e4b3c069d3",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 4,
+    "own_source": 1,
+    "elapsed_seconds": 4,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-integer-return-)",
+    "the entry for the program's own source under sha256: verify_integer_return_cesaro.py in the Python run, src/bin/verify-integer-return-cesaro.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_integer_return_cesaro.py ...\", the Rust writes \"cargo run --release --locked --bin verify-integer-return-cesaro ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-integer-return-cesaro.json (in a private copy, also with options where the program has any)"
+}

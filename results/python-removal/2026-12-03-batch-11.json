@@ -1,0 +1,39 @@
+{
+  "date_utc": "2026-12-03T01:51:22.316914+00:00",
+  "what": "Batch 11: the last four Python files removed from the working tree. No Python file is left in the repository.",
+  "decision_by_jean": "2026-12-02: replay the external proof here. Jean installed the Lean toolchain leanprover/lean4:v4.30.0-rc2.",
+  "the_replay": {
+    "assembled_project": "/private/tmp/collatz-density-audit/assembled, made from the two public archives (digests as pinned) with the companion's scripts/assemble.py; assembly.json digest as recorded",
+    "dependencies": "Mathlib 5450b53e5ddc75d46418fabb605edbf36bd0beb6 and its compiled cache (lake exe cache get); lake-manifest.json unchanged",
+    "python_replay": "389 modules, passed, 89.7 minutes of compile time",
+    "rust_replay": "389 modules, passed",
+    "result": "all 389 compiled objects and all 389 logs byte-identical between the two replays and identical to the digests recorded on the earlier machine"
+  },
+  "removed": {
+    "verify_dyadic_coalescence_defects.py": "9c9196a579e2e8a0b1afd7e403771dd93ef6bcf1f2e52e326de7e1559b6cf88f",
+    "verify_known_basin_nonfusion_trace.py": "d47d5eb772ea53766df3d83f172c36498531d1484c251da8776aca927ddec814",
+    "verify_predecessor_density_source.py": "0359ff5a2f5aa4882e32f964160b775619b9211c67116ef80d303529f31376ad",
+    "verify_sparse_collatz_perturbation.py": "a40290ecf9e4aa63240d51ec5a16d388691c8ccde6b4ed83caecd60ba94235f0"
+  },
+  "parity_records": {
+    "verify_predecessor_density_source.py": "results/predecessor-density-review/rust-parity.json",
+    "verify_sparse_collatz_perturbation.py": "results/sparse-collatz-perturbation/rust-parity.json",
+    "verify_dyadic_coalescence_defects.py": "results/dyadic-coalescence-defects/rust-parity.json",
+    "verify_known_basin_nonfusion_trace.py": "results/known-basin-nonfusion-trace/rust-parity.json"
+  },
+  "the_pass": {
+    "three_dependent_lanes": "compared in the repository, Python first then Rust, all equal under the rule",
+    "records_written_again_by_their_programs": 96,
+    "stale_pins_between_records_after": 0,
+    "rust_sources_edited": [
+      "src/bin/verify-gradient-clock-obstruction.rs, src/bin/verify-prearrival-deficit-transfer.rs, src/bin/verify-signed-arrival-windows.rs, src/bin/verify-known-basin-nonfusion-trace.rs: list the Rust programs in place of the two removed scripts"
+    ],
+    "documents_switched": [
+      "docs/PREDECESSOR-DENSITY-REVIEW.md"
+    ],
+    "hand_edit": "two entries of results/density-to-pointwise/written-review.json renamed (see results/python-removal/2026-12-02-hand-updated-digests.json)"
+  },
+  "note_on_the_replay_record": "results/predecessor-density-review/verification.json and progress.json are the Rust program's output from its private copy, copied unchanged.",
+  "to_reproduce_later": "The assembled project lives under /private/tmp, which the system may clear. It can be made again from the two public archives; the three dependent verifiers need its compiled objects at the recorded paths.",
+  "python_files_left_in_the_repository": []
+}

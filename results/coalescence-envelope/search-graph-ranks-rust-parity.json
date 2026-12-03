@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T21:15:12.769877+00:00",
+  "pair": {
+    "python": "search_graph_ranks.py",
+    "rust": "src/bin/search-graph-ranks.rs",
+    "rust_binary": "search-graph-ranks"
+  },
+  "build": "export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk; RUSTFLAGS=\"-L native=/opt/homebrew/lib\" cargo build --release --locked --features z3 --bin search-graph-ranks",
+  "note_on_the_build": "The binary is behind the Cargo feature z3 (off by default), so every other binary builds without Z3. No crate was added and Cargo.lock is unchanged: the needed functions of the Z3 C library are declared in the source and linked from the system libz3.",
+  "solver": "Z3 5.4.1 for both programs (the Python module z3 and /opt/homebrew/lib/libz3.dylib)",
+  "where": "A private copy of the repository; both programs run by hand with the same arguments, one after the other.",
+  "inputs_sha256": {
+    "search_graph_ranks.py": "fca0174a8a9d9a495ccc7c0d171b81416b68b9ddf336c993b0b6739e41713894",
+    "src/bin/search-graph-ranks.rs": "5e55dd88f05c0427c5a41d4fd16629d521c4f1a26d42f5f0e8ca1ab2a5e36a4f",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "runs": [
+    {
+      "arguments": [
+        "--moduli",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "python": {
+        "command": [
+          "python3",
+          "search_graph_ranks.py",
+          "--moduli",
+          "1",
+          "2",
+          "3",
+          "4",
+          "6",
+          "8",
+          "9",
+          "12"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "5c00f84d7f260b95c55ee54fb7d0bc8c6313b327bc0a2f52363d14f146ef9f61",
+        "stdout_without_seconds_lines_sha256": "c48d448b70f8f5b9cc6a1fdbe1638ecab7ee0a4b4ea9106395c04a83e0147a2a",
+        "stderr_sha256": "76888f4f4f8a0b2abb8c94a10158055f43713e4bf46523e3dbfd03225ec4811f"
+      },
+      "rust": {
+        "command": [
+          "target/release/search-graph-ranks",
+          "--moduli",
+          "1",
+          "2",
+          "3",
+          "4",
+          "6",
+          "8",
+          "9",
+          "12"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "c5227ea651b0998e1a0c8b2c99d7092de3a67d5ba8ed955b43ba206e39f6096e",
+        "stdout_without_seconds_lines_sha256": "c48d448b70f8f5b9cc6a1fdbe1638ecab7ee0a4b4ea9106395c04a83e0147a2a",
+        "stderr_sha256": "76888f4f4f8a0b2abb8c94a10158055f43713e4bf46523e3dbfd03225ec4811f"
+      },
+      "equal_apart_from_seconds": true
+    },
+    {
+      "arguments": [
+        "--moduli",
+        "16",
+        "18",
+        "24",
+        "27",
+        "--timeout-ms",
+        "60000"
+      ],
+      "python": {
+        "command": [
+          "python3",
+          "search_graph_ranks.py",
+          "--moduli",
+          "16",
+          "18",
+          "24",
+          "27",
+          "--timeout-ms",
+          "60000"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "c05481b193c91e568151c8d12245598799d787742299274db70aa2dd215024f2",
+        "stdout_without_seconds_lines_sha256": "9bee73e3b073659740708bf35fdd615a0019eeb576f5b203dafdb75d3a67bcb5",
+        "stderr_sha256": "cad0e1b62ef72939b4264993092d3bb25417af87cbe37a83879d7d115932210c"
+      },
+      "rust": {
+        "command": [
+          "target/release/search-graph-ranks",
+          "--moduli",
+          "16",
+          "18",
+          "24",
+          "27",
+          "--timeout-ms",
+          "60000"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "8a358309c2a158f470acd8666f09be37df22caa3493243685579652b9c8a8555",
+        "stdout_without_seconds_lines_sha256": "9bee73e3b073659740708bf35fdd615a0019eeb576f5b203dafdb75d3a67bcb5",
+        "stderr_sha256": "cad0e1b62ef72939b4264993092d3bb25417af87cbe37a83879d7d115932210c"
+      },
+      "equal_apart_from_seconds": true
+    },
+    {
+      "arguments": [],
+      "python": {
+        "command": [
+          "python3",
+          "search_graph_ranks.py"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "d667923e3798cb8398c6917ba4d95498a00b76a76f9545525827cd3d78179941",
+        "stdout_without_seconds_lines_sha256": "0498c8806a098de524d19c35359144dadfdeae5320f833dc751f9e606cdcd199",
+        "stderr_sha256": "9b211b973495e851bcc62c88d2a47d083a722455ed24cfca0d0d2651b9d0a850"
+      },
+      "rust": {
+        "command": [
+          "target/release/search-graph-ranks"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "4978160125ecf927c14e513294bf834aa696f4a76493d0bc49f8bbbf3cd2836f",
+        "stdout_without_seconds_lines_sha256": "0498c8806a098de524d19c35359144dadfdeae5320f833dc751f9e606cdcd199",
+        "stderr_sha256": "9b211b973495e851bcc62c88d2a47d083a722455ed24cfca0d0d2651b9d0a850"
+      },
+      "equal_apart_from_seconds": true
+    }
+  ],
+  "excluded_fields": [
+    "seconds (elapsed time of each case), one line per modulus"
+  ],
+  "what_matches": "stdout apart from the seconds lines (status, smt_sha256 and the unsat core of every modulus, in order) and stderr byte for byte. All 22 default moduli are unsat in both.",
+  "not_exercised": "No tested modulus is satisfiable, so the branch that prints coefficients of a model was not compared. An invalid argument (--moduli 0) exits with code 2 in both; the usage text differs.",
+  "committed_output": "results/coalescence-envelope/rank-search.json was written on the earlier machine with Z3 5.1.0 and is left as it is. With Z3 5.4.1 both programs give the same statuses and smt_sha256 values as that file but different unsat cores (a core is not unique and depends on the solver version).",
+  "fragility": "The unsat cores depend on the solver's internal numbering; the Rust reproduces the order in which the Python creates and releases terms. After any change of the Z3 version the comparison would have to be repeated."
+}

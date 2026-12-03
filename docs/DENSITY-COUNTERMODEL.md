@@ -246,7 +246,7 @@ their rational error bounds. Infinite tails are represented by (3),
 not truncated and declared convergent or nonentering on a timeout.
 
 ```sh
-python3 verify_density_countermodel.py
+cargo run --release --locked --bin verify-density-countermodel
 ```
 
 An optional `--reuse-build-dir` validates the existing standalone Lean

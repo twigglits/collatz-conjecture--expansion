@@ -296,7 +296,7 @@ linear minimum-tail budget. No new external theorem is used here.
 
 ## 7. Verification scope
 
-Run `python3 verify_minimum_tail_rigidity.py`; see its
+Run `cargo run --release --locked --bin verify-minimum-tail-rigidity`; see its
 [record](../results/minimum-tail-rigidity/verification.json).
 The kernel implications, exact finite computations, written infinite
 moment deductions, and the explicitly altered maps are recorded

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T18:12:29.976288+00:00",
+  "verified_at_utc": "2026-12-03T01:12:09.594548+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-cap-lc0gr8yi/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-cap-bh3q_8dd/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 5.329,
+      "elapsed_seconds": 0.796,
       "log": "results/minimum-cap-transport/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-cap-lc0gr8yi/ClockedMinimum.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-cap-bh3q_8dd/ClockedMinimum.olean",
         "lean/ClockedMinimum.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.199,
+      "elapsed_seconds": 0.395,
       "log": "results/minimum-cap-transport/ClockedMinimum.log",
       "log_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
       "olean_sha256": "7c315816d2f0ae4676ed2c71f614a462918572d2a743b53d70cc9bb9ff1c9285"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-cap-lc0gr8yi/DensityCountermodel.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-cap-bh3q_8dd/DensityCountermodel.olean",
         "lean/DensityCountermodel.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.465,
+      "elapsed_seconds": 0.395,
       "log": "results/minimum-cap-transport/DensityCountermodel.log",
       "log_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
       "olean_sha256": "27e04775bc0bfe33bb3901ed4a036a6c6a67092334fffcc8fe113613728547e7"
@@ -61,13 +61,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-cap-lc0gr8yi/MinimumTailRigidity.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-cap-bh3q_8dd/MinimumTailRigidity.olean",
         "lean/MinimumTailRigidity.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.7,
+      "elapsed_seconds": 0.439,
       "log": "results/minimum-cap-transport/MinimumTailRigidity.log",
       "log_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
       "olean_sha256": "f67fa2c3dc6a05771a8f7bb07a866b4dc8db9999f97be7d4609779a79d944f83"
@@ -78,13 +78,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-minimum-cap-lc0gr8yi/MinimumCapTransport.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-minimum-cap-bh3q_8dd/MinimumCapTransport.olean",
         "lean/MinimumCapTransport.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 2.061,
+      "elapsed_seconds": 0.533,
       "log": "results/minimum-cap-transport/MinimumCapTransport.log",
       "log_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
       "olean_sha256": "1e0569299ffa3d80265b4cbae993b9163dc59cb3865263c6bbfdcd2426f484e9"
@@ -92,8 +92,8 @@
   ],
   "kernel_theorems_audited": 22,
   "prior_hashes_validated": {
-    "results/minimum-tail-rigidity/verification.json": 18,
-    "results/cutoff-descent/verification.json": 12
+    "results/minimum-tail-rigidity/verification.json": 19,
+    "results/cutoff-descent/verification.json": 13
   },
   "finite_replay_counts": {
     "small_census_ordinary_steps": 399620,
@@ -129,22 +129,16 @@
     "lean/DensityCountermodel.lean": "054d11959bdd35b77a36e061a1441f09a7adc12ee48efe27b89bc0dd5efe743c",
     "lean/MinimumTailRigidity.lean": "935a817492831808d0fe81b400dcc17fab33f781fdeb8964977eceb5cd8cc748",
     "lean/MinimumCapTransport.lean": "aaed43d12d1ebcdc763c223f8203bf9be60b4fb5338f3955fcffdededac723e8",
-    "verify_minimum_cap_transport.py": "d4acdd55d70c2e70832328f79e10875f0e7796fa5590ef08d91dc6c0100a2d0e",
-    "docs/MINIMUM-CAP-TRANSPORT.md": "ba1adf7514883f9fc8a2bacdf353581c43cd5ca6d6ff0bcc085c400e5513b073",
-    "results/minimum-tail-rigidity/verification.json": "8e5b85e005b0a180fb84a5c665d1fcf7c414c3244e1fc93acec00059a956da5c",
-    "results/cutoff-descent/verification.json": "02bc7a3b957d504dea9cbf0a5ac9c9f030800adfb3f874edaae005fc732e6c59",
+    "src/bin/verify-minimum-cap-transport.rs": "945b62fad5651ad34a8317b492bae0dee039dc1fcf01c813bbdba3d39c56eecd",
+    "docs/MINIMUM-CAP-TRANSPORT.md": "c66c3a1fd3434c9c34fea0e8011cacc473dabf014151888dd6a62de122723866",
+    "results/minimum-tail-rigidity/verification.json": "975dcba23b2b44c26a55c3d253d87c469698e51d80dd1c4db349daaee19ff2f1",
+    "results/cutoff-descent/verification.json": "65aa2420d27cf23c8249989069b609709a006eb6f78438a15ae517051bffb609",
     "results/minimum-cap-transport/ClockedMinimum.log": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
     "results/minimum-cap-transport/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/minimum-cap-transport/DensityCountermodel.log": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
     "results/minimum-cap-transport/MinimumCapTransport.log": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
     "results/minimum-cap-transport/MinimumTailRigidity.log": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
-    "results/minimum-cap-transport/replay.json": "e666c56dad10bc6a308cd2405e511c3572fb43f401c9eb6ffd7bba829cdd2333"
-  },
-  "documentation_review": {
-    "reviewed_at_utc": "2026-10-14T18:15:25.662083+00:00",
-    "scope": "Added the independently verified dyadic adjacent witness, exact half-budget failure, and final finite counts. No source, test, log or replay data changed after the full run.",
-    "document": "docs/MINIMUM-CAP-TRANSPORT.md",
-    "previous_sha256": "903dfc5ef62536f19e5dd6d3765f8dbebff80da5bcee38066285bb43ff8332ec",
-    "reviewed_sha256": "ba1adf7514883f9fc8a2bacdf353581c43cd5ca6d6ff0bcc085c400e5513b073"
+    "results/minimum-cap-transport/replay.json": "e666c56dad10bc6a308cd2405e511c3572fb43f401c9eb6ffd7bba829cdd2333",
+    "results/minimum-cap-transport/rust-parity.json": "9a94964ad7823910d45fffccdbe683ae6fdb9cd5800d8429189c4cf3a024d130"
   }
 }

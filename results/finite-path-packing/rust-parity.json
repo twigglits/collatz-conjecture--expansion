@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:48:20.472107+00:00",
+  "pair": {
+    "python": "verify_finite_path_packing.py",
+    "rust": "src/bin/verify-finite-path-packing.rs",
+    "rust_binary": "verify-finite-path-packing"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_finite_path_packing.py": "ee82b5c329816056b9a503d3f4fd85898f3c81d4b151efbb1b213c6e4273433a",
+    "src/bin/verify-finite-path-packing.rs": "6930afc7c5ecec6636e70e4569992e28689680b13aeea38df47a605ac657eadf",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/finite-path-packing.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_finite_path_packing.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.3,
+      "stdout_bytes": 1461,
+      "stdout_sha256": "8635fd95e644c733de04639a4f96ad0840a0ccb8fcf8ea68426735c375358136",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-finite-path-packing"
+      ],
+      "ran_as": "target/release/verify-finite-path-packing",
+      "exit_code": 0,
+      "wall_seconds": 2.3,
+      "stdout_bytes": 1461,
+      "stdout_sha256": "8635fd95e644c733de04639a4f96ad0840a0ccb8fcf8ea68426735c375358136",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CollatzPacking.log": {
+      "python_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "rust_sha256": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
+      "equal_byte_for_byte": true
+    },
+    "FinitePathPacking.log": {
+      "python_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "rust_sha256": "730bdb3268cf0895c9f1ab6d7d8b7d53bd13cf67961c973265a4c2ad1283d9d1",
+      "equal_byte_for_byte": true
+    },
+    "FirstPassagePacking.log": {
+      "python_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "rust_sha256": "9b6e781be0641f485d69eaea8a3151d8d972af000a4de85eb35888c719b59ca1",
+      "equal_byte_for_byte": true
+    },
+    "PackingExponent.log": {
+      "python_sha256": "8ab39f7dc38b2afbb68d385076d8baa49deae05edcc85e7c730b9e1b05271410",
+      "rust_sha256": "8ab39f7dc38b2afbb68d385076d8baa49deae05edcc85e7c730b9e1b05271410",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "dee32abb58c82536d75a318953fd58526dd07859243255cb3dcbfa7a16035aca",
+      "rust_sha256": "dee32abb58c82536d75a318953fd58526dd07859243255cb3dcbfa7a16035aca",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "397212747ab5785cb1b98e12c3138fc2edaf47dd8c03d34e694dbb43754b12c3",
+      "rust_sha256": "64a86acb8b7418da531a320e529a35aa4dc0b0b328902627d5a62e0fab724e8b",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 4,
+    "own_source": 1,
+    "elapsed_seconds": 0,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-finite-path-)",
+    "the entry for the program's own source under sha256: verify_finite_path_packing.py in the Python run, src/bin/verify-finite-path-packing.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_finite_path_packing.py ...\", the Rust writes \"cargo run --release --locked --bin verify-finite-path-packing ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-finite-path-packing.json (in a private copy, also with options where the program has any)"
+}

@@ -1,0 +1,83 @@
+{
+  "status": "passed under the rule Jean set for this verifier",
+  "date_utc": "2026-12-02T21:46:59.284669+00:00",
+  "rule": "Jean, 2026-12-02: exact parts identical, floating-point values within a tolerance; and, the same day, the committed Python record is accepted as the Python side of the comparison (numpy is not installed on this machine, so the Python could not be run here).",
+  "pair": {
+    "python": "verify_profinite_ergodicity.py",
+    "rust": "src/bin/verify-profinite-ergodicity.rs",
+    "rust_binary": "verify-profinite-ergodicity"
+  },
+  "inputs_sha256": {
+    "verify_profinite_ergodicity.py": "7bb2182dbe32743eb2456a2a98f8a1913b52693539f2aba2fddc556691c3f2c4",
+    "src/bin/verify-profinite-ergodicity.rs": "2c32285512514d56b645282b4f6cb1ab2035eb3b742524800a86fc37f4248689",
+    "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "python_side": {
+    "what": "results/profinite-ergodicity/verification.json as committed (written by the Python on the earlier Linux x86_64 machine)",
+    "sha256": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
+    "command": [
+      "python3",
+      "verify_profinite_ergodicity.py",
+      "--threads",
+      "16",
+      "--limit",
+      "16777216",
+      "--exact-levels",
+      "6",
+      "--float-levels",
+      "13",
+      "--fixed-time",
+      "16",
+      "--tilted-levels",
+      "11"
+    ]
+  },
+  "rust_side": {
+    "where": "in the repository",
+    "command": [
+      "cargo",
+      "run",
+      "--release",
+      "--locked",
+      "--bin",
+      "verify-profinite-ergodicity",
+      "--",
+      "--threads",
+      "16",
+      "--limit",
+      "16777216",
+      "--exact-levels",
+      "6",
+      "--float-levels",
+      "13",
+      "--fixed-time",
+      "16",
+      "--tilted-levels",
+      "11"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "1cad744f36f810c6195fb000d82743cb40011c380c63812e8c6b3d6b8cab291c",
+    "record_sha256": "1cad744f36f810c6195fb000d82743cb40011c380c63812e8c6b3d6b8cab291c",
+    "stdout_equals_the_written_record": true
+  },
+  "result": {
+    "lines": 1823,
+    "same_keys_order_and_layout": true,
+    "exact_values": "all integers, strings and booleans equal apart from the excluded lines",
+    "floats_compared": 759,
+    "floats_that_differ": 338,
+    "largest_relative_difference": 1.053e-13,
+    "largest_absolute_difference": 2.692e-10,
+    "tolerance": "relative 1e-9, or absolute 1e-12 near zero"
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "script_sha256 (digest of the program itself)",
+    "lean.elapsed_seconds",
+    "lean.lean_version: the committed record names the Linux build of Lean 4.33.1 (same version and commit), this run the macOS build; a difference of machine, not of program"
+  ],
+  "why_floats_differ": "numpy sums pairwise, uses its own FFT and the earlier machine's log and pow; the Rust sums in index order with a plain radix-3 FFT. Where a float decides an exact output (round counts, cutoffs, comparisons) the values are far from a tie; these places are listed in results/python-removal/pairs/verify-profinite-ergodicity.json's source report and the exact outputs are equal.",
+  "not_done": "No fresh Python run on this machine. The random spot-check starts reproduce numpy's generator from its published algorithm and were not checked against a live numpy; they select which starts are spot-checked and do not enter the output."
+}

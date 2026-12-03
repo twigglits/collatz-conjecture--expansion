@@ -567,7 +567,7 @@
       "floating_log_diagnostics_not_certificate": {
         "mean_log_ratio": 1.098459146367574,
         "mean_absolute_log_ratio": 1.452150212363318,
-        "mean_absolute_log_residual": 0.00016766230644097352
+        "mean_absolute_log_residual": 0.00016766230644097362
       }
     }
   ],

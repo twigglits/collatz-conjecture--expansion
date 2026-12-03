@@ -117,7 +117,7 @@ The two authenticated archives are:
 | Positive-density slim baseline v2.1 | 914975 | `23f5cac4d66e696401144658752cf180a13ce70373a122f00693e1e1fe969c1f` |
 | Predecessor-density supplement v1.1 | 55103 | `55ceb4df0cca17ae728dc65b30bf5077000e1b47f2dc322454eea9f637ac75b3` |
 
-The independent [archive check](../verify_predecessor_density_archives.py)
+The independent [archive check](../src/bin/verify-predecessor-density-archives.rs)
 compares every one of the 404 assembled files byte for byte with an
 authenticated archive member. They include 389 Lean modules: 388 in the
 public interface import closure and one release audit. The
@@ -125,7 +125,7 @@ public interface import closure and one release audit. The
 records each member, hash, and source archive. This is source identity
 verification, not theorem verification.
 
-The [source verifier](../verify_predecessor_density_source.py) uses
+The [source verifier](../src/bin/verify-predecessor-density-source.rs) uses
 Lean `4.30.0-rc2`, compiler commit
 `3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc`, with pinned third-party
 compiled dependencies. It independently compiles each project module
@@ -162,13 +162,13 @@ Collatz declaration. Linter and deprecation warnings in other build logs
 do not assert additional axioms or admit proofs.
 
 ```sh
-python3 verify_predecessor_density_archives.py \
+cargo run --release --locked --bin verify-predecessor-density-archives -- \
   /private/tmp/collatz-density-audit/assembled \
   /private/tmp/collatz-positive-density-baseline.zip \
   /private/tmp/collatz-predecessor-density-source.zip
 
 # For an interrupted replay only, after its previous process has ended:
-python3 verify_predecessor_density_source.py \
+cargo run --release --locked --bin verify-predecessor-density-source -- \
   /private/tmp/collatz-density-audit/assembled --resume
 ```
 

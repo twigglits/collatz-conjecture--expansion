@@ -62,7 +62,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 0.771
+    "elapsed_seconds": 0.397
   },
   "words": {
     "counts": {
@@ -300,10 +300,10 @@
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "src/bin/verify-syracuse-energy.rs": "7c441d2d27b61f4fdc5fb19d213c0d202a8cec9fbb43e73d383e91ebcdb8d940",
     "src/syracuse_collision.rs": "bf686944efeb35eff830d15cebd46b71144313f0b1dc8e3703f7df62b5afef8c",
-    "docs/PROFINITE-ERGODICITY.md": "b0e6d4fd96fad95064545b08255baa3895cd498b1a12394b89b2256d3db5dd65",
-    "results/syracuse-diagonal/verification.json": "aa67c88b848cd4f3abe706784c6db1eddd0de5b471e69189ea5266df4af6a9da",
+    "docs/PROFINITE-ERGODICITY.md": "e5f88e2d67b2f6b75c9c72e524861d70c5cf43647d2eed5b593fa0421b81c864",
+    "results/syracuse-diagonal/verification.json": "b09435e04e3f169bbed00e02ba89947237f2ebcd209f0d4f41ae5ecd5e013bcb",
     "results/syracuse-energy/external-source.json": "f6d170c0709b8e14e330a31f482e86803200a8b22f6de030521f3cd536d37dee",
     "results/syracuse-energy/axioms.txt": "61074f4b217d8358ea0660c632df221fd76819e57a413a80ba6546cb7b52e2cc"
   },
-  "verified_at_utc": "2026-12-02T17:19:51.506453+00:00"
+  "verified_at_utc": "2026-12-02T21:47:04.794054+00:00"
 }

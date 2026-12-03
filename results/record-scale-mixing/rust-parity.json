@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T19:11:00.490216+00:00",
+  "pair": {
+    "python": "verify_record_scale_mixing.py",
+    "rust": "src/bin/verify-record-scale-mixing.rs",
+    "rust_binary": "verify-record-scale-mixing",
+    "shared_rust_module": "src/record_scale_mixing.rs",
+    "python_imports": {
+      "verify_record_waiting_law.py": "src/record_waiting_law.rs",
+      "verify_record_stationarity.py": "src/record_stationarity.rs",
+      "verify_record_height_transport.py": "src/record_height_transport.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_record_scale_mixing.py": "e5de1bdd4704345c71272375ea44a017da505c115c185bfc967ab8dede1f3c5f",
+    "src/bin/verify-record-scale-mixing.rs": "fbb53d207fde761177e61ff4a688388a92775d001b32bc4bb01c3f9437b20ef4",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "src/record_scale_mixing.rs": "d85e619868a4b8a646c8d0b4e69b3b4da19ec237d37959ef85debf0b13565ee4",
+    "verify_record_waiting_law.py": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+    "src/record_waiting_law.rs": "7d22fe7083f3b9b43b453a99f2b1b776d94773284b7f7fced14667af124340b6",
+    "verify_record_stationarity.py": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+    "src/record_stationarity.rs": "c873fe02800bfb6c59ab41db3f7cb4984a216386262b4e99af06c804c7b15694",
+    "verify_record_height_transport.py": "f940b0d58a96ad53d338efdc9b871e9bc05d6c83157ac42bbbc228ae0d0eec76",
+    "src/record_height_transport.rs": "74a33d62b2c365eaa81a5d024d7f6b1d24508904e9c0afcc27d852b10945ec57"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/record-scale-mixing.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_record_scale_mixing.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.4,
+      "stdout_bytes": 629,
+      "stdout_sha256": "eee556e5a56237e4e36dd1ed3486933d953d42dc4f344992b1c2b12a1c2ea843",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-record-scale-mixing"
+      ],
+      "ran_as": "target/release/verify-record-scale-mixing",
+      "exit_code": 0,
+      "wall_seconds": 3.1,
+      "stdout_bytes": 629,
+      "stdout_sha256": "eee556e5a56237e4e36dd1ed3486933d953d42dc4f344992b1c2b12a1c2ea843",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "axioms.txt": {
+      "python_sha256": "8ebe3c1abc51591d8780ab83711936cb4a0d62d782698e417676fd2a6342298c",
+      "rust_sha256": "8ebe3c1abc51591d8780ab83711936cb4a0d62d782698e417676fd2a6342298c",
+      "equal_byte_for_byte": true
+    },
+    "finite-checks.json": {
+      "python_sha256": "03830793a88cc937214a0e8c18ff41376a589da51c2d0c44fb7183f874360325",
+      "rust_sha256": "03830793a88cc937214a0e8c18ff41376a589da51c2d0c44fb7183f874360325",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "8099998335636eabc251fd20669f7d9722223ba7fc5500b9703c358dfbd37b0d",
+      "rust_sha256": "8339545a1dd4866cce8c12567726e68dddd2b26de529225c6b5de527b53ee529",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 0,
+    "own_source": 1,
+    "elapsed_seconds": 1,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 3,
+    "own_command_line": 1
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix record-scale-mixing-)",
+    "the entry for the program's own source under sha256: verify_record_scale_mixing.py in the Python run, src/bin/verify-record-scale-mixing.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_record_scale_mixing.py ...\", the Rust writes \"cargo run --release --locked --bin verify-record-scale-mixing ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-record-scale-mixing.json (in a private copy, also with options where the program has any)"
+}

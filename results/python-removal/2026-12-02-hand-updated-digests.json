@@ -1,0 +1,257 @@
+{
+  "date_utc": "2026-12-02T21:37:13.947648+00:00",
+  "what": "Digests that were changed BY HAND (text replacement of an old SHA-256 by the current one of the same file) during batch 10. Jean approved this on 2026-12-02. These edits are NOT verification results: the program of such a record did not run.",
+  "why": {
+    "hand-written file; no program writes it": "results/density-to-pointwise/written-review.json is a written review; it pins records that were written again",
+    "its program cannot run on this machine": "verify_sparse_collatz_perturbation.py, verify_dyadic_coalescence_defects.py and verify_known_basin_nonfusion_trace.py need the compiled files of the earlier machine's Lean 4.30.0-rc2 replay"
+  },
+  "edits": [
+    {
+      "file": "results/density-to-pointwise/written-review.json",
+      "why": "hand-written file; no program writes it",
+      "changes": [
+        {
+          "pinned_file": "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md",
+          "old": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
+          "new": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8"
+        },
+        {
+          "pinned_file": "docs/FINITE-PATH-PACKING.md",
+          "old": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
+          "new": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0"
+        }
+      ],
+      "pass_": "main"
+    },
+    {
+      "file": "results/density-to-pointwise/written-review.json",
+      "why": "hand-written file; no program writes it",
+      "changes": [
+        {
+          "pinned_file": "results/finite-path-packing/verification.json",
+          "old": "47e9b90a87bfd59213c44789b4860b93e931ff368fc5c5485e14a4f28cc0012b",
+          "new": "64a86acb8b7418da531a320e529a35aa4dc0b0b328902627d5a62e0fab724e8b"
+        }
+      ],
+      "pass_": "main"
+    },
+    {
+      "file": "results/density-to-pointwise/written-review.json",
+      "why": "hand-written file; no program writes it",
+      "changes": [
+        {
+          "pinned_file": "results/natural-density/verification.json",
+          "old": "4e717e5a92354d32bdab618992d4ddb85170579d59df984d5d5f7fda0c7a3482",
+          "new": "cc6de052a3522c3e2441223cd548e0fccc165d0841795df53ffdda9836912205"
+        }
+      ],
+      "pass_": "main"
+    },
+    {
+      "file": "results/sparse-collatz-perturbation/verification.json",
+      "why": "its program cannot run on this machine",
+      "changes": [
+        {
+          "pinned_file": "docs/FINITE-PATH-PACKING.md",
+          "old": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
+          "new": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0"
+        },
+        {
+          "pinned_file": "results/prefix-coalescence/verification.json",
+          "old": "5953349ef1799d83f64cebd0eb8e6f09f3ba9398edf7f8db716fc439401dfba3",
+          "new": "db4b4f68738fbe1e4f859067c717de57aff8e91dfff808368fa9ecb7bb1e3500"
+        }
+      ],
+      "pass_": "main"
+    },
+    {
+      "file": "results/dyadic-coalescence-defects/verification.json",
+      "why": "its program cannot run on this machine",
+      "changes": [
+        {
+          "pinned_file": "docs/COALESCENCE-TAIL.md",
+          "old": "83d64bc37dda190237a9d762428126e83b7ea102d69c0cf766146327df6445f5",
+          "new": "00990011c465df99cbe6394d4f61180c2ccf9bfe30bd3557522c7f073f6b882a"
+        },
+        {
+          "pinned_file": "results/coalescence-grades/verification.json",
+          "old": "565b6b5797e97fbb7c362cbb9a4953569ca444c38e30ba35e68e0773250db6e0",
+          "new": "584351e727cdac1d2c426eab4ef5fb3d877ec6c716a09c633586f1a92fd74f61"
+        },
+        {
+          "pinned_file": "results/coalescence-tail/verification.json",
+          "old": "37916a2d845b7e3443c9d72d8533e16157430fd956e262781f2f14a20e054133",
+          "new": "b3182206d100aa5697cc483ad6a559b4f66ef1dba51f0022e25144a485d5a650"
+        },
+        {
+          "pinned_file": "results/weighted-dissipation/verification.json",
+          "old": "17923c5c90422881992bd24b646073267797073869eb426acfba9443a00bd58d",
+          "new": "2fba6dc9ce1008cd367b3002a4435dd9dccdb6b346dd45e639fadde8024de049"
+        }
+      ],
+      "pass_": "main"
+    },
+    {
+      "file": "results/known-basin-nonfusion-trace/verification.json",
+      "why": "its program cannot run on this machine",
+      "changes": [
+        {
+          "pinned_file": "docs/FINITE-PATH-PACKING.md",
+          "old": "3ad747b350aaaed21267c1ad7626bf64cc45fcec30978d43522fd35b96a177aa",
+          "new": "b99cd8defec8f3d17928c3ea3e434fca03248d21a83ca0ededa8db2b8b47cea0"
+        },
+        {
+          "pinned_file": "docs/WEIGHTED-DISSIPATION.md",
+          "old": "6e3cba758a6efb7041c55d588fd6500d35afdda1db8fb9f8892da3bf0e8bf837",
+          "new": "38d0470d66f29c397c1f7ab4cab6fb2c5d53972bcb561fe995e9bf78d706296e"
+        },
+        {
+          "pinned_file": "docs/HARMONIC-RETURN-TRACE.md",
+          "old": "840de478dd9557f1f51ca9593189dbf9e45cb14b0a794b1e9e8f6fe9662ae409",
+          "new": "dc6bfba83606a56ab9d7d9a1d4774d8a9021265aa48bf4ecb3732e1b0888d44c"
+        },
+        {
+          "pinned_file": "results/dyadic-coalescence-defects/verification.json",
+          "old": "f84d3f9b16d6fe8e9e7d5a6a0ff1bb8b16a3d0953e836dede88e64fa44abdec8",
+          "new": "5f749fb0c15f07e405b178240fd830f4902a2a228412ad5c7a2c31651ba04c4f"
+        },
+        {
+          "pinned_file": "results/weighted-dissipation/verification.json",
+          "old": "17923c5c90422881992bd24b646073267797073869eb426acfba9443a00bd58d",
+          "new": "2fba6dc9ce1008cd367b3002a4435dd9dccdb6b346dd45e639fadde8024de049"
+        },
+        {
+          "pinned_file": "results/harmonic-return-trace/verification.json",
+          "old": "3b50864a47445699478ca5030d7d80a4335de2f7f930631116efbbc323e8560b",
+          "new": "4a1b636f61466ed9df7bc430d14cfed180f60c644f88bcc4447a830f92d634b6"
+        },
+        {
+          "pinned_file": "results/annulus-time-budgets/verification.json",
+          "old": "3844ac401d5e3adf61812ecff0152da94f1d9306e1b4df999a83d0b9f52d3101",
+          "new": "7042a3666b95c82df5b0784f7acf4c60f5896171bc756e859f708ddd439192b0"
+        },
+        {
+          "pinned_file": "results/lower-return-clock-moments/verification.json",
+          "old": "4249be10ed24d2689bbc4292b1d11570687229f575ff65d69b0b1d9e9786c081",
+          "new": "056e53a63e27ea92dcda9102991d54067d1183221b1211fc59b968c48fac4024"
+        }
+      ],
+      "pass_": "main"
+    },
+    {
+      "file": "results/density-to-pointwise/written-review.json",
+      "why": "hand-written file; no program writes it",
+      "changes": [
+        {
+          "pinned_file": "docs/PREDECESSOR-DENSITY-REVIEW.md",
+          "old": "1d24f741749586b15418c25376fbfa28ec817b466ea07d0a9503e614fbdc35f5",
+          "new": "4f6b118f7179358cb8298ced617cd884e129108f0a9db89b399798997f4fa426"
+        }
+      ],
+      "pass_": "follow-up"
+    },
+    {
+      "file": "results/sparse-collatz-perturbation/verification.json",
+      "why": "its program cannot run on this machine",
+      "changes": [
+        {
+          "pinned_file": "docs/PREDECESSOR-DENSITY-REVIEW.md",
+          "old": "1d24f741749586b15418c25376fbfa28ec817b466ea07d0a9503e614fbdc35f5",
+          "new": "4f6b118f7179358cb8298ced617cd884e129108f0a9db89b399798997f4fa426"
+        },
+        {
+          "pinned_file": "results/prefix-coalescence/verification.json",
+          "old": "db4b4f68738fbe1e4f859067c717de57aff8e91dfff808368fa9ecb7bb1e3500",
+          "new": "b1dc2a3a54e3d026e32de1e7eb8217a274cac6ddcb9a33d7574f1432138d2d9b"
+        }
+      ],
+      "pass_": "follow-up"
+    },
+    {
+      "file": "results/dyadic-coalescence-defects/verification.json",
+      "why": "its program cannot run on this machine",
+      "changes": [
+        {
+          "pinned_file": "results/coalescence-tail/verification.json",
+          "old": "b3182206d100aa5697cc483ad6a559b4f66ef1dba51f0022e25144a485d5a650",
+          "new": "df0b6b7f3e686639a38e133e6d0ccc3779a3181a876299cb377d40592674f670"
+        },
+        {
+          "pinned_file": "results/weighted-dissipation/verification.json",
+          "old": "2fba6dc9ce1008cd367b3002a4435dd9dccdb6b346dd45e639fadde8024de049",
+          "new": "b6122f74d57cbb37d41d44d2ca7ae6788508b081c5cafc56c4476481c752ab9a"
+        }
+      ],
+      "pass_": "follow-up"
+    },
+    {
+      "file": "results/known-basin-nonfusion-trace/verification.json",
+      "why": "its program cannot run on this machine",
+      "changes": [
+        {
+          "pinned_file": "results/dyadic-coalescence-defects/verification.json",
+          "old": "5f749fb0c15f07e405b178240fd830f4902a2a228412ad5c7a2c31651ba04c4f",
+          "new": "ad6b6b13cbae60fc9757dcac083ff048b60f5cc8050a085c286e6ed42db849a2"
+        },
+        {
+          "pinned_file": "results/weighted-dissipation/verification.json",
+          "old": "2fba6dc9ce1008cd367b3002a4435dd9dccdb6b346dd45e639fadde8024de049",
+          "new": "b6122f74d57cbb37d41d44d2ca7ae6788508b081c5cafc56c4476481c752ab9a"
+        },
+        {
+          "pinned_file": "results/harmonic-return-trace/verification.json",
+          "old": "4a1b636f61466ed9df7bc430d14cfed180f60c644f88bcc4447a830f92d634b6",
+          "new": "273bd100a2feb53ab2f4045707a160221f12bcb32038cb8c470df011a442fef8"
+        },
+        {
+          "pinned_file": "results/annulus-time-budgets/verification.json",
+          "old": "7042a3666b95c82df5b0784f7acf4c60f5896171bc756e859f708ddd439192b0",
+          "new": "d1bba002fdff91c416244c8d33baae68f9f62aa30716a65797cd75b9bc07b757"
+        },
+        {
+          "pinned_file": "results/lower-return-clock-moments/verification.json",
+          "old": "056e53a63e27ea92dcda9102991d54067d1183221b1211fc59b968c48fac4024",
+          "new": "a1d1fc3c4d736ab5982c57182d37cdae42612c6894b1c47f54e1da20b8b28429"
+        }
+      ],
+      "pass_": "follow-up"
+    },
+    {
+      "file": "results/density-to-pointwise/written-review.json",
+      "why": "hand-written file; no program writes it",
+      "changes": [
+        {
+          "pinned_file": "docs/PREDECESSOR-DENSITY-REVIEW.md",
+          "old": "4f6b118f7179358cb8298ced617cd884e129108f0a9db89b399798997f4fa426",
+          "new": "e27fc8f5d2a9ec8225e7fa493fc02afe1da9832ec3eccedfa5002e094d34ddb5"
+        },
+        {
+          "pinned_file": "results/predecessor-density-review/verification.json",
+          "old": "fa39ce531d0cf5d3e6f11f8de159a50709bca37536bea7762e2c5d22562e3582",
+          "new": "8c16a2db582f62f059726b35d1093d7564a5f2f9a747264aa783c1564a86c558"
+        }
+      ],
+      "pass_": "2026-12-03, last four lanes"
+    },
+    {
+      "file": "results/density-to-pointwise/written-review.json",
+      "why": "the review listed the two predecessor-density Python scripts by name and digest, and verify-predecessor-flow requires every listed file to exist; the two entries were renamed by hand to the Rust programs that replace them. The review itself was written about the Python scripts.",
+      "changes": [
+        {
+          "entry_renamed": "verify_predecessor_density_source.py",
+          "to": "src/bin/verify-predecessor-density-source.rs",
+          "old": "0359ff5a2f5aa4882e32f964160b775619b9211c67116ef80d303529f31376ad",
+          "new": "1df290880ff7b6881d8a123ee9c235c91a749c92fe4dca3b8c0eba7d50c4e150"
+        },
+        {
+          "entry_renamed": "verify_predecessor_density_archives.py",
+          "to": "src/bin/verify-predecessor-density-archives.rs",
+          "old": "e1cfa88de1ac70dd3816d715e6a9d02aa558aa3707e348a73821271a51dddf26",
+          "new": "315f99f5a2b74ffbb91b6e72f230b3d3bcfbace83fddb697efed447eb109e1b1"
+        }
+      ],
+      "pass_": "2026-12-03, last four lanes"
+    }
+  ],
+  "later_note": "On 2026-12-03 the external proof was replayed on this machine and the records of sparse-collatz-perturbation, dyadic-coalescence-defects and known-basin-nonfusion-trace were written again by their Rust programs, so their hand-updated digests listed above no longer stand in any record. Only the written review still carries hand edits."
+}

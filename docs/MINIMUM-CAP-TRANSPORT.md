@@ -222,7 +222,7 @@ elementary and independently checked on the reported finite prefixes.
 
 ## 7. Verification and remaining task
 
-Run `python3 verify_minimum_cap_transport.py`; the
+Run `cargo run --release --locked --bin verify-minimum-cap-transport`; the
 [verification record](../results/minimum-cap-transport/verification.json)
 separates kernel implications, exact Python computations, and written
 normalization and summation arguments. The previous minimum-tail and

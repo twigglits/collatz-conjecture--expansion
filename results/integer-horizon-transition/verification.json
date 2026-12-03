@@ -5,37 +5,37 @@
   "dependencies": {
     "parent_records": {
       "syracuse-collision": {
-        "verified_at_utc": "2026-12-02T17:19:42.318109+00:00",
+        "verified_at_utc": "2026-12-02T21:47:01.478828+00:00",
         "authenticated_hash_entries": 7
       },
       "syracuse-diagonal": {
-        "verified_at_utc": "2026-12-02T17:19:47.752923+00:00",
+        "verified_at_utc": "2026-12-02T21:47:03.400323+00:00",
         "authenticated_hash_entries": 7
       },
       "syracuse-energy": {
-        "verified_at_utc": "2026-12-02T17:19:51.506453+00:00",
+        "verified_at_utc": "2026-12-02T21:47:04.794054+00:00",
         "authenticated_hash_entries": 7
       },
       "horizon-transfer": {
-        "verified_at_utc": "2026-12-02T17:20:19.223964+00:00",
+        "verified_at_utc": "2026-12-02T21:47:17.704825+00:00",
         "authenticated_hash_entries": 7
       },
       "clocked-progression-mixing": {
-        "verified_at_utc": "2026-11-21T13:12:14.128180+00:00",
-        "authenticated_hash_entries": 15
+        "verified_at_utc": "2026-12-03T01:11:14.681908+00:00",
+        "authenticated_hash_entries": 16
       }
     },
-    "parent_hash_entries": 45,
+    "parent_hash_entries": 46,
     "kernel_reused": {
       "new_kernel_build": false,
       "source": "lean/ProfiniteErgodicity.lean",
-      "verified_at_utc": "2026-11-20T20:59:01.033714+00:00",
+      "verified_at_utc": "2026-12-02T21:46:30.456057+00:00",
       "selected_roots": [
         "iter_class",
         "iter_horizon",
         "iter_bound"
       ],
-      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
       "other_arithmetic": "Authenticated HorizonTransfer.lean record: odd lifts, binary/ternary progression, rounding error, class counts."
     }
   },
@@ -549,7 +549,7 @@
         }
       }
     ],
-    "elapsed_seconds": 0.577,
+    "elapsed_seconds": 0.443,
     "scope": "Finite exact identities and bounds; Gaussian comparisons do not verify a limit."
   },
   "ascent_support": {
@@ -610,16 +610,16 @@
     "independently_reviewed_this_turn": false,
     "external_basis": "Tao's paired Fourier and collision estimates; the marked extension is local written mathematics."
   },
-  "verified_at_utc": "2026-12-02T17:23:06.631166+00:00",
+  "verified_at_utc": "2026-12-03T01:11:18.240316+00:00",
   "sha256": {
     "src/bin/verify-integer-horizon-transition.rs": "601e21d6a08ce14965f00b26af7488f2ffb4f7e0af862422758a67ab428e1617",
     "docs/INTEGER-HORIZON-TRANSITION.md": "1192d5a7e6d007da711fae2e84d49d17e604234af9ef3d739003c31caf1e4d9f",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "docs/CLOCKED-PROGRESSION-MIXING.md": "957ace1f714c3f55770e12df8ab58f08c8bec841de35a55526a9ea90336086d7",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "lean/HorizonTransfer.lean": "b7aa86c0737b4fcca8767f74d33c6ce0480d1aa7bdfa17f458c3989b0abb582a",
-    "results/profinite-ergodicity/verification.json": "0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67",
-    "results/horizon-transfer/verification.json": "dd9381e3ed86dbd6109bb53761461c1ac57dd64491d629c3125e6a75e9bedd6e",
-    "results/clocked-progression-mixing/verification.json": "e85431d0f342ab8f2b46c7889f79a607c32c19fd4cfa9d937f6b9f9522a4a0a0"
+    "results/profinite-ergodicity/verification.json": "1cad744f36f810c6195fb000d82743cb40011c380c63812e8c6b3d6b8cab291c",
+    "results/horizon-transfer/verification.json": "4f5d84c47b4afae3037a40befe8ba9bddc73fcb63243112f92b20f8bd90f81e9",
+    "results/clocked-progression-mixing/verification.json": "7cc83ab09fef3899ebe05ade87c26bd2ff8a957c7da611c8d2a9c55c6bb0de3d"
   }
 }

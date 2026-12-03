@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-02T17:25:11.076167+00:00",
+  "verified_at_utc": "2026-12-03T01:11:59.845903+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-15aetpla/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-vdjs0ajm/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.982,
+      "elapsed_seconds": 0.756,
       "log": "results/marked-preimage-audit/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-15aetpla/ClockedMinimum.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-vdjs0ajm/ClockedMinimum.olean",
         "lean/ClockedMinimum.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.468,
+      "elapsed_seconds": 0.395,
       "log": "results/marked-preimage-audit/ClockedMinimum.log",
       "log_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
       "olean_sha256": "7c315816d2f0ae4676ed2c71f614a462918572d2a743b53d70cc9bb9ff1c9285"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-15aetpla/MarkedPreimageAudit.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-marked-preimage-vdjs0ajm/MarkedPreimageAudit.olean",
         "lean/MarkedPreimageAudit.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.841,
+      "elapsed_seconds": 0.714,
       "log": "results/marked-preimage-audit/MarkedPreimageAudit.log",
       "log_sha256": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
       "olean_sha256": "5261eca61c0a488011030584f951950f5f3f20ba1f7df4067522d3f51b05b8dc"
@@ -58,8 +58,8 @@
   ],
   "kernel_theorems_audited": 11,
   "prior_hashes_validated": {
-    "results/cutoff-descent/verification.json": 12,
-    "results/clocked-progression-mixing/verification.json": 15
+    "results/cutoff-descent/verification.json": 13,
+    "results/clocked-progression-mixing/verification.json": 16
   },
   "finite_replay_counts": {
     "forward_source_prefixes": 18374,
@@ -108,14 +108,15 @@
     "lean/MarkedPreimageAudit.lean": "48d5c46d14dd53ce27d3bc10e8075c667e44842fc968c3dec44668d176967991",
     "src/bin/verify-marked-preimage-audit.rs": "94e5abde6ab5d9ee3b1e93db57d6fcd846f02366899d252c26e1f2eb6b434173",
     "docs/MARKED-PREIMAGE-AUDIT.md": "bae1c9fc869c4dab6938c5e768abec5c87ad012e5ba2f14bba9522af08b97a05",
-    "docs/CLOCKED-PROGRESSION-MIXING.md": "2fde7200d9225783fe0c5924ec205aef71b9366d95beb8bdbc6882e3108dc60e",
-    "docs/MINIMUM-LOG-MOMENTS.md": "b4b172f83ed6973f631a77b2298a8802d3b0a0a6b540414abe31207e2ddc76db",
-    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "101661f008952990110940b5ce48f5937671cb28f1f5bf8dd9170b67fc47a8b6",
-    "results/cutoff-descent/verification.json": "bf0b78a0cd71c9833f9f20b6fa6073ad072dfdf4617cde3c5c239c237391960b",
-    "results/clocked-progression-mixing/verification.json": "e85431d0f342ab8f2b46c7889f79a607c32c19fd4cfa9d937f6b9f9522a4a0a0",
+    "docs/CLOCKED-PROGRESSION-MIXING.md": "957ace1f714c3f55770e12df8ab58f08c8bec841de35a55526a9ea90336086d7",
+    "docs/MINIMUM-LOG-MOMENTS.md": "e073012c042bd81cc964a0f91c1f6bdf7702819280f5b75450d0a65a7f1e863c",
+    "docs/NATURAL-DENSITY-ALMOST-BOUNDED.md": "2e40fafd816fb09833d321816936e11c13d041f747b9a731ec87d5480b6c05e8",
+    "results/cutoff-descent/verification.json": "65aa2420d27cf23c8249989069b609709a006eb6f78438a15ae517051bffb609",
+    "results/clocked-progression-mixing/verification.json": "7cc83ab09fef3899ebe05ade87c26bd2ff8a957c7da611c8d2a9c55c6bb0de3d",
     "results/marked-preimage-audit/ClockedMinimum.log": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
     "results/marked-preimage-audit/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
     "results/marked-preimage-audit/MarkedPreimageAudit.log": "49697d8dd4ad8cc383d8e25871b5c59b606f4cdc51b02b56c24c5291979ed0fa",
-    "results/marked-preimage-audit/replay.json": "0b5a2c411cb134aeb057b8525cd37922383daae842dd0e9d6421173080ab1ef7"
+    "results/marked-preimage-audit/replay.json": "0b5a2c411cb134aeb057b8525cd37922383daae842dd0e9d6421173080ab1ef7",
+    "results/marked-preimage-audit/rust-parity.json": "40914f4cbf481a46f61bd2c2c4c5bcfc7682f803619889a588e8f81d5929771d"
   }
 }

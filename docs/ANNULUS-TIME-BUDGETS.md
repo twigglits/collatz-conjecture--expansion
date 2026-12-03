@@ -377,7 +377,7 @@ moments as `L` tends to infinity.
 
 ## 7. Verification and next target
 
-Run `python3 verify_annulus_time_budgets.py`. The
+Run `cargo run --release --locked --bin verify-annulus-time-budgets`. The
 [verification record](../results/annulus-time-budgets/verification.json)
 authenticates the preceding persistence, energy-cap, and image-energy
 records, and distinguishes twelve kernel roots from exact finite-source

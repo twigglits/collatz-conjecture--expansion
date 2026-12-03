@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:49:34.006803+00:00",
+  "pair": {
+    "python": "verify_clocked_minimum.py",
+    "rust": "src/bin/verify-clocked-minimum.rs",
+    "rust_binary": "verify-clocked-minimum"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_clocked_minimum.py": "1ee477a3ef7543fef5ef625ca2165b70da33b10a48abaa3259c6a03424849589",
+    "src/bin/verify-clocked-minimum.rs": "4bed98adcc9257a77783ddd68aed8075ee9428930b153a077eda0b99340cbb21",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/clocked-minimum.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_clocked_minimum.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9,
+      "stdout_bytes": 683,
+      "stdout_sha256": "a4129aff5833bdac0931ef203f18e6f193eca14d99f0d7c31a7aa6a6791d987f",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-clocked-minimum"
+      ],
+      "ran_as": "target/release/verify-clocked-minimum",
+      "exit_code": 0,
+      "wall_seconds": 1.3,
+      "stdout_bytes": 683,
+      "stdout_sha256": "a4129aff5833bdac0931ef203f18e6f193eca14d99f0d7c31a7aa6a6791d987f",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "ClockedMinimum.log": {
+      "python_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "rust_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
+      "equal_byte_for_byte": true
+    },
+    "CollatzContradiction.log": {
+      "python_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "rust_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
+      "rust_sha256": "3fac6a2c2d8d663d9193803747ef01388adfe7a6468564ee9eb5e100de2662a1",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "ec8d2702daa87ef65d102f456466e06fc4284486da384ecb3e8e6924ffcdad8a",
+      "rust_sha256": "36ac1eb43a6b9b09546d0edab2c43f7a3713746f1ccf225af09e88b5fd1176b4",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 2,
+    "own_source": 1,
+    "elapsed_seconds": 2,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-clocked-minimum-)",
+    "the entry for the program's own source under sha256: verify_clocked_minimum.py in the Python run, src/bin/verify-clocked-minimum.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_clocked_minimum.py ...\", the Rust writes \"cargo run --release --locked --bin verify-clocked-minimum ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-clocked-minimum.json (in a private copy, also with options where the program has any)"
+}

@@ -231,7 +231,7 @@ does not certify the missing zero limit.
 
 ## Verification and next estimate
 
-Run `python3 verify_censored_deficit_clock.py`. The
+Run `cargo run --release --locked --bin verify-censored-deficit-clock`. The
 [record](../results/censored-deficit-clock/verification.json) separates
 finite kernel algebra, independent ordinary-clock replay, and the written
 bounded-integration argument. Existing analytic and external inputs keep

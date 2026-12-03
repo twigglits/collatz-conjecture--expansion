@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:55:12.509282+00:00",
+  "pair": {
+    "python": "verify_clocked_progression_mixing.py",
+    "rust": "src/bin/verify-clocked-progression-mixing.rs",
+    "rust_binary": "verify-clocked-progression-mixing"
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_clocked_progression_mixing.py": "b2875351ef6188b4f30492c72fdb0539cd8c35bd9ee3e314070ab5aaa9229efb",
+    "src/bin/verify-clocked-progression-mixing.rs": "747a5e76320f0408b61d4afe9744645ddf12d849c27f2e0e3066c9d25fde5079",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/clocked-progression-mixing.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_clocked_progression_mixing.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.3,
+      "stdout_bytes": 869,
+      "stdout_sha256": "207a69f81ab1560f393d2867948521daf9973572cff29102a2bcc70aa8f45b59",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-clocked-progression-mixing"
+      ],
+      "ran_as": "target/release/verify-clocked-progression-mixing",
+      "exit_code": 0,
+      "wall_seconds": 2.1,
+      "stdout_bytes": 869,
+      "stdout_sha256": "207a69f81ab1560f393d2867948521daf9973572cff29102a2bcc70aa8f45b59",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "ClockedProgressionMixing.log": {
+      "python_sha256": "9a1ea4c97695a7ae5d986cd758b187153280dbbc8ecfd2ed6e40ca7649b554a2",
+      "rust_sha256": "9a1ea4c97695a7ae5d986cd758b187153280dbbc8ecfd2ed6e40ca7649b554a2",
+      "equal_byte_for_byte": true
+    },
+    "DeficitClockMoment.log": {
+      "python_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
+      "rust_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
+      "equal_byte_for_byte": true
+    },
+    "DeficitLimitLaw.log": {
+      "python_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
+      "rust_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "7719f8a1ddb71cd4a6bb7fd2cbddff13ab0bdac56a10f6c8d248511f748f505e",
+      "rust_sha256": "7719f8a1ddb71cd4a6bb7fd2cbddff13ab0bdac56a10f6c8d248511f748f505e",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "b61b32c33d5f93ad4d421d80d9f6bb6e7d8370dbdb491d9d1b0cb69c59860414",
+      "rust_sha256": "0de4d75e6f1340648223422617559b692278f1558e5da61d746f56e1df14f906",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1,
+    "elapsed_seconds": 3,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 0,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-clocked-progression-)",
+    "the entry for the program's own source under sha256: verify_clocked_progression_mixing.py in the Python run, src/bin/verify-clocked-progression-mixing.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_clocked_progression_mixing.py ...\", the Rust writes \"cargo run --release --locked --bin verify-clocked-progression-mixing ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-clocked-progression-mixing.json (in a private copy, also with options where the program has any)"
+}

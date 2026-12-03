@@ -243,7 +243,7 @@ these other estimates fails.
 
 ## Verification
 
-Run `python3 verify_gradient_clock_obstruction.py`. The
+Run `cargo run --release --locked --bin verify-gradient-clock-obstruction`. The
 [record](../results/gradient-clock-obstruction/verification.json)
 separates twelve kernel roots, exact finite first-arrival and profile
 checks, reused authenticated all-future energy enclosures, and the

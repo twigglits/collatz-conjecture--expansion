@@ -299,7 +299,7 @@ cutoff on a fixed finite interval of integer sources.
 
 ## Verification and the remaining problem
 
-Run `python3 verify_return_slope_occupation.py`. Its
+Run `cargo run --release --locked --bin verify-return-slope-occupation`. Its
 [record](../results/return-slope-occupation/verification.json) separates
 thirteen kernel roots from independent exact finite biased-Green,
 holding-block, affine-separation, and all-return checks. Unfinished

@@ -1,0 +1,1745 @@
+{
+  "date_utc": "2026-12-02T19:13:29.530219+00:00",
+  "what": "Ninth batch: 61 Python verifiers (60 in one pass, one added after it, see added_after_the_pass) replaced by their Rust pairs in one pass. In dependency order, the record of each of these lanes was written again by the Rust program, and the record of every lane that pins a changed file and whose program can run here was written again by its own program (69 records in all). Lanes were chosen so that no file changes that is pinned, with a current digest, by a record that cannot be written again on this machine or by a hand-written review file; such lanes wait (see rust-pairs-waiting.json).",
+  "git": {
+    "head_at_removal": "9daecaa835ebc1505f1f53dc1ee7e98c19b5067e",
+    "every_listed_python_file_was_tracked_and_unmodified_at_head": true,
+    "recover_with": "git show 9daecaa835ebc1505f1f53dc1ee7e98c19b5067e:<file>",
+    "removal_is_from_the_working_tree_only": true
+  },
+  "checks_before_removal": "Each file tracked and unmodified at HEAD; no remaining Python file imports or names any of them; no Rust source names one outside comments; the documents that named a script name the Rust program now. For 58 lanes: fresh comparison in the repository at the switch (Python first, the lane's results directory put back, then Rust): stdout equal, every written file equal apart from the excluded lines; recorded in results/<lane>/rust-parity.json. For the other two see not_compared_in_the_repository. Before the real pass the whole pass was rehearsed in a private copy.",
+  "not_compared_in_the_repository": {
+    "python": [
+      "verify_minimum_five_even_exit.py",
+      "verify_minimum_five_inverse_cone.py"
+    ],
+    "why": "These two scripts take the helper entries of their sha256 map from the record of the lane before them, by the ending '.py'. After that record is written by the Rust program the Python writes a shorter map, so equal inputs cannot be given there. Their evidence is the comparison in a private copy on records written by the Python programs (pair records, without and with options); for verify_minimum_five_even_exit the comparison was repeated after a small change to the Rust program. Details in their rust-parity.json."
+  },
+  "excluded_from_every_comparison": "The value of verified_at_utc; elapsed seconds; the path of the temporary directory; the entry for the program's own source under sha256 (Python name and digest replaced by the Rust ones, same position); the entry for an imported script, where the Rust lists the shared module in the same position; a digest that one written file records for another written file that differs only in such lines; and, for the programs that write their own command line under commands, 'python3 verify_x.py ...' against 'cargo run --release --locked --bin verify-x -- ...' with the same options (own_command_line). The last kind is not named in CLAUDE.md's list; it is the program's own name, like the entry for its own source.",
+  "rust_sources_edited_at_the_switch": {
+    "src/bin/verify-central-bridge-density.rs": 1,
+    "src/bin/verify-record-correction-tail.rs": 1,
+    "src/bin/verify-record-fair-transfer.rs": 1,
+    "src/bin/verify-record-height-transport.rs": 1,
+    "src/bin/verify-record-renewal.rs": 1,
+    "src/bin/verify-record-residue-response.rs": 1,
+    "src/bin/verify-record-scale-mixing.rs": 1,
+    "src/bin/verify-record-stationarity.rs": 1,
+    "src/bin/verify-record-tilt-singularity.rs": 1,
+    "src/bin/verify-record-waiting-law.rs": 1,
+    "src/bin/verify-uniform-minimum-bootstrap.rs": 1
+  },
+  "documents_switched": {
+    "ATTEMPT.md": [
+      "verify_central_bridge_density.py",
+      "verify_central_moment_barrier.py",
+      "verify_coefficient_stopping.py",
+      "verify_conditional_fourier.py",
+      "verify_deficit_clock_moment.py",
+      "verify_density_branch_leakage.py",
+      "verify_density_time_truncation.py",
+      "verify_horizon_transfer.py",
+      "verify_integer_horizon_transition.py",
+      "verify_marked_preimage_audit.py",
+      "verify_minimum_clock_barrier.py",
+      "verify_minimum_critical_clock_lift.py",
+      "verify_minimum_double_ladder.py",
+      "verify_minimum_first_target.py",
+      "verify_minimum_five_even_exit.py",
+      "verify_minimum_five_inverse_cone.py",
+      "verify_minimum_five_odd_exit.py",
+      "verify_minimum_five_predecessor.py",
+      "verify_minimum_five_transition.py",
+      "verify_minimum_inverse_escape.py",
+      "verify_minimum_inverse_locality.py",
+      "verify_minimum_ladder_block_exit.py",
+      "verify_minimum_ladder_complement.py",
+      "verify_minimum_ladder_cover.py",
+      "verify_minimum_ladder_exit.py",
+      "verify_minimum_ladder_window.py",
+      "verify_minimum_mixed_ancestry.py",
+      "verify_minimum_negative_cycle.py",
+      "verify_minimum_phase_cover.py",
+      "verify_minimum_population_majorant.py",
+      "verify_minimum_return_ladder.py",
+      "verify_minimum_root_predecessors.py",
+      "verify_minimum_root_spine.py",
+      "verify_minimum_seventeen_fourth.py",
+      "verify_minimum_seventeen_phase.py",
+      "verify_minimum_seventeen_separation.py",
+      "verify_minimum_seventeen_transition.py",
+      "verify_power_saving_descent.py",
+      "verify_predecessor_flow.py",
+      "verify_prefix_coalescence.py",
+      "verify_record_correction_tail.py",
+      "verify_record_fair_transfer.py",
+      "verify_record_height_transport.py",
+      "verify_record_minimum_transfer.py",
+      "verify_record_renewal.py",
+      "verify_record_residue_response.py",
+      "verify_record_scale_mixing.py",
+      "verify_record_stationarity.py",
+      "verify_record_tilt_singularity.py",
+      "verify_record_waiting_law.py",
+      "verify_syracuse_collision.py",
+      "verify_syracuse_diagonal.py",
+      "verify_syracuse_energy.py",
+      "verify_uniform_minimum_bootstrap.py",
+      "verify_uniform_predecessor_approximation.py"
+    ],
+    "docs/CENTRAL-BRIDGE-DENSITY.md": [
+      "verify_central_bridge_density.py"
+    ],
+    "docs/CENTRAL-MOMENT-BARRIER.md": [
+      "verify_central_moment_barrier.py"
+    ],
+    "docs/COEFFICIENT-STOPPING.md": [
+      "verify_coefficient_stopping.py"
+    ],
+    "docs/CONDITIONAL-FOURIER-OBSTRUCTION.md": [
+      "verify_conditional_fourier.py"
+    ],
+    "docs/DEFICIT-CLOCK-MOMENT.md": [
+      "verify_deficit_clock_moment.py"
+    ],
+    "README.md": [
+      "verify_density_branch_leakage.py",
+      "verify_horizon_transfer.py",
+      "verify_integer_horizon_transition.py",
+      "verify_survivor_exit_mass.py",
+      "verify_syracuse_collision.py",
+      "verify_syracuse_diagonal.py",
+      "verify_syracuse_energy.py"
+    ],
+    "docs/DENSITY-BRANCH-LEAKAGE.md": [
+      "verify_density_branch_leakage.py"
+    ],
+    "docs/DENSITY-TIME-TRUNCATION.md": [
+      "verify_density_time_truncation.py"
+    ],
+    "docs/EXIT-CERTIFICATE-BUDGET.md": [
+      "verify_exit_certificate_budget.py"
+    ],
+    "docs/FIBRE-PREFIX-BOUND.md": [
+      "verify_fibre_prefix_bound.py"
+    ],
+    "docs/PROFINITE-ERGODICITY.md": [
+      "verify_horizon_transfer.py",
+      "verify_syracuse_collision.py",
+      "verify_syracuse_diagonal.py",
+      "verify_syracuse_energy.py"
+    ],
+    "docs/INTEGER-HORIZON-TRANSITION.md": [
+      "verify_integer_horizon_transition.py"
+    ],
+    "docs/MARKED-PREIMAGE-AUDIT.md": [
+      "verify_marked_preimage_audit.py"
+    ],
+    "docs/MINIMUM-CLOCK-BARRIER.md": [
+      "verify_minimum_clock_barrier.py"
+    ],
+    "docs/MINIMUM-CRITICAL-CLOCK-LIFT.md": [
+      "verify_minimum_critical_clock_lift.py"
+    ],
+    "docs/MINIMUM-DOUBLE-LADDER.md": [
+      "verify_minimum_double_ladder.py"
+    ],
+    "docs/MINIMUM-FIRST-TARGET.md": [
+      "verify_minimum_first_target.py"
+    ],
+    "docs/MINIMUM-FIVE-EVEN-EXIT.md": [
+      "verify_minimum_five_even_exit.py"
+    ],
+    "docs/MINIMUM-FIVE-INVERSE-CONE.md": [
+      "verify_minimum_five_inverse_cone.py"
+    ],
+    "docs/MINIMUM-FIVE-ODD-EXIT.md": [
+      "verify_minimum_five_odd_exit.py"
+    ],
+    "docs/MINIMUM-FIVE-PREDECESSOR.md": [
+      "verify_minimum_five_predecessor.py"
+    ],
+    "docs/MINIMUM-FIVE-TRANSITION.md": [
+      "verify_minimum_five_transition.py"
+    ],
+    "docs/MINIMUM-INVERSE-ESCAPE.md": [
+      "verify_minimum_inverse_escape.py"
+    ],
+    "docs/MINIMUM-INVERSE-LOCALITY.md": [
+      "verify_minimum_inverse_locality.py"
+    ],
+    "docs/MINIMUM-LADDER-BLOCK-EXIT.md": [
+      "verify_minimum_ladder_block_exit.py"
+    ],
+    "docs/MINIMUM-LADDER-COMPLEMENT.md": [
+      "verify_minimum_ladder_complement.py"
+    ],
+    "docs/MINIMUM-LADDER-COVER.md": [
+      "verify_minimum_ladder_cover.py"
+    ],
+    "docs/MINIMUM-LADDER-EXIT.md": [
+      "verify_minimum_ladder_exit.py"
+    ],
+    "docs/MINIMUM-LADDER-WINDOW.md": [
+      "verify_minimum_ladder_window.py"
+    ],
+    "docs/MINIMUM-MIXED-ANCESTRY.md": [
+      "verify_minimum_mixed_ancestry.py"
+    ],
+    "docs/MINIMUM-NEGATIVE-CYCLE.md": [
+      "verify_minimum_negative_cycle.py"
+    ],
+    "docs/MINIMUM-PHASE-COVER.md": [
+      "verify_minimum_phase_cover.py"
+    ],
+    "docs/MINIMUM-POPULATION-MAJORANT.md": [
+      "verify_minimum_population_majorant.py"
+    ],
+    "docs/MINIMUM-RETURN-LADDER.md": [
+      "verify_minimum_return_ladder.py"
+    ],
+    "docs/MINIMUM-ROOT-PREDECESSORS.md": [
+      "verify_minimum_root_predecessors.py"
+    ],
+    "docs/MINIMUM-ROOT-SPINE.md": [
+      "verify_minimum_root_spine.py"
+    ],
+    "docs/MINIMUM-SEVENTEEN-FOURTH.md": [
+      "verify_minimum_seventeen_fourth.py"
+    ],
+    "docs/MINIMUM-SEVENTEEN-PHASE.md": [
+      "verify_minimum_seventeen_phase.py"
+    ],
+    "docs/MINIMUM-SEVENTEEN-SEPARATION.md": [
+      "verify_minimum_seventeen_separation.py"
+    ],
+    "docs/MINIMUM-SEVENTEEN-TRANSITION.md": [
+      "verify_minimum_seventeen_transition.py"
+    ],
+    "docs/POWER-SAVING-DESCENT.md": [
+      "verify_power_saving_descent.py"
+    ],
+    "docs/PREDECESSOR-DENSITY-FLOW.md": [
+      "verify_predecessor_flow.py"
+    ],
+    "docs/PREFIX-COALESCENCE-AUDIT.md": [
+      "verify_prefix_coalescence.py"
+    ],
+    "docs/RECORD-CORRECTION-TAIL.md": [
+      "verify_record_correction_tail.py"
+    ],
+    "docs/RECORD-FAIR-TRANSFER.md": [
+      "verify_record_fair_transfer.py"
+    ],
+    "docs/RECORD-HEIGHT-TRANSPORT.md": [
+      "verify_record_height_transport.py"
+    ],
+    "docs/RECORD-MINIMUM-DESCENT.md": [
+      "verify_record_minimum_transfer.py"
+    ],
+    "docs/RECORD-RENEWAL.md": [
+      "verify_record_renewal.py"
+    ],
+    "docs/RECORD-RESIDUE-RESPONSE.md": [
+      "verify_record_residue_response.py"
+    ],
+    "docs/RECORD-SCALE-MIXING.md": [
+      "verify_record_scale_mixing.py"
+    ],
+    "docs/RECORD-STATIONARITY.md": [
+      "verify_record_stationarity.py"
+    ],
+    "docs/RECORD-TILT-SINGULARITY.md": [
+      "verify_record_tilt_singularity.py"
+    ],
+    "docs/RECORD-WAITING-LAW.md": [
+      "verify_record_waiting_law.py"
+    ],
+    "docs/SURVIVOR-EXIT-MASS.md": [
+      "verify_survivor_exit_mass.py"
+    ],
+    "docs/UNIFORM-MINIMUM-BOOTSTRAP.md": [
+      "verify_uniform_minimum_bootstrap.py"
+    ],
+    "docs/UNIFORM-PREDECESSOR-APPROXIMATION.md": [
+      "verify_uniform_predecessor_approximation.py"
+    ],
+    "docs/WEIGHTED-BASIN-BARRIER.md": [
+      "verify_weighted_basin_barrier.py"
+    ],
+    "docs/WEIGHTED-SURVIVORS.md": [
+      "verify_weighted_survivors.py"
+    ]
+  },
+  "an_interruption": "The pass stopped once, at verify_minimum_five_inverse_cone.py (see not_compared_in_the_repository); the lane was put back and the pass was continued from there. 56 records had been written before the stop and 13 after.",
+  "records_written_again_by_programs_that_were_not_switched": [
+    {
+      "record": "results/parity-survival/verification.json",
+      "program": "src/bin/verify-parity-survival.rs",
+      "exit": 0
+    },
+    {
+      "record": "results/first-passage-count/verification.json",
+      "program": "src/bin/verify-first-passage-count.rs",
+      "exit": 0
+    },
+    {
+      "record": "results/density-countermodel/verification.json",
+      "program": "verify_density_countermodel.py",
+      "exit": 0
+    },
+    {
+      "record": "results/clocked-minimum/verification.json",
+      "program": "verify_clocked_minimum.py",
+      "exit": 0
+    },
+    {
+      "record": "results/killed-operator-bounds/verification.json",
+      "program": "src/bin/verify-killed-operator-bounds.rs",
+      "exit": 0
+    },
+    {
+      "record": "results/weighted-dissipation/verification.json",
+      "program": "verify_weighted_dissipation.py",
+      "exit": 0
+    },
+    {
+      "record": "results/coalescence-tail/verification.json",
+      "program": "verify_coalescence_tail.py",
+      "exit": 0
+    },
+    {
+      "record": "results/deficit-limit-law/verification.json",
+      "program": "verify_deficit_limit_law.py",
+      "exit": 0
+    },
+    {
+      "record": "results/deficit-tail-profile/verification.json",
+      "program": "verify_deficit_tail_profile.py",
+      "exit": 0
+    }
+  ],
+  "stale_pins_between_records": {
+    "before": {
+      "stale_pins_of_records": 34,
+      "records_with_a_stale_pin_of_another_record": 26
+    },
+    "after": {
+      "stale_pins_of_records": 22,
+      "records_with_a_stale_pin_of_another_record": 14
+    },
+    "no_record_gained_a_stale_pin": true
+  },
+  "lane_records_carry_no_added_note": "Unlike the earlier batches, no python_verifier_replaced note was added to the lanes' verification.json: these records are pinned by others, and an edit after the program wrote them would make those pins stale. The record itself lists the Rust source, and rust-parity.json lies next to it.",
+  "python_files_left_in_the_repository": 54,
+  "removed": [
+    {
+      "python": "verify_central_bridge_density.py",
+      "python_bytes": 15654,
+      "python_sha256": "ba0c71387707ba0da00993a0d6600e66cee6b2bece11fd1e31c9eee7cbeee5df",
+      "rust_pair": "src/bin/verify-central-bridge-density.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-central-bridge-density.rs": "45d9866bcf9e964d60988cfaec79f60433ee7869ef475b4dd3d77b570c924a09"
+      },
+      "record": "results/central-bridge-density/verification.json",
+      "record_sha256": "56e21f947fca310a22b91aabfafce951fcaa14a533b781b56bcb663e15bcfb48",
+      "parity_record": "results/central-bridge-density/rust-parity.json",
+      "parity_record_sha256": "890751a29789f6ec41b6a86c51bab3af2808419c020fff8c92ceb16db8636081",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_central_moment_barrier.py",
+      "python_bytes": 16654,
+      "python_sha256": "9d07a0ef0e17df7b7142f9558f453560ff35b8d7f859fe884d28d8b55b94b883",
+      "rust_pair": "src/bin/verify-central-moment-barrier.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-central-moment-barrier.rs": "6a03fcbd75db96b1e3e1d701d7d6e48a30102f202ade97e633436871dcb8f3a4"
+      },
+      "record": "results/central-moment-barrier/verification.json",
+      "record_sha256": "b7c57d15f199aafa2f0ae19409d3f3bd87193df94c4e9ce802b63aa72f59feb0",
+      "parity_record": "results/central-moment-barrier/rust-parity.json",
+      "parity_record_sha256": "02550041eb2a64954ef398bbe6b5ff1e782cb7c1a9fa5ebe72f27547de0325c1",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_coefficient_stopping.py",
+      "python_bytes": 13061,
+      "python_sha256": "e9660cf9873475cf46f878ecbe5282437856722ed5e6cb985cbedf9bce578f48",
+      "rust_pair": "src/bin/verify-coefficient-stopping.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-coefficient-stopping.rs": "b5318bdac92847582b8b3a80ac0f9dd58b301dbe2591c1a07c9a67b5e85c8654"
+      },
+      "record": "results/coefficient-stopping/verification.json",
+      "record_sha256": "af6a8b2deec31b2b03d42280ddf43619ee5f2c8997b6246cd625b39c13d77770",
+      "parity_record": "results/coefficient-stopping/rust-parity.json",
+      "parity_record_sha256": "5a80e1ead918c2d7197be6404f526c91e097bcb4408d5d2b8b8ce7a7f8f8fb60",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_conditional_fourier.py",
+      "python_bytes": 15803,
+      "python_sha256": "9e7b546adf1f8af69f567a637a0b4f88e4ca6a9e756620000d72a24c81639bdd",
+      "rust_pair": "src/bin/verify-conditional-fourier.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-conditional-fourier.rs": "a85aab63046f6bc3cdd3e2b9c6b3c79f9308d36701e8001b8c8abbed85274e3f"
+      },
+      "record": "results/conditional-fourier/verification.json",
+      "record_sha256": "97e0f9dba1f729dfa9cd26e1a3a3ed3cae6f0b54551b728d6350049c2f5cdfee",
+      "parity_record": "results/conditional-fourier/rust-parity.json",
+      "parity_record_sha256": "8e3b58f9d75b850597d4120fe08c7c44604b1b51e7ca58e47fe0a1c319279ecb",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_deficit_clock_moment.py",
+      "python_bytes": 12636,
+      "python_sha256": "803feac8a1ce9f0b3e9dae8b8be0353b3e6d56d9faf444a59de42a0f640817d0",
+      "rust_pair": "src/bin/verify-deficit-clock-moment.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-deficit-clock-moment.rs": "52ae4c86f4098c16cce35725af03ef8860c4e642190d781a70390bca85d21031"
+      },
+      "record": "results/deficit-clock-moment/verification.json",
+      "record_sha256": "9cfb9e26149803ebd50ff66713ff7ac9ce827b4fd1e6726c4936ed98fdd3ec25",
+      "parity_record": "results/deficit-clock-moment/rust-parity.json",
+      "parity_record_sha256": "881ba90f894842c7a08f6f5ba524d28238cbb9306916081e41e9eca76e7a6a56",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_density_branch_leakage.py",
+      "python_bytes": 8292,
+      "python_sha256": "1f5e40cd4f988aa54d807a973835d0fb780ddeb082ae1c10b17a5165385eb966",
+      "rust_pair": "src/bin/verify-density-branch-leakage.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-density-branch-leakage.rs": "2486cf45e016efbbbf2c1d259f47c2e4c0339c7404004bc12a761b3116ac62d2"
+      },
+      "record": "results/density-branch-leakage/verification.json",
+      "record_sha256": "6e09b3b34861be4bdf86002273820e1ef7efae373f544c6e62001b96aaf66f09",
+      "parity_record": "results/density-branch-leakage/rust-parity.json",
+      "parity_record_sha256": "25f088a5f7499cc3e7d6aab90c19b946db131d7d66d78316bfa7a856a57adb07",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 1,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_density_time_truncation.py",
+      "python_bytes": 14373,
+      "python_sha256": "b1df417b66e1291769284e3e294fa173453f0927e17427322606acb351ca6939",
+      "rust_pair": "src/bin/verify-density-time-truncation.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-density-time-truncation.rs": "79a997df88327f42b3cdd7676e31b343f782d4e4a7c703ece569a378abdbc762"
+      },
+      "record": "results/density-time-truncation/verification.json",
+      "record_sha256": "e62cf0ba133ff8ee03da522563c22ff9eb5ad12c521448f86b6005923f00cd10",
+      "parity_record": "results/density-time-truncation/rust-parity.json",
+      "parity_record_sha256": "9e048a98d62bb54691e5dd127ad32bba734230acaf9404c5a417db9760374b5c",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_exit_certificate_budget.py",
+      "python_bytes": 8047,
+      "python_sha256": "0f8a8879c98edc0bec8b86abe8b55cdab377ce78d3d293dbd1d8fd2fde6f22c9",
+      "rust_pair": "src/bin/verify-exit-certificate-budget.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-exit-certificate-budget.rs": "35cc58344d0966e3fd161da8040ab4b6f235070c5bc4c47e808af789fbf360fe"
+      },
+      "record": "results/exit-certificate-budget/verification.json",
+      "record_sha256": "e7cf8aff996841de52245ea0d616ff39506daced9b25839117bf9de75556c6da",
+      "parity_record": "results/exit-certificate-budget/rust-parity.json",
+      "parity_record_sha256": "22b69f08828a88e2ea112c7cec0f8b8700c60b8a0e2139cabb380d3082523844",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 1,
+        "own_source": 1,
+        "elapsed_seconds": 0,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_fibre_prefix_bound.py",
+      "python_bytes": 13246,
+      "python_sha256": "232811664665286336d1ab8e050390d9b5bb5af2280b32479a023538fcb7e0b8",
+      "rust_pair": "src/bin/verify-fibre-prefix-bound.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-fibre-prefix-bound.rs": "8b0b3a6b9cda051804d60687eba4edf3109a76ab626e5efd7e115602887b1a51"
+      },
+      "record": "results/fibre-prefix-bound/verification.json",
+      "record_sha256": "f76ee46d2f9f947ba2841b700c3047827500bc099af4d11bf45620ebb7689c11",
+      "parity_record": "results/fibre-prefix-bound/rust-parity.json",
+      "parity_record_sha256": "35b2513d034c93b59affd92dd95d05b31a0bfc1a3091de49210ead82868adaf8",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 5,
+        "own_source": 1,
+        "elapsed_seconds": 0,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_horizon_transfer.py",
+      "python_bytes": 12852,
+      "python_sha256": "637b7e279b0c7704bafcd98e7aa7a83ddcd3c1b6180a72b29c4ce862f8555011",
+      "rust_pair": "src/bin/verify-horizon-transfer.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-horizon-transfer.rs": "5a86450f7ca6cde4a1f0612f0de0b5d385d0ba9400deff5a506beca0f9a4565a"
+      },
+      "record": "results/horizon-transfer/verification.json",
+      "record_sha256": "dd9381e3ed86dbd6109bb53761461c1ac57dd64491d629c3125e6a75e9bedd6e",
+      "parity_record": "results/horizon-transfer/rust-parity.json",
+      "parity_record_sha256": "8580d3edcbde0d771e42fc3e2f7e7d09c5e2da84b17f1dbb0f561373503d573a",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_integer_horizon_transition.py",
+      "python_bytes": 18086,
+      "python_sha256": "7c81971f2b5e20a2225f9d6f5d723849737bd4c6615a5dcf89761d06ea058def",
+      "rust_pair": "src/bin/verify-integer-horizon-transition.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-integer-horizon-transition.rs": "601e21d6a08ce14965f00b26af7488f2ffb4f7e0af862422758a67ab428e1617",
+        "src/integer_horizon_transition.rs": "6924bbe615669d9b5ac1854838f4f36c8e552f8b2c7e13a75b9d11687d0f69e7"
+      },
+      "record": "results/integer-horizon-transition/verification.json",
+      "record_sha256": "d5de7e0146fdb211028448a235be0b471a67765a6d4ad41fcfd1c3b8992751eb",
+      "parity_record": "results/integer-horizon-transition/rust-parity.json",
+      "parity_record_sha256": "209f0643c920b0ec9427f2fe1937230a6fd9e7f30ec84cebd0cc6d5e2e0157ed",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_marked_preimage_audit.py",
+      "python_bytes": 17745,
+      "python_sha256": "42d2e6c753f6762dad462a61c25b9caf76e8c629c39aacb7014aeb74e49cfbd3",
+      "rust_pair": "src/bin/verify-marked-preimage-audit.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-marked-preimage-audit.rs": "94e5abde6ab5d9ee3b1e93db57d6fcd846f02366899d252c26e1f2eb6b434173"
+      },
+      "record": "results/marked-preimage-audit/verification.json",
+      "record_sha256": "6de61b21d6bd2643e6c91d25d8cb43c5c75d205da52047a6c62721def9934277",
+      "parity_record": "results/marked-preimage-audit/rust-parity.json",
+      "parity_record_sha256": "40914f4cbf481a46f61bd2c2c4c5bcfc7682f803619889a588e8f81d5929771d",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 3,
+        "own_source": 1,
+        "elapsed_seconds": 3,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_clock_barrier.py",
+      "python_bytes": 16361,
+      "python_sha256": "d616beb74b139f09544e6bcef27df4006bbb4b8a268cf05e5b95f3183a655e66",
+      "rust_pair": "src/bin/verify-minimum-clock-barrier.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-clock-barrier.rs": "b8a5e59fd5920faa4cb4fc6c60379838ead90632a7c8ca26aa10cc74fdfbd5d4"
+      },
+      "record": "results/minimum-clock-barrier/verification.json",
+      "record_sha256": "0478ade07ee32e97acbe0746548675b8dfb7717b749ff9e66b512004e3cd9717",
+      "parity_record": "results/minimum-clock-barrier/rust-parity.json",
+      "parity_record_sha256": "c11343449185719b7f632ca08205f3ff7f95fa734c48dc64b8f7e42043ff9288",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 11,
+        "own_source": 1,
+        "elapsed_seconds": 10,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_critical_clock_lift.py",
+      "python_bytes": 14005,
+      "python_sha256": "7eb625285699726edb5de3223e0a102a2d63cd355b5c8bb3b7163ddb680ffd14",
+      "rust_pair": "src/bin/verify-minimum-critical-clock-lift.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-critical-clock-lift.rs": "12750f344913a6914b450db2476cbb3fd00b9e13d33bb9c84b49e79a753fea66"
+      },
+      "record": "results/minimum-critical-clock-lift/verification.json",
+      "record_sha256": "fcf026e2bf6be11eaef031e4c815b76e400e6b22fc82109004ae20bd99a04fcb",
+      "parity_record": "results/minimum-critical-clock-lift/rust-parity.json",
+      "parity_record_sha256": "a2a9aff349597342e83413dde684555329869f70a100cd319722a5b3e1d82df3",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 12,
+        "own_source": 1,
+        "elapsed_seconds": 12,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_double_ladder.py",
+      "python_bytes": 14925,
+      "python_sha256": "470351c21fd50eeee28304794313cb49ed6abcce9bd3284b7fb5a8c402090f64",
+      "rust_pair": "src/bin/verify-minimum-double-ladder.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-double-ladder.rs": "e6d93246bbc4b808cbfc0f5988bf8a2eb23111dad35cf9b6def6eecb9ddd16aa"
+      },
+      "record": "results/minimum-double-ladder/verification.json",
+      "record_sha256": "3905fe196cede4209c6909015e45d5cc584905dbb1885b977fe5aeeaeeaa9569",
+      "parity_record": "results/minimum-double-ladder/rust-parity.json",
+      "parity_record_sha256": "b3553f8bdaf76f21ecb4e549cc3154128abe4aae05b513973626c9d18a8e4f41",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 37,
+        "own_source": 1,
+        "elapsed_seconds": 35,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_first_target.py",
+      "python_bytes": 14923,
+      "python_sha256": "11613505df3833d1f8e27664b5d1a40609a7abf75db386b7ea073e32bb94f274",
+      "rust_pair": "src/bin/verify-minimum-first-target.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-first-target.rs": "8377c7fb575229cf096eb3dd28b19ecf8710c3360bb6ddaeaa86544a68bd1cae"
+      },
+      "record": "results/minimum-first-target/verification.json",
+      "record_sha256": "a646e69b442ad9d7a113fc3eb98cb1a4b18e9b0f634cb3f9f4896818ce83ac38",
+      "parity_record": "results/minimum-first-target/rust-parity.json",
+      "parity_record_sha256": "c41b9146489901afd53eb17c75db51cd347bdf9a66c86957dbe27e60aa62b0b0",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 27,
+        "own_source": 1,
+        "elapsed_seconds": 26,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_five_even_exit.py",
+      "python_bytes": 20756,
+      "python_sha256": "635cb8f1ed80967c02dc648be40901508b979d9da52f4bbe9dc59379b5bf916a",
+      "rust_pair": "src/bin/verify-minimum-five-even-exit.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-five-even-exit.rs": "1b649900f8e7725885ae343785ed66e002af3d014c1c8889c29a473016c811f8"
+      },
+      "record": "results/minimum-five-even-exit/verification.json",
+      "record_sha256": "0e897f2d101dceea525a03603a7a7d14153e732fd84dca8aa72b74b92aa220f5",
+      "parity_record": "results/minimum-five-even-exit/rust-parity.json",
+      "parity_record_sha256": "5cb5caeb0613bf4bed9e2cb073183aee2c96cc7e59eb6844f2d62cd10190726b",
+      "compared_in_the_repository_at_the_switch": false
+    },
+    {
+      "python": "verify_minimum_five_inverse_cone.py",
+      "python_bytes": 16583,
+      "python_sha256": "9c0e2aad99c2dff7877f938486e35f15711fcf7e2198cab53e42de2745f0f245",
+      "rust_pair": "src/bin/verify-minimum-five-inverse-cone.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-five-inverse-cone.rs": "5c69174fa42bf2ec50ac6c50c708a851dd39f5fcd2c162fd0924d106c782eac6",
+        "src/minimum_five_inverse_cone.rs": "4b0aa075f63e59af89652b02f681e5774294760afa4086adce8b0f8ab77b7733"
+      },
+      "record": "results/minimum-five-inverse-cone/verification.json",
+      "record_sha256": "5093896c93b31debec1537572c6b0d0e12f849f64080a8caa3b0d6e68ef5cb9f",
+      "parity_record": "results/minimum-five-inverse-cone/rust-parity.json",
+      "parity_record_sha256": "3056e02ce40053b6850f5ef35a9e529f1db1676d000923ada49c66ba6eae48aa",
+      "compared_in_the_repository_at_the_switch": false
+    },
+    {
+      "python": "verify_minimum_five_odd_exit.py",
+      "python_bytes": 22863,
+      "python_sha256": "5dcc9790bca6f42235d67244f9166055735f837bf47062676232126c8304b086",
+      "rust_pair": "src/bin/verify-minimum-five-odd-exit.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-five-odd-exit.rs": "d8c4a40f6b7a14a67d39c34fde774ced33d242ba8cf7e4630a905d265b86509b",
+        "src/minimum_five_odd_exit.rs": "3c7e76d157c6620f968821ebd517e51bcf1c514beefb9eb5aef8c4df22ba5fcf"
+      },
+      "record": "results/minimum-five-odd-exit/verification.json",
+      "record_sha256": "47c27766083fbce16286f111b1112492fffd5f5d64084cd41ed7abc9468082cc",
+      "parity_record": "results/minimum-five-odd-exit/rust-parity.json",
+      "parity_record_sha256": "695250527148fe4b315d04e83c1705ee03350ebc0a26fb60ae5961399f037308",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 44,
+        "own_source": 1,
+        "elapsed_seconds": 44,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 7,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_five_predecessor.py",
+      "python_bytes": 22601,
+      "python_sha256": "718c7f5bc5c8c460a40b3644e271df9b7d8c3d1b6951e1456076ca9df8418d55",
+      "rust_pair": "src/bin/verify-minimum-five-predecessor.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-five-predecessor.rs": "aac32f3c224962c0fc42f0cb7f68ffef14595971ff865d95e0b7bd089abd2efc",
+        "src/minimum_five_predecessor.rs": "78bfd8dede1f2621fe2883cff5194214d521a0cc487c1a8137b6d36126b0557e"
+      },
+      "record": "results/minimum-five-predecessor/verification.json",
+      "record_sha256": "00c4d8262f615d286af4c3b2aea58492a2850aa530bfb4f84cf7c0216f80369e",
+      "parity_record": "results/minimum-five-predecessor/rust-parity.json",
+      "parity_record_sha256": "6ea0259aa2fc400d7bbeb9e19de18220fa13ab82fb40606c5bea77f7ba88603c",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 45,
+        "own_source": 1,
+        "elapsed_seconds": 44,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 8,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_five_transition.py",
+      "python_bytes": 21476,
+      "python_sha256": "4139432790099dd5bb00f1a7e3078b3f9389e528b306a399229022fec3d02908",
+      "rust_pair": "src/bin/verify-minimum-five-transition.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-five-transition.rs": "79094bbaf17f9f2b1750ea8f0ed6eadb0573c6f5a0377bffbf0be430fe2874f2",
+        "src/minimum_five_transition.rs": "44cdddbd007a2c1fed3e04473800b8563a0ddca44191b332ebdd8d10a0061f63"
+      },
+      "record": "results/minimum-five-transition/verification.json",
+      "record_sha256": "4ca91f331e410c245b04a01d52df22f9c8c6ac5e7cec262aec66bf16969340ab",
+      "parity_record": "results/minimum-five-transition/rust-parity.json",
+      "parity_record_sha256": "e040211474fb03ec834b5c32ecb96cf2e6116d81fdcad2bce2fe2675dee3182b",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 43,
+        "own_source": 1,
+        "elapsed_seconds": 40,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 6,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_inverse_escape.py",
+      "python_bytes": 17773,
+      "python_sha256": "a2323e5dea9e0ee6261060d52f01d5807d23438e385925c2b429cac75e2d0b09",
+      "rust_pair": "src/bin/verify-minimum-inverse-escape.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-inverse-escape.rs": "ed47f2d3debe1bd1ce00b04cc896416ec0c2671e384793632be6c5a24d0ed8dc"
+      },
+      "record": "results/minimum-inverse-escape/verification.json",
+      "record_sha256": "3761c5369a3fe1d2960f98b32f00c32efe5b75f8e3726f99cca50ce625414e2d",
+      "parity_record": "results/minimum-inverse-escape/rust-parity.json",
+      "parity_record_sha256": "aaeedafe910fcb0574ca5718da2560c32308448aaffafd435e4c1ab19382cb0b",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 29,
+        "own_source": 1,
+        "elapsed_seconds": 28,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_inverse_locality.py",
+      "python_bytes": 15484,
+      "python_sha256": "44b1d6ca6c482d1d50403c4e236c356f0ce13456ab21d2bfa6d696ffb703fcd4",
+      "rust_pair": "src/bin/verify-minimum-inverse-locality.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-inverse-locality.rs": "365af5e8550a6e2996e293730839df8132166ab5b125c2de5e377498300562c1",
+        "src/minimum_inverse_locality.rs": "b4a76dc6b5849d8329485c04dff4930b5275811258e35c754f12fa516c14a7d4"
+      },
+      "record": "results/minimum-inverse-locality/verification.json",
+      "record_sha256": "a6eb6886a13e5f098b01bf6da368abe10f315a85bd614ac6b6989ad0052d2555",
+      "parity_record": "results/minimum-inverse-locality/rust-parity.json",
+      "parity_record_sha256": "7686abc0d8ee09c0ffc4a46f2d768ab30df04622fecab9796a91a253cf23e9a0",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 31,
+        "own_source": 1,
+        "elapsed_seconds": 30,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_ladder_block_exit.py",
+      "python_bytes": 18527,
+      "python_sha256": "e3bf082a1f7a68d0a676b354301d061675f3cf8e252dc32b9751d46f914dea92",
+      "rust_pair": "src/bin/verify-minimum-ladder-block-exit.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-ladder-block-exit.rs": "3cc91cd7bb396080691faa63c3a777c679b087370f4c9abf5f0b9fce8dab98cf",
+        "src/minimum_ladder_block_exit.rs": "c17c0a5d4e894a5d0e815325d3b2c219cd1b96cf69ef4acf077160d66eb79940"
+      },
+      "record": "results/minimum-ladder-block-exit/verification.json",
+      "record_sha256": "c160cece375ee845f6c563123fe4ff5fb0c4910f743fff2cfe474eb66e517a50",
+      "parity_record": "results/minimum-ladder-block-exit/rust-parity.json",
+      "parity_record_sha256": "e229bfbf31ef83d8b4379430cbe76fb3e3ac378ac0dc2c859b3989a20bae3ec6",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 34,
+        "own_source": 1,
+        "elapsed_seconds": 33,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_ladder_complement.py",
+      "python_bytes": 19517,
+      "python_sha256": "33b32909c6f9c37cf840b43767856be579fb29c533728724ec0bb09b71d3f6b7",
+      "rust_pair": "src/bin/verify-minimum-ladder-complement.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-ladder-complement.rs": "9034ec37210f5d12717aea9418f2f8f35baa4693108dfb3d473702a53204118e"
+      },
+      "record": "results/minimum-ladder-complement/verification.json",
+      "record_sha256": "8469d9742c294bfa3edd9d12543a3fdad9d0aecb5abd5167b4102e50871f394c",
+      "parity_record": "results/minimum-ladder-complement/rust-parity.json",
+      "parity_record_sha256": "3a9b4b083c0e5cca8f23a0958c7a4a7e22959745bc75dbb1748cb36f18352489",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 35,
+        "own_source": 1,
+        "elapsed_seconds": 33,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_ladder_cover.py",
+      "python_bytes": 16970,
+      "python_sha256": "a2e99354c63445db72e23b71b131b0efef25eb691875f6f519f78e96ad37dab1",
+      "rust_pair": "src/bin/verify-minimum-ladder-cover.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-ladder-cover.rs": "e1d426d5bf938172588350f60cf0dcbb451dfc5ada35f6b671aac8c92e23f71b"
+      },
+      "record": "results/minimum-ladder-cover/verification.json",
+      "record_sha256": "7a1f712e3851d601cb9ee27858266572988a92b37c5edd446ce7dd0b7bd70be0",
+      "parity_record": "results/minimum-ladder-cover/rust-parity.json",
+      "parity_record_sha256": "1a5d950e014472d5ff0f5c16c1411013ac0d7374fbfa580b75e0d41888367343",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 36,
+        "own_source": 1,
+        "elapsed_seconds": 34,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_ladder_exit.py",
+      "python_bytes": 15678,
+      "python_sha256": "b2eccaa778c3dc7712d4425588dea63b475c16d7afdcd8b6e7c261a87394c847",
+      "rust_pair": "src/bin/verify-minimum-ladder-exit.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-ladder-exit.rs": "d33d2ea2f3414f30e14a860225205d24bb5f6e6b59c723c115d61d416032c817"
+      },
+      "record": "results/minimum-ladder-exit/verification.json",
+      "record_sha256": "db993c1b6256a6f2d741ebccec6e39f856083fb14a504aa5fbac2666170c86d5",
+      "parity_record": "results/minimum-ladder-exit/rust-parity.json",
+      "parity_record_sha256": "ad4b2bdecb725b4a80b151cf07a3712209be40153ab3e196f99e05df44a59cf1",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 33,
+        "own_source": 1,
+        "elapsed_seconds": 33,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_ladder_window.py",
+      "python_bytes": 17420,
+      "python_sha256": "2268e92c3b6497b80e7fe03d6e88bdb2ac663fc540e23e4038ad47b5813c3c31",
+      "rust_pair": "src/bin/verify-minimum-ladder-window.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-ladder-window.rs": "5e4d7c6cce36a5654b6c6bfd9137c4eab6e281a2588beda9ed59e8c7802f91f1"
+      },
+      "record": "results/minimum-ladder-window/verification.json",
+      "record_sha256": "c653ad256c2af5bfc7df07c9dcf73b0b426a5a50a291531b78552a28c8e78424",
+      "parity_record": "results/minimum-ladder-window/rust-parity.json",
+      "parity_record_sha256": "0a3e1ef08e0c598a9220079b713add287f4547afe452092dd52ae57888419fd6",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 32,
+        "own_source": 1,
+        "elapsed_seconds": 32,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_mixed_ancestry.py",
+      "python_bytes": 15868,
+      "python_sha256": "ac0b8e0d6d0b2607fabcfed6481f129b46cbf67d8163b088cb16ce204991b3c2",
+      "rust_pair": "src/bin/verify-minimum-mixed-ancestry.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-mixed-ancestry.rs": "f13b8f00adaf493155b37ef7cc2688f4d38fdcefa553294975fa381a32c3e3a5"
+      },
+      "record": "results/minimum-mixed-ancestry/verification.json",
+      "record_sha256": "84ea1370becb28827b016feb7f30073839b1ffd614409d257bb9c569fc5ba090",
+      "parity_record": "results/minimum-mixed-ancestry/rust-parity.json",
+      "parity_record_sha256": "acaf3a307bf3098db333967b4da91d3bcf91df182d05cf8bff71708360b2e6b9",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 26,
+        "own_source": 1,
+        "elapsed_seconds": 25,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_negative_cycle.py",
+      "python_bytes": 14014,
+      "python_sha256": "d698cb6d4d303dd3018b4fdbce981daab86887a0144096873994c5b7427ac382",
+      "rust_pair": "src/bin/verify-minimum-negative-cycle.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-negative-cycle.rs": "e6c6fd4b213d27e8df7667b9cf8e8d14b86f6b5b496552decd696ab00bb51f56"
+      },
+      "record": "results/minimum-negative-cycle/verification.json",
+      "record_sha256": "b7fd8f955f71b4b796f5ec13f49b55e9ecc4b41630a2fef383acb3e82fc09bd7",
+      "parity_record": "results/minimum-negative-cycle/rust-parity.json",
+      "parity_record_sha256": "58dd9656bc6150cffb6e7336d4d405078b3bceb59dbb73864e331f63bf47ac75",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 30,
+        "own_source": 1,
+        "elapsed_seconds": 30,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_phase_cover.py",
+      "python_bytes": 20138,
+      "python_sha256": "b00476101349b678c5f60eafdd7530f18ddd247e07c23c5c2fcc05dfbb992394",
+      "rust_pair": "src/bin/verify-minimum-phase-cover.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-phase-cover.rs": "c71415524d69f1cf340ce96735a78c6aa74862a798517a8b320600338f2a275a"
+      },
+      "record": "results/minimum-phase-cover/verification.json",
+      "record_sha256": "fa2391445d7c7360f25fd8f260bb3226f47ef221e2167435f78b80322ef82ec6",
+      "parity_record": "results/minimum-phase-cover/rust-parity.json",
+      "parity_record_sha256": "e68ea6a4222bb66b90eddb6c7c3e5828323e610b024b715539c2cca0766eb1b3",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 38,
+        "own_source": 1,
+        "elapsed_seconds": 38,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_population_majorant.py",
+      "python_bytes": 16277,
+      "python_sha256": "ad63d76fc64beb845a21d790685bc4a0df863a25035b553969d7e8ce1e1ff0e7",
+      "rust_pair": "src/bin/verify-minimum-population-majorant.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-population-majorant.rs": "eeacee9d5b2670bd7e6912e67ec9f9ab5711fa6f04e18f7d0017b75a37a7424d"
+      },
+      "record": "results/minimum-population-majorant/verification.json",
+      "record_sha256": "c50d7f9ab71cd58a5147ea4ffd3d3e9dd65c5891d94f01dd174be532ec7783d2",
+      "parity_record": "results/minimum-population-majorant/rust-parity.json",
+      "parity_record_sha256": "2054ec8ab2ba10a43cc89287fd0e46df683233aeba5f33b685713b8843e21fe9",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 21,
+        "own_source": 1,
+        "elapsed_seconds": 20,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_return_ladder.py",
+      "python_bytes": 14113,
+      "python_sha256": "ac986feb6fe09f0fa0bdd277c13341cd375f10b239e7d7d20912765a717d6e0b",
+      "rust_pair": "src/bin/verify-minimum-return-ladder.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-return-ladder.rs": "67dc07381b4e5442ce1fb80dd066c55c4985c13646f98937b99a7af2505dca75"
+      },
+      "record": "results/minimum-return-ladder/verification.json",
+      "record_sha256": "e10e6bb36012d3ab43d736a5e66aba92079e4a44873542213e71fbfbd176eb53",
+      "parity_record": "results/minimum-return-ladder/rust-parity.json",
+      "parity_record_sha256": "9945c9903be342d5c526c80c61ec563b05639af13fce9ff370472f094af12a46",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 28,
+        "own_source": 1,
+        "elapsed_seconds": 25,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_root_predecessors.py",
+      "python_bytes": 15641,
+      "python_sha256": "fbd620be4ea075b37b7347e76ae85bed834220b293ae69a18b3aa93f8c391d9f",
+      "rust_pair": "src/bin/verify-minimum-root-predecessors.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-root-predecessors.rs": "32491606ed0d5255ddb8910b0ec131533e7b7998508f86b9d76b1fecc7b7d4ad"
+      },
+      "record": "results/minimum-root-predecessors/verification.json",
+      "record_sha256": "a797e41cd53ec14c07882983d5a708e617647a40532d29edf247976e3a5f95b0",
+      "parity_record": "results/minimum-root-predecessors/rust-parity.json",
+      "parity_record_sha256": "d24c271abad250be82149218cfc9ad7e91e7838b2d06e67de420e3787ee80e17",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 23,
+        "own_source": 1,
+        "elapsed_seconds": 22,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_root_spine.py",
+      "python_bytes": 16197,
+      "python_sha256": "a554f15bde6c32491d6b3ed28b38d624e0f6304ce8a098cdccbd5a93ea78c4aa",
+      "rust_pair": "src/bin/verify-minimum-root-spine.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-root-spine.rs": "7b86f2aa3396bf02f71c6a993fd21606990384f2c47d0e504be1f587c9e02e87"
+      },
+      "record": "results/minimum-root-spine/verification.json",
+      "record_sha256": "382b83436a0b3cb99a9364c2935e13c0983bbe95a8a10bfe0ee6189c9f80f3f2",
+      "parity_record": "results/minimum-root-spine/rust-parity.json",
+      "parity_record_sha256": "ce8af45f293aed2c634853464adf46892bb969ea2d55e5eb5291805d9890ddbe",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 22,
+        "own_source": 1,
+        "elapsed_seconds": 21,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_seventeen_fourth.py",
+      "python_bytes": 19843,
+      "python_sha256": "78d81e223a5a6de9ae3a2842d88731a12bcf800e0f66516422f54164af780a49",
+      "rust_pair": "src/bin/verify-minimum-seventeen-fourth.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-seventeen-fourth.rs": "07eca3c3549441571293094a4d9949ec5c539f5afb704e3572d69c56846acd6a",
+        "src/minimum_seventeen_fourth.rs": "c4d7debe3da632e94b245c3b6c13cb386b8acbea14810ac1ba2f64cdff852f3b"
+      },
+      "record": "results/minimum-seventeen-fourth/verification.json",
+      "record_sha256": "c8e4bc6e0b50e13d9417934e27339b36c985c35725e704599acb15fc7c48a0d4",
+      "parity_record": "results/minimum-seventeen-fourth/rust-parity.json",
+      "parity_record_sha256": "19550e7886c8f08e74c636117d6b5852b93c3567bc2ec0a2f34762b4d7ec1108",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 41,
+        "own_source": 1,
+        "elapsed_seconds": 37,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 4,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_seventeen_phase.py",
+      "python_bytes": 25016,
+      "python_sha256": "7c0866a6a2b734f4beb7cbfde50e11b02f03111531b7ccb13d07da4563d84e79",
+      "rust_pair": "src/bin/verify-minimum-seventeen-phase.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-seventeen-phase.rs": "d4060636e77c1bf98490f70126e030b07c922f9b368c04a76d0cd3b8a732543d",
+        "src/minimum_seventeen_phase.rs": "8f811642a14b94384a6163000deaa49e153c1dfc3e31f00d34f6a43ec51948b3"
+      },
+      "record": "results/minimum-seventeen-phase/verification.json",
+      "record_sha256": "262354aec6d2afc07673c106d2bb0ab05558a874e07d2b4d8fb87642c1e182c8",
+      "parity_record": "results/minimum-seventeen-phase/rust-parity.json",
+      "parity_record_sha256": "3ffdecfaeb3db956b3510246d60a6bb2970632523db3245b518f5401296c3e6a",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 42,
+        "own_source": 1,
+        "elapsed_seconds": 40,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 5,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_seventeen_separation.py",
+      "python_bytes": 19625,
+      "python_sha256": "a0086559f35742d67cec99b5c80c49879815428f695b7e9d9a7bdc9603e228b5",
+      "rust_pair": "src/bin/verify-minimum-seventeen-separation.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-seventeen-separation.rs": "6aac011d6061042fc9fbd79db9ad6564d16ead394971ac6481a882360dcc63a1",
+        "src/minimum_seventeen_separation.rs": "e680871955e7ada55a3b6087d944df6a99cea75a8325b6dd6c79ab1d97d53fbd"
+      },
+      "record": "results/minimum-seventeen-separation/verification.json",
+      "record_sha256": "2bc5d8d7a669b1bb0797349f4a9699af4263bdc0eefadb78ab137e01cb1f78e8",
+      "parity_record": "results/minimum-seventeen-separation/rust-parity.json",
+      "parity_record_sha256": "5112b6cf89e18d3838e5d83e9faa86a5506065d723d80000389c0675afad6b84",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 40,
+        "own_source": 1,
+        "elapsed_seconds": 36,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 3,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_minimum_seventeen_transition.py",
+      "python_bytes": 21136,
+      "python_sha256": "e864f56435a1203722042f6b3ba1b27662589bb1c038193fa23c0267a9c9c244",
+      "rust_pair": "src/bin/verify-minimum-seventeen-transition.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-minimum-seventeen-transition.rs": "31ae5e14a4bcbf4e046f9ae26ddd3c142ee02eccac26a8d54d02fa24776cbe51",
+        "src/minimum_seventeen_transition.rs": "c5f8a3e72008ab35f46bf6dd26a157465bfe61e5feef3bced9542114bb203b57"
+      },
+      "record": "results/minimum-seventeen-transition/verification.json",
+      "record_sha256": "151ab2a26b5c36e6691bdf8903370d6c973a610e4a638962a48395d2dc054ae1",
+      "parity_record": "results/minimum-seventeen-transition/rust-parity.json",
+      "parity_record_sha256": "0efe82d8e7a7e3893a9bbb47efb0182c7264ef579a1c854f057085386497c35b",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 39,
+        "own_source": 1,
+        "elapsed_seconds": 37,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_power_saving_descent.py",
+      "python_bytes": 30113,
+      "python_sha256": "aa0db128036ff0d06f25169a6d86bc7c651def6d494a5411b58c13f2774356ab",
+      "rust_pair": "src/bin/verify-power-saving-descent.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-power-saving-descent.rs": "76638548c926d6ad546b9be8d299f01f9fc9ac3da864e5755e924d230cc6b4df"
+      },
+      "record": "results/power-saving-descent/verification.json",
+      "record_sha256": "ea6834612f44c13bf585022fc8f0daafdef8af3fb9b8a551a94fbe361b0eb415",
+      "parity_record": "results/power-saving-descent/rust-parity.json",
+      "parity_record_sha256": "f886d218a5f903e6238aa56f83c672e614c9c8e99147aa6af96fe1af551f89f4",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_predecessor_flow.py",
+      "python_bytes": 13015,
+      "python_sha256": "a3e178d1177261b104cf55402b5eed45e8ab45eda4b0531261e607f186ffa572",
+      "rust_pair": "src/bin/verify-predecessor-flow.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-predecessor-flow.rs": "ff382928f16980b0b93f79243d91b6f1e0b679eca4e016e9c8560e442b55f813"
+      },
+      "record": "results/predecessor-density-flow/verification.json",
+      "record_sha256": "b41c37c86ba2680015580f34fefe2bd5f1a45766fa9af27803d0abea553541fc",
+      "parity_record": "results/predecessor-density-flow/rust-parity.json",
+      "parity_record_sha256": "625d1dbee5495f0b8a63102d2c5c7977d3f3ce6a3cafb479ea8b7278f7288e69",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 4,
+        "own_source": 1,
+        "elapsed_seconds": 4,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_prefix_coalescence.py",
+      "python_bytes": 12969,
+      "python_sha256": "0c4dc8de59c5a24636d748db250fde72e870c2af52cb35161e3c8ac21d6e5cbb",
+      "rust_pair": "src/bin/verify-prefix-coalescence.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-prefix-coalescence.rs": "f6cce8b9417ec3c624696e81b3a03b481a27b11920b16a8db0891c1f7223ba4c"
+      },
+      "record": "results/prefix-coalescence/verification.json",
+      "record_sha256": "35622a1e693e791549788118f8100500de8cfb7b82bf30c08a27cb5ef735595e",
+      "parity_record": "results/prefix-coalescence/rust-parity.json",
+      "parity_record_sha256": "b98b6624d116eace31bf7c791efe07ffe7898feeaa75d4eecf734a3581d500a4",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_record_correction_tail.py",
+      "python_bytes": 15065,
+      "python_sha256": "9d5823a841ec1359dadad757ba465aca35979dd857f36b93747b7115ed0cd7dc",
+      "rust_pair": "src/bin/verify-record-correction-tail.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-correction-tail.rs": "1648171c8d03e77687bbe81b9caae2098a69159d2242503bdcdf21432be498c8"
+      },
+      "record": "results/record-correction-tail/verification.json",
+      "record_sha256": "1708353fadadb68538f5219ef455e0b4f8044be1ff60e55a730597346540e4c4",
+      "parity_record": "results/record-correction-tail/rust-parity.json",
+      "parity_record_sha256": "570cf8e053b4733c3d4e2fc91c3d9656de16dcc3695583d2b5a10731e3aec5d4",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_fair_transfer.py",
+      "python_bytes": 20375,
+      "python_sha256": "797029c0c63461b811979786e12b3d542108ad9e3cdcc559ef0e953a1ad4edb5",
+      "rust_pair": "src/bin/verify-record-fair-transfer.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-fair-transfer.rs": "9c6b7424834752bf362519aa497401cb5089f30c06f21ae5386424b13f051061",
+        "src/record_fair_transfer.rs": "dbcc23836b260d6258d13a91a8edd4cb667f1cd47e1374c2121992fa8be2705e"
+      },
+      "record": "results/record-fair-transfer/verification.json",
+      "record_sha256": "cdffe76bbbf71cafe7a4bcafefd3254420bd03a213fd52fe47345787819cc306",
+      "parity_record": "results/record-fair-transfer/rust-parity.json",
+      "parity_record_sha256": "2160a22c14b03054267a8498f90927020e9b1616430cbe72d6ff089c56d784d5",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_height_transport.py",
+      "python_bytes": 20202,
+      "python_sha256": "f940b0d58a96ad53d338efdc9b871e9bc05d6c83157ac42bbbc228ae0d0eec76",
+      "rust_pair": "src/bin/verify-record-height-transport.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-height-transport.rs": "0be41cf0e4ff79475cf79fbffbcd53c06cf4f142bcc3614c22ce146a3eeb87eb",
+        "src/record_height_transport.rs": "74a33d62b2c365eaa81a5d024d7f6b1d24508904e9c0afcc27d852b10945ec57"
+      },
+      "record": "results/record-height-transport/verification.json",
+      "record_sha256": "f07df581a30835becaa9338d5d2e41e03ec48d77cb59395f2f8e5044d2d23a89",
+      "parity_record": "results/record-height-transport/rust-parity.json",
+      "parity_record_sha256": "0f40b23522f521429a7f4ad96c0e70113b7a560dab3427c421f2cf200b43817a",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_minimum_transfer.py",
+      "python_bytes": 21632,
+      "python_sha256": "f80913a585b8621386d64583597b2ce8d598ab6fcbc88bc4f5ad3b1415f06526",
+      "rust_pair": "src/bin/verify-record-minimum-transfer.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-minimum-transfer.rs": "72e4c1ca3a5093292e7b921315fbb12ba135245a102b06782b7206fcc940da21"
+      },
+      "record": "results/record-minimum-transfer/verification.json",
+      "record_sha256": "3ba4a00cc999aa76023f7ad2770178e4172384443489e65c43d409212f73ef16",
+      "parity_record": "results/record-minimum-transfer/rust-parity.json",
+      "parity_record_sha256": "6e872eb2b52a11139696881333df56cd8e5205ec92de55ff1f93e1ca521d8e50",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_record_renewal.py",
+      "python_bytes": 19553,
+      "python_sha256": "550fb97f8ed9ac774afa0c02ec04f9beb47f7956ae430d33d13a2e0c1faaac35",
+      "rust_pair": "src/bin/verify-record-renewal.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-renewal.rs": "9e5f98abd37885d64cbd285b283286a77224a985364d3a711ad6d9397a68a279",
+        "src/record_renewal.rs": "6bd7a671aad6be526d5d08f160adb9f1819dc7986771b537c1627cfe63beb57b"
+      },
+      "record": "results/record-renewal/verification.json",
+      "record_sha256": "184b43cbb98f89d112b3f81c1d52df3defa1e716ec4561214e4fa871765cf6bd",
+      "parity_record": "results/record-renewal/rust-parity.json",
+      "parity_record_sha256": "dba478bb8d23418802a207d7e0cfda89f6628bedb9147a85c8861a81211a4ba1",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_residue_response.py",
+      "python_bytes": 24420,
+      "python_sha256": "dcbedf17f32d4b75d6d57aeffa59b87f6fedbb9481c1e3825ebc5ee872956773",
+      "rust_pair": "src/bin/verify-record-residue-response.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-residue-response.rs": "724aa90847109a1b3cc1700f53dd73ba23f7930a43abf28d6cb0ed490a43661f"
+      },
+      "record": "results/record-residue-response/verification.json",
+      "record_sha256": "ec8d9f65d85b483a2d7d5153747bc1856c39fd284ed5f0808c744f0c6aa38f01",
+      "parity_record": "results/record-residue-response/rust-parity.json",
+      "parity_record_sha256": "8eef7ffd8e90575f662ab6752293e13e859bc020c6c3914fb309d6568a40dbd5",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_scale_mixing.py",
+      "python_bytes": 22877,
+      "python_sha256": "e5de1bdd4704345c71272375ea44a017da505c115c185bfc967ab8dede1f3c5f",
+      "rust_pair": "src/bin/verify-record-scale-mixing.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-scale-mixing.rs": "fbb53d207fde761177e61ff4a688388a92775d001b32bc4bb01c3f9437b20ef4",
+        "src/record_scale_mixing.rs": "d85e619868a4b8a646c8d0b4e69b3b4da19ec237d37959ef85debf0b13565ee4"
+      },
+      "record": "results/record-scale-mixing/verification.json",
+      "record_sha256": "8339545a1dd4866cce8c12567726e68dddd2b26de529225c6b5de527b53ee529",
+      "parity_record": "results/record-scale-mixing/rust-parity.json",
+      "parity_record_sha256": "26eda87d5f0bba8b77a3f7d2ba6aa18dccc1fc8724670f776be11fe32c7e76eb",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 3,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_stationarity.py",
+      "python_bytes": 19993,
+      "python_sha256": "5193a11405737fd605575453adbb13040e5224e6b127e5c8c693401df5841d72",
+      "rust_pair": "src/bin/verify-record-stationarity.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-stationarity.rs": "7c5a3edb261e9e9189139a8b52786937b8e5c96b64e4bcdb4f0a52dc63edc78b",
+        "src/record_stationarity.rs": "c873fe02800bfb6c59ab41db3f7cb4984a216386262b4e99af06c804c7b15694"
+      },
+      "record": "results/record-stationarity/verification.json",
+      "record_sha256": "9da36f7cb3981faecdf5fbb909b6594270bd64ea28e3deafc507d26a41f6a0ab",
+      "parity_record": "results/record-stationarity/rust-parity.json",
+      "parity_record_sha256": "1e12786877434db8d2851cb27572a2b63545ea0d8335586a846e2b99579ecc19",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_tilt_singularity.py",
+      "python_bytes": 21040,
+      "python_sha256": "e789fa6c131229637a849de89a5931c2278b329d5c3c3bf88ae794d14748c472",
+      "rust_pair": "src/bin/verify-record-tilt-singularity.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-tilt-singularity.rs": "543aeab7ea105e002fdd25b0c641fc943596690553662e341f82a0e3e4f2abf6"
+      },
+      "record": "results/record-tilt-singularity/verification.json",
+      "record_sha256": "108f72388e5495dcf3e693f788319846e8f5eefa873b235fab466229a527de6a",
+      "parity_record": "results/record-tilt-singularity/rust-parity.json",
+      "parity_record_sha256": "23fce933a5350069c0f99a706955c5d62306e5760033388b0531a18206716b3d",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 2,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_record_waiting_law.py",
+      "python_bytes": 15496,
+      "python_sha256": "4666be32628641393c75caff0cbd0403a3de5a0990ee886ee998fa76afbd9e69",
+      "rust_pair": "src/bin/verify-record-waiting-law.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-waiting-law.rs": "af517e118b1961331b34d6c7aedd8398f355460cf96894779d62579b593818d1",
+        "src/record_waiting_law.rs": "7d22fe7083f3b9b43b453a99f2b1b776d94773284b7f7fced14667af124340b6"
+      },
+      "record": "results/record-waiting-law/verification.json",
+      "record_sha256": "e29f03c3685bf42ea67c25b408b086f8224dfb4cf12f506e135ecf38ff0f73f0",
+      "parity_record": "results/record-waiting-law/rust-parity.json",
+      "parity_record_sha256": "4cd08787447db82ccc7fbb4f67d632a7580529aff63cd83f92ca730b14ab8359",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_survivor_exit_mass.py",
+      "python_bytes": 10785,
+      "python_sha256": "5f03c6460d927b08ef80df42149b3556fc5c169b7d570b38ebbaa14a384c5bc5",
+      "rust_pair": "src/bin/verify-survivor-exit-mass.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-survivor-exit-mass.rs": "bc7be6b54656d741a25f0f694a3d92089c8c538db5ee0ebb0fc470e09a264a3e"
+      },
+      "record": "results/survivor-exit-mass/verification.json",
+      "record_sha256": "65a83ee47725a05ee07f3e9cbf115aba48d0d8f34ac2272fce562d14432ac393",
+      "parity_record": "results/survivor-exit-mass/rust-parity.json",
+      "parity_record_sha256": "55ea18b4fb01269c15749ea45d0e7868bd76490f52b9b7327c993665b974af12",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 0,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_syracuse_collision.py",
+      "python_bytes": 12484,
+      "python_sha256": "f4e79ddebc11d0de423a7f42817d60ee47bf70e770596ab20d465a1f720ef0da",
+      "rust_pair": "src/bin/verify-syracuse-collision.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-syracuse-collision.rs": "0a243a918982a48b20e6d3def8944ae5a1f023d919c42c81e9f867c7112c2711",
+        "src/syracuse_collision.rs": "bf686944efeb35eff830d15cebd46b71144313f0b1dc8e3703f7df62b5afef8c"
+      },
+      "record": "results/syracuse-collision/verification.json",
+      "record_sha256": "bce7a88d571e72dcbd882426d3657c1257d80149fd3cd2707afa72241f9012bd",
+      "parity_record": "results/syracuse-collision/rust-parity.json",
+      "parity_record_sha256": "e2fbb2919c85e8f745a8c6c24eabb5531d268daaa9444d62a9af4bfa7b8830b6",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_syracuse_diagonal.py",
+      "python_bytes": 11221,
+      "python_sha256": "12a10b83011a52e4cbb835cff8c0ea8f02a50815c3fb2799ee553a0f1e9d4f39",
+      "rust_pair": "src/bin/verify-syracuse-diagonal.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-syracuse-diagonal.rs": "d86799f9fc7583d87c6d5c555d8d4ec02367f143906d29156c1645432ac9eddb"
+      },
+      "record": "results/syracuse-diagonal/verification.json",
+      "record_sha256": "aa67c88b848cd4f3abe706784c6db1eddd0de5b471e69189ea5266df4af6a9da",
+      "parity_record": "results/syracuse-diagonal/rust-parity.json",
+      "parity_record_sha256": "d5c07d5b5fc81eb00158958ac28b52083a04e7dbd5184ef6a7c8d0e47319fb7e",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_syracuse_energy.py",
+      "python_bytes": 10169,
+      "python_sha256": "d0f993d12d4bc2249145bf9e8f93e5977bf3caf2d9973ce8f79bb92348df8c3a",
+      "rust_pair": "src/bin/verify-syracuse-energy.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-syracuse-energy.rs": "7c441d2d27b61f4fdc5fb19d213c0d202a8cec9fbb43e73d383e91ebcdb8d940"
+      },
+      "record": "results/syracuse-energy/verification.json",
+      "record_sha256": "5548c7efb2b6506362d259a77775e450739c7340c168fd2d17d0680e94c88ac6",
+      "parity_record": "results/syracuse-energy/rust-parity.json",
+      "parity_record_sha256": "6576f6444c14cab1be7b39c37f2cb87b64493c315ca717ba4b261a459058457f",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_uniform_minimum_bootstrap.py",
+      "python_bytes": 9702,
+      "python_sha256": "488775475323c2010fc21d53f006d29fb981fdf3a15db6115d5b0c1e403683e5",
+      "rust_pair": "src/bin/verify-uniform-minimum-bootstrap.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-uniform-minimum-bootstrap.rs": "6cb6da631a57a3c6d2330592fe0b4b76ecd039fc6d68bc15f5e182a92af0d185"
+      },
+      "record": "results/uniform-minimum-bootstrap/verification.json",
+      "record_sha256": "2d46489ea6c3a904c15b4f87bbaa943bf0bf4521f0f4ba2b01d7a3683a52ccb1",
+      "parity_record": "results/uniform-minimum-bootstrap/rust-parity.json",
+      "parity_record_sha256": "be10e6eb7c679d1902cb00833d27f9026143b494d9afcaa785c57203913e108d",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 1,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 1
+      }
+    },
+    {
+      "python": "verify_uniform_predecessor_approximation.py",
+      "python_bytes": 12215,
+      "python_sha256": "5ba75f82d96692ba79605d0dc771a9bcb1cf90660c199f5c280b84126dd2dd42",
+      "rust_pair": "src/bin/verify-uniform-predecessor-approximation.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-uniform-predecessor-approximation.rs": "b2b167053b2ca7a6921073af1a8687ee2f6414e21a122b08345263c7d369a92c"
+      },
+      "record": "results/uniform-predecessor-approximation/verification.json",
+      "record_sha256": "08cc6ccfb0850a243aeb5ad52fc7ef1dcf897d2e1c8bd85d81b162f6058e8fc9",
+      "parity_record": "results/uniform-predecessor-approximation/rust-parity.json",
+      "parity_record_sha256": "19e6725df150f90c5395cbce866c1957530e3b527c60623e548992c06a781b2c",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "own_source": 1,
+        "elapsed_seconds": 2,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_weighted_basin_barrier.py",
+      "python_bytes": 12501,
+      "python_sha256": "238cbb30887fd957d20e6c50c59381ed64e467feddbccd1d7d8680435992e253",
+      "rust_pair": "src/bin/verify-weighted-basin-barrier.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-weighted-basin-barrier.rs": "e4573550a6b42c70cdc1584033c23c613bab11cab12920e88f97ecd36bc80653"
+      },
+      "record": "results/weighted-basin-barrier/verification.json",
+      "record_sha256": "f395827863c6f4bb7bbc79ac2c7985f324adf4549083aaa696741b20d9564160",
+      "parity_record": "results/weighted-basin-barrier/rust-parity.json",
+      "parity_record_sha256": "6d65ea0cf9431192fe2f686d848430ab221ad1ec5ea66e3b2ba7a6885566f347",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 4,
+        "own_source": 1,
+        "elapsed_seconds": 0,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 1,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_weighted_survivors.py",
+      "python_bytes": 10282,
+      "python_sha256": "a6fbdf97da8e9f8a773cc04def5ef7eacacd06933d169611fd0ce5870452ea92",
+      "rust_pair": "src/bin/verify-weighted-survivors.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-weighted-survivors.rs": "4d5e3ae9109e2cb068a7b4e05fb3691027a1826d9e19c804ac8d6988578beb68",
+        "src/weighted_survivors.rs": "06140a6b8704913b0803e312d2f2300489fb02c894cabb85d9637db6e9c36c36"
+      },
+      "record": "results/weighted-survivors/verification.json",
+      "record_sha256": "05cd8e6f30e15ef5ff019053d8d1166fb81b2a5dba04e11ce9ef7883b54b9c1b",
+      "parity_record": "results/weighted-survivors/rust-parity.json",
+      "parity_record_sha256": "4502d03fc3abd3632bb1620ab5e1c7636effc25a3c6e0021e00da26bc52af54b",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 2,
+        "own_source": 1,
+        "elapsed_seconds": 0,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 0
+      }
+    },
+    {
+      "python": "verify_record_residue_second_order.py",
+      "python_bytes": 14578,
+      "python_sha256": "c75ed20592a296b33d5b3cf3e39e0de0b34137e9653a17fe6c35ca0304388a4f",
+      "rust_pair": "src/bin/verify-record-residue-second-order.rs",
+      "rust_sources_sha256": {
+        "src/bin/verify-record-residue-second-order.rs": "88de84c4e1d108d7b249b1507159adbeaed27b9052dcb6b566dbe35d66d15eb1"
+      },
+      "record": "results/record-residue-second-order/verification.json",
+      "record_sha256": "e6dc681bd7794344b51baef51aa3e206fad2abd9fccce8d7b9f422caf97867fa",
+      "parity_record": "results/record-residue-second-order/rust-parity.json",
+      "parity_record_sha256": "b6842b6d673f3221ea5215a77046da7b9394504e55102fc5df026d96c3a73df0",
+      "compared_in_the_repository_at_the_switch": true,
+      "excluded_lines": {
+        "timestamp": 1,
+        "temp_path": 0,
+        "own_source": 1,
+        "elapsed_seconds": 0,
+        "digest_of_a_file_that_differs_only_in_such_lines": 0,
+        "imported_source": 0,
+        "own_command_line": 1
+      }
+    }
+  ],
+  "added_after_the_pass": {
+    "date_utc": "2026-12-02T19:14:58.812576+00:00",
+    "what": "verify_record_residue_second_order.py was replaced after the pass. Its lane had no record in the repository, because both programs stopped on stale pins of the records before it; with those written again in this batch both programs pass. They were compared in the repository (Python first, then Rust), the Rust program wrote the lane's first record, and AGENTS.md and docs/RECORD-RESIDUE-SECOND-ORDER.md name the Rust program now. Nothing pins a file of this lane."
+  }
+}

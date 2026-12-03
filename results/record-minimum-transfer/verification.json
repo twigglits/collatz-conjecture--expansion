@@ -3,7 +3,7 @@
   "collatz_status": "unresolved",
   "scope": "Kernel arithmetic and exact finite checks supporting the written record-minimum transfer and descent argument. The real probability and asymptotic theorem are not formalized and have no independent review.",
   "kernel": {
-    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "roots": 21,
     "axioms": {
       "chain_affine": [
@@ -87,7 +87,7 @@
       ]
     },
     "native_evaluation": false,
-    "elapsed_seconds": 1.302
+    "elapsed_seconds": 0.712
   },
   "authenticated_context_records": {
     "power-saving-descent": 8,
@@ -894,16 +894,16 @@
       }
     ]
   },
-  "verified_at_utc": "2026-11-21T04:07:41.290290+00:00",
+  "verified_at_utc": "2026-12-03T01:50:20.571598+00:00",
   "sha256": {
     "lean/RecordMinimumTransfer.lean": "f6faefdb15aaaeb370aa698427556502e3cf5938f7e5a3e060be9c910401280c",
-    "verify_record_minimum_transfer.py": "f80913a585b8621386d64583597b2ce8d598ab6fcbc88bc4f5ad3b1415f06526",
-    "docs/RECORD-MINIMUM-DESCENT.md": "2e271ac70e67514592bf0bfa3f0d32b845ebfbfb5199f3659528b6e46b93bf53",
+    "src/bin/verify-record-minimum-transfer.rs": "72e4c1ca3a5093292e7b921315fbb12ba135245a102b06782b7206fcc940da21",
+    "docs/RECORD-MINIMUM-DESCENT.md": "617fe2041211f46ac2c316ae9007648c8ea5244de4db53381e65434c9f3624b7",
     "results/record-minimum-transfer/axioms.txt": "603c2054d3d937cf055774ac56f40b6c36111fc6f952e43f77be1178d20077fd",
     "lean/SyracuseEnergy.lean": "ec7d9ee533382b21ee3d897da2b25460fa441e3a53250791e9aaf575b724ad0b",
     "lean/ProfiniteErgodicity.lean": "d8498aa219f8e699fffdfff77e68da0ce65a16744ec2d30d1c45ed8ce53acf1d",
     "lean/PowerSavingDescent.lean": "d64ec4bf7f98e982241c270e0e121362105964bf7b7e96be8cce9c100c5f01f1",
-    "results/power-saving-descent/verification.json": "5e89661ab6d6a304897a5dd98eefce4a38d78825728a08bcff35a959a8c7501b",
-    "results/central-moment-barrier/verification.json": "ebba54e4c4356f24b7a25df5a021cafbccd5b87c28c591f3a65aae4922bc250b"
+    "results/power-saving-descent/verification.json": "11cda50fd1b0650879816a4fa9b39bd8f6072953f782ae55920207dfb58c0152",
+    "results/central-moment-barrier/verification.json": "777ded786818bbd49cdca9584fdf9fa33b514ca70819921307253d7c1d4dce01"
   }
 }

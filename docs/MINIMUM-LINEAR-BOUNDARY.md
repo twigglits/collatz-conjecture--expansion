@@ -413,7 +413,7 @@ limit are written arguments, not newly kernel-formalized analytic theorems.
 
 ## 9. Verification scope
 
-Run `python3 verify_minimum_linear_boundary.py`; see the
+Run `cargo run --release --locked --bin verify-minimum-linear-boundary`; see the
 [record](../results/minimum-linear-boundary/verification.json).
 The structural cutoff and actual-prefix theorems, finite literal path
 certificates, exact Python censuses, and written probabilistic limits are

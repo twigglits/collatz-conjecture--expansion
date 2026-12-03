@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-13T07:39:26.462211+00:00",
+  "verified_at_utc": "2026-12-03T01:07:10.120559+00:00",
   "status": "passed",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-energy-caps-2w5tcrlt/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-energy-caps-c7e518ed98fa2a563678/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.37,
+      "elapsed_seconds": 0.615,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/coalescence-energy-caps/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-energy-caps-2w5tcrlt/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-energy-caps-c7e518ed98fa2a563678/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.444,
+      "elapsed_seconds": 0.785,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/coalescence-energy-caps/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-energy-caps-2w5tcrlt/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-energy-caps-c7e518ed98fa2a563678/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.495,
+      "elapsed_seconds": 0.902,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/coalescence-energy-caps/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-energy-caps-2w5tcrlt/CoalescenceEnergyCaps.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-energy-caps-c7e518ed98fa2a563678/CoalescenceEnergyCaps.olean",
         "lean/CoalescenceEnergyCaps.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.221,
+      "elapsed_seconds": 0.381,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/coalescence-energy-caps/CoalescenceEnergyCaps.log",
@@ -111,22 +111,17 @@
     "lean/CoalescenceTail.lean": "73118829f11ba39ec0fdcc1316ea8f81e5b4f695268da840b5e617e154999690",
     "lean/EscapeWeightRefinements.lean": "83853d5ceb5ec9988f15fe9d275d3d44a8b4341f24f2547068ce40a258c5f708",
     "lean/CoalescenceEnergyCaps.lean": "5610654f78e3bbe3a57bebf745d06e90024f0e2aa173bfcf1276cc040cd4c0d0",
-    "verify_coalescence_energy_caps.py": "aa0abf3457d96703b2c0968019c321fa2d17cdfd2915057e79c21f67ab37c007",
-    "docs/COALESCENCE-ENERGY-CAPS.md": "05cfbe0216f05f1256de0b714651ef4de1b342c52e2bed3f4be202f95f901500",
-    "docs/ESCAPE-WEIGHT-REFINEMENTS.md": "48bb99c11db620a7054489a5f4af7bdf192d8b6c8735ebdf9e1effe78871bbb9",
-    "docs/COALESCENCE-TAIL.md": "83d64bc37dda190237a9d762428126e83b7ea102d69c0cf766146327df6445f5",
-    "results/coalescence-tail/verification.json": "37916a2d845b7e3443c9d72d8533e16157430fd956e262781f2f14a20e054133",
-    "results/escape-weight-refinements/verification.json": "e495d6e0b2647cd06b175533041cac209b3c3f0fedc5f54437deae34dc0a5f42",
+    "src/bin/verify-coalescence-energy-caps.rs": "e5d3fff9642998b0e6db779a8777bc10eb47bc659eebcc92097f6e135f793537",
+    "docs/COALESCENCE-ENERGY-CAPS.md": "5b495871662b5d2e614c99b07fef0fa442d4a84d66e20e5e11c582718045dfbb",
+    "docs/ESCAPE-WEIGHT-REFINEMENTS.md": "5a74e2d44352574872cc4a0731b8e2b3e49de4b1ace25e11ac948ad00e2fd6f0",
+    "docs/COALESCENCE-TAIL.md": "00990011c465df99cbe6394d4f61180c2ccf9bfe30bd3557522c7f073f6b882a",
+    "results/coalescence-tail/verification.json": "9cce7e2f4208c393d69394d5f8bbaba87e2e63e399254e993f84c8383bb29495",
+    "results/escape-weight-refinements/verification.json": "fb0ac5d32402b4a64f4f6829e9bc4670ac98927042443fa8910814b064cf5eb7",
     "results/coalescence-tail/replay.json": "ab8f0e129d8bc8b3e89489595e08f27b47834aa77818e0de550c8f2fe8384860",
     "results/coalescence-energy-caps/replay.json": "75b7540965193bcbe2a6dfa4db5564609f854463f73ffbd1e125b98a4e511ad4",
     "results/coalescence-energy-caps/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/coalescence-energy-caps/CoalescenceTail.log": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
     "results/coalescence-energy-caps/EscapeWeightRefinements.log": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
     "results/coalescence-energy-caps/CoalescenceEnergyCaps.log": "f7256d97e2a69822918aa29fd92ca54c7146d0381a4648c98a7f827cfdda1932"
-  },
-  "documentation_refresh": {
-    "at_utc": "2026-10-13T07:43:33.523213+00:00",
-    "file": "docs/COALESCENCE-ENERGY-CAPS.md",
-    "scope": "Formula spacing, non-strict decimal comparison at s=0, and clarification that the first count return is at positive time; checked source and finite replay unchanged."
   }
 }

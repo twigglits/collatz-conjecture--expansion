@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-10-14T10:35:33.279231+00:00",
+  "verified_at_utc": "2026-12-03T01:09:40.382013+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "kernel_theorems_audited": 13,
@@ -11,11 +11,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 3.184,
+      "elapsed_seconds": 0.582,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/CollatzAffine.log",
@@ -28,11 +28,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.314,
+      "elapsed_seconds": 0.792,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/CoalescenceTail.log",
@@ -45,11 +45,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.743,
+      "elapsed_seconds": 0.91,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/EscapeWeightRefinements.log",
@@ -62,11 +62,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/CountReturnControl.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/CountReturnControl.olean",
         "lean/CountReturnControl.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.731,
+      "elapsed_seconds": 0.507,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/CountReturnControl.log",
@@ -79,11 +79,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/CountReturnClock.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/CountReturnClock.olean",
         "lean/CountReturnClock.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 2.159,
+      "elapsed_seconds": 0.927,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/CountReturnClock.log",
@@ -96,11 +96,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReturnCorrectionMoments.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReturnCorrectionMoments.olean",
         "lean/ReturnCorrectionMoments.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.64,
+      "elapsed_seconds": 0.58,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReturnCorrectionMoments.log",
@@ -113,11 +113,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/OrderedWeightDrift.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/OrderedWeightDrift.olean",
         "lean/OrderedWeightDrift.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.47,
+      "elapsed_seconds": 1.144,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/OrderedWeightDrift.log",
@@ -130,11 +130,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReversalPersistence.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReversalPersistence.olean",
         "lean/ReversalPersistence.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.824,
+      "elapsed_seconds": 0.618,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReversalPersistence.log",
@@ -147,11 +147,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReturnImageBounds.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReturnImageBounds.olean",
         "lean/ReturnImageBounds.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.634,
+      "elapsed_seconds": 0.461,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReturnImageBounds.log",
@@ -164,11 +164,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/BinaryImageEnergy.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/BinaryImageEnergy.olean",
         "lean/BinaryImageEnergy.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.678,
+      "elapsed_seconds": 0.558,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/BinaryImageEnergy.log",
@@ -181,11 +181,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReturnAffineBudget.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReturnAffineBudget.olean",
         "lean/ReturnAffineBudget.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.517,
+      "elapsed_seconds": 0.466,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReturnAffineBudget.log",
@@ -198,11 +198,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReturnSlopeTilt.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReturnSlopeTilt.olean",
         "lean/ReturnSlopeTilt.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.698,
+      "elapsed_seconds": 0.6,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReturnSlopeTilt.log",
@@ -215,11 +215,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/LowerReturnEnergy.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/LowerReturnEnergy.olean",
         "lean/LowerReturnEnergy.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.649,
+      "elapsed_seconds": 0.554,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/LowerReturnEnergy.log",
@@ -232,11 +232,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReturnSlopeOccupation.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReturnSlopeOccupation.olean",
         "lean/ReturnSlopeOccupation.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.665,
+      "elapsed_seconds": 0.589,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReturnSlopeOccupation.log",
@@ -249,11 +249,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/ReturnAncestralOverlap.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/ReturnAncestralOverlap.olean",
         "lean/ReturnAncestralOverlap.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 0.637,
+      "elapsed_seconds": 0.582,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/ReturnAncestralOverlap.log",
@@ -266,11 +266,11 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-all-return-lower-yembmdyw/AllReturnLowerEnergy.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-all-return-lower-y614yd31/AllReturnLowerEnergy.olean",
         "lean/AllReturnLowerEnergy.lean"
       ],
       "returncode": 0,
-      "elapsed_seconds": 1.302,
+      "elapsed_seconds": 1.0,
       "fresh_build": true,
       "native_computation_used": false,
       "log": "results/all-return-lower-energy/AllReturnLowerEnergy.log",
@@ -342,14 +342,14 @@
     "lean/ReturnSlopeOccupation.lean": "2d8e2b137d5b2f72caf82ecfb26da430e1ae73e3b74f3bdf1124bcbed12cf138",
     "lean/ReturnAncestralOverlap.lean": "07fe51fea1ce236b6c3b0f0b88e26406bbee81cfdd433c7dc3477ce13ee02d95",
     "lean/AllReturnLowerEnergy.lean": "39168e63b0f4d199a6e9b62c70214f8c519a4817e82cefe27e4755b6524be64c",
-    "verify_all_return_lower_energy.py": "f82097a62907f5c584bd42f6c4c433e0ed958910d9e4b6cb62b0659da75e2698",
-    "verify_lower_return_energy.py": "e41f7e5ae902094409be1ab067cff48b936987f2ead84163ceff752f614fd25a",
-    "verify_return_affine_budget.py": "af437c04aa6d7369670418fa5979888cdec70299bbab50ac336f8311cbf1e2e5",
-    "verify_return_slope_occupation.py": "7055feb3edfaac253157ae74bb23bc594458b0381e96af2d607cba69b474a524",
-    "docs/ALL-RETURN-LOWER-ENERGY.md": "d278a8ae8663d1c5368b423fe5f19f97d5a2cf580d8dc6b20f9955fb9395f5b3",
-    "results/lower-return-energy/verification.json": "5e9368bb1803eb9c20c8e86e7a41283bd80b52686f591503e4c9af3da66daded",
-    "results/return-ancestral-overlap/verification.json": "d3b49f9bc4f0569d9f272d9b84e22e510083598d81c80147fcecf67e4f63acdd",
-    "results/return-slope-tilt/verification.json": "7163da25f45142bdba20dcf8cf11bb15f05afe9c8002ea328b52eba8f8f59956",
+    "src/bin/verify-all-return-lower-energy.rs": "05a74f17341f2e8a8ae47d8d02d625f1eb11f1bf4ac9044ef24098babbc44d45",
+    "src/lower_return_energy.rs": "934ba29d74b9c079f4d901eb712594bba87f3797f196cf979bb3989012c6c564",
+    "src/return_affine_budget.rs": "39aec3914379eb13f1f2571b11b918768abde73c58b1f59b0265b2c01723a08a",
+    "src/return_slope_occupation.rs": "bf4cfa92b59659dc2467512b0b662a4dbdb0aa77c9edf32afb7ebf5edeb43735",
+    "docs/ALL-RETURN-LOWER-ENERGY.md": "c4ee00ddc24a678c8ec5ee7b1f7e12a64b3daeb55aa5e1e8b39263e584af2b49",
+    "results/lower-return-energy/verification.json": "195bc1d9a2637b948f5fc1d2963c8e467145933f3760090e6c25114fe39b7f1c",
+    "results/return-ancestral-overlap/verification.json": "6d66ea7bfacd52404d917c1777ec43cecddc17d5df3a875f186c9274535b9f6a",
+    "results/return-slope-tilt/verification.json": "15fdbd9a94f50a593dd0a67cd73a774fc1fa9e3e0da201d92076a4ca0efe6b6d",
     "results/all-return-lower-energy/replay.json": "b6ac9ee360c78c14a9c376b791a0a2b8e075afe43a04841e0f231da90d7d4118",
     "results/all-return-lower-energy/CollatzAffine.log": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
     "results/all-return-lower-energy/CoalescenceTail.log": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",

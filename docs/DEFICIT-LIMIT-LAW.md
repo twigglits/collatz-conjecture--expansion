@@ -274,7 +274,7 @@ advance and post-arrival reversed drift remain separate unresolved terms.
 
 ## Verification and exploration
 
-Run `python3 verify_deficit_limit_law.py`. Its
+Run `cargo run --release --locked --bin verify-deficit-limit-law`. Its
 [record](../results/deficit-limit-law/verification.json) separates finite
 kernel identities, exact rational checks, and the written analytic inputs.
 The finite tests cannot certify stabilization, packing, tightness, the

@@ -1,0 +1,27 @@
+{
+  "date_utc": "2026-12-02T21:37:13.947648+00:00",
+  "state": "Switched on 2026-12-02 (night): Jean accepted the committed Python record as the Python side. See results/profinite-ergodicity/rust-parity.json.",
+  "rule": "Decided by Jean on 2026-12-02 for this one verifier: exact parts identical, floating-point values within a tolerance.",
+  "pair": {
+    "python": "verify_profinite_ergodicity.py",
+    "rust": "src/bin/verify-profinite-ergodicity.rs",
+    "rust_binary": "verify-profinite-ergodicity"
+  },
+  "inputs_sha256": {
+    "verify_profinite_ergodicity.py": "7bb2182dbe32743eb2456a2a98f8a1913b52693539f2aba2fddc556691c3f2c4",
+    "src/bin/verify-profinite-ergodicity.rs": "2c32285512514d56b645282b4f6cb1ab2035eb3b742524800a86fc37f4248689"
+  },
+  "compared_so_far": {
+    "python_side": "the committed results/profinite-ergodicity/verification.json (sha256 0bbeb8081d6f7566850afe1c83c5a1f2626e81728aafa3b8ca1275e17ad93d67), written by the Python on the earlier Linux machine",
+    "rust_side": "a run in a private copy with the record's arguments: --threads 16 --limit 16777216 --exact-levels 6 --float-levels 13 --fixed-time 16 --tilted-levels 11",
+    "result": "1823 lines on both sides, same keys, order and layout; all integers, strings and booleans equal except the allowed lines; 759 floats compared, 338 differ, largest relative difference 1.053e-13, largest absolute 2.692e-10 (on a value near 20255).",
+    "lines_that_differ_otherwise": [
+      "verified_at_utc",
+      "script_sha256 (own source)",
+      "lean.elapsed_seconds",
+      "lean.lean_version (the committed record names the Linux build of Lean 4.33.1; on one machine this line must be equal)"
+    ],
+    "tolerance": "relative 1e-9, or absolute 1e-12 near zero",
+    "why_floats_differ": "numpy sums pairwise and has its own FFT; the Rust sums in index order with a plain radix-3 FFT."
+  }
+}

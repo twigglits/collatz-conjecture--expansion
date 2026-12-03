@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-02T17:26:52.025938+00:00",
+  "verified_at_utc": "2026-12-03T01:13:21.582470+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CollatzAffine.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CollatzAffine.olean",
         "CollatzAffine.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.69,
+      "elapsed_seconds": 0.568,
       "log": "results/minimum-population-majorant/CollatzAffine.log",
       "log_sha256": "7588dc2d3011747eeb2574f78b2f45fb796899ac2e011eaa20703c2da42ebf4c",
       "olean_sha256": "ad724c5b74bc37d176a26decc50040de8474b6b841c5894eb769f4844c8e19a0"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CoalescenceTail.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CoalescenceTail.olean",
         "lean/CoalescenceTail.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.875,
+      "elapsed_seconds": 0.786,
       "log": "results/minimum-population-majorant/CoalescenceTail.log",
       "log_sha256": "28ec9a9497b4fe4d1fa09c12ee3bf2d2f2d53d78a7b830e498d7fb0e6f9d6c01",
       "olean_sha256": "f81485c157cdb0e1ade7e7e241257dbca9e234c45f302c8492da612765f1ba32"
@@ -44,13 +44,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/EscapeWeightRefinements.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/EscapeWeightRefinements.olean",
         "lean/EscapeWeightRefinements.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.947,
+      "elapsed_seconds": 0.915,
       "log": "results/minimum-population-majorant/EscapeWeightRefinements.log",
       "log_sha256": "df6982cc3ce9f2704126f67fabd15b4e275797702761fc3347bf2bb169627c0f",
       "olean_sha256": "34b0c06aed281c2154853a1076f09df814b0670c3ccb4c0b0a7b47690384a331"
@@ -61,13 +61,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CountReturnControl.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CountReturnControl.olean",
         "lean/CountReturnControl.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.569,
+      "elapsed_seconds": 0.518,
       "log": "results/minimum-population-majorant/CountReturnControl.log",
       "log_sha256": "b7596b30d0c8a7a8fafb8eeb3b82d22031bed76c55aab4f9f371afe0e31eb2ac",
       "olean_sha256": "7998a6f9674b6855894fbf5a3149e82c2afa0c63e6d928d7e01a5e48fd36fe86"
@@ -78,13 +78,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CountReturnClock.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CountReturnClock.olean",
         "lean/CountReturnClock.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.064,
+      "elapsed_seconds": 0.959,
       "log": "results/minimum-population-majorant/CountReturnClock.log",
       "log_sha256": "33a5d0709e87e6653d6ca2efeccd6b77858c82488d70ad015b199c167cafe5d9",
       "olean_sha256": "7d54613ff73594d2d8e44dbc365d7ea71d60b26456dca2880144b308423cf482"
@@ -95,13 +95,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/ReturnCorrectionMoments.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/ReturnCorrectionMoments.olean",
         "lean/ReturnCorrectionMoments.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.702,
+      "elapsed_seconds": 0.579,
       "log": "results/minimum-population-majorant/ReturnCorrectionMoments.log",
       "log_sha256": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
       "olean_sha256": "c03fb90f71d0e58e6b948d2c89fb2084f52dc6d5c00da3b9d84ddc0cb43d8b7e"
@@ -112,13 +112,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/OrderedWeightDrift.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/OrderedWeightDrift.olean",
         "lean/OrderedWeightDrift.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.183,
+      "elapsed_seconds": 1.161,
       "log": "results/minimum-population-majorant/OrderedWeightDrift.log",
       "log_sha256": "e207dcce929af3ca9852a2c3fa623164c8dc5e2f121e31aed43e718aafd84709",
       "olean_sha256": "dc71fa2fcc31f6691bb5cd5cf72fbaf53584ba567b08067e891d5115dba9b86e"
@@ -129,13 +129,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/ReversalPersistence.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/ReversalPersistence.olean",
         "lean/ReversalPersistence.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.676,
+      "elapsed_seconds": 0.628,
       "log": "results/minimum-population-majorant/ReversalPersistence.log",
       "log_sha256": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
       "olean_sha256": "85c7183d8274c4e95a016730928476aa4f57f24a001bf452a7bc13e26aac3387"
@@ -146,13 +146,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/ReturnImageBounds.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/ReturnImageBounds.olean",
         "lean/ReturnImageBounds.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.535,
+      "elapsed_seconds": 0.463,
       "log": "results/minimum-population-majorant/ReturnImageBounds.log",
       "log_sha256": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
       "olean_sha256": "116ea5682832686cab2497b430b576c245039577233bd407730c3eac1091c274"
@@ -163,13 +163,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/BinaryImageEnergy.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/BinaryImageEnergy.olean",
         "lean/BinaryImageEnergy.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.675,
+      "elapsed_seconds": 0.56,
       "log": "results/minimum-population-majorant/BinaryImageEnergy.log",
       "log_sha256": "53e4d1526eb97793e10c6cc60cc0b5dca7a94a4c7763d63bf1b84aab78b61b1f",
       "olean_sha256": "4d0a65b1b4cada4350345d83b9414edc2cf765758120561d4abb103dace027f8"
@@ -180,13 +180,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.95,
+      "elapsed_seconds": 0.883,
       "log": "results/minimum-population-majorant/CollatzContradiction.log",
       "log_sha256": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",
       "olean_sha256": "1835831a41956684698395b0501a9a80fb940a5be5fe7e0c30b375b0311eb79e"
@@ -197,13 +197,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/ClockedMinimum.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/ClockedMinimum.olean",
         "lean/ClockedMinimum.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.477,
+      "elapsed_seconds": 0.393,
       "log": "results/minimum-population-majorant/ClockedMinimum.log",
       "log_sha256": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
       "olean_sha256": "7c315816d2f0ae4676ed2c71f614a462918572d2a743b53d70cc9bb9ff1c9285"
@@ -214,13 +214,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/DensityCountermodel.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/DensityCountermodel.olean",
         "lean/DensityCountermodel.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.474,
+      "elapsed_seconds": 0.4,
       "log": "results/minimum-population-majorant/DensityCountermodel.log",
       "log_sha256": "8590adf4594cea85411e565fc8d84364c68fbe16636a663a60be08cd34712b83",
       "olean_sha256": "27e04775bc0bfe33bb3901ed4a036a6c6a67092334fffcc8fe113613728547e7"
@@ -231,13 +231,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/MinimumTailRigidity.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/MinimumTailRigidity.olean",
         "lean/MinimumTailRigidity.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.516,
+      "elapsed_seconds": 0.436,
       "log": "results/minimum-population-majorant/MinimumTailRigidity.log",
       "log_sha256": "5ed0a239f4ec926104b1ec66ba1717111a35750d05401210af8bbedc4b8a690d",
       "olean_sha256": "f67fa2c3dc6a05771a8f7bb07a866b4dc8db9999f97be7d4609779a79d944f83"
@@ -248,13 +248,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/MinimumCapTransport.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/MinimumCapTransport.olean",
         "lean/MinimumCapTransport.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.623,
+      "elapsed_seconds": 0.541,
       "log": "results/minimum-population-majorant/MinimumCapTransport.log",
       "log_sha256": "2f596ffa50e49cb86f2a5bce1cac34b265ffa6232c2f18c40703ae7a65fb136e",
       "olean_sha256": "1e0569299ffa3d80265b4cbae993b9163dc59cb3865263c6bbfdcd2426f484e9"
@@ -265,13 +265,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CensoredProgressionTransport.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CensoredProgressionTransport.olean",
         "lean/CensoredProgressionTransport.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.896,
+      "elapsed_seconds": 0.966,
       "log": "results/minimum-population-majorant/CensoredProgressionTransport.log",
       "log_sha256": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
       "olean_sha256": "f82025cdb323275e7f9d49e1d1525cb8f99c44258e822c76dbb9c12f6ea2205c"
@@ -282,13 +282,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/CutoffDescent.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/CutoffDescent.olean",
         "lean/CutoffDescent.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.957,
+      "elapsed_seconds": 1.309,
       "log": "results/minimum-population-majorant/CutoffDescent.log",
       "log_sha256": "05c1b804ab9d36fc8315ea5da447214ef5805dfc29e2bfbda5ade1955701d344",
       "olean_sha256": "12594a4bbb7188bee9b41bd90538fae7aad5acee56e34c4f749d27db21afa1de"
@@ -299,13 +299,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/MinimumLinearBoundary.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/MinimumLinearBoundary.olean",
         "lean/MinimumLinearBoundary.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.977,
+      "elapsed_seconds": 5.605,
       "log": "results/minimum-population-majorant/MinimumLinearBoundary.log",
       "log_sha256": "f4b8256b6eb1854e47920f9b629c9b6a1dadffac85cbeff7c705ef561ee6b9eb",
       "olean_sha256": "2706e13e35107916726c98bd5ebf9e4a7e7acd60bc51be2b7292ac21ecc339f1"
@@ -316,13 +316,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/MinimumGreenKernel.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/MinimumGreenKernel.olean",
         "lean/MinimumGreenKernel.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.533,
+      "elapsed_seconds": 3.042,
       "log": "results/minimum-population-majorant/MinimumGreenKernel.log",
       "log_sha256": "5bdd5e34426ae93512e3701ebd846c70a3f1469d8f2e26cfe5f5f84686ce5a3e",
       "olean_sha256": "49f4454fd5ed06874457b2d90a1e40a30299cf7e8057279f963f0fbb491fa9d4"
@@ -333,13 +333,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/MinimumClockBarrier.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/MinimumClockBarrier.olean",
         "lean/MinimumClockBarrier.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.669,
+      "elapsed_seconds": 1.628,
       "log": "results/minimum-population-majorant/MinimumClockBarrier.log",
       "log_sha256": "d271b57c268f5eba05412e1055a02c00f2c62d5fff30fbcbea6bd1af91800deb",
       "olean_sha256": "3d96a2c4cdf575bba0f8c65bdc0027b8e750bee3567709c7e7f5afacf77e0fb5"
@@ -350,13 +350,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-5wckvc2z/MinimumPopulationMajorant.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-population-majorant-861nv37z/MinimumPopulationMajorant.olean",
         "lean/MinimumPopulationMajorant.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 1.253,
+      "elapsed_seconds": 1.217,
       "log": "results/minimum-population-majorant/MinimumPopulationMajorant.log",
       "log_sha256": "3ed22c481085fc70676f9b467ac9c7a29ad6e8790ee2ae160b6974ba1dad978c",
       "olean_sha256": "727950b17329b4ee1c3436f419fe970681aa47cfdb2baece1087c939748fe6ce"
@@ -364,7 +364,7 @@
   ],
   "kernel_theorems_audited": 36,
   "prior_hashes_validated": {
-    "results/minimum-critical-clock-lift/verification.json": 28,
+    "results/minimum-critical-clock-lift/verification.json": 29,
     "results/binary-image-energy/verification.json": 26
   },
   "finite_replay_counts": {
@@ -421,8 +421,8 @@
     "lean/MinimumPopulationMajorant.lean": "11ee1bb944908a334a34583175794a653241e04e68f881b95d57acc6593b0431",
     "src/bin/verify-minimum-population-majorant.rs": "eeacee9d5b2670bd7e6912e67ec9f9ab5711fa6f04e18f7d0017b75a37a7424d",
     "docs/MINIMUM-POPULATION-MAJORANT.md": "57f197e62590f086356ce607682e7820d8bce117f670e807bf80f321f101e790",
-    "results/minimum-critical-clock-lift/verification.json": "fcf026e2bf6be11eaef031e4c815b76e400e6b22fc82109004ae20bd99a04fcb",
-    "results/binary-image-energy/verification.json": "e639e58b95213203595d898a903bef51db35aaab82532d75142785733bde1b0d",
+    "results/minimum-critical-clock-lift/verification.json": "91a3503c318cf583f82fa8c36fce9849e7db1b70debeb99e84e4bfc157322d23",
+    "results/binary-image-energy/verification.json": "6da970e3bde4976ae890883ca1f29c46b138ec83b5225f94969bbea6d4624a7f",
     "results/minimum-population-majorant/BinaryImageEnergy.log": "53e4d1526eb97793e10c6cc60cc0b5dca7a94a4c7763d63bf1b84aab78b61b1f",
     "results/minimum-population-majorant/CensoredProgressionTransport.log": "96e9177aa9dc090ef6a76e6d36b76a69c4e76f1d271f22ac9546662d087b4611",
     "results/minimum-population-majorant/ClockedMinimum.log": "e49b6cf6ebb6aaa36ee3b6227278cedcec25394c26debbb0072195c98e736333",
@@ -444,6 +444,7 @@
     "results/minimum-population-majorant/ReturnCorrectionMoments.log": "ebbeaf0f111b99e6bcbb0086bd023e5f1ccd1244c353c5759f5fcef30ddb1dfc",
     "results/minimum-population-majorant/ReturnImageBounds.log": "1820afe67c50e0920827d6127223ede4769260cfb27e1e7d19923ee8265a5ef3",
     "results/minimum-population-majorant/ReversalPersistence.log": "eabfb9278a6ba247c47b56a20dfc0a9213aa411640dc94f7828cf10006228575",
-    "results/minimum-population-majorant/replay.json": "4507789687a3769248b446c4cbd58c4ee43c6f6219c4bdb746526c84498160cc"
+    "results/minimum-population-majorant/replay.json": "4507789687a3769248b446c4cbd58c4ee43c6f6219c4bdb746526c84498160cc",
+    "results/minimum-population-majorant/rust-parity.json": "2054ec8ab2ba10a43cc89287fd0e46df683233aeba5f33b685713b8843e21fe9"
   }
 }

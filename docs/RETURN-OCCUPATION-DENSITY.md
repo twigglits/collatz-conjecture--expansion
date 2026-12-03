@@ -334,7 +334,7 @@ this larger occupation density.
 
 ## 7. Verification and remaining gap
 
-Run `python3 verify_return_occupation_density.py`. The
+Run `cargo run --release --locked --bin verify-return-occupation-density`. The
 [record](../results/return-occupation-density/verification.json) separates
 the fifteen new kernel roots from exact finite cycle/occupation checks
 and the written probability and real-analysis arguments (4)--(17).

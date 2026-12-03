@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-02T17:22:34.414160+00:00",
+  "verified_at_utc": "2026-12-03T01:10:38.452896+00:00",
   "collatz_status": "unresolved",
   "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "builds": [
@@ -10,13 +10,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clock-moment-tnfy67j_/DeficitLimitLaw.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clock-moment-y30fyedv/DeficitLimitLaw.olean",
         "lean/DeficitLimitLaw.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.7,
+      "elapsed_seconds": 0.513,
       "log": "results/deficit-clock-moment/DeficitLimitLaw.log",
       "log_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
       "olean_sha256": "061792d57ef29d4e7372c035741d5a2fdbd50790dd4144f46b1ca08654962eb2"
@@ -27,13 +27,13 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clock-moment-tnfy67j_/DeficitClockMoment.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-clock-moment-y30fyedv/DeficitClockMoment.olean",
         "lean/DeficitClockMoment.lean"
       ],
       "returncode": 0,
       "fresh_build": true,
       "native_computation_used": false,
-      "elapsed_seconds": 0.558,
+      "elapsed_seconds": 0.435,
       "log": "results/deficit-clock-moment/DeficitClockMoment.log",
       "log_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
       "olean_sha256": "c63523093cb66683416e6e42d73b799f299f85b54e9fa0677a9570f063ef3d5f"
@@ -84,13 +84,13 @@
     "src/deficit_limit_law.rs": "c31ac667cb8e17565a61ff1354229dc38333a1fd1120b1ff2b1eddec315ab63c",
     "src/prearrival_deficit_transfer.rs": "f8584168253622efe9689cd82ff38c1132f318d449844f6d2ddaaa3d5cc5fd0c",
     "docs/DEFICIT-CLOCK-MOMENT.md": "c25d513cb7d17ba1a9f62a24f666632f4257adf4f84884c7a8621e03daa313d6",
-    "docs/DEFICIT-LIMIT-LAW.md": "9c1f674e155ffe8cd8cf6dfac14e9107005745f536b0a258965c48ad81a8fc0f",
-    "docs/WEIGHTED-DISSIPATION.md": "6e3cba758a6efb7041c55d588fd6500d35afdda1db8fb9f8892da3bf0e8bf837",
-    "docs/PREARRIVAL-DEFICIT-TRANSFER.md": "48b2b4914af05edd39c3e318f927b950f613d421f361e66abe9c77b5b231cf3a",
-    "docs/LOCAL-OBSTRUCTION-REPO-REVIEW.md": "6d31e50d1c2324a9b25bf7e51964b8594f67a602746cca2d5250575b7747e0e1",
-    "results/deficit-limit-law/verification.json": "e6e46b72a27288bca5081f2464fefd674b02f3fe683316e48066696e32c20231",
-    "results/prearrival-deficit-transfer/verification.json": "945d79a4b3132ff060557933003daa290823388cf065596464e7bdf4a145210c",
-    "results/weighted-dissipation/verification.json": "9cdcccdc65b469939d38eb92a272b1353cc694a14aaf1535f52dd2aea133d83a",
+    "docs/DEFICIT-LIMIT-LAW.md": "2111a8259102f5519cc505647fd500f4da6240f9f7c0b04c0cce5193ea093862",
+    "docs/WEIGHTED-DISSIPATION.md": "38d0470d66f29c397c1f7ab4cab6fb2c5d53972bcb561fe995e9bf78d706296e",
+    "docs/PREARRIVAL-DEFICIT-TRANSFER.md": "66efffeecc0638125b7479bf06ef3bfaaf055be0d910ff21a24bb11f9c2f210e",
+    "docs/LOCAL-OBSTRUCTION-REPO-REVIEW.md": "e3b23ea9466c21997d7a05b51bc7ae99b5ddcff7d27db89931d5af430aecd5a8",
+    "results/deficit-limit-law/verification.json": "db76c2836cdb952a9a65c6b0b377267afa78aad45847883eed295518cbfc8a2d",
+    "results/prearrival-deficit-transfer/verification.json": "d98d0e3ac4e9b649ea5cef5a1b67bfd82dae42df3e8eadbf820c95431eeba957",
+    "results/weighted-dissipation/verification.json": "27fa43aef3d13d87e0f4b327d8e7c610bcb5fc7dd3689ebe0f5af7c593d3dd0e",
     "results/deficit-limit-law/replay.json": "47b2c2ae8369155857559e89c1ca2e7be6b6828a4eadb324d426ae76b5d98385",
     "results/signed-arrival-windows/replay.json": "50778d6a32296ef2fc66463af9182fbf79875f0f09fc1655a5763f52f4c502a4",
     "results/deficit-clock-moment/replay.json": "b154f16f743032a40083fbef71d1ba8b3a4c30c22640f56e20b96f9e91dab3a4",

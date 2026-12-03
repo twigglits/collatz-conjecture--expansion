@@ -289,7 +289,7 @@ been established.
 
 ## Verification
 
-Run `python3 verify_harmonic_return_trace.py`. The
+Run `cargo run --release --locked --bin verify-harmonic-return-trace`. The
 [manifest](../results/harmonic-return-trace/verification.json) separates
 ten kernel roots, exact finite rational tests, and the written harmonic
 summations. The finite tests cover nested mask populations and harmonic

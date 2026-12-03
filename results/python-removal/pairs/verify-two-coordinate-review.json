@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T19:21:00.755936+00:00",
+  "repository_commit": "9daecaa835ebc1505f1f53dc1ee7e98c19b5067e",
+  "pair": {
+    "python": "verify_two_coordinate_review.py",
+    "rust": "src/bin/verify-two-coordinate-review.rs",
+    "rust_binary": "verify-two-coordinate-review"
+  },
+  "state": "The Python file is kept and is still the program of results/two-coordinate-review/verification.json; nothing in that lane was changed.",
+  "why_not_switched": "The program reads a neighbouring repository, ../collatz-two-coordinate-obstruction, at revision a7275d5a73814d3d9a400c6fe6577de9542b03a3, and writes its absolute path into the record. That repository is not next to this one on this machine; for the comparison a clone of the public repository https://github.com/x1xhlol/collatz-two-coordinate-obstruction was put next to a private copy. The record is also pinned by records that cannot be written again here.",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "inputs_sha256": {
+    "verify_two_coordinate_review.py": "d76859b67e0e0a30733b8850acf4098e3b08a67cfee0da1f432e616d445e56f9",
+    "src/bin/verify-two-coordinate-review.rs": "ee241d019c369c4907dc8a85f07b98dcf30afbc75fbc1c3da4d12a8040ab6cde",
+    "Cargo.toml": "af0a0be5880280aebf66433947ce380d75e8dcc73740b93a4672c5bad3e6d734",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "neighbouring_repository_revision": "a7275d5a73814d3d9a400c6fe6577de9542b03a3 (clean working tree, checked by both programs)"
+  },
+  "where": "One private directory holding a copy of the repository (without target/ and .git/) and, next to it, a clone of the neighbouring repository. Both programs ran in that same directory, Python first; the lane's results directory was put back in between. The repository's own records were used as they are.",
+  "runs": [
+    {
+      "arguments": [],
+      "python": {
+        "command": [
+          "python3",
+          "-B",
+          "verify_two_coordinate_review.py"
+        ],
+        "exit_code": 0
+      },
+      "rust": {
+        "command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-two-coordinate-review"
+        ],
+        "ran_as": "target/release/verify-two-coordinate-review",
+        "exit_code": 0
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stderr_bytes": 0,
+      "files_that_differ": [
+        "verification.json"
+      ]
+    },
+    {
+      "arguments": [
+        "--repo",
+        "<absolute path of the clone>"
+      ],
+      "python": {
+        "command": [
+          "python3",
+          "-B",
+          "verify_two_coordinate_review.py",
+          "--repo",
+          "<absolute path of the clone>"
+        ],
+        "exit_code": 0
+      },
+      "rust": {
+        "command": [
+          "cargo",
+          "run",
+          "--release",
+          "--locked",
+          "--bin",
+          "verify-two-coordinate-review",
+          "--",
+          "--repo",
+          "<absolute path of the clone>"
+        ],
+        "ran_as": "target/release/verify-two-coordinate-review",
+        "exit_code": 0
+      },
+      "stdout_equal_byte_for_byte": true,
+      "stderr_bytes": 0,
+      "files_that_differ": [
+        "verification.json"
+      ]
+    }
+  ],
+  "last_run_files": {
+    "verification.json": {
+      "python_sha256": "457efb61ff89e144262808fd29f20c28a552dc250b85d438f155fced20ccc7cd",
+      "rust_sha256": "009246c913828c400fabcdfd669433e76b308c476e490fc7e52abe77e7d0ae4f"
+    }
+  },
+  "how_they_differ": "verification.json has the same number of lines in both runs; two lines differ: finished_utc, and the entry for the program's own source under local_sha256 (the Python file name and digest against the Rust file name and digest, same position).",
+  "excluded_fields": [
+    "finished_utc (time of the run)",
+    "the entry for the program's own source under local_sha256"
+  ],
+  "not_ported": "argparse's -h and abbreviated option names; on a failed check the Rust panics (exit 101) where the Python ends with an AssertionError (exit 1).",
+  "overflow_checked_run": "exit 0, no overflow reported (binary built with -C overflow-checks=on, run once in the private directory)",
+  "prepared_by": "a comparison made by hand (the scripts used for the other pairs do not set up a neighbouring repository)"
+}

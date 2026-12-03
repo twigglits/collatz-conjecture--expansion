@@ -254,7 +254,7 @@ theorem is adopted in this note.
 ## 6. Reproduction and scope
 
 ```sh
-python3 verify_escape_weight_refinements.py
+cargo run --release --locked --bin verify-escape-weight-refinements
 ```
 
 [The record](../results/escape-weight-refinements/verification.json)

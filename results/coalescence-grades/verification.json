@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-10-09T11:28:47.210446+00:00",
+  "verified_at_utc": "2026-12-02T20:48:34.986569+00:00",
   "conjecture_status": "unresolved",
   "kernel_scope": [
     "dyadic envelope for every positive source and finite time",
@@ -36,7 +36,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-coalescence-grades-m0omvrbr/CollatzPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-grades-107b418ed8addc1bb3548/CollatzPacking.olean",
         "CollatzPacking.lean"
       ],
       "returncode": 0,
@@ -47,7 +47,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-coalescence-grades-m0omvrbr/CollatzContradiction.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-grades-107b418ed8addc1bb3548/CollatzContradiction.olean",
         "CollatzContradiction.lean"
       ],
       "returncode": 0,
@@ -58,7 +58,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-coalescence-grades-m0omvrbr/FirstPassagePacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-grades-107b418ed8addc1bb3548/FirstPassagePacking.olean",
         "lean/FirstPassagePacking.lean"
       ],
       "returncode": 0,
@@ -69,7 +69,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-coalescence-grades-m0omvrbr/FinitePathPacking.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-grades-107b418ed8addc1bb3548/FinitePathPacking.olean",
         "lean/FinitePathPacking.lean"
       ],
       "returncode": 0,
@@ -80,7 +80,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-coalescence-grades-m0omvrbr/EqualWeightFibres.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-grades-107b418ed8addc1bb3548/EqualWeightFibres.olean",
         "lean/EqualWeightFibres.lean"
       ],
       "returncode": 0,
@@ -91,7 +91,7 @@
       "command": [
         "lean",
         "-o",
-        "/var/folders/kz/8g35_9_12b121j0lshj2hhr80000gp/T/collatz-coalescence-grades-m0omvrbr/CoalescenceGrades.olean",
+        "/var/folders/ky/dpxbdncs2b52_4d0fg4h5r3c0000gn/T/collatz-coalescence-grades-107b418ed8addc1bb3548/CoalescenceGrades.olean",
         "lean/CoalescenceGrades.lean"
       ],
       "returncode": 0,
@@ -105,9 +105,9 @@
     "lean/FinitePathPacking.lean": "631298dfbb72f9341a96b04d4ebfc7583606bd0131e50265ea7ad197f6f99e14",
     "lean/EqualWeightFibres.lean": "12ce483fdebd92f18c36cd79f71c0e613c751b82e12ac494c22ea388067fa234",
     "lean/CoalescenceGrades.lean": "1eb22548b49b6bdbe4ba18aab0c862f133e56a8d5eb47b1d384c40d5afc2c5f5",
-    "docs/COALESCENCE-GRADES.md": "34227041d1bd9a84438477078c0333b09ec885e8d6032f33ebcf54635e4b06b3",
-    "verify_coalescence_grades.py": "1ec91cce9269be5f501e669e25fb1c47bdc682ae40ea5d5c9b9dba2c3771edb7",
-    "results/equal-weight-fibres/verification.json": "31a91f92b75f5d0d1a4725261ede33a9cfea952f7276896782552edc6cddd11f",
+    "docs/COALESCENCE-GRADES.md": "def7939141a11bdcd3144e2eb23f510490032903b49ea6f500de1d500242bfd3",
+    "src/bin/verify-coalescence-grades.rs": "c6f0758292335add65ae927dd25d3969f605e5b9606885722e9942e5087c9ee7",
+    "results/equal-weight-fibres/verification.json": "8fa0b84bc14f4bb8fde88b019c5191e6daa525ecbd418d83e08cf429f85b444d",
     "results/coalescence-grades/replay.json": "c8e124eb527954606a10cd40020626ba7d83dd3da47942a22d0c8026efa636e9",
     "results/coalescence-grades/CollatzPacking.log": "15de2b09d1af955720b2737efa100a3e5d44cebdd9098550fd9eb394bdf62192",
     "results/coalescence-grades/CollatzContradiction.log": "00ddd2da2ab709ea027bc20a538feeb4c959be758b8ce8c32f8e1324cbad2340",

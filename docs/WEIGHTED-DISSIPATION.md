@@ -280,5 +280,5 @@ width at most \(2^{-48}\). They carry no certified error relative to
 \(d\) or to the limits in (11).
 
 ```sh
-python3 verify_weighted_dissipation.py
+cargo run --release --locked --bin verify-weighted-dissipation
 ```

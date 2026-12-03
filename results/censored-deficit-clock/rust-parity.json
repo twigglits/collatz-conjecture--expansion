@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-02T20:54:42.974712+00:00",
+  "pair": {
+    "python": "verify_censored_deficit_clock.py",
+    "rust": "src/bin/verify-censored-deficit-clock.rs",
+    "rust_binary": "verify-censored-deficit-clock",
+    "python_imports": {
+      "verify_prearrival_deficit_transfer.py": "src/prearrival_deficit_transfer.rs",
+      "verify_weighted_dissipation.py": "src/weighted_dissipation.rs"
+    },
+    "python_imports_note": "Where the Python record lists the digest of an imported script, the Rust record lists, in the same position, the shared Rust module that holds the imported names."
+  },
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "platform": "Darwin 25.6.0, arm64",
+  "inputs_sha256": {
+    "verify_censored_deficit_clock.py": "646722a2f94764ad2db75d58913ad0b96778910bb717d4547d326e67581759f8",
+    "src/bin/verify-censored-deficit-clock.rs": "41a3897e64d77e96095c73f82157806eeeddab463806cd9fbe982b1296f68ca7",
+    "Cargo.toml": "c4855ee3966bdb10d6393571ed60d662a2154e3a7ae72895ed519a71fa2d76cf",
+    "Cargo.lock": "771c6ab3ed9ee0d7a2504f48092e3f928ef7197ddeef33e8fa3ba2bcc2c33f59",
+    "verify_prearrival_deficit_transfer.py": "9440a72d6799441d99dc0e0d4bda637d67747d830af1651b7cee28a27749ea84",
+    "src/prearrival_deficit_transfer.rs": "f8584168253622efe9689cd82ff38c1132f318d449844f6d2ddaaa3d5cc5fd0c",
+    "verify_weighted_dissipation.py": "3fcca87bb94055b7213e9449f90461e6d2c3b40758b2143db637687f2f26c714",
+    "src/weighted_dissipation.rs": "4aea972634170529fa9038fa25224bd18da1f080d6a356a96acd73dee2fd7fae"
+  },
+  "where": "In the repository, at the moment the lane was switched: every record above this one had just been written again by its program, in dependency order. The Python ran first; the lane's results directory was then put back as it was before, so that both programs met the same files; the Rust ran second, and its files are the ones left in results/censored-deficit-clock.",
+  "runs": {
+    "python": {
+      "command": [
+        "python3",
+        "-B",
+        "verify_censored_deficit_clock.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 9.0,
+      "stdout_bytes": 963,
+      "stdout_sha256": "bca3303c1658e08d1e52e5ded847e2dab4e9cf432ab6b067b5e7392b6cef11df",
+      "stderr_bytes": 0
+    },
+    "rust": {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--locked",
+        "--bin",
+        "verify-censored-deficit-clock"
+      ],
+      "ran_as": "target/release/verify-censored-deficit-clock",
+      "exit_code": 0,
+      "wall_seconds": 4.6,
+      "stdout_bytes": 963,
+      "stdout_sha256": "bca3303c1658e08d1e52e5ded847e2dab4e9cf432ab6b067b5e7392b6cef11df",
+      "stderr_bytes": 0
+    }
+  },
+  "stdout_equal_byte_for_byte": true,
+  "stdout_equal_apart_from_elapsed_seconds": true,
+  "files_written_by_both": {
+    "CensoredDeficitClock.log": {
+      "python_sha256": "9bac67f5f435c016a7d1917aafa3ff8b8a2a78f87fb73652e801f639d7ae9fc4",
+      "rust_sha256": "9bac67f5f435c016a7d1917aafa3ff8b8a2a78f87fb73652e801f639d7ae9fc4",
+      "equal_byte_for_byte": true
+    },
+    "DeficitClockMoment.log": {
+      "python_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
+      "rust_sha256": "6b436ef44e0ae05f8adf1e4a068de15cd3a83e08021547f92a7418b34abef596",
+      "equal_byte_for_byte": true
+    },
+    "DeficitLimitLaw.log": {
+      "python_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
+      "rust_sha256": "8942e179ff3ce2ad0492639b89e9ecc3232a00c9e4e8ac50037b74a455e1c57e",
+      "equal_byte_for_byte": true
+    },
+    "replay.json": {
+      "python_sha256": "ba4dc890a4ac3dacba6afd2523a91adc1526e2bbf2e4558dadba0d50208c448c",
+      "rust_sha256": "ba4dc890a4ac3dacba6afd2523a91adc1526e2bbf2e4558dadba0d50208c448c",
+      "equal_byte_for_byte": true
+    },
+    "verification.json": {
+      "python_sha256": "b7a8c15918e899422f76dd7fc5e6eec6bbbcde969aa1412db93e7bc162d02a8d",
+      "rust_sha256": "39915136d9e11ecd54c29914fe0dd1b0bf8ebe2e0a8a12c461816dce865db9fe",
+      "equal_byte_for_byte": false
+    }
+  },
+  "files_that_differ": [
+    "verification.json"
+  ],
+  "how_they_differ": "Each has the same number of lines in both runs, and the lines that differ are only of the kinds counted below.",
+  "excluded_lines": {
+    "timestamp": 1,
+    "temp_path": 3,
+    "own_source": 1,
+    "elapsed_seconds": 3,
+    "digest_of_a_file_that_differs_only_in_such_lines": 0,
+    "imported_source": 2,
+    "own_command_line": 0
+  },
+  "excluded_fields": [
+    "verified_at_utc (time of the run)",
+    "elapsed_seconds, where written",
+    "the path of the temporary directory (prefix collatz-censored-clock-)",
+    "the entry for the program's own source under sha256: verify_censored_deficit_clock.py in the Python run, src/bin/verify-censored-deficit-clock.rs in the Rust run, in the same position",
+    "the entry for an imported script under sha256, where the Rust run lists the shared module in the same position (see python_imports)",
+    "the digest that one written file records for another written file, where that other file differs only in lines of these kinds",
+    "the program's own command under commands: the Python writes \"python3 verify_censored_deficit_clock.py ...\", the Rust writes \"cargo run --release --locked --bin verify-censored-deficit-clock ...\" with the same options (counted as own_command_line; this is the name of the program itself, like the entry for its own source)"
+  ],
+  "earlier_comparisons": "results/python-removal/pairs/verify-censored-deficit-clock.json (in a private copy, also with options where the program has any)"
+}
