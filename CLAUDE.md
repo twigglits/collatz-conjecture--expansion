@@ -4,7 +4,7 @@
 
 Claude **is** allowed to perform git and GitHub write operations in this repository: creating branches, `git add`, `git commit`, `git push`, and opening or updating pull requests with `gh`. Do them when the user asks for them or when the task plainly includes them. (Changed on 2026-12-12 at the user's request. Before that date every write operation was forbidden.)
 
-- **NEVER** set yourself ( Claude ) as the author on a git commit. I, Jean Naude, jean@overdrive.co.za  am the author of any and all commits.
+- **NEVER** set yourself ( Claude ) as the author on a git commit. I, Jean Naude, jnaude60512@gmail.com  am the author of any and all commits.
 - Look at `git status` before staging. Stage only what belongs to the task, and never stage credentials (`.env` and the like).
 - Prefer a branch and a pull request into `main`. Push to `main` directly only when the user asks.
 - Do these only when the user asks for that operation by name: merging a pull request, force-pushing, and anything that rewrites or discards history or local work (`git rebase`, `git reset --hard`, amending a pushed commit, deleting a branch or tag, `git stash drop`).
