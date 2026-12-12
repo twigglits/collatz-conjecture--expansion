@@ -21,6 +21,307 @@ numbers of the removed archives are never reused. Keep the
 standing-context section at the end of this file.
 
 
+2026-12-13, SESSION HANDOFF
+
+- Pausing the research at Jean's request. No positive-integer
+  counterexample or full proof. ATTEMPT.md §§2–3 summarize the
+  results and open issues. The ten new notes distinguish written
+  arguments, external inputs, kernel lemmas and native finite checks.
+- Final checks passed on the 12 new Lean files under Lean 4.33.1.
+  The full cargo test --release --locked run passed 64 tests and
+  rustfmt --edition 2024 --check passed on the eight new binaries.
+  Reproduction commands are in ATTEMPT.md §5. No new dependencies.
+- The moving-target obstacle remains for divergence. Small inverse
+  mass at each fixed integer does not bound the contribution along
+  a target that moves with the depth. The partial cycle exclusions
+  leave wider cycles and an ineffective range of periods open.
+
+
+2026-12-12, NUMERICAL FREQUENCIES AND A FINITENESS CONSEQUENCE
+
+- docs/FOUR-BLOCK-TRAJECTORIES.md §7. For sufficiently large m,
+  among n distinct consecutive odd iterates >=m, more than n/900
+  exceed 3m if n>=m^.333. More than n/1050000 exceed 3.116m if
+  n>=m^.3333. The p-adic subspace theorem is still needed. The
+  frequency bound for all but finitely many primitive positive
+  cycles uses the additional external preprint arXiv:2611.30820,
+  Corollary 1.2, not replayed here. No relation of its ineffective
+  threshold to the finite period cover, no all-period exclusion.
+- For 2<=C<=4 put t=log_2(C/2), b=log_2(3/2). The fourth moment
+  exponent per block digit is min(t,b) log_2 6 + (t-b)_+ log_2(5/2).
+  With ordinary endpoints and fraction rho of flagged indices, add
+  H_2(rho)+4rho bits per time in the 4 blocks. Rechecked Lean
+  FourBlockTrajectories, now ten kernel roots and one native count.
+  Rust four-block-trajectories passed four tests and full replay.
+
+
+2026-12-12, REPEATED PIECES AND A LINEAR DESCENT HORIZON
+
+- docs/DICTIONARY-COST.md. Given fixed A>=0, 0<eta<=1 and any real
+  K>1+(log_2 3)(A+1), if the first ceil(K*n) shortcut bits of x
+  have at most A*n distinct length-n factors, n=floor(log_2 x),
+  some state by then falls below x^eta, for sufficiently large x.
+  Written and ineffective via the p-adic subspace theorem. rStation
+  173 already has the qualitative version for rational sources.
+  Does not handle high factor counts.
+- For positive inputs >=2^(cN), log x=O(N), cut N bits into O(1)
+  variable pieces. N+v2(x_N) <= log_2(x/3^v3(x)) + sum log_2 d
+  + o(N), d distinct 6-free parts of nonzero piece offsets. Choose
+  a basis of shifted monomials by increasing real log growth, tied
+  x entries first. Every shift of x survives, and replacing the
+  interior ones by shifts of 2^N*x_N/3^J is triangular at 2. Last
+  copies of ceil(n/2)-factors cover <=p(n)+n-1 positions. Cut the
+  images at all endpoints. For log upward excursions o(N) this
+  bounds repeated n-factor starts by log_2 x+o(N) when n=Theta(N).
+- lean/DictionaryCost.lean passed seven kernel roots. Rust
+  dictionary-cost passed three tests and replayed all 917506
+  word-scale pairs through length 15 plus actual orbit identities.
+
+
+2026-12-12, FOUR BLOCKS OF ODD ITERATES
+
+- docs/FOUR-BLOCK-TRAJECTORIES.md. For large m any n>=m^(199/400)
+  distinct consecutive odd iterates >=m spend a positive fraction
+  above 81m/16. In [m,4m] the length is below m^.434. In any interval
+  of X<=m consecutive starts, at most X^(.4974+o(1)) can stay >=m
+  through 4 ceil((log_3 X)/3) odd steps starting in [m,81m/16]
+  with only o(log X) visits above the band. Exponent .4335 for 4m.
+  Written, ineffective via the p-adic subspace theorem, no finite
+  floor. These results allow shorter segments and wide cycles.
+- Fold the odd steps, group the mechanical clocks as 2,1,2,1,2
+  with or without an extra 1,2. At 81/16 only the first positions
+  of the first two clock pairs can attain the highest layer. For
+  each of 49 possible windows of 48 groups, signed quadruples giving
+  zero offset mod 3^length number < 2^585 * 15^(extra pairs).
+  Apply SURVIVOR-ENERGY separation to each of four blocks, Hölder
+  at fourth powers. This improves the asymptotic height condition
+  for spread below four in the next entry.
+- lean/FourBlockTrajectories.lean passed seven kernel roots and
+  one native count. Rust four-block-trajectories replayed (largest
+  ceiling 965470 ppm, cut 9) and passed all three tests.
+
+
+2026-12-12, STRICT CONVEXITY AND A FINITE SPREAD-FOUR EXCLUSION
+
+- docs/STRICT-FOLDED-CONVEXITY.md. For any nontrivial primitive positive
+  integer cycle with k<=2^16000 odd steps, M>4m and S>2. Uses Barina's
+  external convergence below 2^71, a native integer cover and written
+  reductions. At every period S<=2 is equivalent to M<4m and would
+  imply 4m>=3k²-k. Asymptotically m>=k^(2.172958...-o(1)) via entropy
+  of differences of random short shifts. No floor for these latter
+  conclusions. No exclusion for all larger k or divergent trajectories.
+- Fold into [2m,4m) and extend by Y_(j+k)=2Y_j, c_(j+k)=2c_j. Rank
+  rotation p=N-k gives 2Y_(j+p)=3Y_j+c_j with c_j in {1,2} at base.
+  Gaps g_j increase strictly even through the seam. A nonpositive
+  second difference could first become positive only at a tie at k-2.
+  Following that tie back to k-1 forces 2^t g = 3^D(g+1), t>=3,
+  impossible mod 8. In any cell of L common past clocks the gaps
+  have <=7^r 3^(L-2r) residues mod 3^L, r=floor(127(L-1)/306).
+  Their widths SUM to <=g_0 over the cells by strict order.
+- lean/StrictFoldedConvexity.lean passed nine kernel roots. Separate
+  lean/FoldedGapCover.lean passed kernel extraction, constants and
+  reciprocal Farey argument and native certificate. Rust folded-gap-cover
+  and its four tests passed (54 floor rows, 16925 gap rows, closest
+  at k=137528045312, L=18, ceiling 937997 ppm). Commands in ATTEMPT §5.
+
+
+2026-12-12, COLLISION ESTIMATES AT LINEAR DEPTH
+
+- docs/SURVIVOR-ENERGY.md. For nonempty G_(t,k) with k=αt+o(t)
+  and L proportional to t, collision probability of v_w mod 2^L
+  is <= 2^(-d_q L) when q L/2 <=t, and the largest cell probability
+  obeys this bound for q L<=t. Same for top L bits of N_w. For
+  fixed even q>=4 use d_4=.979, d_6=.990 and d_q=1-1/(18q)
+  for q>=8. Crosses γ but does not give the strong random-value
+  hypothesis of SURVIVOR-COLLISION-CRITERION §4. Upper bound on
+  log2 M(t,L) at most L²/(18(t-L))+O(log t) above the density
+  prediction for fixed ratios L/t<=1/7. Sign symmetric.
+- Split into q/2 or q blocks of length L after a residual prefix.
+  The high digit of each block is a truncated modular inverse
+  contribution. A zero signed sum of q such digits leaves
+  2^(σ+o(L)) possible offset sums where σ is the rise since the
+  lowest prefix in that block. Use subspace separation as in
+  rStation papers 28 and 30. At fixed signed offset, the next
+  bits of q parity words have a forced XOR. Weight ones before
+  and after the low point by z and z*3^(1/q), then use Hölder on
+  the Fourier side. Written and ineffective. Collatz still open.
+- lean/SurvivorEnergy.lean passed with eight printed kernel roots.
+  Rust survivor-energy passed the three tests and replay (2838
+  block tests, 46 full histograms). Commands in ATTEMPT §5.
+
+
+2026-12-12, POWER SAVING BEYOND THE BINARY HORIZON
+
+- docs/THREE-BLOCK-SURVIVORS.md gives M(2L,L) << 2^(15L/8).
+  In any interval of X consecutive positive starts, at most
+  O(X^(15/16)) do not drop below themselves through 3 ceil(log_4 X)
+  shortcut steps. Applies to ordinary and coefficient stopping. Written,
+  unrefereed, ineffective via the p-adic subspace theorem. Nashida's
+  earlier improvement (Zenodo 22986641, repository harappa/collatz-terras-
+  bound-improvement) uses a different bilinear argument. No priority claim.
+- Split into A,B,D length L, weights a,b,d. At fixed a,b the high L
+  bits contributed by A and by B determine D up to a carry, via a
+  triangular permutation of their sum. For one high digit the offsets
+  c differ by at least 2^(L-o(L)) by the subspace theorem at 2,3 and
+  infinity. The two multiplicities are at most 2^o(L) times 3^a/2^L
+  and 3^(a+b)/2^(2L). Tensor the 8/7 by 8/7 two-point inequality
+  with weight (4/3)^d. The final exponent on X before rounding is
+  about 0.9374905. The result is sign symmetric and still permits
+  infinitely many survivors. Collatz remains open.
+- §5 gives O(X^(15/16)) distinct pairs (T^n x,J_n(x)) from ANY X
+  consecutive starts for n>=14 log2 X. A variable slack K costs
+  K^(13/25) for labelled endpoints after retaining only the distinct
+  first-block records (r_A,(P u_A+c_A)/m^3). Nine first-drop cuts
+  with d_{i+1}=11d_i/4+1/80000, d0=0, pass 1/16. Thus this packing
+  exponent holds on nonrepeating orbits, cycles and any collection of
+  distinct odd-clock classes. Related rStation papers 28 v3 and 30 v2.
+- lean/ThreeBlockSurvivors.lean passed (17 printed kernel roots,
+  including the polynomial two-point inequality and exact margin).
+  Rust three-block-survivors passed the four tests and replay. At
+  L=12 the first aligned block has 286581 survivor starts at time 24
+  and 128567 at time 36. Commands in ATTEMPT §5.
+
+
+2026-12-12, AFTER THE INITIAL RISE
+
+- docs/INITIAL-RISE-COMPARISONS.md. At x = 2^t*m - 1, m odd, take
+  N >= t odd steps with H=N+E halvings. If t>E and t+2>=3E, the
+  existence of any unit beating the extremal comparison is equivalent
+  to one of the E-1 smaller starts 2^(t-d)*m-1 (1<=d<E) reaching
+  the same odd endpoint with H-d halvings. Thus such a comparison
+  implies ordinary merging descent in this range. The proof reflects
+  the competing trajectory through a multiple of 3^(N-j) and uses
+  a two-step bound for 3u-1. Negative trajectories for other kinds
+  of smaller-source comparisons also appear in rStation 337 and 339.
+- For odd t in [R,2R) the fraction of 2^t-1 passing every comparison
+  completed through t+floor(log2 R) shortcut steps has order
+  1/sqrt(log R). A binary affine offset B from the anchor -1 has one
+  maximal-weight word per value. The lower bound counts a central
+  weight. The upper bound uses Leen's synchronization method on v
+  and 9v+8, given in full for this pair. There are infinitely many
+  explicit long survivors from 3^t = -5 modulo 2^(L+1). These
+  estimates leave both the Mersenne family and Collatz unresolved.
+- lean/InitialRiseComparisons.lean passed, seven printed kernel
+  roots on the integral comparison, threshold and lift inequality.
+  The Rust binary initial-rise-comparisons passed all four tests.
+  The offset union and power enumeration agree to length 18. The
+  union has 7,043,293 values at length 26. The reduction and
+  asymptotics are written, with commands in ATTEMPT §5.
+
+
+2026-12-12, EXTREMAL UNIT PREDECESSORS
+
+- docs/EXTREMAL-PREDECESSORS.md. For odd units x,w meeting after
+  j common accelerated steps, the smaller of x/2^H_j(x), w/2^H_j(w)
+  wins. Each common-time class has one unit winning all its comparisons.
+  On escape this maximizes the infinite correction product K(x)/x.
+  On cycles compare to the cyclic member and bound the accumulation
+  on a simple preperiod by a harmonic sum. The qualitative packing
+  proof here needs no external floor. Collatz iff 1 is the only such
+  unit. The criterion remains unresolved.
+- The optimum z of the next class either equals Sx with h(x) <= 4
+  or is 3*2^d*x+c with d>=1 and 0<c<2^d coprime to six. The signed
+  changes h or -d sum to the total halving count around a cycle of
+  classes. All optimizers follow least unit predecessors backwards
+  for the first three steps. For the finite test at terminal 19,
+  the best depth-three and depth-four starts are 709 and 59, so
+  a switch already occurs. They do not represent a counterexample.
+  The density of passing depth n is exponentially small. The units
+  2^t-1 with odd t still pass depth t-1.
+- lean/ExtremalPredecessors.lean passed (8 printed kernel roots).
+  The exact Rust binary extremal-predecessors passed its three tests
+  and computed all 9,565,938 terminal unit residues at depth 14,
+  including 905,228 changes of branch of 25 types. No crate added.
+  Existence and the infinite deductions are written. See ATTEMPT §2.3.
+- In docs/SYNCHRONIZED-PACKING.md §5 the least odd members m_b also
+  have interclass K exponents at most four. Compare m_b and the least
+  unit u_b via 4*m_b+1. When h(m_b)=2 we have S m_b=u_(b+1).
+
+
+2026-12-12, AFTER SYNCHRONIZED PACKING. TIME SPENT IN A NARROW BAND
+
+- docs/NARROW-TRAJECTORIES.md. There exist epsilon, delta > 0 such
+  that for large m every n >= m^(1/4 - epsilon) consecutive distinct
+  odd iterates all at least m have at least delta*n states above
+  (667/250)m. Also a uniform positive fraction of every nontrivial
+  cycle exceeds (667/250) times its minimum. No effective values for
+  the fractions. This allows wide excursions and fast escape.
+- Fold at powers of two. Off the exceptional high times the forcing
+  is a single bit on a phase interval of length < .416. Exceptional
+  times cost o(log n) bits in a logarithmic history if their frequency
+  tends to zero. For neighboring convergent denominators n^A and n^B
+  the rotation has entropy increments on [0,A] and [A+B-1,B] in units
+  of log n. Independent signed differences give the union of shifted
+  intervals. For A > .58 and B > 1.5, alias modulo 3^L around m/n^.192.
+  A second derivative estimate shows almost all residues still separate.
+  For short cycles apply signed differences on one window of length
+  the reduced denominator of the average halving count.
+- lean/TrajectoryScaleBounds.lean passed (8 printed kernel roots) for
+  the folded edge, run cost and numerical and interval inequalities.
+  The analysis is written. The segment result needs the logarithm
+  estimate with its external input. The cycle result also uses the
+  maximum bound with its finite and external inputs. See ATTEMPT §§2.3–4.
+
+
+2026-12-12, AFTER THE MASK RESULT. SYNCHRONIZED ODD-STEP PACKING
+
+- docs/SYNCHRONIZED-PACKING.md addresses the survey's predecessor
+  packing observation. On all nonconverging odd starts, quotient by
+  S^j x = S^j y for some COMMON number of odd steps. Sum 1/m over the
+  least odd m in each class. The total over all components is < 1/4,
+  assuming Bařina's external verification below 2^71. There is no
+  predecessor-density premise. This bounds one full escaping orbit per
+  component and all extra cycles together. It permits infinitely many
+  rapidly growing classes. No proof or counterexample to Collatz.
+- Proof idea from the product comparison of rStation 217, applied to
+  an injective quotient. The mean halving cost over all class minima
+  below X is at most 317k/200 for k odd steps. A 16-bit prefix is
+  excluded if its endpoint residue occurred at smaller total cost.
+  Integrate the resulting Pascal bounds against dX/X^2. Native Lean
+  and Rust independently give 247902217046/10^12 after rounding upward
+  over 349 octaves. Tail < 1/5000. SynchronizedPacking.lean passed with
+  only standard kernel axioms. SynchronizedPackingReplay.lean passed
+  with two native roots and a kernel harmonic check. The Rust binary
+  synchronized-packing passed its replay and three tests. No new crate.
+  The interpretation and infinite estimates are written.
+- On escape, K(x) = x times the product of the odd-step correction
+  factors lies between x and 12x/11. Inside a class K ratios are
+  powers of 2. For the least unit per class along a component the
+  change of K is 3/2^D with 1 <= D <= 4. These minima need not be on
+  one trajectory. The 4 does not bound arbitrary valuations. The
+  reciprocal of K extended by zero to eventually periodic components
+  is a square-summable homogeneous solution. See §5 for the exact laws.
+
+
+2026-12-12, AFTER THE SURVEY. ALL INDEPENDENT 21 -> 12 MASKS
+
+- No proof of the conjecture or counterexample. A written result in
+  docs/FULL-MASK-EXCLUSION.md excludes every independent 21 -> 12 mask,
+  including N > 10^4000. Any nontrivial positive integer cycle has
+  discrepancy span S > 177/125 and odd extrema 250 M > 667 m. The
+  argument gives no exclusion of larger spans or of divergence.
+- The source of the order and signed-difference method is Baton Relay,
+  https://rstation.ai/problems/collatz/papers/259, §§2.1–2.4. The paper
+  claims a stronger threshold. Our derivation uses the local 21/5
+  logarithm estimate and finite cover, with single-column entropy bounds.
+  For X the folded scale and k the odd period, signed sums encode
+  successive ranks at scales X/k^i. The entropy of one combined column
+  is bounded by its variance via Parseval. This bypasses the old 3.82
+  threshold on the irrationality exponent.
+- Lean 4.33.1 passed lean/MaskStencilBounds.lean (12 printed roots,
+  kernel only, combined-column recurrence, congruence, order, selected
+  inequalities). ExplicitLogConstants, MaskResonance, and
+  MaskResonanceExtended passed including their native checks. The Rust
+  verify-explicit-log-gap --cover replay passed all 7,726 accepted rows
+  with minimum gap margin floor 13. Commands in ATTEMPT §5. The entropy,
+  real analysis and cycle deductions are written. The project logarithm
+  proof still uses Rosser–Schoenfeld and the small-period argument uses
+  Eliahou and a published computation. No verification record rewritten.
+- Correction to the survey reading of Slitni (Zenodo 24920727). The
+  uniform fixed-barrier estimate evaluated at the least counterexample
+  is Lemma 17.4. Lemma 17.3 uses a predecessor hypothesis.
+
+
 2026-12-12: LOW-VALUE LANES REMOVED FROM THE WORKING TREE (read this first)
 
 - Jean asked which parts of the repository add little toward the
