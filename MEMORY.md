@@ -322,6 +322,79 @@ standing-context section at the end of this file.
   is Lemma 17.4. Lemma 17.3 uses a predecessor hypothesis.
 
 
+2026-12-12, LATER: A SESSION WITH THE GOAL "SOLVE THE CONJECTURE" (Fable 5.2)
+
+- Outcome: no proof, no counterexample, no new theorem. No source, Lean
+  file, verifier or record changed. Lean 4.33.1, the release build and
+  `cargo test --release --locked` were checked and pass.
+- Five angles were worked through on paper and each ended at a barrier this
+  repository already records. They are listed in ATTEMPT.md section 4,
+  paragraph "Angles examined on 2026-12-12". Read that paragraph before
+  trying a lattice or determinant argument, a number-field form of the
+  cycle equation, averaging over frequencies, or coalescence of consecutive
+  integers.
+- Jean pointed to the Lean proof of the Riemann hypothesis for Dirichlet
+  L-functions (Levent Alpöge with Claude, released 2026-11-20; certified by
+  the Lean FRO and the Mathlib Initiative on 2026-11-21; expositions by
+  W. Banks, arXiv:2612.09198, and M. Rubinstein). He asked whether Collatz
+  is the same kind of problem. Answer given: the first move carries over
+  (a one-sided bound suffices, here through positive lower density of
+  predecessors); the second move, an exact lattice inequality, has no known
+  Collatz counterpart. The last two sections of Banks's paper were not
+  read.
+- Literature to 2026-12-12: no accepted resolution of Collatz. Two
+  preprints were read through a fetch agent and from the PDF text; they are
+  external and unreplayed here.
+  - arXiv:2611.39424 (Petojević and Tamura, 29 Nov 2026). The probability
+    that `n` and `n + c` have not merged after `n` steps has order
+    `n^(-1/2)`, with explicit two-sided bounds; the standard case is
+    credited to Leen. Liouville property and ergodicity are proved again.
+    Its Remark 8.6 says all of it transfers to 3x-1 by `z -> -z`. It cites
+    Leen for the existence of natural density of every set invariant above
+    a finite threshold. Its Problem 14.5 asks whether the three known 3x-1
+    basins have densities summing to one and says existence of the
+    densities does not imply it. That is the 3x-1 form of this project's
+    gap.
+  - arXiv:2608.27617 (Tavares, 27 Aug 2026). Proves Wirsching's Conjectures
+    1 and 3. Uniform positive predecessor density `c/a` now follows from
+    his condition (star 3) alone, which is open.
+- Consequence drawn in this session (written here, not checked): with the
+  positive-lower-density theorem and Leen's theorem, Collatz is equivalent
+  to a zero-one law for the natural density of invariant sets. That law is
+  false for 3x-1. So no argument that is unchanged under `n -> -n` can
+  prove it, and the tools above are all of that kind.
+- Jean then asked for a search of recent papers in neighbouring fields.
+  Five search agents ran on 2026-12-12 (transcendence; times-2 times-3
+  dynamics and digits; random affine walks; computability, rewriting and
+  machine-found proofs; 2026 Collatz papers and solved analogues). Result:
+  `reports/Neighbouring fields survey 2026-12-12.md`. Read its first
+  paragraph and its section "What this changes in this repository's
+  picture" before planning. In short:
+  - No result found proves either half of the conjecture. Every density,
+    mixing and coalescence result found also holds for 3x-1.
+  - Claimed elsewhere, unverified here: Wirsching's (star 3) and a uniform
+    predecessor count `c X / a` (El Jaouhari, Zenodo 24143728); natural
+    density of invariant sets (Leen, Zenodo 23269488); a fixed-barrier
+    bound with exponent 3.5e-6 (Nashida, Zenodo 22986671).
+  - A sign-symmetric sufficient condition exists (Slitni, Zenodo 24920727,
+    Lemma 17.3): a fixed-barrier bound uniform in the endpoint with
+    exponent above 1 and an effective constant. It needs control of parity
+    words past the binary horizon, which is this project's gap.
+  - A Fourier bound on survivor sums is translation invariant, and the
+    words of -1 and -5 are survivor words. So such bounds can save a power
+    in counts and can never prove an empty window.
+  - Sources are mostly unrefereed and AI-written. The agents read
+    statements, not proofs. Four searches were cut short by a usage limit.
+  - The agents' downloads are under `/tmp` (`/tmp/lit-rewriting`,
+    `/tmp/claude-lit-affine`, `/tmp/litsearch-data`, `/tmp/lit-dl`,
+    `/tmp/litsearch/dl`). They are untrusted and will not survive a
+    reboot.
+- claudianDB holds two false facts dated 2026-10-13 ("Lean proves the
+  Collatz conjecture", "Collatz conjecture is proved in Lean"). Jean
+  allowed their removal; `delete_entity_edge` answered "edge not found"
+  for both although search lists them; Jean then tabled it. They are still
+  there.
+
 2026-12-12: LOW-VALUE LANES REMOVED FROM THE WORKING TREE (read this first)
 
 - Jean asked which parts of the repository add little toward the

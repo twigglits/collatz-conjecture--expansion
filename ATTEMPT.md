@@ -390,6 +390,68 @@ of a mask is exactly `(1-z) * sum_j eps_j z^j = 1 (mod D)` with `eps_j` in
 order, height and count budgets cannot decide it: rational mask cycles pass
 all of them.
 
+**Angles examined on 2026-12-12 (reasoning on paper; nothing kernel
+checked).** Each ends at a barrier already listed above. The identities in
+items 1 and 2 were checked on 300 random halving words with exact rationals
+or floating point, and the transitions of item 5 for `n < 3000`, in a
+throwaway script outside the repository. There is no verifier or record for
+them.
+1. Transfer of the Lean proof of the Riemann hypothesis released on
+   2026-11-20 (Alpöge; exposition by Banks, arXiv:2612.09198). That proof
+   reduces the hypothesis to a one-sided bound, then proves the bound with a
+   lattice: integrality bounds a Gram determinant from below, a full set of
+   short independent vectors bounds it from above (Hadamard), and the main
+   terms cancel. Collatz has the first move: by the external theorem on
+   positive lower density of predecessors, upper density one of convergence
+   would suffice. It has no known second move. For a cycle with odd elements
+   `y_i` and halving counts `e_i`, the lattice of integer relations
+   `2^(e_i) y_(i+1) - 3 y_i - 1 = 0` gives exactly
+   `D^2 (1 + sum y_i^2) <= prod (10 + 4^(e_i))`, which is true and too weak
+   by a factor exponential in the period.
+2. Cycles in `Q(2^(1/k))`. With `g = 2^(H/k)` and
+   `W(X) = sum_n X^(k-1-n) 2^(d_n)`:
+   `W(g) = (g - 3) * sum_n y_n 2^(d_n) g^(k-1-n)`, and `g - 3` has norm
+   `+-D` when `gcd(H,k) = 1`. With `x_n = 2^(d_n - nH/k)` and
+   `z_n = y_n x_n` the cycle equations become `g z_(n+1) - 3 z_n = x_n`,
+   with constant coefficients. This repackages `D | W`; the product formula
+   in that field holds trivially. A consequence in the integers: with
+   `a H + b k = 1` and `rho = 3^a 2^b mod D`, one has `rho^k = 2` and
+   `rho^H = 3 (mod D)`, and the word gives an integer cycle exactly when
+   `sum_n rho^(-c_n) = 0 (mod D)`, where `c_n = H n - k d_n` is the distance
+   of the path below the line of slope `H/k`. So a cycle is a vanishing sum
+   of `k` powers of one residue. The norm of the corresponding algebraic
+   integer gives only that the discrete Fourier transform of the sequence
+   `M / y_n` has geometric mean at least about 3, which is far weaker than
+   what a typical sequence satisfies. The equivalence was checked on all
+   270,374 words with `2 <= k <= 8`, parts at most 5, `gcd(H,k) = 1` and
+   `|D| > 1`, in a throwaway script.
+3. Real against 2-adic sum of the orbit series. A divergent orbit has a real
+   `rho` with `y_k + tau_k = rho 3^k / 2^(d_k)`,
+   `tau_k = sum_(l>=0) 2^(d_(k+l) - d_k) / 3^(l+1)`. Over the places
+   infinity, 2 and 3 the product of the approximation qualities is of order
+   `tau_k`, so approximation theorems (Baker, Ridout, subspace) exclude
+   nothing.
+4. Averaging the survivor Fourier coefficients over frequencies. The
+   frequencies with a long run at a corridor point are multiples of a small
+   one, so the excess is governed by long runs for small frequencies: the
+   same Diophantine barrier. The elementary run cap does not bound the width
+   of a lineage. The second-moment criterion needs the images
+   `T^t(N_w) mod 2^L` to have collision dimension above `gamma`.
+   The new three-block estimate in §2.1 bypasses that criterion.
+   The energy estimate crosses \(\gamma\) in the near-critical classes
+   up to half depth. The stronger random-value hypothesis stays open.
+5. Coalescence of `n` and `n+1`. With `y = 3^i x + r` the pair follows an
+   exact chain on `(i, r)` driven by the parities of `x`, absorbed at
+   `(0, 0)`. The unabsorbed probability is expected to decay like
+   `j^(-1/2)`, which is not summable. No density argument goes below the
+   density, about `1/m`, that a counterexample with minimum `m` would have.
+6. A search of neighbouring fields for a missing tool (transcendence,
+   times-2 times-3 dynamics, random affine walks, rewriting and
+   machine-found proofs, Collatz papers of 2026). None was found. The
+   results, and several external claims that bear on sections 2 and 3, are
+   in `reports/Neighbouring fields survey 2026-12-12.md`. Those claims are
+   not verified here.
+
 ## 5. Reproduction
 
 Lean is 4.33.1 (see `lean-toolchain`). The files use no Mathlib and no Lake
