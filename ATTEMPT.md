@@ -49,7 +49,7 @@ means a proof in a note that no person has refereed; model referees read
 some of them. Kernel lemmas do not certify the written arguments that use
 them.
 
-### 2.1 Survivor counts (the current frontier, 2026-11-27 to 12-02)
+### 2.1 Survivor counts (2026-11-27 to 12-12)
 
 A survivor of length `t` is a parity word for `U` with `3^(ones) > 2^(length)`
 on every prefix: a residue class modulo `2^t` whose coefficient stopping time
@@ -73,6 +73,24 @@ exceeds `t`. `G_(s,j)` is the set of survivors of length `s` with `j` ones,
   file, not the 172 KB proof file.
 - **Written.** `M(t,L)` counts the `N < 2^t` whose first `t+L` parities form
   a survivor; the density prediction is `P(t,L) = #G_(t+L) / 2^L`.
+  - **Power saving** ([THREE-BLOCK-SURVIVORS](docs/THREE-BLOCK-SURVIVORS.md)).
+    `M(2L,L) = O(2^(15L/8))`. In any interval of `X` consecutive positive
+    starts, at most `O(X^(15/16))` stay above or at their own start for
+    `3 ceil((log2 X)/2)` steps. The proof uses the external p-adic
+    subspace theorem to bound how often a block contributes the same high
+    digits, then a two-point inequality at every bit of the sum. It gives
+    no effective threshold. Lean checks the carry arithmetic, two-point
+    polynomial and rational margin. Rust checks the block calculation.
+    See also [Nashida's distinct strict improvement](https://github.com/harappa/collatz-terras-bound-improvement).
+  - **Collisions** ([SURVIVOR-ENERGY](docs/SURVIVOR-ENERGY.md)). For
+    \(k=t\log_3 2+o(t)\), the probability that two independent uniform
+    members of \(G_{t,k}\) have equal images modulo \(2^L\) is at most
+    \(2^{-0.979L}\) for proportional \(L\le t/2\). At \(L\le t/4\) the
+    same upper bound holds for the probability of any specified image
+    residue. The note gives rates tending to dimension one at smaller
+    fixed fractions and an upper bound on \(M(t,L)\) within
+    \(L^2/(18(t-L))+O(\log t)\) bits of the density prediction for
+    fixed ratios up to \(1/7\). Ineffective via the same subspace theorem.
   - Most lengths ([SURVIVOR-COUNT-MOST-LENGTHS](docs/SURVIVOR-COUNT-MOST-LENGTHS.md)):
     `M/P = 1 + O(t^-kappa)` for `L <= c*log2 t`, `c < 0.4517`, for all `t`
     outside `O(X^(1-kappa))` lengths below `X`.
@@ -94,10 +112,8 @@ exceeds `t`. `G_(s,j)` is the set of survivors of length `s` with `j` ones,
   The Lean files and verifiers of these two notes were removed; the notes
   are kept as written statements.
 
-The exponent `gamma` is classical (Terras; Lagarias 1985). The two-sided
-constants and the counts past the binary horizon were not found in print by
-the 2026-12-12 review, which worked from recollection; a person should check
-for prior art.
+The exponent `gamma` is classical (Terras and Lagarias). No priority is
+claimed for the constants or the counts past the binary horizon.
 
 ### 2.2 Counts of starts that fail to descend
 
@@ -132,20 +148,130 @@ reciprocals of distinct values above `Y` sum to less than
 `8192 * Y^(-1/20)`. These are necessary conditions that exponentially growing
 orbits also satisfy. Nothing bounds growth from above.
 
+The [three-block argument, §5](docs/THREE-BLOCK-SURVIVORS.md) gives
+an ineffective improvement to `O(L^(15/16))` points in any such interval.
+In fact it bounds the number of distinct pairs of endpoint and odd-step
+count at any common time at least `14 log2 L`, even when starting with
+every integer in the interval. The same exponent applies when taking
+one odd representative per synchronized class.
+
+The [synchronized packing note](docs/SYNCHRONIZED-PACKING.md) gives a
+global version for nonconverging odd integers. Identify two integers if
+they meet after the same number of accelerated odd steps. Take one
+smallest odd representative per class across every nonconverging
+component. The sum of their reciprocals is less than `1/4`, using
+[Bařina's external verification below `2^71`](https://pcbarina.fit.vutbr.cz/).
+The product and mean-cost inequality have a core Lean proof. The finite
+counts agree between native Lean and Rust. The application and the
+infinite sum are written. Section 5 of the note gives restrictions on
+the least unit representatives along an escaping component and explains
+why they need not trace an orbit.
+
+The [extremal predecessor note](docs/EXTREMAL-PREDECESSORS.md) gives
+another choice in each such class, restricted to odd units. At a
+common meeting after `j` odd steps, minimize `x/2^H_j(x)` over the
+starting units. The same unique unit wins at every depth against
+every competitor it has met. Existence uses only the qualitative
+packing argument. Collatz is equivalent to 1 being the only unit
+that wins all its comparisons. The next representative either is the
+actual successor with at most four halvings or is larger than six
+times the old one. [Core Lean](lean/ExtremalPredecessors.lean) checks
+the comparison and the two cases. The equivalence is written. The
+[Rust replay](src/bin/extremal-predecessors.rs) checks the finite
+optimization through depth 14. The number of switches in a cycle
+and the lengths of actual increasing runs remain uncontrolled
+beyond the constraints in the note.
+
+For `x = 2^t*m - 1` with odd positive `m`, take `N >= t` odd steps
+using `N+E` halvings. When `t > E` and `t+2 >= 3E`, the entire
+comparison reduces to testing at most `E-1` shorter rises with the
+same multiplier ([initial rises](docs/INITIAL-RISE-COMPARISONS.md)).
+For odd `t` between `R` and `2R`, the fraction of `2^t-1` passing
+through shortcut time `t + floor(log2 R)` has order `1/sqrt(log R)`.
+The proof uses a reflected trajectory and the synchronization method
+of [Leen](https://doi.org/10.5281/zenodo.23268751). The note gives
+the argument for the required pair and explicit long survivors.
+The integral comparison bounds are checked in core Lean. Two Rust
+counts of the word offsets agree through length 18.
+
+The [narrow trajectory argument](docs/NARROW-TRAJECTORIES.md) bounds
+the time spent close to a common lower bound. For some absolute
+`epsilon, delta > 0` and all sufficiently large `m`, any segment of
+`n >= m^(1/4 - epsilon)` distinct consecutive odd iterates all at least
+`m` spends at least `delta*n` steps above `2.668*m`. The proof combines
+rotation estimates, entropy of signed sums and a second derivative
+estimate. It uses the written logarithm bound and no finite convergence
+threshold. [Lean](lean/TrajectoryScaleBounds.lean) checks the folded
+edge and selected estimates.
+
+For longer segments, the [four-block argument](docs/FOUR-BLOCK-TRAJECTORIES.md)
+gives a positive fraction above `81*m/16` once `n >= m^(199/400)`.
+A segment confined to `[m,4*m]` has length below `m^0.434` for large
+`m`. The thresholds are ineffective via the p-adic subspace theorem.
+The argument counts ordered quadruples of offsets within the
+possible height patterns. [Lean](lean/FourBlockTrajectories.lean)
+checks the carry and phase arithmetic in the kernel and 49 finite
+counts by native evaluation. [Rust](src/bin/four-block-trajectories.rs)
+replays the counts. The trajectory bounds are written.
+
+Section 7 gives explicit frequencies for shorter segments, still
+for sufficiently large `m`. More than `1/900` of the states exceed
+`3m` at length at least `m^0.333`, and more than `1/1050000` exceed
+`3.116m` at length at least `m^0.3333`. With the external bound in
+[Chudnovsky, Corollary 1.2](https://arxiv.org/html/2611.30820v1#S1),
+these apply to all but finitely many primitive positive cycles.
+That preprint has not been rechecked here and there is no numerical
+bound on the possible exceptional periods.
+
+The [dictionary argument](docs/DICTIONARY-COST.md) bounds how often
+a parity word can reuse its pieces. Let `n = floor(log2 x)`. For fixed
+`A >= 0`, `0 < eta <= 1` and `K > 1 + (log2 3)(A+1)`, if the first
+`ceil(K*n)` shortcut bits contain at most `A*n` distinct contiguous
+blocks of length `n`, some state by that time is below `x^eta` for
+all sufficiently large starts. The threshold is ineffective via the
+p-adic subspace theorem. [Weaver](https://rstation.ai/problems/collatz/papers/173)
+gives the qualitative result for rationals with unspecified multiplier.
+The length budget, explicit multiplier for integers and asymptotics
+are written. [Lean](lean/DictionaryCost.lean) checks the offset and
+last-occurrence lemmas. [Rust](src/bin/dictionary-cost.rs) checks
+the cuts and reconstruction through length 15.
+
 ### 2.4 Cycles
 
 With `m`, `M` the least and greatest odd elements of a nontrivial positive
 cycle and `N` its shortcut period (written proofs; new arithmetic in Lean,
 some of it native):
 
+- If the number `k` of odd steps is at most `2^16000`, then `M > 4*m`
+  and the discrepancy span is greater than 2.
+  [Strict folded convexity](docs/STRICT-FOLDED-CONVEXITY.md) uses
+  [kernel strict gap order](lean/StrictFoldedConvexity.lean) for an
+  integer list, a written count of differences, the external convergence
+  check below `2^71`, and a [native Farey cover](lean/FoldedGapCover.lean)
+  with [Rust replay](src/bin/folded-gap-cover.rs). At arbitrary periods
+  `M < 4*m` would require `4*m >= 3*k^2-k` and, for sufficiently large
+  `k`, `m >= k^2.1729`. These latter bounds use no convergence computation.
+- `250*M > 667*m` at every period. The discrepancy `i*N/k - H_i`, where
+  `k` counts odd states and `H_i` counts halvings through the first `i`
+  odd steps, has range greater than `177/125`. This excludes **all**
+  independent `21 -> 12` masks. The [written derivation](docs/FULL-MASK-EXCLUSION.md)
+  uses the signed differences of [Baton Relay, paper 259](https://rstation.ai/problems/collatz/papers/259)
+  with this project's logarithm estimate and finite cover.
+  [Lean](lean/MaskStencilBounds.lean) checks the signed residue argument
+  and selected inequalities. The entropy comparison is written.
+- An absolute positive fraction of the odd states exceed `2.668*m`
+  ([narrow trajectories, §7](docs/NARROW-TRAJECTORIES.md#7-a-positive-fraction-of-every-cycle)).
+  This uses the preceding maximum bound, the segment result in §2.3
+  and a window of length equal to the reduced denominator of the
+  average halving count. The fraction is not evaluated.
 - `20*M > 49*m` at every period ([MASK-SPAN-BOUND](docs/MASK-SPAN-BOUND.md)).
 - `3*M + 1 >= 8*m` for `N <= 10^4000`
   ([NARROW-CYCLE-MASKS](docs/NARROW-CYCLE-MASKS.md),
   [MASK-RESONANCE](docs/MASK-RESONANCE.md)).
 - `N*log 2 - k*log 3 > N^(-21/5)` for `N >= 10^4000`
   ([EXPLICIT-LOG-GAP](docs/EXPLICIT-LOG-GAP.md)), an in-house written bound
-  that nobody has reviewed. The other two results depend on it and on
-  Eliahou's 1993 small-period input.
+  that has not had independent review. The all-period bounds depend on
+  this estimate and on Eliahou's 1993 small-period input.
 
 The supporting notes are kept because the proofs cite them:
 [MECHANICAL-MASKS](docs/MECHANICAL-MASKS.md),
@@ -153,25 +279,28 @@ The supporting notes are kept because the proofs cite them:
 [MASK-TRANSITIONS](docs/MASK-TRANSITIONS.md),
 [MASK-DENSITY](docs/MASK-DENSITY.md),
 [MASK-FOLDED-ORDER](docs/MASK-FOLDED-ORDER.md),
-[FOLDED-CYCLES](docs/FOLDED-CYCLES.md). The excluded region is one where no
-cycle is expected, and nothing later uses these bounds.
+[FOLDED-CYCLES](docs/FOLDED-CYCLES.md). Wider cycles and divergent
+trajectories remain open.
 
 ## 3. The remaining gap
 
-For the conjecture the survivor lane would need `M(t,L) = 0` for all
-`L >= C*t` and all large `t` (`C` about 19 to 21): every large `N` has
-coefficient stopping time at most `(C+1)*log2 N`. That is the conjecture in
-quantitative form, not something easier. The lane's own results show it
-cannot get there:
+One possible target is a uniform logarithmic bound on actual stopping
+times together with a verified initial range. The density prediction for
+coefficient stopping only gets below one at about `L = 19*t`. It gives no
+such uniform bound. Even a coefficient drop requires a separate argument
+to pass to an actual descent.
 
-- Every estimate is identical for `3x-1`, where 1, 5 and 17 survive at every
-  depth. No bound on coefficient moduli can show that nothing survives.
-- The proved depth is about `log t / log log t`. Fourier control stops near
-  `gamma*t` bits, against about `19*t` needed.
-- The rate is capped by the number of scales that Yu's theorem gives, a
-  barrier unchanged since Stewart 1980. A power saving needs
-  `v_2(3^n q - h) <= a + t^(1/2 - delta)`.
-- The theorems say nothing below `log t` about `2.8e5`.
+- The counts of parity words satisfying the coefficient test are identical
+  for `3x-1`, where 1, 5 and 17 survive at every depth. Bounds on the
+  absolute values of the corresponding Fourier coefficients alone
+  cannot exclude every survivor.
+- The three-block bound at `L = t/2` still allows exponentially many
+  survivors in `t` and has no computable cutoff from the proof.
+- Parity words with many different blocks can satisfy every lower
+  bound in the dictionary argument.
+- The asymptotic formula for `M/P` at every length reaches about
+  `log t / log log t`. That Fourier method is limited by the number of
+  scales from Yu's theorem and has very large thresholds.
 
 Open and well posed: a renewal theorem for the degenerate slope at which the
 survivor walk runs parallel to the digit runs (the "black triangles" of
@@ -252,9 +381,10 @@ equally for `3x-1`.
 **Cycles, restricted families.** Classical and not to be redone: an
 eventually periodic itinerary forces an eventually periodic orbit;
 mechanical words maximise the rational cycle minimum (Halbeisen and
-Hungerbühler 1997). Unrestricted "mask" words beyond period `10^4000` are
-open; closing them needs an effective irrationality exponent of `log_2 3`
-below 3.82 (best cited 5.12) and would give only `M/m >= 8/3`. Integrality
+Hungerbühler 1997). For unrestricted independent `21 -> 12` masks beyond
+period `10^4000`, the old single-word count would need an effective
+irrationality exponent of `log_2 3` below 3.82. The signed sums in
+[§2.4](#24-cycles) avoid that requirement. Integrality
 of a mask is exactly `(1-z) * sum_j eps_j z^j = 1 (mod D)` with `eps_j` in
 `{0,1}`. Residues modulo `2^a 3^b`, fixed small divisors of `D`, folded rank
 order, height and count budgets cannot decide it: rational mask cycles pass
@@ -274,7 +404,40 @@ lean CollatzAffine.lean
 lean CollatzCycleCriterion.lean
 lean lean/SurvivorBallotBounds.lean
 lean lean/SurvivorLocalLaw.lean
+lean lean/ThreeBlockSurvivors.lean
+cargo run --release --locked --bin three-block-survivors
+cargo test --release --locked --bin three-block-survivors
+lean lean/SurvivorEnergy.lean
+cargo run --release --locked --bin survivor-energy
+cargo test --release --locked --bin survivor-energy
 lean lean/FirstPassageCount.lean
+lean lean/SynchronizedPacking.lean
+lean lean/SynchronizedPackingReplay.lean
+cargo run --release --locked --bin synchronized-packing
+cargo test --release --locked --bin synchronized-packing
+lean lean/ExtremalPredecessors.lean
+cargo run --release --locked --bin extremal-predecessors
+cargo test --release --locked --bin extremal-predecessors
+lean lean/InitialRiseComparisons.lean
+cargo run --release --locked --bin initial-rise-comparisons
+cargo test --release --locked --bin initial-rise-comparisons
+lean lean/MaskStencilBounds.lean
+lean lean/TrajectoryScaleBounds.lean
+lean lean/FourBlockTrajectories.lean
+cargo run --release --locked --bin four-block-trajectories
+cargo test --release --locked --bin four-block-trajectories
+lean lean/DictionaryCost.lean
+cargo run --release --locked --bin dictionary-cost
+cargo test --release --locked --bin dictionary-cost
+lean lean/StrictFoldedConvexity.lean
+lean lean/ExplicitLogConstants.lean
+cover_dir=$(mktemp -d)
+lean -o "$cover_dir/MaskResonance.olean" lean/MaskResonance.lean
+LEAN_PATH="$cover_dir" lean lean/FoldedGapCover.lean
+cargo run --release --locked --bin folded-gap-cover
+cargo test --release --locked --bin folded-gap-cover
+LEAN_PATH="$cover_dir" lean lean/MaskResonanceExtended.lean
+cargo run --release --locked --bin verify-explicit-log-gap -- --cover
 
 cargo run --release --locked --bin verify-survivor-binary-continuation
 cargo run --release --locked --bin verify-survivor-collision-criterion
@@ -288,8 +451,10 @@ cargo run --release --locked --bin verify-survivor-decay-uniform
 cargo run --release --locked --bin verify-first-passage-count -- --threads 16
 ```
 
-The verifiers write their records again under `results/`. Before running one
-in the repository, check what pins its record:
+The synchronized packing and explicit log gap commands print their replays
+to stdout. The survivor and first-passage verifiers above write their
+records again under `results/`. Before running one in the repository,
+check what pins its record:
 
 ```sh
 cargo run --release --locked --bin record-dependencies -- --pinned-by results/<lane>/verification.json
