@@ -2,9 +2,8 @@
 name = "collatz-search"
 version = "0.1.0"
 edition = "2024"
-description = "Exact large-integer Collatz searches with independent Lean certificates"
+description = "Exact verifiers for the Collatz research notes, with independent Lean certificates"
 publish = false
-default-run = "collatz-search"
 
 [dependencies]
 num-bigint = "0.4"
@@ -13,15 +12,6 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["arbitrary_precision"] }
 sha2 = "0.10"
 sha3 = "0.10"
-
-[features]
-# Needs a system libz3 (see report). Off by default so every other binary builds without Z3.
-z3 = []
-
-[[bin]]
-name = "search-graph-ranks"
-path = "src/bin/search-graph-ranks.rs"
-required-features = ["z3"]
 
 [profile.release]
 lto = "thin"

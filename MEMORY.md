@@ -2,617 +2,97 @@
 
 ## Memory files (read this first)
 
-On 2026-11-21 this memory was split across several files so that each stays
-well below tool read limits. All text was moved verbatim; nothing was
-deleted or reworded. This file holds the current status and standing
-context. The numbered archives are historical, numbered oldest first.
-Newer entries, source files and verification records take precedence.
+This file holds the current status and standing context. Newer entries,
+source files and verification records take precedence.
 
-| File | Dates | Contents |
-|---|---|---|
-| [MEMORY.md](MEMORY.md) | 2026-11-30 to 12-02 | Current status; 2026-12-02 the removal of the Python verifiers (Rust pairs, shared modules, what blocks the switch); 2026-12-01 Claude lane (Lean KERNEL PROOFS of the two-sided ballot bounds, the completions lemma and the zero law; an EFFECTIVE rate at every length from Yu's theorem, with a bound below the sieve count; decay of the survivor coefficients at EVERY length, ineffective; two-sided ballot bounds for survivor classes); 2026-11-30 Claude lane, second milestone (digit-run lineages of h*3^-n with the subspace-theorem bound); standing context at the end |
-| [MEMORY_11.md](MEMORY_11.md) | 2026-11-30 | The first 2026-11-30 block of the Claude lane (Opus 5.5): the survivor count for most lengths, finished and refereed |
-| [MEMORY_10.md](MEMORY_10.md) | 2026-11-27 | The two 2026-11-27 blocks of the Claude lane (Fable 5.2): its first and second milestones |
-| [MEMORY_9.md](MEMORY_9.md) | 2026-11-21 | The last 2026-11-21 blocks: concurrent Claude lane (first-passage count kernel theorem, power-saving descent, natural-density review) and the Codex milestone central record residue response |
-| [MEMORY_8.md](MEMORY_8.md) | 2026-11-21 | Previous 2026-11-21 milestones: fair record transfer back to first-passage distortion without a time cap |
-| [MEMORY_7.md](MEMORY_7.md) | 2026-11-20 to 11-21 | Superseded headers: central-moment barrier back to profinite ergodicity |
-| [MEMORY_6.md](MEMORY_6.md) | 2026-10-21 to 10-26 | Handoff chain: 10-26 even-exit pause back to the 10-21 negative-cycle handoff |
-| [MEMORY_5.md](MEMORY_5.md) | 2026-10-14 to 10-15 | Return-ladder handoff: the top memory as of 2026-10-15 |
-| [MEMORY_4.md](MEMORY_4.md) | 2026-10-14 to 10-15 | Dated log: pre-arrival costs to residue-20 visits |
-| [MEMORY_3.md](MEMORY_3.md) | 2026-10-13 to 10-14 | Dated log: gap-boundary corrections to signed arrival windows |
-| [MEMORY_2.md](MEMORY_2.md) | 2026-10-12 to 10-13 | Dated log: uniform predecessor approximation to return-image moments |
-| [MEMORY_1.md](MEMORY_1.md) | 2026-10-08 to 10-12 | Base memory (resume list, established structure, mask rank) and the dated log from 2026-10-08 |
+The numbered archives MEMORY_1.md to MEMORY_11.md (2026-10-08 to 11-30) and
+the log of the Python removal (2026-12-01 to 12-03, formerly at the top of
+this file) were removed from the working tree on 2026-12-12 together with
+the lanes they describe. They are in git at commit 8a37a48:
 
-To find a topic across all parts: `grep -n "keyword" MEMORY*.md`.
+    git show 8a37a48:MEMORY_6.md
+    git show 8a37a48:MEMORY.md
+    git grep -n "keyword" 8a37a48 -- 'MEMORY*.md'
 
 Maintenance: add new milestones at the top of this file, as before. When
 this file grows past about 100 KB, move its oldest whole milestone blocks
-verbatim into a new archive with the next number (MEMORY_9.md, then
-MEMORY_10.md, ...), so existing archive numbers never change. Then add a
-row to this table and link the new part from the previous newest part.
-Keep the standing-context section at the end of this file.
+verbatim into a new archive; the next archive is MEMORY_12.md, so the
+numbers of the removed archives are never reused. Keep the
+standing-context section at the end of this file.
 
 
-2026-12-03 (UTC): NO PYTHON LEFT IN THE REPOSITORY (BATCH 11)
+2026-12-12: LOW-VALUE LANES REMOVED FROM THE WORKING TREE (read this first)
 
-- Jean chose to replay the external predecessor-density proof here and
-  installed Lean v4.30.0-rc2. The assembled project was made from the two
-  public archives at `/private/tmp/collatz-density-audit/assembled`
-  (system temp space: it may be cleared; it can be made again with the
-  companion archive's `scripts/assemble.py` and `lake exe cache get`).
-- The Python replay and the Rust replay (`verify-predecessor-density-source`)
-  each compiled all 389 modules; all compiled objects and logs are
-  byte-identical between them and identical to the earlier machine's.
-  The three dependents (sparse-collatz-perturbation,
-  dyadic-coalescence-defects, known-basin-nonfusion-trace) were compared
-  in the repository and switched. Record:
-  `results/python-removal/2026-12-03-batch-11.json`. Stale pins between
-  records: 0.
-- The written review `results/density-to-pointwise/written-review.json`
-  still carries hand edits (digests, and two entries renamed from the
-  Python scripts to the Rust programs because `verify-predecessor-flow`
-  requires every listed file to exist): see
-  `results/python-removal/2026-12-02-hand-updated-digests.json`.
-- The block below ("4 PYTHON FILES LEFT") is the state before this.
-
-2026-12-02 NIGHT (UTC): PYTHON REMOVAL, BATCH 10 (4 PYTHON FILES LEFT)
-
-- Jean's decisions that evening: digests may be updated by hand where a
-  record cannot be rewritten here; `verify_profinite_ergodicity.py` may
-  be compared with exact parts identical and floats within a tolerance;
-  the Z3 script may be ported; a clone of the neighbour repository may
-  sit at `~/Personal/collatz-two-coordinate-obstruction` (cloned, a7275d5).
-- Batch 10 (record: `results/python-removal/2026-12-02-batch-10.json`):
-  all 47 waiting lanes switched in one pass over every record, rehearsed
-  in a private copy first; each lane compared in the repository (Python,
-  then Rust, all equal under the rule) with `results/<lane>/rust-parity.json`.
-  Stale pins between records: 22 before, 0 after. Also removed:
-  `verify_predecessor_density_archives.py` (Rust has its own zip reader,
-  no crate) and `search_graph_ranks.py` (Rust calls the system libz3
-  behind the Cargo feature `z3`; build with
-  `RUSTFLAGS="-L native=/opt/homebrew/lib" cargo build --release --locked --features z3 --bin search-graph-ranks`;
-  `Cargo.lock` unchanged). 49 files removed, working tree only.
-- Edits made BY HAND, not verification results, are listed one by one in
-  `results/python-removal/2026-12-02-hand-updated-digests.json`: the
-  written review `results/density-to-pointwise/written-review.json` and
-  the records of sparse-collatz-perturbation, dyadic-coalescence-defects
-  and known-basin-nonfusion-trace (their programs cannot run here).
-- `results/coalescence-envelope/rank-search.json` is the old Z3 5.1.0
-  output and was left alone: Z3 5.4.1 gives the same statuses and problem
-  hashes but other unsat cores.
-- Later that night Jean accepted the committed Python record as the
-  Python side for `verify_profinite_ergodicity.py` (exact parts equal,
-  largest float difference 1.05e-13 relative): switched and removed
-  (`results/profinite-ergodicity/rust-parity.json`); its record must be
-  run with the arguments in `docs/PROFINITE-ERGODICITY.md` section 9.
-- Left: four files that need the Lean 4.30.0-rc2 + Mathlib replay of the
-  external proof: `verify_predecessor_density_source.py` (does the
-  replay: 389 modules, about an hour on the earlier Mac),
-  `verify_sparse_collatz_perturbation.py`, `verify_dyadic_coalescence_defects.py`,
-  `verify_known_basin_nonfusion_trace.py`. Jean chose to replay here.
-  Needs `elan toolchain install leanprover/lean4:v4.30.0-rc2` (Jean's),
-  then: assembled tree (companion archive's scripts/assemble.py) at
-  `/private/tmp/collatz-density-audit/assembled`, Mathlib cache, Python
-  replay, Rust ports, comparison, switch.
-- The scratch script for such a pass was `full_pass.py` (scratchpad of
-  that session, not kept in the repository): it only counts a document
-  pin as stale if it was current before the pass, so old snapshot pins of
-  ATTEMPT.md and the like are left as history.
-
-2026-12-02 EVENING (UTC): PYTHON REMOVAL, BATCH 9 (read this first; the
-blocks below are older and their counts are superseded).
-STATE: 54 Python files are left (115 that morning). 61 verifiers were
-replaced by their Rust pairs in one pass and their Python files removed
-from the working tree: `results/python-removal/2026-12-02-batch-9.json`
-lists them with digests. Every lane switched has `results/<lane>/rust-parity.json`.
-GIT: commit d718310 (pushed to main at Jean's request) holds the Rust
-pairs and their comparison records. Jean's own commit 9daecaa ("pushing
-up latest work") was made while the pass was under way and holds most of
-its rewritten records and documents; the Python files are still in both
-commits. The rest of the pass (last records, removals, batch record)
-came after it; check `git status` and `git log`.
-WHAT WAS DONE THAT DAY
-- Rust pairs for all 41 verifiers that had none and can run on this
-  machine, each compared by a script of mine in a private copy (also with
-  options where the program has any) and run once with overflow checks.
-  26 of them stop on the repository's records; they were compared on a
-  copy made consistent for the comparison only (records of the programs
-  that cannot run here had their stale digests updated by hand there;
-  that copy is an input for comparing two programs, not a result).
-- The pass: 60 lanes chosen so that no file changes that is pinned with a
-  current digest by a record that cannot be written again here or by a
-  hand-written review file. In dependency order 69 records were written
-  again by their programs (60 by the Rust pair, 9 by programs that were
-  not switched). Per lane: Python first, lane put back, then Rust,
-  compared under the rule of CLAUDE.md. Stale pins between records fell
-  from 34 to 22; no record gained a stale pin. Rehearsed in a private
-  copy first. `verify_record_residue_second_order.py` was added after the
-  pass (its lane got its first record).
-- Two lanes (minimum_five_inverse_cone, minimum_five_even_exit) could
-  not be compared inside the repository: the Python takes helper entries
-  from the previous lane's record by the ending `.py`, and that record
-  is written by Rust now. Their evidence is the comparison in the
-  private copy; their rust-parity.json says so. The even-exit Rust
-  program was changed to read helper entries from a record written by
-  either program, and compared again.
-- Rust programs that wrote `python3 verify_x.py ...` under `commands`
-  write `cargo run --release --locked --bin verify-x -- ...` now; the
-  comparison counts that line as `own_command_line`. CLAUDE.md does not
-  name this kind of exclusion: Jean should know.
-WHAT IS LEFT (54 files)
-- 45 in `results/python-removal/rust-pairs-waiting.json` plus
-  `verify_uniform_inverse_branching.py`: Rust pair exists and matches,
-  but switching would change a file that a record pins which cannot be
-  written again here. 26 of these lanes stop today anyway, behind the
-  records of the programs below.
-- LATER THE SAME EVENING: the neighbouring repository is public
-  (github.com/x1xhlol/collatz-two-coordinate-obstruction) and a clone at
-  the pinned revision a7275d5 works. With a clone next to a private copy,
-  `verify_two_coordinate_review.py` and `verify_integer_return_cesaro.py`
-  ran, were ported (`src/bin/verify-two-coordinate-review.rs`,
-  `src/bin/verify-integer-return-cesaro.rs`) and compared; pair records
-  under `results/python-removal/pairs/`. Both Python files stay (their
-  records write the clone's absolute path and are pinned by records that
-  cannot be written again here). So 47 pairs wait, plus
-  `verify_uniform_inverse_branching.py`.
-- 7 without a Rust file:
-  `verify_profinite_ergodicity.py`: numpy (sums, log, FFT in floating
-  point). Bit-for-bit identity with numpy from Rust is not realistic;
-  CLAUDE.md says to stop and ask in that case. Jean's choice: a
-  tolerance, equal values of the exact parts only, or retire the lane.
-  `search_graph_ranks.py`: z3 IS installed here (python3 has z3 5.4.1,
-  /opt/homebrew/bin/z3). A Rust port needs the z3 library crate (new
-  crates, a native library at build time, Cargo.lock changes) and the
-  script is pinned by results/coalescence-envelope/verification.json:
-  Jean's decision.
-  `verify_sparse_collatz_perturbation.py`, `verify_dyadic_coalescence_defects.py`,
-  `verify_known_basin_nonfusion_trace.py`, `verify_predecessor_density_archives.py`,
-  `verify_predecessor_density_source.py`: need files of the earlier
-  machine (/private/tmp/collatz-density-audit/assembled, built from
-  /private/tmp/collatz-positive-density-baseline.zip and
-  /private/tmp/collatz-predecessor-density-source.zip; digests in
-  results/predecessor-density-review/archive-authentication.json). Not
-  on this Mac (searched).
-- THE TWO ARCHIVES ARE PUBLIC: the links on
-  https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/
-  (positive-density-log-time-collatz-v2.1-source.zip and
-  positive-lower-density-collatz-predecessors-v1.1-source.zip) give files
-  with exactly the pinned SHA-256 and sizes. The companion archive has
-  scripts/assemble.py, which makes the assembled tree. But the three
-  verifiers behind them also check the digests of the 389 compiled
-  .olean files of the earlier machine's replay (paths under /private/tmp
-  in results/predecessor-density-review/verification.json). Getting
-  those means running that replay here: Lean v4.30.0-rc2 with Mathlib
-  (a toolchain install, a long build), and the record would have to be
-  written again since compiled files need not be identical across
-  machines. Not done: Jean's decision.
-- A run of all programs in dependency order with the neighbour present
-  (private copy, that evening): 103 pass, 44 stop. The stops trace back
-  to four things only: numpy (profinite_ergodicity); the compiled files
-  above (sparse_collatz_perturbation and, behind it, dyadic and
-  known_basin); the hand-written results/density-to-pointwise/written-review.json,
-  which pins the natural-density record and so stops clocked_minimum
-  and weighted_dissipation once that record is written again; and stale
-  pins from commits before 2026-12-01 in the chain behind dyadic.
-- To finish: the two zip archives from the earlier machine; Jean's
-  decisions on numpy and z3; and either a clone of the neighbouring
-  repository next to this one or agreement to digests updated by hand.
-  Then the remaining records can be written again and the pairs that
-  wait switched in one more pass.
-A MISTAKE TO AVOID: never copy `target/` into a private copy of the
-repository. The binaries carry the path they were built in and write
-into the repository. It happened once that day in a rehearsal (17 files
-of 16 lanes overwritten); they were put back from HEAD and nothing else
-changed.
-No Collatz proof in any of this.
-
-2026-12-01 NIGHT TO 2026-12-02 MORNING (UTC): PYTHON REMOVAL, WHERE IT
-STANDS AND WHAT BLOCKS IT (read this first; the block below is older).
-GIT: df37e42 is a commit that JEAN made and pushed ("deleted some older
-python files, as we have replaced them with the Rust equivalents"; it
-holds batches 5 and 6). On 2026-12-02 about 07:40 UTC Jean said: "you
-can go ahead and commit the work you've done up till now , and push it
-up to main branch". On top of df37e42, committed and pushed to main at
-that point: a9df3f0 (the Python-compatible helpers and the two tools),
-e833fb8 (batches 7 and 8: five Python files removed), 4d38252 (62 Rust
-pairs with their shared modules and comparison records), and one commit
-with these notes. That consent covers the work up to then; whatever
-this file describes after that point is uncommitted until Jean says so.
-
-AFTER THE PUSH (2026-12-02, about 07:50 to 08:45 UTC; a usage limit ended
-the session, so this is where to pick up). UNCOMMITTED:
-- Four more pairs, each compared by me on rewritten records (default
-  run and --lean ... --threads 4): verify_minimum_seventeen_separation
-  (module src/minimum_seventeen_separation.rs),
-  verify_record_stationarity (src/record_stationarity.rs: compositions,
-  first_drop), verify_record_height_transport
-  (src/record_height_transport.rs: actual_records),
-  verify_record_fair_transfer (src/record_fair_transfer.rs: COMMIT,
-  GEOM, r, comb, tail_moment). The three record_* ones were also run
-  with overflow checks; seventeen_separation was NOT yet. Their pair
-  records are in results/python-removal/pairs/. The scratch bookkeeping
-  (book.py) was NOT run for them: rust-pairs-waiting.json, the overflow
-  record and the counts in not-removed.json still say 64 pairs, and
-  these pair records still hold a home path under "arguments" (book.py
-  replaces it). Do that first; do not commit them as they are.
-- src/bin/verify-minimum-seventeen-fourth.rs with
-  src/minimum_seventeen_fourth.rs is in the working tree as an agent
-  delivered it. MY comparison of it was still running when the session
-  ended, and so were --cache comparisons of seventeen_transition and
-  seventeen_separation. If results/python-removal/pairs/
-  verify-minimum-seventeen-fourth.json exists with status "passed", it
-  held; if the two files are gone, it failed and the script removed
-  them. Read the records, do not assume.
-- Three ports were with agents that I stopped at the limit:
-  record_scale_mixing (exports shape_recurrence),
-  record_residue_response (no module), minimum_seventeen_phase (exports
-  coordinates, four_windows, secondary_window). Nothing of theirs is in
-  the repository; start them again. After them:
-  record_tilt_singularity, then minimum_five_transition,
-  five_predecessor, five_inverse_cone, five_odd_exit, five_even_exit.
-- --cache had been compared only for minimum_phase_cover; compare it
-  for every later verifier of that family (a filled cache directory is
-  the Lean objects of the prior record's sources; make it again if the
-  scratch folder is gone).
-verify_natural_density.py, MEASURED on this Mac (Homebrew Python 3.15.2,
-clang, arm64) for a bit-for-bit port; nothing is written yet:
-complex*complex is the plain unfused formula; complex*float and
-complex/float work on each part; sum() of floats and of complex is
-compensated (start 0 + first item); abs(complex) is the C library's
-hypot, NOT math.hypot (12% of random cases differ); cmath.exp(iy)
-differs from (math.cos, math.sin) in 0.24% of random cases, so it is
-probably the paired C routine (__sincos_stret) and must be called as
-such; math.lgamma is CPython's Lanczos routine WITH fused multiply-adds,
-in the Horner loop for x < 5 and in the final
-"r += (x - 0.5) * (log(x + g - 0.5) - 1)": that variant matched all
-139,997 test inputs and each of the three other variants failed. So a
-port that matches on this machine looks possible, but it leans on how
-this one Python was compiled; whether to do that, accept a tolerance or
-retire the verifier is still Jean's choice.
-
-STATE (2026-12-02, about 07:45 UTC): 115 Python files left. 51 have no
-Rust file; 64 have a Rust pair that waits (PAIRS WAITING below; the
-first of them was verify_uniform_inverse_branching.py: 61 records
-downstream). Seven of the 64 were compared on rewritten records. One of
-them, verify_record_residue_second_order.py (a port of an earlier
-session), differs in ONE more line: under "commands" the Python writes
-"python3 verify_record_residue_second_order.py" and the Rust "cargo run
---release --locked --bin verify-record-residue-second-order". That is
-not a difference the rule lists; its pair record flags it and it needs
-Jean's word. (The other record_* pairs write the Python text.)
-OF THE 51 WITHOUT A RUST FILE: 14 pass on rewritten records and are
-being ported in two chains, each link needing the shared module of the
-one before: record_stationarity (exports compositions, first_drop),
-then record_height_transport (actual_records) and record_fair_transfer
-(COMMIT, tail_moment), then record_scale_mixing (shape_recurrence) and
-record_residue_response, then record_tilt_singularity; and
-minimum_seventeen_separation (affine_seed, separated_windows,
-paired_stream, weight; with an agent), minimum_seventeen_fourth
-(SECOND_BRIDGE, endpoint, FOURTH_BRIDGE, full_meeting, weight),
-minimum_seventeen_phase (coordinates, four_windows, secondary_window),
-minimum_five_transition (N_BRIDGE, S_BRIDGE, FIVE_CYCLE),
-minimum_five_predecessor (weight, coordinates),
-minimum_five_inverse_cone (forward_check), minimum_five_odd_exit
-(replay_word), minimum_five_even_exit. One is natural_density (not
-started, see below). 32 stop either way and 4 have no record: nothing
-can be compared for those on this Mac.
-Removed in eight batches (results/python-removal/): on 2026-12-01
-16 + 2 + 2, then the four original ports and bench/compare.py on Jean's
-"same values is enough" (value comparison:
-results/rust-port-validation/value-parity-2026-12-01.json; the test in
-src/bin/analyze.rs reads tests/fixtures/analyze-python-reference/), then
-verify_first_slope_budget.py, verify_parity_survival.py and
-verify_mask_rank_arithmetic.py; on 2026-12-02 (batch 7, commit e833fb8)
-verify_first_passage_count.py,
-verify_gradient_orlicz_obstruction.py and verify_killed_operator_bounds.py;
-then (batch 8, commit e833fb8) verify_basin_residue_shadow.py and
-verify_residue_shadow_cost.py together: the second imported power_lift
-and trace from the first; these are now in src/basin_residue_shadow.rs,
-which both binaries include with #[path]. The cost record lists the
-module in the place of the imported script; the basin record lists only
-the binary (at first it also listed the module as one added line; taken
-out the same day, see SHARED MODULES). I wrote these two ports in the
-main session.
-With batch 8 every verifier that runs today and that nothing depends on
-has a Rust pair; what is left needs Jean's decisions (points 1 to 3).
-PAIRS WAITING (results/python-removal/rust-pairs-waiting.json): for
-verifiers that run today but whose record others depend on, the Rust
-pair is written and compared in a private copy, the .rs is added, and
-NOTHING else is touched (Python kept, record and documents as they are;
-comparison records under results/python-removal/pairs/). So far:
-verify_exit_certificate_budget, verify_density_branch_leakage,
-verify_uniform_predecessor_approximation, verify_minimum_critical_clock_lift,
-verify_coalescence_tail, verify_survivor_exit_mass,
-verify_equal_weight_fibres, verify_prefix_coalescence,
-verify_coalescence_grades, verify_fibre_prefix_bound,
-verify_minimum_root_predecessors, verify_minimum_clock_barrier,
-verify_finite_path_packing, verify_minimum_first_target,
-verify_minimum_return_ladder, verify_minimum_population_majorant,
-verify_minimum_root_spine, verify_clocked_progression_mixing,
-verify_minimum_mixed_ancestry, verify_cutoff_descent,
-verify_marked_preimage_audit, verify_minimum_inverse_escape,
-verify_minimum_negative_cycle (also compared with --lean),
-verify_clocked_minimum (also compared with --reuse-build-dir, on a
-prepared directory), verify_density_time_truncation (the same),
-verify_reversal_persistence and verify_annulus_height_coupling (both
-write floats: see FLOATS below), then seven with shared modules (see
-SHARED MODULES): verify_weighted_survivors, verify_weighted_basin_barrier,
-verify_syracuse_collision, verify_syracuse_energy,
-verify_syracuse_diagonal, verify_horizon_transfer,
-verify_minimum_inverse_locality (the syracuse ones and inverse_locality
-also compared with --lean and --threads), then eleven more, each also
-compared with its options: verify_minimum_ladder_exit,
-verify_minimum_ladder_block_exit (shared module), verify_minimum_ladder_window,
-verify_minimum_ladder_cover, verify_minimum_ladder_complement,
-verify_minimum_double_ladder, verify_central_moment_barrier,
-verify_central_bridge_density (it writes the line "python3
-verify_central_bridge_density.py ..." under "commands"; the Rust pair
-writes the same text so that the outputs are identical; change it at the
-switch), verify_coefficient_stopping (--cache compared on a fresh
-directory per program and on the reuse path), verify_record_minimum_transfer
-(random numbers through python_random), verify_weighted_dissipation
-(shared module; its branch for the optional file
-/tmp/collatz-tao-basin-densities.tex was not exercised: the file is not
-on this machine), then five more: verify_prearrival_deficit_transfer,
-verify_deficit_limit_law, verify_return_slope_occupation,
-verify_density_countermodel (also with --reuse-build-dir),
-verify_integer_horizon_transition (also with --max-height 16; it uses
-erf), then verify_deficit_tail_profile, verify_deficit_clock_moment,
-verify_conditional_fourier (three invocations),
-verify_all_return_lower_energy, verify_lower_return_clock_moments,
-verify_power_saving_descent (floats from log2, ln and pow; three
-invocations), and, COMPARED ON REWRITTEN RECORDS (see THE RUN IN
-DEPENDENCY ORDER; their pair records say so),
-verify_uniform_minimum_bootstrap, verify_record_correction_tail,
-verify_record_residue_second_order, verify_record_waiting_law,
-verify_record_renewal, verify_minimum_phase_cover (also with a filled
---cache) and verify_minimum_seventeen_transition; and from batch 4
-verify_uniform_inverse_branching.
-64 pairs wait; 51 Python files have no Rust file. The record_* family
-writes "python3 verify_record_x.py ..." under "commands"; the Rust pairs
-write the same text (as verify-central-bridge-density does).
-RUST PAIRS THAT STILL NAME A PYTHON FILE in what they write, so that the
-output is identical today; each must change when that Python file goes:
-verify-prearrival-deficit-transfer hashes verify_gradient_clock_obstruction.py,
-verify_known_basin_nonfusion_trace.py, verify_dyadic_coalescence_defects.py
-and verify_annulus_time_budgets.py (the import chain of a script it
-imported from); verify-syracuse-collision and
-verify-integer-horizon-transition hash verify_profinite_ergodicity.py;
-verify-return-slope-occupation hashes verify_return_affine_budget.py;
-verify-central-bridge-density writes "python3
-verify_central_bridge_density.py ..." under "commands".
-STILL TO PAIR (recounted 2026-12-02 from the as-is run of every
-verifier; an earlier count of "ten left" was wrong, it came from a
-listing that dropped scripts silently): 1 Python verifier passes today
-as it stands and has no Rust file: natural_density. It is NOT started:
-it is floating
-point throughout (complex exponentials, Python's own lgamma, Python's
-compensated sum() of floats and of complex numbers, hypot, random); a
-bit-for-bit port would mean rewriting those CPython routines, and the
-script itself says its roundoff is not certified. That is a question
-for Jean (port it bit for bit, accept agreement to a tolerance, or
-retire it); 56 records are downstream of its record.
-THE RUN IN DEPENDENCY ORDER (results/python-removal/2026-12-02-order-run.json;
-cargo run --release --locked --bin reverify-records -- --copy DIR
---mode order-repin): 20 Python verifiers that stop today PASS once the
-records above them are rewritten (the minimum_five_* and
-minimum_seventeen_* families and minimum_phase_cover, 70 to 240 seconds
-each; nine record_* verifiers; uniform_minimum_bootstrap): a Rust pair
-for them can be compared in such a rewritten copy (scratch scripts:
-PAIR_BASE=<that copy>). 32 stop either way, and 8 that pass today stop
-after the rewrite (seven Python ones and the Rust
-verify-gradient-orlicz-obstruction): a record that could not be
-rewritten still pins the old digest of one that was. All of it goes
-back to the four programs that cannot run on this Mac
-(verify_dyadic_coalescence_defects and verify_sparse_collatz_perturbation
-need /private/tmp/collatz-density-audit/assembled, verify_two_coordinate_review
-needs the sibling folder, verify_profinite_ergodicity needs numpy). So
-a rewrite of ALL records cannot succeed until Jean restores those inputs
-or retires those verifiers. 52 more stop today (stale
-pins of other records, files of the old machine, numpy): for those the
-two programs can only be compared after the records are written again,
-or in a private copy where that was done. Four have no record
-(search_graph_ranks, verify_predecessor_density_archives,
-verify_predecessor_density_source, verify_predecessor_flow).
-IMPORTS: 45 of the Python files import functions or constants from
-another verifier (a first count of "two" was a bug in my scratch
-script). Of the 12 above, two neither import nor are imported:
-natural_density, power_saving_descent. The deficit family
-(deficit_limit_law, deficit_clock_moment, deficit_tail_profile) imports
-from prearrival_deficit_transfer; conditional_fourier from
-integer_horizon_transition; the return family (return_slope_occupation,
-all_return_lower_energy, lower_return_clock_moments) imports constants
-or functions from verifiers that stop today (return_slope_tilt,
-lower_return_energy, return_affine_budget): port the imported names
-into a shared module with the importer (a list of sources is found by
-python3 -B -c "import verify_x as m; print(m.SOURCES)").
-src/lib.rs, src/verify_helpers.rs, Cargo.toml and Cargo.lock are pinned
-by no record.
-SHARED MODULES (rule in CLAUDE.md: imported Python helpers go into a
-shared Rust module under src/): the names that other scripts imported
-from verify_x.py are in src/x.rs, included by each binary with
-#[path = "../x.rs"] mod x; (not in src/lib.rs). So far:
-src/basin_residue_shadow.rs, src/weighted_survivors.rs,
-src/syracuse_collision.rs (with the exact rational type Frac),
-src/minimum_inverse_locality.rs (digest, save, step, ordinary, paired,
-inverse_tree), src/minimum_ladder_block_exit.rs (Counts, inverse,
-shortcut, factor, lift, seed), src/weighted_dissipation.rs (ordinary,
-path_to_one), src/prearrival_deficit_transfer.rs (Deficits, ratio,
-enclose, step, prearrival), src/signed_arrival_windows.rs (SOURCES),
-src/deficit_limit_law.rs (independent_path), src/return_slope_occupation.rs
-(log_precision, ln2_lo, ln2_hi, log2_bounds, step, v2),
-src/return_slope_tilt.rs (SOURCES, solve_walk), src/density_countermodel.rs
-(step, spine, spine_index), src/integer_horizon_transition.rs (sha,
-shortcut, parity_code, uniform_distance, authenticate),
-src/return_affine_budget.rs (precision, integer_root, power_bounds),
-src/lower_return_energy.rs (SOURCES, power; uses the previous one),
-src/all_return_lower_energy.rs (SOURCES). Where a script
-imported from a verifier that cannot run today, the imported names
-were ported with the importer (a list of sources is found by python3
--B -c "import verify_x as m; print(m.SOURCES)"). A shared module may
-use another through crate::other; the binary then includes both. In the record of the Rust run the script's own entry under
-sha256 becomes the binary's entry, and NOTHING is added: the record
-corresponds to the Python one line for line. Where an importer's record
-listed the imported script, the Rust record lists the shared module in
-the same position. (Until 08:00 UTC on 2026-12-02 the binaries that own
-a shared module also listed it, as one added line. A port then showed
-that some verifiers print or record the NUMBER of manifest entries, of
-their own record and of the records they build on, so an added line
-changes values. I took the line out of all thirteen binaries and redid
-their comparisons; the scratch comparison no longer accepts an added
-line.)
-A shared module must not change once a pair record
-pins it: if it has to, re-run the comparison of every pair that uses it
-(I added numerator() and denominator() to Frac that way).
-HELPERS IN THE LIBRARY CRATE (mine, with tests against values recorded
-from Python 3.15.2; no record pins them): collatz_search::python_float
-(quotient = int / int and float(Fraction), round, repr, PyFloat for
-JSON), python_decimal (quotient_text = str(Decimal(n)/Decimal(d)) at a
-given precision), python_random (PyRandom: random.Random(int seed),
-getrandbits, random, randbelow, randrange), python_fraction (Fraction:
-exact, reduced, str as Python's, floor, ceil, pow, to_f64, all four
-operations; its gcd is Lehmer's, because with plain Euclid one port
-took two minutes where Python took seven seconds), python_dict (Counter
-and OrderedMap, written to JSON in order of first use), and
-python_float::erf (the C library's erf, which math.erf calls; a test
-records that erf, ln, log2, powf and exp give Python's bits on this
-machine). Tell port agents to use them and not to write their own.
-A second agent stalled after its first matching run (density_countermodel)
-and a third before any run (deficit_clock_moment); I stopped them, took
-their files and compared them myself: both matched as written.
-MY OWN MISTAKE (2026-12-02): the scratch comparison script removes the
-Rust file it added when a comparison fails. Run on a pair whose Rust
-file was ALREADY TRACKED (verify-record-residue-second-order.rs), it
-deleted that file. I restored it at once from a copy made before the
-run; git shows it identical to the commit. The script now puts back a
-file that existed before instead of removing it. A connection outage
-that morning also killed one agent mid-run (minimum_seventeen_transition);
-I took its files over.
-COMPARISONS AT THE SAME TIME: the scratch comparison scripts take
-PAIR_COPY=<dir> so that several can run at once, each in its own copy.
-The first time I did that, the with-options comparisons reported
-"different new files": one comparison had added a pair record to the
-repository between the two runs of another. The check now measures a
-run's new files against the repository as it is at that moment; the
-three affected comparisons were redone one at a time and pass.
-EXIT STATUS: where a Python verifier stops with status 1 (an assertion),
-most Rust pairs stop with 101 (a panic); both are failures. Standard
-output and the files written up to that point agree as far as compared
-(only successful runs were compared).
-WHAT WENT WRONG WITH AGENTS on 2026-12-02, each caught by my own
-comparison and not by the agent's report: a test that needed an
-environment variable and failed under plain cargo test (reported as
-"inert"); digests in a report copied from one run to another; one agent
-stalled after its first matching run and left two JSON keys with the
-wrong letter case (materialized_K_interval, first_nonanchor_R_at_r_1).
-With --lean "$(which lean)" both programs fail in the syracuse family
-(the elan proxy needs HOME, and the audit step clears the environment):
-compare options with ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean.
-A scratch helper compares a pair once more WITH ARGUMENTS and appends
-the outcome to the pair's record ("further_invocations").
-FLOATS: where a script writes floats, the brief must say: float(Fraction)
-is the correctly rounded quotient (do it over big integers); math.log is
-the C library's log, which f64::ln also calls on this machine (a
-property of the machine: say so); same order of operations, no mul_add;
-Python's repr differs from Rust's shortest formatting in the exponent
-layout AND on ties between two equally short digit strings (Python
-rounds to even, Rust up); the agent must test its formatter against
-Python on thousands of cases. Both float ports of 2026-12-02 met the tie
-case and fixed it.
-OVERFLOW: Rust release builds wrap silently where Python integers do
-not. All seventy-five Rust programs of 2026-12-01/02 were rebuilt with
-RUSTFLAGS="-C overflow-checks=on" and run once: no overflow
-(results/python-removal/2026-12-02-overflow-check.json). Casts with `as`
-are not caught by that; tell port agents to use try_from and checked_*
-or BigUint. One port agent hung after writing a correct file; if an
-agent runs far past five minutes, look in its work folder and take over.
-Candidates for more: the stand-alone scripts of the class "runs today
-and after everything upstream is written again" in the experiments
-record (about 30 left; the scratch helper pair_only.py did the
-comparison and may be gone: it is the integration procedure without the
-switch).
-
-HOW THE PORTS WERE MADE (it works; twelve files so far): one Sonnet
-agent per verifier, in its own copy of the repo (rsync without target/
-and .git/), told to make stdout and every written file byte-identical
-apart from the time, elapsed seconds, the temporary path and the entry
-for the program's own source, and to deliver only the .rs file; about
-70k to 95k tokens and 2 to 4 minutes each (the larger scripts cost
-more), identical on first delivery every time. Then, in the repo: build, run Python and Rust one after the other,
-compare, write results/<lane>/rust-parity.json, switch the documents,
-re-run the Rust program if its record pins a switched document, record
-the batch, rm the .py. Before switching a document, check that no other
-record pins it (point 4).
-
-WHAT BLOCKS THE REST (found by experiment, not yet decided by Jean):
-1. RECORDS PIN RECORDS, and a regenerated record has a new digest (time,
-   temporary path). `cargo run --release --locked --bin
-   record-dependencies` shows the web: 158 records, 112 name another, 26
-   have a stale pin of another already, no cycles; it also lists pins of
-   records in other JSON files: only
-   results/density-to-pointwise/written-review.json (three pins, written
-   by hand, current today). Only verifiers whose record nothing depends
-   on can be switched alone. After batch 6 the stand-alone ones that
-   still run are the three stopped above; three more fail today (next
-   point).
-2. THREE EXPERIMENTS in private copies on this Mac (scratch drivers, not
-   in the repo; results in results/python-removal/
-   2026-12-02-state-of-the-verifiers.json, which lists every file):
-   - Each of the 120 Python files as the repo stands: 64 run, 56 stop
-     (50 on a stale pin in a record they check, 3 on files of the old
-     machine, 2 need input files as arguments, 1 needs numpy).
-   - Every record's program in dependency order: 100 of 146 pass, and the
-     stale pins between records go from 34 to 37.
-   - The same with hand-written pins updated as a person would
-     (written-review.json and the like): 106 of 146 pass. FOUR stop for a
-     reason of their own and 36 stop behind them:
-     verify_profinite_ergodicity.py (numpy),
-     verify_two_coordinate_review.py (sibling folder
-     ../collatz-two-coordinate-obstruction),
-     verify_dyadic_coalescence_defects.py and
-     verify_sparse_collatz_perturbation.py (they check the external Lean
-     project of 389 modules under /private/tmp/collatz-density-audit/
-     assembled, which was on the old machine and is not in the repo; see
-     docs/PREDECESSOR-DENSITY-REVIEW.md).
-   - Of the 115 Python verifiers that are the program of a record: 54 run
-     today and after everything upstream is written again; 21 are stopped
-     today only by stale pins and run after that; 8 run today but stop
-     once upstream is written again (a record they check cannot be
-     written again); 32 stop either way.
-   So writing everything again in order does NOT make the records
-   consistent on this machine unless the old machine's inputs come back.
-   TOOL: `cargo run --release --locked --bin reverify-records -- --copy
-   DIR --mode as-is|order|order-repin` (src/bin/reverify-records.rs, Rust
-   only) does the three experiments in a private copy DIR. Its as-is mode
-   was run once after batch 7: 146 programs, 94 pass (60 of 112 Python,
-   all 34 Rust); it agrees with the scratch run. The two order modes of
-   the tool have not been run.
-3. So the remaining removal needs a decision of Jean's about the records
-   themselves: either the whole web is regenerated once in order (records
-   then carry today's date and this machine; hand-written pins are
-   updated by hand; the three verifiers of (a) to (c) need numpy or their
-   missing inputs, or are retired with their records kept as history),
-   or another scheme. Until then: port only verifiers that nothing
-   depends on, and do not regenerate records that others pin.
-
-4. A MISTAKE OF MINE, REPAIRED (results/python-removal/
-   2026-12-02-pin-repair.json). For batch 3 I changed
-   docs/EXPLICIT-LOG-GAP.md. The coefficient-stopping record pinned that
-   document, so verify_central_moment_barrier.py, which checks that
-   record's pins, stopped. Repaired on 2026-12-02 by running, in the
-   repo and in order, verify_coefficient_stopping.py,
-   verify_central_moment_barrier.py and verify_central_bridge_density.py
-   (three records written again; the stale pins between records are the
-   same 34 in 26 records as before). RULE FROM NOW ON: before editing
-   any document or source, run `cargo run --release --locked --bin
-   record-dependencies -- --pinned-by PATH`; every record that pins it
-   with a current digest has to be written again, in order, after the
-   edit. (README.md, ATTEMPT.md and MEMORY.md are pinned by many records,
-   none current, so editing them breaks nothing more.)
-
-The positive-integer Collatz conjecture remains unresolved; none of this
-bears on it.
-
+- Jean asked which parts of the repository add little toward the
+  conjecture (no significant help, duplicate work, or Lean statements that
+  give only a weaker bounded answer) and wanted them deleted, because
+  reading them costs agents too much context. Seven reviews, one per group
+  of lanes, read the statements and scope sections (not the proofs). Each
+  concluded that its group did not move the conjecture forward.
+- Removed: 2,863 files, about 43 MB. Base commit 8a37a48 holds everything.
+  Later that day Jean changed the rule in CLAUDE.md so that Claude may run
+  git write commands when asked (author stays Jean, never Claude), and
+  asked for a pull request: branch `cleanup/remove-low-value-lanes` into
+  main. The audit, with
+  the tier of every file: `collatz-context-summary/low-value-audit.md`
+  and `low-value-audit-paths.tsv`.
+- Gone: the session transcript, MEMORY_1 to MEMORY_11, the Python-removal
+  and Rust-port records, the Lean 4.33.1 migration logs; the counterexample
+  search, the residue sieve and the July ax+c study; the minimum lanes, the
+  return/deficit/clock lanes and the record/profinite lanes; the early
+  aperiodic lanes (ranking functions, Buchi, coalescence, inverse tree), the
+  density and weighted lanes with the replay of the external
+  predecessor-density proof, and the restricted cycle families. What each
+  found and why it stopped is condensed in ATTEMPT.md section 4.
+- Kept: the survivor lane whole (notes, both Lean files, challenge files,
+  comparator, verifiers, records, tests/lean-hostile); FirstPassageCount and
+  the power-saving descent note; CoefficientStopping; the natural-density
+  note; the cycle core (explicit log gap, narrow masks, resonance, span
+  bound) with the six notes its proofs cite; orbit packing; the two
+  obstruction notes that motivated the survivor lane (as notes only); the
+  survey in reports/ and research_notes/; CollatzAffine,
+  CollatzContradiction, CollatzCycleCriterion, CollatzPacking,
+  CollatzRepetition.
+- ATTEMPT.md and README.md were rewritten short the same day (ATTEMPT.md
+  from 269 KB to 17 KB). The kept notes in docs/ were NOT edited, because
+  records pin their digests; they still link to some removed notes.
+- Rust: src/lib.rs now only declares the shared modules. Cargo.toml lost
+  `default-run`, the `z3` feature and the `search-graph-ranks` entry.
+  `cargo build --release --locked --all-targets` and
+  `cargo test --release --locked` pass; Cargo.lock is unchanged. 19
+  programs are left in src/bin.
+- Records: 25 are left, with no stale pin between records; 17 have a
+  program. All 17 were run in a private copy
+  (`reverify-records --copy DIR --mode as-is`, Lean 4.33.1 first on PATH):
+  16 passed. `verify-coefficient-stopping` stops, because it re-hashes the
+  files of its parent record conditional-fourier, which is gone; its Lean
+  file still compiles. All 26 smaller kept Lean files were compiled directly
+  as well, and the ballot file through its verifier.
+- A mistake of mine, repaired the same hour: `verify-first-passage-count`
+  re-hashes every file that the record of power-saving-descent pins, and
+  four of those belonged to the removed profinite lane. I put them back
+  byte for byte from 8a37a48: `lean/SyracuseEnergy.lean`,
+  `lean/ProfiniteErgodicity.lean`, `results/syracuse-energy/verification.json`,
+  `results/profinite-ergodicity/verification.json`. They are kept only as
+  pinned files. RULE: a verifier may check its parent's pins too, so before
+  removing a file look at the pins of the parent records, not only at the
+  record's own.
+- Five records without a program pin notes that are gone (packing-bootstrap,
+  mask-decoder, folded-density, structural-restrictions, syracuse-energy).
+  They are history.
+- Still true from the Python removal (2026-12-01 to 12-03): no Python is
+  left. Before editing a document or a source, run
+  `cargo run --release --locked --bin record-dependencies -- --pinned-by PATH`,
+  and do not write again a record that another record pins. Lean 4.33.1 is
+  at `~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean`; give that
+  path with `--lean`, or put its directory first on PATH
+  (`src/lean_kernel.rs` calls plain `lean`; the elan proxy needs HOME and
+  some verifiers clear the environment).
+- Not tracked: `__pycache__/` (compiled files of Python sources that no
+  longer exist) and the two GPU binaries `collatz_gpu` and `universal_gpu`
+  were deleted the same day at Jean's request. They are not in git; the
+  CUDA sources `collatz.cu` and `universal.cu` are, at 8a37a48. `target/`
+  was left alone.
 
 2026-12-01, LATE EVENING (UTC): THE LEAN COMPARISON, A NEW LEAN THEOREM,
 MORE PYTHON REMOVED (read this first; the block "EVENING: STATE AFTER
@@ -1470,10 +950,11 @@ inferring that a proof is imminent from the user's encouragement.
 
 ## Working preferences and environment
 
-- The user wants continuity with the research direction in
-  [codex-session-transcript.md](codex-session-transcript.md), rather than
-  repeatedly restarting the initial analysis. Search relevant transcript
-  sections when needed; current corrected notes supersede historical claims.
+- The user wants continuity with the research direction, rather than
+  repeatedly restarting the initial analysis. The transcript of the first
+  sessions (codex-session-transcript.md) was removed from the working tree
+  on 2026-12-12; search it with `git show 8a37a48:codex-session-transcript.md`
+  when needed. Current corrected notes supersede historical claims.
 - The user stages and commits during ongoing work. HEAD and the index can
   change between commands. Inspect status, preserve their work, and leave
   staging/committing to them unless they explicitly request otherwise.
@@ -1507,18 +988,8 @@ inferring that a proof is imminent from the user's encouragement.
 
 ## Known implementation issues and research cautions
 
-Two tooling issues were reproduced during the initial analysis and remain
-unfixed in the code inspected on this date:
-
-- [src/bin/residue-sieve.rs](src/bin/residue-sieve.rs): canonical-path
-  comparison misses distinct hard links to the same inode. Aliased
-  certificate and manifest destinations can overwrite the certificate.
-- [bench/compare.py](bench/compare.py): the certificate path from a
-  historical manifest can be an absolute path from the previous Mac.
-  The check-only path then fails on Linux.
-
-These are separate from the current mathematical research. Recheck their
-current status before fixing them.
+The two tooling issues listed here before (in the residue sieve and in
+bench/compare.py) concerned programs that are no longer in the tree.
 
 Keep these distinctions explicit when continuing:
 
