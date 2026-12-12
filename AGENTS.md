@@ -2,9 +2,10 @@
 
 Read [MEMORY.md](MEMORY.md) at the start of a session, then
 [ATTEMPT.md](ATTEMPT.md) and the notes relevant to the current user request.
-Older memory is archived verbatim in MEMORY_1.md (oldest) through the
-highest-numbered MEMORY_N.md (newest), indexed at the top of MEMORY.md;
-read those only when an older topic is needed (`grep -n keyword MEMORY*.md`).
+The older archives MEMORY_1.md to MEMORY_11.md were removed from the working
+tree on 2026-12-12 with the lanes they describe; they are in git at commit
+8a37a48 (`git grep -n keyword 8a37a48 -- 'MEMORY*.md'`). Read them only when
+an older topic is needed. Later archives start at MEMORY_12.md.
 The memory is a dated research handoff; source files, verification records,
 and newer user instructions take precedence.
 
@@ -33,7 +34,7 @@ and newer user instructions take precedence.
    - The Python file is tracked and committed in git, so it remains recoverable. If it is untracked or has uncommitted changes, ask the user to commit first.
    - No remaining Python file imports it.
    - Every verification manifest, doc, README/ATTEMPT reproduction command and script that references or hashes the `.py` has been switched to the Rust binary. The Rust run regenerates any manifest that pinned the Python hash, and dependent records are re-verified.
-6. **Deletion means deleting from the working tree only.** The user stages and commits; agents never stage, commit or push.
+6. **Deletion means deleting from the working tree.** Agents stage, commit or push only when the user asks; the version-control rules are in CLAUDE.md.
 
 Keep MEMORY.md current after substantive research milestones or explicit
 user requests to save project context. When it grows past about 100 KB,
