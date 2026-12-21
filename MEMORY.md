@@ -21,6 +21,64 @@ numbers of the removed archives are never reused. Keep the
 standing-context section at the end of this file.
 
 
+2026-12-21, SURVIVOR PROGRESSIONS AND RATIONAL CYCLES
+
+- Goal was to solve the conjecture. No proof or positive-integer
+  counterexample. Two written estimates below, no independent review.
+  They depend on Yu and Matveev as quoted in Gherga and Siksek,
+  Theorems 5.4 and 5.5. No priority claim. Related work includes
+  rStation 90/91 (same rate on ordinary intervals), rStation 263
+  (offsets) and C. M. Hong on Hexagon (unrestricted gcd law). See
+  the links and the more precise comparisons in the two notes.
+- docs/SURVIVOR-PROGRESSIONS.md. F(t) = (log t)^2/log log t.
+  M(t,L)/P(t,L) = 1 + O(exp(-c F(t))) at every sufficiently large
+  length for L <= c F(t). Theorem 1 treats odd progressions including
+  the 3^r step after a prescribed prefix, arbitrary initial height,
+  fixed middle weight and fixed suffix. It can jointly specify the
+  affine offset modulo any M coprime to 6 up to exp(c sqrt(t)).
+  Theorem 2 counts actual non-descent and eligible first descents
+  with a specified displacement modulo any integer <= exp(c F(t)).
+  The error in counts is much too large to see a single orbit.
+- Proof details worth reusing. After the last crossing of log excess
+  zero, retain the old power of 3 even if the walk changes quiet runs.
+  The nonzero difference of representatives is divisible by the
+  modulus times a power of 3 (§4). The waiting time yields a ternary
+  digit test in §5. In §6.1 two distinct offset frequencies cannot
+  both be quiet throughout a stretch longer than log2 M + 2. Sum
+  the nonnegative bounds on the first half for all but one frequency.
+  Select the last frequency from that history and use uniform bounds
+  on the remaining bits. This keeps the relative offset estimate.
+- docs/RATIONAL-CYCLE-DENOMINATORS.md. For first coefficient drops
+  restricted by an interval of integer representatives and prescribed
+  ends, the relative gcd law holds up to exp(eta sqrt(t)), with t
+  variable bits. The sieve stops a branch at its first product above
+  the cutoff. All factors at primes <= t^(1/4) of the cycle denominator
+  can cancel simultaneously on exponentially many nonintegral cycles.
+  Section 6 applies to any hypothetical long integer cycle without a
+  first-drop assumption. At one phase there are primitive rational
+  cycles matching it outside N^epsilon consecutive bits, also matching
+  the stated 2-adic, 3-adic and other residues. Their denominators
+  still have N-o(N) bits. The relative law never reaches gcd = Delta.
+- Separate failed extension of STRICT-FOLDED-CONVEXITY. Three rows
+  of folded units [509,530,553,577], [382,398,415,433] and
+  [574,598,623,650] satisfy the local folded equations with common
+  clocks 2 then 1 (take m = 175 for the range). All have positive
+  second differences. The third differences go from -1 to 0 to 1.
+  A sign argument for third differences needs extra global input.
+  These are local edges only.
+- Lean 4.33.1 checked lean/SurvivorProgressions.lean, 17 printed roots
+  with standard axioms, no native decisions. Includes arithmetic for
+  §§4–6 and the offset, rotation and difference identities. No formal
+  probability bound or asymptotic proof. The Rust replay is
+  src/bin/survivor-progressions.rs, stdout only. Direct check of
+  278,528 starts, 642,048 displacement tests, 6,192 rational cycles
+  and other finite checks in §8 of the progression note and §7 of
+  the denominator note. Six tests in the new binary passed in debug
+  and release. Full cargo test --release --locked --jobs 1 passed
+  70 tests. No Python, new dependency or verification record.
+  ATTEMPT.md, MEMORY.md had pre-existing staged changes left intact.
+
+
 2026-12-13, SESSION HANDOFF
 
 - Pausing the research at Jean's request. No positive-integer
