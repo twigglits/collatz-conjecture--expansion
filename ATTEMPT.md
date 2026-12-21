@@ -49,7 +49,7 @@ means a proof in a note that no person has refereed; model referees read
 some of them. Kernel lemmas do not certify the written arguments that use
 them.
 
-### 2.1 Survivor counts (2026-11-27 to 12-12)
+### 2.1 Survivor counts (2026-11-27 to 12-21)
 
 A survivor of length `t` is a parity word for `U` with `3^(ones) > 2^(length)`
 on every prefix: a residue class modulo `2^t` whose coefficient stopping time
@@ -91,10 +91,23 @@ exceeds `t`. `G_(s,j)` is the set of survivors of length `s` with `j` ones,
     fixed fractions and an upper bound on \(M(t,L)\) within
     \(L^2/(18(t-L))+O(\log t)\) bits of the density prediction for
     fixed ratios up to \(1/7\). Ineffective via the same subspace theorem.
+  - **Progressions and return residues** ([SURVIVOR-PROGRESSIONS](docs/SURVIVOR-PROGRESSIONS.md)).
+    Put `F(t) = (log t)^2 / log log t`. For some `c > 0` at **every**
+    sufficiently large length, `M/P = 1 + O(exp(-c F(t)))` for
+    `L <= c F(t)`. The argument also treats a prescribed surviving
+    parity prefix, a fixed suffix, and an offset congruence along
+    specified progressions. Among starts surviving through a given time,
+    or first descending there under the hypotheses of Theorem 2, the
+    displacement is equidistributed modulo every integer up to
+    `exp(c F(t))` with that relative error. The proof uses Yu and
+    Matveev. [Core Lean](lean/SurvivorProgressions.lean) checks selected
+    arithmetic lemmas and [Rust](src/bin/survivor-progressions.rs)
+    replays finite instances. [rStation 91](https://rstation.ai/problems/collatz/papers/91)
+    already gives the scale `F` for ordinary source intervals.
   - Most lengths ([SURVIVOR-COUNT-MOST-LENGTHS](docs/SURVIVOR-COUNT-MOST-LENGTHS.md)):
     `M/P = 1 + O(t^-kappa)` for `L <= c*log2 t`, `c < 0.4517`, for all `t`
     outside `O(X^(1-kappa))` lengths below `X`.
-  - Every length ([SURVIVOR-DECAY-UNIFORM](docs/SURVIVOR-DECAY-UNIFORM.md),
+  - Earlier explicit bound at every length ([SURVIVOR-DECAY-UNIFORM](docs/SURVIVOR-DECAY-UNIFORM.md),
     built on [SURVIVOR-DECAY-EFFECTIVE](docs/SURVIVOR-DECAY-EFFECTIVE.md) and
     [SURVIVOR-DECAY-EVERY-LENGTH](docs/SURVIVOR-DECAY-EVERY-LENGTH.md)):
     `M/P -> 1` for `L <= log t / (8700 (log log t + 25.5))`, with coefficient
@@ -273,6 +286,20 @@ some of it native):
   that has not had independent review. The all-period bounds depend on
   this estimate and on Eliahou's 1993 small-period input.
 
+**Rational cycles and divisibility tests (written).**
+[RATIONAL-CYCLE-DENOMINATORS](docs/RATIONAL-CYCLE-DENOMINATORS.md)
+counts cancellations in the cycle equation for first coefficient drops
+when a prefix and suffix are fixed and the integer representatives
+are restricted to an interval of indices. For `t` free bits and
+`D = 2^N - 3^K`, the fraction with `gcd(offset,D) = b` is
+`phi(D/b)/D` up to a relative error `O(exp(-c F(t)))` for divisors
+`b <= exp(eta sqrt(t))`. [Hong's fixed-weight result](https://hexagonmath.org/pdf/2612.04976v1#page=2)
+treats the unrestricted law. Section 6 of the note shows that, around
+any sufficiently long hypothetical integer cycle, exponentially many
+nonintegral rational cycles can match all but a short window of its
+parities and the prescribed congruences there. Exact integrality requires
+`b = D`, well beyond the relative range.
+
 The supporting notes are kept because the proofs cite them:
 [MECHANICAL-MASKS](docs/MECHANICAL-MASKS.md),
 [MASK-CYCLE-OBSTRUCTIONS](docs/MASK-CYCLE-OBSTRUCTIONS.md),
@@ -298,13 +325,16 @@ to pass to an actual descent.
   survivors in `t` and has no computable cutoff from the proof.
 - Parity words with many different blocks can satisfy every lower
   bound in the dictionary argument.
-- The asymptotic formula for `M/P` at every length reaches about
-  `log t / log log t`. That Fourier method is limited by the number of
-  scales from Yu's theorem and has very large thresholds.
-
-Open and well posed: a renewal theorem for the degenerate slope at which the
-survivor walk runs parallel to the digit runs (the "black triangles" of
-Tao's proof).
+- The asymptotic formula for `M/P` at every length now reaches a
+  constant times `(log t)^2 / log log t`. The argument at the critical
+  slope uses the last crossing of a height level and the residue after
+  a count threshold. A renewal theorem where the walk is parallel to
+  the digit runs remains open. The estimate leaves the linear range
+  open and its error bound in counts is exponentially larger than one.
+- The return tests of §2.1 hold for exponentially many starts even
+  when they first descend at the tested time. The small-prime part of
+  the cycle denominator can cancel simultaneously on many rational
+  cycles. Neither result excludes a single integer cycle.
 
 Honest status, unchanged since 2026-09-13: useful restrictions, no
 convincing proof strategy with only a few manageable gaps.
@@ -469,6 +499,9 @@ lean lean/SurvivorLocalLaw.lean
 lean lean/ThreeBlockSurvivors.lean
 cargo run --release --locked --bin three-block-survivors
 cargo test --release --locked --bin three-block-survivors
+lean lean/SurvivorProgressions.lean
+cargo run --release --locked --bin survivor-progressions
+cargo test --release --locked --bin survivor-progressions
 lean lean/SurvivorEnergy.lean
 cargo run --release --locked --bin survivor-energy
 cargo test --release --locked --bin survivor-energy
@@ -513,10 +546,11 @@ cargo run --release --locked --bin verify-survivor-decay-uniform
 cargo run --release --locked --bin verify-first-passage-count -- --threads 16
 ```
 
-The synchronized packing and explicit log gap commands print their replays
-to stdout. The survivor and first-passage verifiers above write their
-records again under `results/`. Before running one in the repository,
-check what pins its record:
+The synchronized packing, explicit log gap and survivor-progressions
+commands print their replays to stdout. The survivor and first-passage
+commands starting with `verify-` write their records again under
+`results/`. Before running one in the repository, check what pins its
+record:
 
 ```sh
 cargo run --release --locked --bin record-dependencies -- --pinned-by results/<lane>/verification.json
