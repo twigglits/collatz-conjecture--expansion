@@ -21,6 +21,51 @@ numbers of the removed archives are never reused. Keep the
 standing-context section at the end of this file.
 
 
+2026-12-22, GROWING PARITY DICTIONARIES AND OFFSET RANK
+
+- Goal was to solve the conjecture. No positive-integer counterexample
+  or full proof. See docs/GROWING-DICTIONARIES.md. Written derivation,
+  no independent review or priority claim. Section 2 specifies the
+  external input schmidt_subspace_effective at Sernau's abc-lean
+  6b1a33c1. The external development was not built locally. Compare
+  Weaver rStation 173 and the fixed-parameter DICTIONARY-COST note.
+- Logs in bits. 128 <= K <= (log log log n)/65536, N = Kn,
+  W = floor((log n)^(1/5)). From x < 2^(n+1), either an input before
+  N is below 2^(n/W) or p(n) > 3N/5 there. Take the last exit from
+  below 2^n for a specified growing lower bound on every escaping
+  orbit. Even allowing drops, K^2 n/2 or more distinct inputs from
+  this start give > 3N/5 blocks. Applies to long primitive cycles,
+  for example n = ceil(6 log q) for sufficiently large shortcut
+  periods q using EXPLICIT-LOG-GAP. Thresholds are enormous.
+- Key in §§2–4. Quotient the list of shifted labels by integer
+  relations of bounded size at a stable dimension. Compare adjacent
+  dimensions of the spans of products of the multipliers. Select
+  initial labels first, then offsets by increasing numerical value.
+  Divide the initial labels by x before applying Lemma 3 to bound
+  cancellation. This proves triangularity. In (4) charge the largest
+  |I| costs, since the greedy basis need not use I. A common grid on
+  the last copies controls piece occurrences linearly in K.
+- §5. For 64K <= log log log n under the same height conditions,
+  representations of the K row offsets by a matrix with entries
+  0,1,-1 need rank > 3K/5. Coded examples with unique factors even
+  at length O(log N) and rank <= K/16 force x > 2^(7N/8).
+  §6. An elementary forbidden-interval count gives a single infinite
+  word with excess sqrt(t)/4 + O(1), positive on every prefix, which
+  passes (4) on every eligible window even at zero initial cost.
+  Every length-T window needs a start >= 2^(T/8) for T >= 2^34.
+  Enforcing one fixed positive representative remains the gap.
+- Lean 4.33.1 imported DictionaryCost.lean and checked the 24 printed
+  roots of lean/GrowingDictionaries.lean using standard axioms or none.
+  No native decisions. Includes restart, dimension, triangular and
+  grid lemmas, arithmetic and offset decoding. No formal subspace
+  translation, quotient construction or infinite-word argument.
+  src/bin/growing-dictionaries.rs, stdout only, tested 297,642 grids,
+  lifted a 16,384-bit example and checked coded rows and short factors
+  through 525,312 bits. Four tests passed in debug and release.
+  Full cargo test --release --locked --jobs 1 passed 74 tests. No
+  Python, new dependency or verification record.
+
+
 2026-12-21, SURVIVOR PROGRESSIONS AND RATIONAL CYCLES
 
 - Goal was to solve the conjecture. No proof or positive-integer

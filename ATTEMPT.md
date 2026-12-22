@@ -249,6 +249,22 @@ are written. [Lean](lean/DictionaryCost.lean) checks the offset and
 last-occurrence lemmas. [Rust](src/bin/dictionary-cost.rs) checks
 the cuts and reconstruction through length 15.
 
+The [growing dictionary bound](docs/GROWING-DICTIONARIES.md) lets
+`128 <= K <= (log log log n)/65536` with logarithms in bits. From
+`x < 2^(n+1)`, either an input in the first `Kn` steps falls below
+`2^(n/floor((log n)^(1/5)))` or those parities contain more than
+`3Kn/5` distinct length-`n` blocks. On a nonrepeating orbit use the
+window after the last state below `2^n`. This gives a specified
+superlinear rate for every sufficiently large `n`. The same count
+holds across at least `K^2 n/2` distinct successive inputs from such a start,
+including a primitive cycle at least that long starting at its minimum.
+Section 5 also gives a rank test for the offsets of different blocks.
+The derivation is written and uses the external
+[effective subspace theorem](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Subspace.lean).
+[Lean](lean/GrowingDictionaries.lean) checks selected lemmas.
+[Rust](src/bin/growing-dictionaries.rs) checks finite grids, coded
+examples and lifting.
+
 ### 2.4 Cycles
 
 With `m`, `M` the least and greatest odd elements of a nontrivial positive
@@ -323,8 +339,12 @@ to pass to an actual descent.
   cannot exclude every survivor.
 - The three-block bound at `L = t/2` still allows exponentially many
   survivors in `t` and has no computable cutoff from the proof.
-- Parity words with many different blocks can satisfy every lower
-  bound in the dictionary argument.
+- [An infinite word](docs/GROWING-DICTIONARIES.md#6-why-the-tests-leave-room-for-infinite-words)
+  can have every prefix multiplier above one and pass the growing
+  dictionary and rank tests on all eligible windows. Its length-`T`
+  prefixes require starts of at least `2^(T/8)` for large `T`.
+  The tests alone leave open whether a single positive integer
+  can sustain an exceptional orbit.
 - The asymptotic formula for `M/P` at every length now reaches a
   constant times `(log t)^2 / log log t`. The argument at the critical
   slope uses the last crossing of a height level and the residue after
@@ -521,9 +541,13 @@ lean lean/TrajectoryScaleBounds.lean
 lean lean/FourBlockTrajectories.lean
 cargo run --release --locked --bin four-block-trajectories
 cargo test --release --locked --bin four-block-trajectories
-lean lean/DictionaryCost.lean
+dictionary_dir=$(mktemp -d)
+lean -o "$dictionary_dir/DictionaryCost.olean" lean/DictionaryCost.lean
 cargo run --release --locked --bin dictionary-cost
 cargo test --release --locked --bin dictionary-cost
+LEAN_PATH="$dictionary_dir" lean lean/GrowingDictionaries.lean
+cargo run --release --locked --bin growing-dictionaries
+cargo test --release --locked --bin growing-dictionaries
 lean lean/StrictFoldedConvexity.lean
 lean lean/ExplicitLogConstants.lean
 cover_dir=$(mktemp -d)
